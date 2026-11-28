@@ -4,10 +4,12 @@ PYTHON ?= uv run python
 DATA ?= ../m150-onto/m150-onto-parsed.rdf
 
 .DEFAULT_GOAL := help
-.PHONY: help materialize explainer test test-reasoner regen
+.PHONY: help materialize shapes validate explainer test test-reasoner regen
 
 help:
 	@echo "make materialize [DATA=file.rdf]  materialize object-property triples into derived/"
+	@echo "make shapes                       generate SHACL shapes into derived/sdco_shapes.ttl"
+	@echo "make validate [DATA=file.rdf]     check characterization values of DATA against the shapes"
 	@echo "make explainer                    rebuild docs/sdco_data.json and docs/index.html"
 	@echo "make test                         fast pytest tier"
 	@echo "make test-reasoner                HermiT tier (needs JDK, slow)"
@@ -15,6 +17,12 @@ help:
 
 materialize:
 	$(PYTHON) scripts/pipeline/materialize_object_properties.py "$(DATA)"
+
+shapes:
+	$(PYTHON) scripts/pipeline/generate_shapes.py
+
+validate:
+	$(PYTHON) scripts/pipeline/generate_shapes.py --validate "$(DATA)"
 
 explainer:
 	$(PYTHON) scripts/pipeline/build_explainer.py

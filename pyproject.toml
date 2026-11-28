@@ -1,8 +1,12 @@
 [project]
 name = "sdco"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.11"
-dependencies = ["rdflib", "owlready2"]
+dependencies = [
+    "rdflib",
+    "owlready2",
+    "pyshacl>=0.40.2",
+]
 
 [dependency-groups]
 dev = ["pytest"]

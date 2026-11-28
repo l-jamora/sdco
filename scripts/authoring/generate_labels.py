@@ -1,4 +1,4 @@
-"""Derive an @en rdfs:label for every SDCO class from its name and axioms, and
+"""Derive an @en rdfs:label for every SDCO class (and declared property) from its name and axioms, and
 append them to SDCO.rdf as one marker-delimited block at the end of the file.
 
 SDCO declares ~1,164 classes and carries exactly one rdfs:label (on the
@@ -117,12 +117,21 @@ def build_block(g: Graph) -> tuple[str, int, int]:
          if isinstance(s, URIRef) and str(s).startswith(SDCO_NS)),
         key=local_name,
     )
+    # Declared properties (SDCO's own plus the imported swrla annotation property)
+    # get "hasPipeFabricDamage" -> "has pipe fabric damage".
+    props = sorted(
+        {s for t in (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
+         for s in g.subjects(RDF.type, t) if isinstance(s, URIRef)},
+        key=local_name,
+    )
     lines, skipped = [], 0
-    for cls in classes:
+    for cls in [*classes, *props]:
         if g.value(cls, RDFS.label) is not None:
             skipped += 1
             continue
-        lines.append(f':{local_name(cls)} rdfs:label "{_esc(compose(g, cls))}"@en .')
+        subj = f":{local_name(cls)}" if str(cls).startswith(SDCO_NS) else f"<{cls}>"
+        text = humanize(local_name(cls)).lower() if cls in props else compose(g, cls)
+        lines.append(f'{subj} rdfs:label "{_esc(text)}"@en .')
     block = BEGIN_MARKER + "\n" + "\n".join(lines) + "\n" + END_MARKER
     return block, len(lines), skipped
 

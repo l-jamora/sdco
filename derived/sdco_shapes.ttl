@@ -1,0 +1,573 @@
+@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sdco: <https://l-jamora.github.io/sdco#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sdco:BAAShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAA .
+
+sdco:BABShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" "E" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAB .
+
+sdco:BACShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAC .
+
+sdco:BADShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAD .
+
+sdco:BAEShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAE .
+
+sdco:BAFShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAF .
+
+sdco:BAGShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAG .
+
+sdco:BAHShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAH .
+
+sdco:BAIShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAI .
+
+sdco:BAJShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAJ .
+
+sdco:BAKShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAK .
+
+sdco:BALShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAL .
+
+sdco:BAMShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAM .
+
+sdco:BANShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAN .
+
+sdco:BAOShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAO .
+
+sdco:BAPShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BAP .
+
+sdco:BBAShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BBA .
+
+sdco:BBBShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BBB .
+
+sdco:BBCShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BBC .
+
+sdco:BBDShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BBD .
+
+sdco:BBEShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BBE .
+
+sdco:BBFShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BBF .
+
+sdco:BBGShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BBG .
+
+sdco:BBHShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BBH .
+
+sdco:BCAShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BCA .
+
+sdco:BCBShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BCB .
+
+sdco:BCCShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BCC .
+
+sdco:BCDShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BCD .
+
+sdco:BCEShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BCE .
+
+sdco:BDAShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BDA .
+
+sdco:BDBShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BDB .
+
+sdco:BDCShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BDC .
+
+sdco:BDDShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BDD .
+
+sdco:BDEShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "YY" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BDE .
+
+sdco:BDFShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:BDF .
+
+sdco:BDGShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BDG .
+
+sdco:ConditionReportCodeShape a sh:NodeShape ;
+    sh:property [ sh:in ( "BAA" "BAB" "BAC" "BAD" "BAE" "BAF" "BAG" "BAH" "BAI" "BAJ" "BAK" "BAL" "BAM" "BAN" "BAO" "BAP" "BBA" "BBB" "BBC" "BBD" "BBE" "BBF" "BBG" "BBH" "BCA" "BCB" "BCC" "BCD" "BCE" "BDA" "BDB" "BDC" "BDD" "BDE" "BDF" "BDG" "DAA" "DAB" "DAC" "DAD" "DAE" "DAF" "DAG" "DAH" "DAI" "DAJ" "DAK" "DAL" "DAM" "DAN" "DAO" "DAP" "DAQ" "DAR" "DBA" "DBB" "DBC" "DBD" "DBE" "DBF" "DBG" "DBH" "DCA" "DCB" "DCG" "DCH" "DCI" "DCJ" "DCK" "DCL" "DCM" "DCN" "DCO" "DDA" "DDB" "DDC" "DDD" "DDE" "DDF" "DDG" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path m150:hasConditionCode ] ;
+    sh:targetClass m150:ConditionReport .
+
+sdco:DAAShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAA .
+
+sdco:DABShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DAB .
+
+sdco:DACShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DAC .
+
+sdco:DADShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAD .
+
+sdco:DAEShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DAE .
+
+sdco:DAFShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAF .
+
+sdco:DAGShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DAG .
+
+sdco:DAHShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAH .
+
+sdco:DAIShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAI .
+
+sdco:DAJShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAJ .
+
+sdco:DAKShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAK .
+
+sdco:DALShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DAL .
+
+sdco:DAMShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAM .
+
+sdco:DANShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAN .
+
+sdco:DAOShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAO .
+
+sdco:DAPShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DAP .
+
+sdco:DAQShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAQ .
+
+sdco:DARShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DAR .
+
+sdco:DBAShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DBA .
+
+sdco:DBBShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DBB .
+
+sdco:DBCShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DBC .
+
+sdco:DBDShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DBD .
+
+sdco:DBEShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DBE .
+
+sdco:DBFShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DBF .
+
+sdco:DBGShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DBG .
+
+sdco:DBHShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DBH .
+
+sdco:DCAShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DCA .
+
+sdco:DCBShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DCB .
+
+sdco:DCGShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DCG .
+
+sdco:DCHShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCH .
+
+sdco:DCIShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCI .
+
+sdco:DCJShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCJ .
+
+sdco:DCKShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCK .
+
+sdco:DCLShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCL .
+
+sdco:DCMShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCM .
+
+sdco:DCNShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DCN .
+
+sdco:DCOShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "X" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DCO .
+
+sdco:DDAShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DDA .
+
+sdco:DDBShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DDB .
+
+sdco:DDCShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DDC .
+
+sdco:DDDShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DDD .
+
+sdco:DDEShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DDE .
+
+sdco:DDFShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
+    sh:targetClass sdco:DDF .
+
+sdco:DDGShape a sh:NodeShape ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:DDG .
+

@@ -3855,11 +3855,11 @@
                 }
               },
               {
-                "value": "B",
+                "value": "Z",
                 "cls": "BAI1_Z",
-                "label": "BAI char1=B (Intruding Other Sealant)",
+                "label": "BAI char1=Z (Intruding Other Sealant)",
                 "iri": "https://l-jamora.github.io/sdco#BAI1_Z",
-                "equivalentTo": "BAI and hasCharacterization1 value \"B\"",
+                "equivalentTo": "BAI and hasCharacterization1 value \"Z\"",
                 "implied": [
                   "hasPipeFabricDamage some IntrudingOtherSealant"
                 ],
@@ -5803,11 +5803,11 @@
                 }
               },
               {
-                "value": "D",
+                "value": "Z",
                 "cls": "BBB_Z",
-                "label": "BBB char1=D (Other Attached Deposit)",
+                "label": "BBB char1=Z (Other Attached Deposit)",
                 "iri": "https://l-jamora.github.io/sdco#BBB_Z",
-                "equivalentTo": "BBB and hasCharacterization1 value \"D\"",
+                "equivalentTo": "BBB and hasCharacterization1 value \"Z\"",
                 "implied": [
                   "hasPipeOperationDamage some OtherAttachedDeposit"
                 ],
@@ -13473,8 +13473,8 @@
     }
   },
   "benefits": {
-    "version": "0.2.0",
-    "versionIri": "https://l-jamora.github.io/sdco/0.2.0",
+    "version": "0.3.0",
+    "versionIri": "https://l-jamora.github.io/sdco/0.3.0",
     "imports": [
       "https://l-jamora.github.io/m150-onto"
     ],
@@ -20335,7 +20335,7 @@
   ],
   "stats": {
     "tripleCounts": {
-      "SDCO.rdf": 11966,
+      "SDCO.rdf": 12004,
       "m150-onto-parsed.rdf": 2291,
       "m150-onto.rdf": 3161,
       "m150-onto-parsed_materialized.rdf": 145

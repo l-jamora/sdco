@@ -4,7 +4,9 @@ Two directories, split by job. Scripts import siblings as bare modules (`sys.pat
 
 ## `pipeline/` — turn a parsed M150 file into derived output
 
+- `generate_shapes.py` — derives SHACL shapes (allowed characterization values per main code) from `SDCO.rdf` into `derived/sdco_shapes.ttl`; `--validate DATA` classifies a parsed M150 file and reports violations (`make shapes`, `make validate`).
 - `materialize_object_properties.py` — `make materialize [DATA=<parsed file>]`. Merges `SDCO.rdf`, `../m150-onto/m150-onto.rdf` (via the root `catalog-v001.xml`) and the parsed data file, realizes each individual's damage-code classes and emits literal `someValuesFrom` filler triples to `derived/<data stem>_materialized.rdf`. Fast SPARQL forward-chaining by default; `--reason` runs HermiT via `owlready2` as a correctness oracle. SDCO.rdf and the data file are hash-checked.
+- `generate_shapes.py` — `make shapes` / `make validate [DATA=<parsed file>]`. Derives SHACL shapes (allowed hasCharacterization1/2 values per main code, known-code check) from `SDCO.rdf` into `derived/sdco_shapes.ttl`; `--validate` classifies the data and reports violations via pySHACL.
 - `build_explainer.py` — `make explainer`. Extracts real data from `SDCO.rdf`, the m150 example dataset and the materialized file into `docs/sdco_data.json`, then builds the bilingual (EN/DE) `docs/index.html` from `docs/template.html`; many internal assertions, `--template-only` skips extraction.
 - `explorer_demo.json` — synthetic demo sewer plan and classifier presets for the Explore tab, validated against `SDCO.rdf` by `build_explainer.py`.
 

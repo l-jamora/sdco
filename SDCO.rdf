@@ -4,13 +4,23 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @base <https://l-jamora.github.io/sdco#> .
 
 <https://l-jamora.github.io/sdco> rdf:type owl:Ontology ;
-                                   owl:versionIRI <https://l-jamora.github.io/sdco/0.2.0> ;
+                                   owl:versionIRI <https://l-jamora.github.io/sdco/0.3.0> ;
                                    owl:imports <https://l-jamora.github.io/m150-onto> ;
                                    rdfs:label "Sewer Damage Classification Ontology" ;
-                                   owl:versionInfo "0.2.0" .
+                                   owl:versionInfo "0.3.0" ;
+                                   dcterms:title "Sewer Damage Classification Ontology (SDCO)"@en ;
+                                   dcterms:description "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
+                                   dcterms:creator "Luis Jamora" ;
+                                   dcterms:license <https://opensource.org/licenses/MIT> ;
+                                   dcterms:created "2026-05-21"^^xsd:date ;
+                                   dcterms:modified "2026-11-28"^^xsd:date ;
+                                   vann:preferredNamespacePrefix "sdco" ;
+                                   vann:preferredNamespaceUri "https://l-jamora.github.io/sdco#" .
 
 #################################################################
 #    Annotation properties
@@ -1222,7 +1232,7 @@ Circumferntial Location: Should be recorded""" ;
         owl:equivalentClass [ owl:intersectionOf ( :BAI
                                                    [ rdf:type owl:Restriction ;
                                                      owl:onProperty <https://l-jamora.github.io/m150-onto#hasCharacterization1> ;
-                                                     owl:hasValue "B"
+                                                     owl:hasValue "Z"
                                                    ]
                                                  ) ;
                               rdf:type owl:Class
@@ -1232,7 +1242,7 @@ Circumferntial Location: Should be recorded""" ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :IntrudingOtherSealant
                         ] ;
-        rdfs:label "BAI char1=B (Intruding Other Sealant)"@en .
+        rdfs:label "BAI char1=Z (Intruding Other Sealant)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#BAI2_A
@@ -2212,7 +2222,7 @@ Circumferntial Location: Should be recorded""" ;
        owl:equivalentClass [ owl:intersectionOf ( :BBB
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://l-jamora.github.io/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "D"
+                                                    owl:hasValue "Z"
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -2222,7 +2232,7 @@ Circumferntial Location: Should be recorded""" ;
                          owl:onProperty :hasPipeOperationDamage ;
                          owl:someValuesFrom :OtherAttachedDeposit
                        ] ;
-       rdfs:label "BBB char1=D (Other Attached Deposit)"@en .
+       rdfs:label "BBB char1=Z (Other Attached Deposit)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#BBC
@@ -12619,6 +12629,38 @@ Characterisation The following information:  pit not defective (A); pit defectiv
                 :PipeOther
               )
 ] .
+###  ---- BEGIN GENERATED LABELS (scripts/generate_labels.py -- do not hand-edit) ----
+:hasCondition rdfs:label "has condition"@en .
+:hasConnectionDischargeDirection rdfs:label "has connection discharge direction"@en .
+:hasCost rdfs:label "has cost"@en .
+:hasCurvatureDirection rdfs:label "has curvature direction"@en .
+:hasDamage rdfs:label "has damage"@en .
+:hasDamageCause rdfs:label "has damage cause"@en .
+:hasDamageOrientation rdfs:label "has damage orientation"@en .
+:hasFeature rdfs:label "has feature"@en .
+:hasFinishNodeType rdfs:label "has finish node type"@en .
+:hasHorizontalCurvatureDirection rdfs:label "has horizontal curvature direction"@en .
+:hasInventoryFeature rdfs:label "has inventory feature"@en .
+:hasLocalizedRepair rdfs:label "has localized repair"@en .
+:hasLocation rdfs:label "has location"@en .
+:hasNodeDamage rdfs:label "has node damage"@en .
+:hasNodeFabricDamage rdfs:label "has node fabric damage"@en .
+:hasNodeFeature rdfs:label "has node feature"@en .
+:hasNodeInventoryFeature rdfs:label "has node inventory feature"@en .
+:hasNodeOperationDamage rdfs:label "has node operation damage"@en .
+:hasNodeType rdfs:label "has node type"@en .
+:hasObstructionReason rdfs:label "has obstruction reason"@en .
+:hasPipeDamage rdfs:label "has pipe damage"@en .
+:hasPipeFabricDamage rdfs:label "has pipe fabric damage"@en .
+:hasPipeFeature rdfs:label "has pipe feature"@en .
+:hasPipeInventoryFeature rdfs:label "has pipe inventory feature"@en .
+:hasPipeOperationDamage rdfs:label "has pipe operation damage"@en .
+:hasStartNodeType rdfs:label "has start node type"@en .
+:hasTerminationReason rdfs:label "has termination reason"@en .
+:hasVerticalCurvatureDirection rdfs:label "has vertical curvature direction"@en .
+:hasWater rdfs:label "has water"@en .
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdfs:label "is rule enabled"@en .
+###  ---- END GENERATED LABELS ----
 
 
 ###  ---- BEGIN GENERATED ISDEFINEDBY (scripts/generate_isdefinedby.py -- do not hand-edit) ----
@@ -12684,7 +12726,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 :BAH_Z rdfs:isDefinedBy "DIN EN 13508-2, main code BAH, characterization 1 = Z" .
 :BAI rdfs:isDefinedBy "DIN EN 13508-2, main code BAI" .
 :BAI1_A rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 1 = A" .
-:BAI1_Z rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 1 = B" .
+:BAI1_Z rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 1 = Z" .
 :BAI2_A rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 2 = A" .
 :BAI2_B rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 2 = B" .
 :BAI2_C rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 2 = C" .
@@ -12741,7 +12783,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 :BBB_A rdfs:isDefinedBy "DIN EN 13508-2, main code BBB, characterization 1 = A" .
 :BBB_B rdfs:isDefinedBy "DIN EN 13508-2, main code BBB, characterization 1 = B" .
 :BBB_C rdfs:isDefinedBy "DIN EN 13508-2, main code BBB, characterization 1 = C" .
-:BBB_Z rdfs:isDefinedBy "DIN EN 13508-2, main code BBB, characterization 1 = D" .
+:BBB_Z rdfs:isDefinedBy "DIN EN 13508-2, main code BBB, characterization 1 = Z" .
 :BBC rdfs:isDefinedBy "DIN EN 13508-2, main code BBC" .
 :BBC_A rdfs:isDefinedBy "DIN EN 13508-2, main code BBC, characterization 1 = A" .
 :BBC_B rdfs:isDefinedBy "DIN EN 13508-2, main code BBC, characterization 1 = B" .
@@ -13286,7 +13328,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 :IntrudingBrokenSealingRing rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char2 (D); Table 10, DAI char2 (C)" .
 :IntrudingButNotBrokenSealingRing rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAI char2 (B)" .
 :IntrudingConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAG; Table 10, DAG" .
-:IntrudingOtherSealant rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char1 (B); Table 10, DAI char1 (Z)" .
+:IntrudingOtherSealant rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char1 (Z); Table 10, DAI char1 (Z)" .
 :IntrudingSealingMaterial rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI; Table 10, DAI" .
 :IntrudingSealingRing rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char1 (A); Table 10, DAI char1 (A)" .
 :IntrudingSealingRingAboveCentreline rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char2 (B)" .
@@ -13347,7 +13389,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 :Orientation rdfs:isDefinedBy "DIN EN 13508-2, 8.1.5/Table 3; various characterization-2 fields" .
 :OrificePlateFlowControl rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCK char1 (C)" .
 :OtherAtmosphereWithin rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF char1 (Z); Table 13, DDF char1 (Z)" .
-:OtherAttachedDeposit rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBB char1 (D); Table 11, DBB char1 (Z)" .
+:OtherAttachedDeposit rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBB char1 (Z); Table 11, DBB char1 (Z)" .
 :OtherBenching rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char2 (Z)" .
 :OtherCause rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char2 (Z); Table 7, BDC char1 (Z); Table 7, BDC char2 (Z); Table 7, BDG char1 (Z); Table 10, DAF char2 (Z); Table 13, DDC char1 (Z); Table 13, DDC char2 (Z); Table 13, DDG char1 (Z)" .
 :OtherConnectingPipeline rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char1 (Z)" .

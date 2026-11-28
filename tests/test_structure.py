@@ -7,9 +7,10 @@ Guards the two defects in docs/handover/plans/SDCO_Testing_Suite.md:
     dimensions (a report can legitimately be both char1 "A" and char2 "A").
 """
 
-from rdflib import OWL, RDF, RDFS, Namespace, URIRef
+from rdflib import DCTERMS, OWL, RDF, RDFS, Literal, Namespace, URIRef
 
 M150 = Namespace("https://l-jamora.github.io/m150-onto#")
+VANN = Namespace("http://purl.org/vocab/vann/")
 SDCO = Namespace("https://l-jamora.github.io/sdco#")
 
 CATEGORY_ROOTS = [
@@ -232,6 +233,22 @@ def test_every_sdco_class_has_a_label(sdco_graph):
     assert not missing, f"SDCO classes with no rdfs:label ({len(missing)}): {missing[:10]}"
 
 
+def test_every_property_has_a_label(sdco_graph):
+    missing = sorted(
+        str(s) for t in (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
+        for s in sdco_graph.subjects(RDF.type, t)
+        if isinstance(s, URIRef) and sdco_graph.value(s, RDFS.label) is None
+    )
+    assert not missing, f"properties with no rdfs:label ({len(missing)}): {missing[:10]}"
+
+
+def test_ontology_has_fair_metadata(sdco_graph):
+    onto = URIRef("https://l-jamora.github.io/sdco")
+    for p in ("title", "description", "creator", "license", "created", "modified"):
+        assert (onto, DCTERMS[p], None) in sdco_graph, f"owl:Ontology lacks dcterms:{p}"
+    assert (onto, VANN.preferredNamespacePrefix, Literal("sdco")) in sdco_graph
+
+
 def test_every_code_class_is_traced_to_the_standard(sdco_graph):
     # Code classes are exactly those with an owl:equivalentClass definition.
     missing = sorted(
@@ -274,3 +291,17 @@ def test_din_clause_rows_are_traced_to_the_standard(sdco_graph):
         if str(sdco_graph.value(SDCO[name], RDFS.isDefinedBy)) != f"DIN EN 13508-2, {clause}"
     )
     assert not wrong, f"din_clause rows not reflected in rdfs:isDefinedBy ({len(wrong)}): {wrong[:10]}"
+
+
+def test_characterization_class_name_matches_its_value(defined_classes):
+    # Naming: CODE[N]_V (digit optional, e.g. BDD_A). V and N must match the axiom.
+    bad = []
+    for r in defined_classes:
+        if r["kind"] != "intersection":
+            continue
+        name = str(r["cls"]).rsplit("#", 1)[-1]
+        digit, _, suffix = name.partition("_")
+        n = str(r["prop"])[-1]
+        if suffix != str(r["val"]) or (digit[3:] and digit[3:] != n):
+            bad.append(f"{name}: char{n}={r['val']}")
+    assert not bad, f"class name disagrees with its characterization axiom: {bad}"

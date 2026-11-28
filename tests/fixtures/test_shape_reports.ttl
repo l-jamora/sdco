@@ -1,0 +1,14 @@
+# Hand-authored condition reports for tests/test_shapes.py. Expected outcomes are
+# derived by hand from the code tables in SDCO.rdf: BAB char1 A-C, char2 A-E;
+# BAA char1 A-B, no char2. Some literals are xsd:string-typed (as OntoParser writes
+# them), some plain.
+@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+
+ex:ok1 a m150:ConditionReport ; m150:hasConditionCode "BAB"^^xsd:string ; m150:hasCharacterization1 "A"^^xsd:string ; m150:hasCharacterization2 "E" .
+ex:ok2 a m150:ConditionReport ; m150:hasConditionCode "BAA" ; m150:hasCharacterization1 "B" .
+ex:bad_char1_value a m150:ConditionReport ; m150:hasConditionCode "BAB"^^xsd:string ; m150:hasCharacterization1 "X"^^xsd:string .
+ex:bad_char2_not_allowed a m150:ConditionReport ; m150:hasConditionCode "BAA" ; m150:hasCharacterization1 "A" ; m150:hasCharacterization2 "A"^^xsd:string .
+ex:bad_unknown_code a m150:ConditionReport ; m150:hasConditionCode "BZZ"^^xsd:string .
+ex:bad_two_codes a m150:ConditionReport ; m150:hasConditionCode "BAB", "BAA" ; m150:hasCharacterization1 "A" .

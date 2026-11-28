@@ -5,7 +5,7 @@ skip -- all against a tiny in-memory graph, no fixture files.
 Run: python tests/test_generate_labels.py
 """
 
-from rdflib import OWL, RDF, RDFS, BNode, Graph, Literal, Namespace
+from rdflib import OWL, RDF, RDFS, BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 
 from generate_labels import BEGIN_MARKER, build_block, compose, strip_block
@@ -72,6 +72,10 @@ def _fixture() -> Graph:
     g.add((S.Deformation, RDF.type, OWL.Class))
     g.add((S.Deformation, RDFS.label, Literal("hand authored", lang="en")))
 
+    # Properties: SDCO-namespace and foreign-namespace IRIs both get labels.
+    g.add((S.hasPipeFabricDamage, RDF.type, OWL.ObjectProperty))
+    g.add((URIRef("http://example.org/x#isRuleEnabled"), RDF.type, OWL.AnnotationProperty))
+
     return g
 
 
@@ -91,7 +95,9 @@ def test_demo() -> None:
 
     block, n_labeled, n_skipped = build_block(g)
     assert n_skipped == 1, n_skipped
-    assert n_labeled == 6, n_labeled
+    assert n_labeled == 8, n_labeled
+    assert ':hasPipeFabricDamage rdfs:label "has pipe fabric damage"@en .' in block
+    assert '<http://example.org/x#isRuleEnabled> rdfs:label "is rule enabled"@en .' in block
     assert ":Deformation " not in block, "already-labeled class leaked into the block"
     # Sorted by local name.
     names = [ln.split(" ", 1)[0] for ln in block.splitlines()[1:-1]]
