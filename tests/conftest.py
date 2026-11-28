@@ -21,7 +21,7 @@ from materialize_object_properties import (
     convert_to_owlxml,
     load_catalog,
     parse_any,
-    run_hermit,
+    run_reasoner,
     stage_imports,
 )
 
@@ -149,7 +149,7 @@ def reasoner_world(sdco_graph: Graph):
         owl_path = tmp_dir / "SDCO.owl"
         source_graph = convert_to_owlxml(merged_src, owl_path)
         stage_imports(source_graph, catalog_map, tmp_dir, visited=set())
-        onto = run_hermit(tmp_dir, owl_path.name)
+        onto = run_reasoner(tmp_dir, owl_path.name, "hermit")
         yield onto, expected
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)

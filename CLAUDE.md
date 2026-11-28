@@ -43,7 +43,7 @@ make materialize DATA=../m150-onto/m150-onto-parsed.rdf   # DATA is optional
 
 **Default path (fast, seconds):** `classify_individuals()` forward-chains the `equivalentClass` patterns directly with SPARQL UPDATE — every damage code is defined as either a plain `hasValue` restriction or an intersection of a base code class with one more `hasValue` restriction, so full DL realization was never actually needed for this taxonomy shape. Full run on the parsed M150 file (~1,128 individuals across the m150-onto imports): ~16s, 141 triples (re-measured 2026-09-24).
 
-**`--reason` flag (slow, minutes+):** runs the original HermiT path via `owlready2` (`sync_reasoner(infer_property_values=True)`) instead, kept only as a correctness oracle — verified byte-for-byte identical output against the fast path on the benchmark dataset. HermiT reasoning time is driven by the *taxonomy's* DL expressivity (509 `someValuesFrom` restrictions, 839 named classes, disjointness axioms), not individual count — it took 165s even on the 23-report lite benchmark, vs ~16s total for the fast path on the full ~1,128-individual dataset.
+**`--reason` flag (slow, minutes+):** runs full DL realization via `owlready2` instead, kept only as a correctness oracle. `--reasoner pellet` (default) or `--reasoner hermit`. On the full m150-onto example (96 condition reports, 2026-11-28) Pellet took ~70–110s and produced output identical to the fast path (~22s); HermiT had not finished after 6+ hours on the same data (the merged ontology with m150-onto's imports is SRIF(D)). HermiT stays the reference for the small test fixtures (2s) and `tests/test_reasoning.py`.
 
 **Bug fixed in this pass:** the CONSTRUCT query used to require `?ind a owl:NamedIndividual`, but `owlready2`'s RDF/XML export drops that explicit triple on round-trip — so every prior `--reason` run silently matched zero individuals (`derived/*_materialized.rdf` were empty stubs before this fix, regardless of dataset). The query no longer requires that clause; the type-walk already anchors `?ind` to real individuals.
 
@@ -63,7 +63,7 @@ The one-time namespace-recovery scripts (formerly `scripts/obsolete/`) and the b
 
 - **Tier 1** (`tests/test_structure.py`, `tests/test_classification.py`, plus the assert-based self-checks of the scripts, `tests/test_{classify_individuals,generate_*,apply_comments}.py`; default `pytest` / `make test`, ~1-2s): rdflib-only structural invariants over `SDCO.rdf`, plus a fixture round trip through `classify_individuals()`/`CONSTRUCT_QUERY`.
 - **Tier 2** (`tests/test_reasoning.py`, opt-in via `pytest -m reasoner`, ~10s): HermiT via `owlready2`, needs a JDK and the sibling `m150-onto` repo. Both tiers currently pass. Two real ontology defects the suite once surfaced (design spec §4b) — `:BBC`'s `equivalentClass` wrongly reading literal `"BBB"`, and the `BCA1_*` family having no disjointness axioms — were fixed in commit `ab9ec6d`.
-- Test individuals live in `tests/fixtures/test_individuals.rdf` — hand-authored (Protégé-shaped RDF/XML), not generated. Each individual's expected damage-code `rdf:type`(s) must be derived from HermiT (`python scripts/pipeline/materialize_object_properties.py tests/fixtures/test_individuals.rdf --reason --output <scratch file>`), **never** by hand-guessing or by copying `classify_individuals()`'s own output back in — that would make the test circular.
+- Test individuals live in `tests/fixtures/test_individuals.rdf` — hand-authored (Protégé-shaped RDF/XML), not generated. Each individual's expected damage-code `rdf:type`(s) must be derived from HermiT (`python scripts/pipeline/materialize_object_properties.py tests/fixtures/test_individuals.rdf --reason --reasoner hermit --output <scratch file>`), **never** by hand-guessing or by copying `classify_individuals()`'s own output back in — that would make the test circular.
 
 ## Journal paper (KaSyTwin project)
 
@@ -81,7 +81,7 @@ SDCO is part of **KaSyTwin**, and we are now tasked with writing a journal paper
 ## Working with the ontology
 
 - **Prototyping**: Protégé, HermiT/Pellet reasoner.
-- **Python tooling**: `rdflib` (Turtle parsing, SPARQL CONSTRUCT) + `owlready2` (HermiT reasoning). Java (`jdk-23`+) must be on PATH for HermiT via owlready2.
+- **Python tooling**: `rdflib` (Turtle parsing, SPARQL CONSTRUCT) + `owlready2` (HermiT and Pellet reasoning). Java (`jdk-23`+) must be on PATH for both via owlready2.
 - Loading via owlready2 on Windows: pass a bare filename with the directory added to `owlready2.onto_path` — `file:///C:/...` IRIs fail with `OSError: Invalid argument`.
 - After any reasoning run, check `default_world.inconsistent_classes()` is empty before trusting results.
 - Branch discipline: `dev-classes_approach` was merged into `main` for the `0.1.0` release (2026-09-16, commit `03d92ed`); `main` now carries the full classes-approach/materialization work and is the active branch — there is no separate `dev-sdco` branch. `dev-instances_approach` remains remote-only and rejected (see above); don't revive it without raising the trade-off. Check with the user before force-pushing or rewriting history on `main`.

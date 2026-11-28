@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1] - 2026-11-28
+
+Tooling-only patch release; the ontology content is unchanged apart from the version annotations.
+
+### Changed
+
+- `materialize_object_properties.py --reason` takes `--reasoner pellet|hermit` and now defaults to Pellet (owlready2's bundled Pellet 2.3.1). On the full m150-onto example Pellet realizes the data in ~70–110s with output identical to the fast path (141 triples), while HermiT had not finished after 6+ hours. HermiT remains the reference reasoner for the test fixtures and `tests/test_reasoning.py`; derive fixture expectations with `--reasoner hermit`.
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.3.1`.
+
 ## [0.3.0] - 2026-11-28
 
 Ontology fixes, FAIR metadata and a new SHACL validation step, hence the minor version bump. No changes to the classification or the materialized output (still 141 triples on the m150-onto 0.5.0 example).

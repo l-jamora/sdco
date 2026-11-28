@@ -17,9 +17,11 @@ emit literal triples -- keeping only the most-specific filler per (individual, p
 Output goes to a separate derived file; the source ontology file is never modified (checked
 via hash before/after).
 
-Pass --reason to use full HermiT DL realization (via owlready2) instead -- much slower
-(minutes, driven by taxonomy expressivity rather than individual count), kept only as a
-correctness oracle to validate the fast path against.
+Pass --reason to use full DL realization (via owlready2) instead, kept only as a correctness
+oracle to validate the fast path against. --reasoner picks the reasoner: pellet (default) or
+hermit. On the m150-onto example (96 condition reports, 2026-11-28) Pellet realized it in ~70s
+with output identical to the fast path, while HermiT had not finished after 6+ hours; HermiT
+stays the reference for the small test fixtures (tests/test_reasoning.py).
 
 Usage: python scripts/pipeline/materialize_object_properties.py [data.rdf]
 (or `make materialize DATA=...`). `data` is a parsed M150-Onto file; it defaults to
@@ -196,13 +198,14 @@ def stage_imports(graph: Graph, catalog_map: dict, tmp_dir: Path, visited: set) 
         stage_imports(imp_graph, catalog_map, tmp_dir, visited)
 
 
-def run_hermit(tmp_dir: Path, owl_filename: str):
+def run_reasoner(tmp_dir: Path, owl_filename: str, reasoner: str = "pellet"):
     import owlready2
 
     owlready2.onto_path.append(str(tmp_dir))
     onto = owlready2.get_ontology(owl_filename).load()
+    sync = {"pellet": owlready2.sync_reasoner_pellet, "hermit": owlready2.sync_reasoner_hermit}[reasoner]
     with onto:
-        owlready2.sync_reasoner(infer_property_values=True)
+        sync(infer_property_values=True)
     inconsistent = list(owlready2.default_world.inconsistent_classes())
     if inconsistent:
         raise RuntimeError(f"Ontology inconsistent after reasoning: {inconsistent}")
@@ -339,8 +342,15 @@ def main() -> int:
     parser.add_argument(
         "--reason",
         action="store_true",
-        help="Use full HermiT DL realization instead of the default forward-chaining "
-        "classifier. Much slower; kept as a correctness oracle to validate the fast path.",
+        help="Use full DL realization instead of the default forward-chaining "
+        "classifier. Slower; kept as a correctness oracle to validate the fast path.",
+    )
+    parser.add_argument(
+        "--reasoner",
+        choices=("pellet", "hermit"),
+        default="pellet",
+        help="DL reasoner for --reason (default: pellet; hermit did not finish on the full "
+        "example dataset within 6 hours, but is the reference for the test fixtures).",
     )
     args = parser.parse_args()
 
@@ -363,7 +373,7 @@ def main() -> int:
             merged.add(t)
 
         if args.reason:
-            # One self-contained file for HermiT: imports are already merged in.
+            # One self-contained file for the reasoner: imports are already merged in.
             merged.remove((None, OWL.imports, None))
             t0 = time.perf_counter()
             merged_src = tmp_dir / "merged.ttl"
@@ -373,8 +383,8 @@ def main() -> int:
             print(f"[phase] convert: {time.perf_counter() - t0:.1f}s")
 
             t0 = time.perf_counter()
-            onto = run_hermit(tmp_dir, owl_path.name)
-            print(f"[phase] HermiT reason: {time.perf_counter() - t0:.1f}s")
+            onto = run_reasoner(tmp_dir, owl_path.name, args.reasoner)
+            print(f"[phase] {args.reasoner} reason: {time.perf_counter() - t0:.1f}s")
 
             t0 = time.perf_counter()
             reasoned_owl_path = tmp_dir / "reasoned.owl"
@@ -402,7 +412,7 @@ def main() -> int:
 
         warn_functional_property_conflicts(triples, source_graph)
 
-        reasoner_used = "HermiT (owlready2)" if args.reason else "forward-chaining classify_individuals()"
+        reasoner_used = f"{args.reasoner} (owlready2)" if args.reason else "forward-chaining classify_individuals()"
         output_iri = f"https://l-jamora.github.io/sdco/materialized/{data.stem}"
         out = build_output_graph(triples, data, output_iri, reasoner_used)
         out.serialize(destination=str(output), format=args.format)
