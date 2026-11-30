@@ -1,0 +1,44 @@
+# Rule-set independent part of the severity layer: prefixes, input checks, crack-length derivation. No thresholds.
+# The rules themselves live in shapes_<name>.ttl, generated from rules_<name>.csv by generate_shapes.py.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix m: <https://l-jamora.github.io/m150-onto#> .
+@prefix sdco: <https://l-jamora.github.io/sdco#> .
+@prefix sev: <https://l-jamora.github.io/sdco/severity#> .
+@prefix sevsh: <https://l-jamora.github.io/sdco/severity/shapes#> .
+
+<https://l-jamora.github.io/sdco/severity/shapes> a owl:Ontology ;
+    rdfs:label "SDCO severity shapes (rule-set independent part)"@en ;
+    sh:declare
+      [ sh:prefix "m" ; sh:namespace "https://l-jamora.github.io/m150-onto#"^^xsd:anyURI ] ,
+      [ sh:prefix "sdco" ; sh:namespace "https://l-jamora.github.io/sdco#"^^xsd:anyURI ] ,
+      [ sh:prefix "sev" ; sh:namespace "https://l-jamora.github.io/sdco/severity#"^^xsd:anyURI ] ,
+      [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+# ---- (a) Input checks (SHACL Core): a violation = an input a rule row needs is missing ----
+sevsh:BABQuantificationShape a sh:NodeShape ; sh:targetClass sdco:BAB1_B , sdco:BAB1_C ;
+    sh:property [ sh:path m:hasQuantification1 ; sh:minCount 1 ;
+        sh:message "BAB with characterization 1 B/C needs the width/quantification (width-based rule rows)." ] .
+
+sevsh:DAFAreaShape a sh:NodeShape ; sh:targetClass sdco:DAF ;
+    sh:or ( [ sh:class sdco:DAF1_J ] [ sh:path m:hasNodeConditionManholeArea ; sh:minCount 1 ] ) ;
+    sh:message "DAF other than characterization 1 J needs the manhole area (zone)." .
+
+# ---- (b) Crack length derivation, runs before all rule rows (shape order 0 < 10) ----
+# Continuous observation A<n> (start) / B<n> (finish), same code, same inspection report, stations in metres.
+# Unlabelled A/B pair only if unambiguous. Both records get the length. An explicit sev:crackLength is kept.
+sevsh:CrackLengthShape a sh:NodeShape ; sh:targetClass sdco:BAB ; sh:order 0 ; sh:rule sevsh:CrackLengthRule .
+sevsh:CrackLengthRule a sh:SPARQLRule ; sh:order 0 ; sh:prefixes <https://l-jamora.github.io/sdco/severity/shapes> ;
+    sh:construct """CONSTRUCT { $this sev:crackLength ?len . ?b sev:crackLength ?len }
+WHERE {
+  BIND($this AS ?a)
+  ?a m:hasConditionCode "BAB" ; m:isChildOf ?ir ; m:hasLinearDamage ?la ; m:hasPipeSectionConditionStation ?sa .
+  ?b m:hasConditionCode "BAB" ; m:isChildOf ?ir ; m:hasLinearDamage ?lb ; m:hasPipeSectionConditionStation ?sb .
+  FILTER(REGEX(STR(?la), "^A[0-9]*$") && REGEX(STR(?lb), "^B[0-9]*$") && SUBSTR(STR(?la), 2) = SUBSTR(STR(?lb), 2))
+  FILTER NOT EXISTS { ?a2 m:hasConditionCode "BAB" ; m:isChildOf ?ir ; m:hasLinearDamage ?la . FILTER(?a2 != ?a) }
+  FILTER NOT EXISTS { ?b2 m:hasConditionCode "BAB" ; m:isChildOf ?ir ; m:hasLinearDamage ?lb . FILTER(?b2 != ?b) }
+  BIND(ABS(xsd:decimal(STR(?sb)) - xsd:decimal(STR(?sa))) AS ?len)
+  FILTER NOT EXISTS { { ?a sev:crackLength ?x } UNION { ?b sev:crackLength ?x } }
+}""" .

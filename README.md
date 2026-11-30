@@ -17,6 +17,17 @@ make test                                  # fast pytest tier; make test-reasone
 
 Run `make` for the full target list (use `PYTHON=.venv/bin/python` if the venv is not active).
 
+## Reproducing the paper
+
+The journal paper's pipeline is reproducible on an invented example (`examples/synthetic/`; no real network data). With [uv](https://docs.astral.sh/uv/) and the sibling `../m150-onto` checked out at tag `v0.5.0` (or from the release bundle `dist/sdco-<version>-bundle.zip`, which contains both repositories):
+
+```bash
+make verify     # parse -> materialize -> validate -> severity -> map -> tests; PASS/FAIL per claim
+make serve      # then open http://127.0.0.1:8000/sdco-synthetic-parsed_map_illustrative.html
+```
+
+`examples/synthetic/VERIFY.md` lists each claim and where it is checked. The severity layer ships with illustrative thresholds only; the real DWA-M 149-3 thresholds are copyrighted and not included (`severity/README.md`).
+
 ## Repository layout
 
 - `SDCO.rdf` — the ontology (Turtle syntax despite the `.rdf` extension).
@@ -24,6 +35,7 @@ Run `make` for the full target list (use `PYTHON=.venv/bin/python` if the venv i
 - `derived/` — generated output only (materialized triples). Never hand-edit; regenerate with `make materialize`.
 - `docs/` — design docs (`docs/design-specs/`), the DIN EN 13508-2 standard, and the explainer (`index.html`, `template.html`, `sdco_data.json`).
 - `scripts/pipeline/` — materialization and explainer build; `scripts/authoring/` — generators that edit `SDCO.rdf` and their CSV inputs (see `scripts/README.md`).
+- `severity/` — severity layer (illustrative rules); `examples/synthetic/` — invented example for `make verify`.
 - `tests/` — pytest suite, including the script self-checks.
 
 ## Modeling approach

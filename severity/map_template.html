@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDCO severity map</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#f6f7f9;--fg:#1c2128;--card:#fff;--line:#d0d7de;--muted:#59636e;--c0:#c62828;--c1:#ef6c00;--c2:#f9a825;--c3:#9ccc3c;--c4:#2e9d4f;--cbc:#7b1fa2;--ncd:#37474f;--na:#9aa0a6;--sel:#0969da}
+:root[data-theme=dark]{--bg:#12161b;--fg:#e6edf3;--card:#1c2229;--line:#38414b;--muted:#9aa5b1;--c0:#ef5350;--c1:#ffa726;--c2:#ffd54f;--c3:#aed581;--c4:#66bb6a;--cbc:#ba68c8;--ncd:#b0bec5;--na:#6b7280;--sel:#58a6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161b;--fg:#e6edf3;--card:#1c2229;--line:#38414b;--muted:#9aa5b1;--c0:#ef5350;--c1:#ffa726;--c2:#ffd54f;--c3:#aed581;--c4:#66bb6a;--cbc:#ba68c8;--ncd:#b0bec5;--na:#6b7280;--sel:#58a6ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;display:flex;height:100vh;height:100dvh}
+#map{flex:1;min-width:0}
+#side{width:380px;max-width:45vw;overflow:auto;background:var(--card);border-left:1px solid var(--line);padding:12px 16px}
+@media(max-width:700px){body{flex-direction:column}#map{flex:1 1 55%}#side{width:100%;max-width:none;flex:1 1 45%;border-left:0;border-top:1px solid var(--line)}}
+h1{font-size:16px;margin:0 0 8px}h2{font-size:14px;margin:12px 0 4px}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sel);color:#fff;border-color:var(--sel)}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;font-size:12px;color:var(--muted)}
+.sw{width:22px;height:8px;border-radius:2px;display:inline-block}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:3px 4px;vertical-align:top}td:first-child{color:var(--muted);white-space:nowrap}
+.rule{font-size:12px;color:var(--muted)}.a{margin:4px 0;padding:4px 8px;border-left:4px solid var(--na);background:var(--bg)}
+svg text{fill:var(--fg);font-size:11px}svg .ax{stroke:var(--fg)}
+.leaflet-container{background:var(--bg)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="side">
+  <h1>SDCO severity map </h1>
+  <div id="banner" role="note" style="margin:0 0 8px;padding:6px 10px;border:2px solid var(--cbc);border-radius:6px;font-weight:600"></div>
+  <div class="bar">Requirement:
+    <button data-req="D" aria-pressed="true">D</button><button data-req="S" aria-pressed="false">S</button><button data-req="B" aria-pressed="false">B</button>
+    <button id="theme" aria-label="toggle dark mode">Theme</button></div>
+  <div class="legend" id="legend"></div>
+  <div id="detail"><p style="color:var(--muted)">Click a pipe, damage or node.</p></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
+<script>
+const DATA = /*__PAYLOAD__*/null;
+document.getElementById('banner').textContent = DATA.banner;
+let REQ = "D", selected = null;
+const COL = ["--c0","--c1","--c2","--c3","--c4"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// status of one report for a requirement: {k:'class',v}, 'cbc', 'ncd' or 'na'
+function status(r, req) {
+  const a = r.assessments.filter(x => x.requirement === req);
+  const cls = a.filter(x => x.conditionClass !== undefined).map(x => x.conditionClass);
+  if (cls.length) return {k: "class", v: Math.min(...cls)};
+  if (a.some(x => x.caseByCase)) return {k: "cbc"};
+  if (a.some(x => x.noClassDefined)) return {k: "ncd"};
+  return {k: "na"};
+}
+function colorOf(s) { return s.k === "class" ? css(COL[s.v]) : s.k === "cbc" ? css("--cbc") : s.k === "ncd" ? css("--ncd") : css("--na"); }
+// worst of several statuses: class (lowest) > case-by-case > no class > not assessed
+function worst(list) {
+  const c = list.filter(s => s.k === "class"); if (c.length) return {k: "class", v: Math.min(...c.map(s => s.v))};
+  return list.find(s => s.k === "cbc") || list.find(s => s.k === "ncd") || {k: "na"};
+}
+// proj4: native -> WGS84
+for (const [c, d] of Object.entries(DATA.proj4)) proj4.defs(c, d);
+const ll = xy => { const [lon, lat] = proj4(DATA.crs, "WGS84", xy); return [lat, lon]; };
+
+const map = L.map("map");
+// OSM refuses pages without a Referer (file://): serve over http, see `make serve`
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"}).addTo(map);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function legend() {
+  const items = [0,1,2,3,4].map(i => [css(COL[i]), "class " + i + (i === 0 ? " (worst)" : i === 4 ? " (best)" : "")])
+    .concat([[css("--cbc"), "case-by-case"], [css("--ncd"), "no class defined"], [css("--na"), "not assessed"]]);
+  document.getElementById("legend").innerHTML = items.map(([c, t]) => `<span class="sw" style="background:${c}"></span><span>${t}</span>`).join("");
+}
+function allReports() { return DATA.pipes.flatMap(p => p.reports).concat(DATA.nodes.flatMap(n => n.reports)); }
+
+function draw() {
+  layer.clearLayers(); legend();
+  const bounds = [];
+  DATA.pipes.forEach(p => {
+    const pts = p.coords.map(ll); bounds.push(...pts);
+    const c = colorOf(worst(p.reports.map(r => status(r, REQ))));
+    L.polyline(pts, {color: c, weight: 6, opacity: .9}).on("click", () => selectPipe(p)).bindTooltip(`Pipe ${p.designation}`).addTo(layer);
+    p.reports.forEach(r => L.circleMarker(ll(r.coords), {radius: r.id === selected ? 9 : 6, color: r.id === selected ? css("--sel") : "#000", weight: r.id === selected ? 3 : 1, fillColor: colorOf(status(r, REQ)), fillOpacity: 1})
+      .on("click", () => selectReport(r, p)).bindTooltip(`${r.code} @ ${r.station} m`).addTo(layer));
+  });
+  DATA.nodes.forEach(n => {
+    if (!n.coords) return; const pt = ll(n.coords); bounds.push(pt);
+    const c = colorOf(worst(n.reports.map(r => status(r, REQ))));
+    L.marker(pt, {icon: L.divIcon({className: "", html: `<div style="width:18px;height:18px;border-radius:3px;background:${c};border:2px solid #000"></div>`, iconSize: [18, 18]})})
+      .on("click", () => selectNode(n)).bindTooltip(`Node ${n.designation}`).addTo(layer);
+  });
+  return bounds;
+}
+
+function reportHtml(r) {
+  const row = (k, v) => v === null || v === undefined || v === "" ? "" : `<tr><td>${k}</td><td>${esc(v)}</td></tr>`;
+  const as = r.assessments.length ? r.assessments.map(a => {
+    const s = a.conditionClass !== undefined ? "class " + a.conditionClass : a.caseByCase ? "case-by-case" : "no class defined";
+    const c = a.conditionClass !== undefined ? css(COL[a.conditionClass]) : a.caseByCase ? css("--cbc") : css("--ncd");
+    return `<div class="a" style="border-color:${c}"><b>${a.requirement}: ${s}</b><div class="rule">${esc(a.rule)}</div></div>`;
+  }).join("") : `<p style="color:var(--muted)">No severity assessment (code not covered).</p>`;
+  return `<h2>${esc(r.code)}: ${esc(r.longText)}</h2><table>
+    ${row("Report", r.id)}${row("Char 1/2", [r.char1, r.char2].filter(Boolean).join(" / "))}${row("Quantification 1", r.quant1)}
+    ${row("Station (m)", r.station)}${row("Depth (m)", r.depth)}${row("Position from/to", [r.positionFrom, r.positionTo].filter(x => x != null).join(" - "))}
+    ${row("Crack length (m)", r.crackLength)}${row("SDCO classes", r.sdcoClasses.map(c => c.label === c.name ? c.name : `${c.name} (${c.label})`).join(", "))}
+    ${row("Materialized", r.fillers.map(f => `${f.property}: ${f.filler}`).join("; "))}${row("Defined by", r.definedBy.join("; "))}</table>
+    <h2>Severity</h2>${as}`;
+}
+function setDetail(h) { document.getElementById("detail").innerHTML = h; }
+function selectReport(r, p) { selected = r.id; draw(); p ? strip(p, r) : setDetail(reportHtml(r)); }
+function selectNode(n) { selected = null; draw(); setDetail(`<h2>Node ${esc(n.designation)}</h2>` + (n.reports.map(r => reportHtml(r)).join("<hr>") || "<p>No condition reports.</p>")); }
+function selectPipe(p) { selected = null; draw(); strip(p, null); }
+
+function strip(p, sel) {
+  const W = 340, x0 = 20, x1 = W - 20, y = 50, sx = s => x0 + (x1 - x0) * Math.min(Math.max(s / p.length, 0), 1);
+  const dots = p.reports.map(r => `<circle data-id="${esc(r.id)}" cx="${sx(r.station ?? 0)}" cy="${y}" r="${sel && sel.id === r.id ? 8 : 6}" fill="${colorOf(status(r, REQ))}" stroke="${sel && sel.id === r.id ? css("--sel") : "#000"}" stroke-width="${sel && sel.id === r.id ? 3 : 1}" style="cursor:pointer"><title>${esc(r.code)} @ ${r.station} m</title></circle>`).join("");
+  const svg = `<svg viewBox="0 0 ${W} 100" width="100%" role="img" aria-label="Longitudinal strip of pipe ${esc(p.designation)}">
+    <line class="ax" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke-width="3"/>
+    <text x="${x0}" y="85" text-anchor="start">0 m: ${esc(p.top)} (top)</text><text x="${x1}" y="85" text-anchor="end">${p.length} m: ${esc(p.bottom)}</text>${dots}</svg>`;
+  setDetail(`<h2>Pipe ${esc(p.designation)}</h2><table>${[["Material", p.material], ["Profile", p.dn], ["Length (m)", p.length], ["Top to bottom", p.top + " to " + p.bottom], ["Damages", p.reports.length]].map(([k, v]) => `<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("")}</table>${svg}` + (sel ? reportHtml(sel) : ""));
+  document.querySelectorAll("#detail circle").forEach(c => c.addEventListener("click", () => selectReport(p.reports.find(r => r.id === c.dataset.id), p)));
+}
+
+document.querySelectorAll("[data-req]").forEach(b => b.addEventListener("click", () => {
+  REQ = b.dataset.req; document.querySelectorAll("[data-req]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  draw();
+}));
+document.getElementById("theme").addEventListener("click", () => {
+  const d = document.documentElement, dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  d.dataset.theme = dark ? "light" : "dark"; draw();
+});
+map.fitBounds(draw(), {padding: [30, 30]});
+</script>
+</body>
+</html>

@@ -13473,8 +13473,8 @@
     }
   },
   "benefits": {
-    "version": "0.3.1",
-    "versionIri": "https://l-jamora.github.io/sdco/0.3.1",
+    "version": "0.4.0",
+    "versionIri": "https://l-jamora.github.io/sdco/0.4.0",
     "imports": [
       "https://l-jamora.github.io/m150-onto"
     ],

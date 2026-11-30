@@ -7,5 +7,15 @@ __pycache__/
 .venv/
 latex/
 docs/design-specs/Sewer Damage Classification Ontology SDCO.md
-# DWA-M 149-3 severity layer: thresholds are DWA-copyrighted, keep private until cleared (Luis, 2026-11-28)
-severity/
+# DWA-M 149-3 severity layer: the mechanism and illustrative rules are public; everything encoding
+# DWA-copyrighted thresholds stays private until cleared (Luis, 2026-11-28)
+severity/rules_dwa.csv
+severity/shapes_dwa.ttl
+severity/check_severity.py
+severity/check_build_map.py
+severity/fixtures/
+severity/derived/
+severity/Makefile
+severity/__pycache__/
+# release bundles
+dist/

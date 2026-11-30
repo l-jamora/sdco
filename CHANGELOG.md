@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0] - 2026-11-30
+
+Reproducibility package for the SDCO journal paper: the severity layer (mechanism and illustrative rules only) and a synthetic DWA M 150 example become public. The ontology content is unchanged apart from the version annotations; hence a minor version bump for the new public tooling.
+
+### Added
+
+- `severity/`: SDCO severity layer. Derives preliminary condition classes (0-4; requirements D, S, B, following the scheme of DWA-M 149-3) for BAB and DAF condition reports with SHACL-AF rules generated from a CSV rule table (`generate_shapes.py`, `run_shacl.py`, vocabulary `severity_vocab.ttl`, shared shapes `SDCO-severity-shapes.ttl`). Only the mechanism and an `illustrative` rule set (invented round numbers, ids `ILL-*`, marked `ILLUSTRATIVE (not DWA-M 149-3)`) are published. The real DWA-M 149-3 thresholds are DWA-copyrighted and not included; a licensed user can supply their own `rules_<NAME>.csv` (documented in `severity/README.md`) and run the same commands with `--rules NAME`. Everything encoding those thresholds is git-ignored.
+- `severity/build_map.py` + `map_template.html`: interactive map (Leaflet, OpenStreetMap tiles) of pipes, nodes and condition reports coloured by condition class; reads `hasEasting`/`hasNorthing`, else `hasEastCoordinate`/`hasNorthCoordinate`.
+- `examples/synthetic/`: invented DWA M 150 type B file (`sdco-synthetic.xml`, 7 pipes, 8 nodes, 72 condition reports covering all code families), its parsed, materialized, severity and map outputs, `DESIGN.md`, `EXPECTED.md` (values written by hand before the run) and `check_synthetic.py`.
+- Make targets `severity`, `map`, `parse`, `serve`, `verify` and `release-bundle`. `make verify` reproduces every claim about the synthetic example in a scratch directory (parse, materialize, validate, severity, map, expected values, `make test`) and prints PASS/FAIL per claim; `examples/synthetic/VERIFY.md` maps claims to checks. `make release-bundle` builds `dist/sdco-<version>-bundle.zip` (committed `sdco/` plus the m150-onto tag side by side, with a README), to be run after the release commit.
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.4.0`.
+
 ## [0.3.1] - 2026-11-28
 
 Tooling-only patch release; the ontology content is unchanged apart from the version annotations.

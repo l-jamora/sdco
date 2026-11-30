@@ -57,6 +57,10 @@ Reuse the CONSTRUCT query for any new object property or damage code rather than
 
 The one-time namespace-recovery scripts (formerly `scripts/obsolete/`) and the benchmark dataset were removed; see git history before the restructure commit if needed.
 
+## Severity layer and synthetic example (public/private split)
+
+`severity/` holds the severity mechanism (SHACL-AF rules generated from `rules_<NAME>.csv`, see `severity/README.md`) and only the `illustrative` rule set is public. DWA-M 149-3 thresholds are copyrighted: `severity/rules_dwa.csv`, `shapes_dwa.ttl`, `check_severity.py`, `check_build_map.py`, `fixtures/`, `derived/` and the private `severity/Makefile` are git-ignored and must never be committed or shipped; do not put thresholds, band boundaries, DN/material classes or table references from DWA-M 149-3 into any tracked file (citing it as the source of the 0-4/D-S-B scheme is fine). `examples/synthetic/` is an invented DWA M 150 file with expected values; `make verify` reproduces all claims (`examples/synthetic/VERIFY.md`), `make severity|map|parse|serve` run the stages, `make release-bundle` builds `dist/` after the release commit.
+
 ## Test suite
 
 `tests/` (pytest) checks `SDCO.rdf` itself, not just the Python scripts. Full rationale, file-by-file design, and findings: `docs/design-specs/SDCO_Testing_Suite_Design_Spec.md` — read it before touching `tests/`.
@@ -76,7 +80,7 @@ SDCO is part of **KaSyTwin**, and we are now tasked with writing a journal paper
 
 ## References (journal paper)
 
-`latex/main-paper/references.bib` — Better BibTeX auto-export ("Keep Updated") from the relevant Zotero collection; regenerates automatically whenever the collection changes, no manual re-export needed. Older `latex/bibtex-kasytwin/KaSyTwin_File.bib` is a one-off Citavi export, unrelated to this workflow.
+`latex/main-paper/KaSyTwin_File.bib` — Better BibTeX auto-export ("Keep Updated") from the relevant Zotero collection; regenerates automatically whenever the collection changes, no manual re-export needed. `main.tex` uses it via `\bibliography{KaSyTwin_File.bib}` (switched 2026-11-30). `latex/main-paper/references.bib` is the previous export (last updated 2026-11-28) and is no longer used. Older `latex/bibtex-kasytwin/KaSyTwin_File.bib` is a one-off Citavi export, unrelated to this workflow.
 
 ## Working with the ontology
 

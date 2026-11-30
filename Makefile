@@ -4,7 +4,15 @@ PYTHON ?= uv run python
 DATA ?= ../m150-onto/m150-onto-parsed.rdf
 
 .DEFAULT_GOAL := help
-.PHONY: help materialize shapes validate explainer test test-reasoner regen
+M150_DIR ?= ../m150-onto
+M150_TAG ?= v0.5.0
+VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+# Severity/map output: next to the data for the public examples, else severity/derived (gitignored).
+OUT ?= $(if $(findstring examples/,$(DATA)),$(dir $(DATA)),severity/derived)
+RULES ?= illustrative
+PORT ?= 8000
+
+.PHONY: help materialize shapes validate explainer test test-reasoner regen severity map parse serve verify release-bundle
 
 help:
 	@echo "make materialize [DATA=file.rdf]  materialize object-property triples into derived/"
@@ -13,6 +21,12 @@ help:
 	@echo "make explainer                    rebuild docs/sdco_data.json and docs/index.html"
 	@echo "make test                         fast pytest tier"
 	@echo "make test-reasoner                HermiT tier (needs JDK, slow)"
+	@echo "make severity [DATA=..] [RULES=illustrative]  preliminary condition classes -> OUT/<stem>_severity_<rules>.ttl"
+	@echo "make map [DATA=..] [RULES=illustrative]       interactive map -> OUT/<stem>_map_<rules>.html (needs make severity first)"
+	@echo "make parse XML=in.xml OUT=out.rdf             parse a DWA M 150 XML file with ../m150-onto's OntoParser"
+	@echo "make serve [DIR=examples/synthetic]           serve a directory on http://127.0.0.1:8000 (OSM tiles need http)"
+	@echo "make verify                                   reproduce all claims about the synthetic example (PASS/FAIL)"
+	@echo "make release-bundle [M150_TAG=v0.5.0]         dist/sdco-<version>-bundle.zip (run after the release commit)"
 	@echo "make regen                        regenerate labels and isDefinedBy blocks in SDCO.rdf"
 
 materialize:
@@ -36,3 +50,30 @@ test-reasoner:
 regen:
 	$(PYTHON) scripts/authoring/generate_labels.py
 	$(PYTHON) scripts/authoring/generate_isdefinedby.py
+
+severity:
+	$(PYTHON) severity/run_shacl.py "$(DATA)" --rules $(RULES) --out-dir "$(OUT)"
+
+map:
+	$(PYTHON) severity/build_map.py "$(DATA)" --rules $(RULES) --out-dir "$(OUT)"
+
+# OntoParser has no project env: run it in a throwaway env from its requirements.txt.
+parse:
+	cd $(M150_DIR) && uv run --no-project --with-requirements ontoparser/requirements.txt \
+		python -m ontoparser.parser --input "$(abspath $(XML))" --output "$(abspath $(OUT))"
+
+DIR ?= examples/synthetic
+serve:
+	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1 --directory $(DIR)
+
+verify:
+	M150_DIR=$(M150_DIR) $(PYTHON) examples/synthetic/verify.py
+
+# Bundle = sdco/ (committed files, git archive HEAD) + m150-onto/ (tag $(M150_TAG)) side by side. Run after the release commit.
+release-bundle:
+	rm -rf dist/stage && mkdir -p dist/stage/sdco dist/stage/m150-onto
+	git archive HEAD | tar -x -C dist/stage/sdco
+	git -C $(M150_DIR) archive $(M150_TAG) | tar -x -C dist/stage/m150-onto
+	cp examples/BUNDLE_README.md dist/stage/README.md
+	rm -f dist/sdco-$(VERSION)-bundle.zip && cd dist/stage && python3 -m zipfile -c ../sdco-$(VERSION)-bundle.zip sdco m150-onto README.md
+	rm -rf dist/stage && echo "wrote dist/sdco-$(VERSION)-bundle.zip"

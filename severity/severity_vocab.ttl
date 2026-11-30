@@ -1,0 +1,115 @@
+@prefix sev: <https://l-jamora.github.io/sdco/severity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+
+<https://l-jamora.github.io/sdco/severity> a owl:Ontology ;
+    rdfs:label "SDCO severity layer"@en ;
+    rdfs:comment "Preliminary condition classes (Zustandsklassen 0-4, 0 = worst) following the scheme of DWA-M 149-3 (2024). The vocabulary carries no thresholds; these live in separate rule sets."@en .
+
+sev:PreliminaryAssessment a owl:Class ;
+    rdfs:label "Preliminary assessment"@en ;
+    rdfs:comment "One preliminary condition class (or a case-by-case flag) for one requirement, derived from one rule row for one condition report."@en .
+
+sev:hasPreliminaryAssessment a owl:ObjectProperty ;
+    rdfs:label "has preliminary assessment"@en ;
+    rdfs:domain m150:ConditionReport ; rdfs:range sev:PreliminaryAssessment .
+
+sev:requirement a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "requirement"@en ;
+    rdfs:comment "D = Dichtheit (watertightness), S = Standsicherheit (stability), B = Betriebssicherheit (operational safety)."@en ;
+    rdfs:domain sev:PreliminaryAssessment ; rdfs:range xsd:string .
+
+sev:conditionClass a owl:DatatypeProperty ;
+    rdfs:label "condition class"@en ;
+    rdfs:comment "Zustandsklasse 0 (worst) to 4 (best)."@en ;
+    rdfs:domain sev:PreliminaryAssessment ; rdfs:range xsd:integer .
+
+sev:derivedFromRule a owl:DatatypeProperty ;
+    rdfs:label "derived from rule"@en ;
+    rdfs:comment "Human-readable pointer to the table row that fired."@en ;
+    rdfs:domain sev:PreliminaryAssessment ; rdfs:range xsd:string .
+
+sev:requiresCaseByCaseAssessment a owl:DatatypeProperty ;
+    rdfs:label "requires case-by-case assessment"@en ;
+    rdfs:comment "Einzelfallbetrachtung: the table prescribes an engineering assessment instead of a class."@en ;
+    rdfs:domain sev:PreliminaryAssessment ; rdfs:range xsd:boolean .
+
+sev:noClassDefined a owl:DatatypeProperty ;
+    rdfs:label "no class defined"@en ;
+    rdfs:comment "The table cell for this combination is empty (no class given)."@en ;
+    rdfs:domain sev:PreliminaryAssessment ; rdfs:range xsd:boolean .
+
+sev:crackLength a owl:DatatypeProperty ;
+    rdfs:label "crack length (m)"@en ;
+    rdfs:comment "Crack length in metres on a condition report, derived from continuous-observation codes (DIN EN 13508-2 A/B pairs) in m150:hasLinearDamage by the SHACL rules; an explicit value is kept as an override. Used by the length-dependent rules."@en ;
+    rdfs:domain m150:ConditionReport ; rdfs:range xsd:decimal .
+
+# ---- Condition-class vocabulary (labels only; no thresholds) ----
+sev:ConditionAssessmentClass a owl:Class ;
+    rdfs:label "Condition assessment class"@en ;
+    rdfs:comment "Top class of the result classes of a condition assessment (DWA-M 149-3 condition classes, case-by-case, no class defined, placeholders for other schemes)."@en .
+
+sev:classValue a owl:DatatypeProperty ;
+    rdfs:label "class value"@en ;
+    rdfs:comment "Integer used as the object of sev:conditionClass for this class (parity with the instance data)."@en ;
+    rdfs:domain sev:ConditionAssessmentClass ; rdfs:range xsd:integer .
+
+sev:forRequirement a owl:DatatypeProperty ;
+    rdfs:label "for requirement"@en ; rdfs:domain sev:ConditionAssessmentClass ; rdfs:range xsd:string .
+
+sev:DWA149ConditionClass a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "DWA-M 149-3 condition class"@en .
+sev:CaseByCaseAssessment a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "case-by-case assessment (Einzelfallbetrachtung)"@en .
+sev:NoClassDefined a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "no class defined"@en .
+sev:ConditionClass_D0 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 0 ; sev:forRequirement "D" ;
+    rdfs:label "condition class 0 (watertightness) according to DWA-M 149-3"@en .
+sev:ConditionClass_D1 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 1 ; sev:forRequirement "D" ;
+    rdfs:label "condition class 1 (watertightness) according to DWA-M 149-3"@en .
+sev:ConditionClass_D2 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 2 ; sev:forRequirement "D" ;
+    rdfs:label "condition class 2 (watertightness) according to DWA-M 149-3"@en .
+sev:ConditionClass_D3 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 3 ; sev:forRequirement "D" ;
+    rdfs:label "condition class 3 (watertightness) according to DWA-M 149-3"@en .
+sev:ConditionClass_D4 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 4 ; sev:forRequirement "D" ;
+    rdfs:label "condition class 4 (watertightness) according to DWA-M 149-3"@en .
+sev:ConditionClass_S0 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 0 ; sev:forRequirement "S" ;
+    rdfs:label "condition class 0 (structural stability) according to DWA-M 149-3"@en .
+sev:ConditionClass_S1 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 1 ; sev:forRequirement "S" ;
+    rdfs:label "condition class 1 (structural stability) according to DWA-M 149-3"@en .
+sev:ConditionClass_S2 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 2 ; sev:forRequirement "S" ;
+    rdfs:label "condition class 2 (structural stability) according to DWA-M 149-3"@en .
+sev:ConditionClass_S3 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 3 ; sev:forRequirement "S" ;
+    rdfs:label "condition class 3 (structural stability) according to DWA-M 149-3"@en .
+sev:ConditionClass_S4 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 4 ; sev:forRequirement "S" ;
+    rdfs:label "condition class 4 (structural stability) according to DWA-M 149-3"@en .
+sev:ConditionClass_B0 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 0 ; sev:forRequirement "B" ;
+    rdfs:label "condition class 0 (operational safety) according to DWA-M 149-3"@en .
+sev:ConditionClass_B1 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 1 ; sev:forRequirement "B" ;
+    rdfs:label "condition class 1 (operational safety) according to DWA-M 149-3"@en .
+sev:ConditionClass_B2 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 2 ; sev:forRequirement "B" ;
+    rdfs:label "condition class 2 (operational safety) according to DWA-M 149-3"@en .
+sev:ConditionClass_B3 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 3 ; sev:forRequirement "B" ;
+    rdfs:label "condition class 3 (operational safety) according to DWA-M 149-3"@en .
+sev:ConditionClass_B4 a owl:Class ; rdfs:subClassOf sev:DWA149ConditionClass ; sev:classValue 4 ; sev:forRequirement "B" ;
+    rdfs:label "condition class 4 (operational safety) according to DWA-M 149-3"@en .
+sev:JswaSpanRank_A a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "JSWA span rank A"@en ; rdfs:comment "placeholder"@en .
+sev:JswaSpanRank_B a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "JSWA span rank B"@en ; rdfs:comment "placeholder"@en .
+sev:JswaSpanRank_C a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "JSWA span rank C"@en ; rdfs:comment "placeholder"@en .
+sev:PipeRating_a a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "pipe rating a"@en ; rdfs:comment "placeholder"@en .
+sev:PipeRating_b a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "pipe rating b"@en ; rdfs:comment "placeholder"@en .
+sev:PipeRating_c a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "pipe rating c"@en ; rdfs:comment "placeholder"@en .
+sev:Urgency_I a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "urgency I"@en ; rdfs:comment "placeholder"@en .
+sev:Urgency_II a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "urgency II"@en ; rdfs:comment "placeholder"@en .
+sev:Urgency_III a owl:Class ; rdfs:subClassOf sev:ConditionAssessmentClass ;
+    rdfs:label "urgency III"@en ; rdfs:comment "placeholder"@en .
