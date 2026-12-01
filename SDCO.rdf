@@ -9,10 +9,10 @@
 @base <https://l-jamora.github.io/sdco#> .
 
 <https://l-jamora.github.io/sdco> rdf:type owl:Ontology ;
-                                   owl:versionIRI <https://l-jamora.github.io/sdco/0.4.1> ;
+                                   owl:versionIRI <https://l-jamora.github.io/sdco/0.4.2> ;
                                    owl:imports <https://l-jamora.github.io/m150-onto> ;
                                    rdfs:label "Sewer Damage Classification Ontology" ;
-                                   owl:versionInfo "0.4.1" ;
+                                   owl:versionInfo "0.4.2" ;
                                    dcterms:title "Sewer Damage Classification Ontology (SDCO)"@en ;
                                    dcterms:description "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                                    dcterms:creator "Luis Jamora" ;
@@ -46,9 +46,7 @@
                                  rdfs:subPropertyOf owl:topObjectProperty ;
                                  rdf:type owl:AsymmetricProperty ,
                                           owl:IrreflexiveProperty ;
-                                 rdfs:comment """For DCG char2:
-
-Whether the connection is incoming or outgoing or has been sealed:  connection discharges into the manhole or inspection chamber (A); connection discharges from the manhole or inspection chamber (B); connection closed (C)."""@en .
+                                 rdfs:comment "Links a DCG condition report to its characterization 2, the flow direction of the connecting pipe: flowing into the manhole/chamber (A), flowing out of it (B), or sealed (C)."@en .
 
 
 ###  https://l-jamora.github.io/sdco#hasCost
@@ -296,7 +294,7 @@ Whether the connection is incoming or outgoing or has been sealed:  connection d
 ###  https://l-jamora.github.io/sdco#AuthorityInstruction
 :AuthorityInstruction rdf:type owl:Class ;
                       rdfs:subClassOf :Cause ;
-                      rdfs:comment "Records that the inspection was terminated on the instruction of the employing authority rather than for a technical reason. Used for BDC char2 (B) and DDC char2 (B)." ;
+                      rdfs:comment "Records that the client asked for the inspection to be stopped, rather than it ending for a technical reason. Used for BDC char2 (B) and DDC char2 (B)." ;
                       rdfs:label "Authority Instruction"@en .
 
 
@@ -3591,7 +3589,7 @@ Circumferntial Location: Should be recorded""" ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :GeneralPhotograph
                      ] ;
-     rdfs:comment "A still photograph has been taken to record the general condition of the drain or sewer and is not related to a particular feature" ;
+     rdfs:comment "General-view photo of the pipe, taken to document its overall state rather than any single coded observation." ;
      rdfs:label "BDA (General Photograph)"@en .
 
 
@@ -3606,7 +3604,7 @@ Circumferntial Location: Should be recorded""" ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :GeneralRemark
                      ] ;
-     rdfs:comment "A remark which cannot be included in any other way." ;
+     rdfs:comment "Free-text note for information that no other code can capture." ;
      rdfs:label "BDB (General Remark)"@en .
 
 
@@ -3621,9 +3619,9 @@ Circumferntial Location: Should be recorded""" ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :InspectionTermination
                      ] ;
-     rdfs:comment "Characterisation 1\"  The reason for the termination:  obstruction (A);  high water level (B);  equipment failure (C);  !other (Z) – where this is used further details shall be recorded in the remarks section." ,
-                  "Characterisation 2 Further characterisation as follows:  inspection objective achieved before reaching finish node (A);  inspection terminated on the instruction of the employing authority (B);  when considered with a previous partial inspection, the inspection of the whole pipeline is complete (C);  when considered with a previous partial inspection, the inspection of the whole pipeline is not complete (D);  when considered with a previous partial inspection, it is not known whether the inspection of the whole pipeline is complete (E);  other (Z) – where this is used further details shall be recorded in the remarks section." ,
-                  "The inspection has been terminated before the intended finish node was reached.  Where the reason is due to an obstruction this obstruction shall be coded separately using the appropriate main code.  !NOTE If the inspection is restarted it is a new inspection.\"" ;
+     rdfs:comment "Characterization 1 gives why the inspection stopped early: blocked by an obstruction (A), water level too high (B), equipment fault (C), or another reason (Z, explained in the remarks)." ,
+                  "Characterization 2 adds context: the inspection goal was met before the finish node (A); the client asked for the inspection to stop (B); together with an earlier partial inspection the whole pipe is covered (C), not covered (D), or its coverage is unknown (E); other (Z, explained in the remarks)." ,
+                  "The inspection stopped before reaching the planned finish node. If an obstruction was the cause, the obstruction itself gets its own code. Resuming the inspection later counts as a separate, new inspection." ;
      rdfs:label "BDC (Inspection Termination)"@en .
 
 
@@ -3756,7 +3754,7 @@ Circumferntial Location: Should be recorded""" ;
                           owl:onProperty :hasTerminationReason ;
                           owl:someValuesFrom :PreviousPartialInspection
                         ] ;
-        rdfs:comment "when considered with a previous partial inspection, the inspection of the whole pipeline is complete (C);" ;
+        rdfs:comment "Combined with an earlier partial inspection, the full length of the pipe has now been inspected." ;
         rdfs:label "BDC char2=C (Inspection Complete; Previous Partial Inspection)"@en .
 
 
@@ -3779,7 +3777,7 @@ Circumferntial Location: Should be recorded""" ;
                           owl:onProperty :hasTerminationReason ;
                           owl:someValuesFrom :PreviousPartialInspection
                         ] ;
-        rdfs:comment "when considered with a previous partial inspection, the inspection of the whole pipeline is not complete (D)" ;
+        rdfs:comment "Combined with an earlier partial inspection, part of the pipe length is still uninspected." ;
         rdfs:label "BDC char2=D (Inspection Incomplete; Previous Partial Inspection)"@en .
 
 
@@ -3802,7 +3800,7 @@ Circumferntial Location: Should be recorded""" ;
                           owl:onProperty :hasTerminationReason ;
                           owl:someValuesFrom :PreviousPartialInspection
                         ] ;
-        rdfs:comment "when considered with a previous partial inspection, it is not known whether the inspection of the whole pipeline is complete (E);" ;
+        rdfs:comment "Combined with an earlier partial inspection, it is unclear whether the full pipe length has been inspected." ;
         rdfs:label "BDC char2=E (Inspection Status Unknown; Previous Partial Inspection)"@en .
 
 
@@ -3821,7 +3819,7 @@ Circumferntial Location: Should be recorded""" ;
                           owl:onProperty :hasTerminationReason ;
                           owl:someValuesFrom :OtherCause
                         ] ;
-        rdfs:comment "other (Z) – where this is used further details shall be recorded in the remarks section." ;
+        rdfs:comment "Any other circumstance; details go in the remarks." ;
         rdfs:label "BDC char2=Z (Other Cause)"@en .
 
 
@@ -3836,9 +3834,7 @@ Circumferntial Location: Should be recorded""" ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :WaterLevel
                      ] ;
-     rdfs:comment """The level of !wastewater\" above the invert of the drain or sewer.
-
-Characterisation !The wastewater in the pipe is:  clear effluent (the invert is visible) (A); Use of code discontinued (B);  turbid (C);  coloured (D);  turbid and coloured (E).\"""" ;
+     rdfs:comment "Records how high the water stands above the pipe invert. The characterization describes the water: clear with the invert visible (A), code B no longer in use, cloudy (C), discoloured (D), or both cloudy and discoloured (E)." ;
      rdfs:label "BDD (Water Level)"@en .
 
 
@@ -3950,17 +3946,7 @@ Characterisation !The wastewater in the pipe is:  clear effluent (the invert is 
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :FlowFromIncomingPipe
                      ] ;
-     rdfs:comment """Flow from incoming pipe
-
-Information about the wastewater flowing from an incoming pipe.\"  Where this is used the item for a connection (Code BCA) is also required.
-
-The wastewater flowing from the incoming pipe is:  
-- clear effluent (the invert of the incoming pipe is visible) (A);  
-- use of code discontinued (B);  
-- turbid (C);  
-- coloured (D); 
-- turbid and coloured (E).  
-- If the wastewater flowing from the incoming pipe is not visible because the water level in the main pipe is too high the characterisation code YY shall be used""" ;
+     rdfs:comment "Flow from incoming pipe. Describes the water arriving through a connection; a connection code (BCA) must be recorded as well. Characterization: clear with the connection invert visible (A), code B no longer in use, cloudy (C), discoloured (D), cloudy and discoloured (E). If the incoming flow cannot be seen because the main pipe is running too full, the code YY applies." ;
      rdfs:label "BDE (Flow From Incoming Pipe)"@en .
 
 
@@ -4331,7 +4317,7 @@ Created for code DCA (Connection Type, Node Inventory Code), char2."""@en ;
 ###  https://l-jamora.github.io/sdco#BenchingConnectionInfiltration
 :BenchingConnectionInfiltration rdf:type owl:Class ;
                                 rdfs:subClassOf :Infiltration ;
-                                rdfs:comment "Infiltration through the space between a connecting pipe and the wall of the manhole/chamber, above benching"@en ;
+                                rdfs:comment "Water entering the manhole/chamber above the benching, around the outside of a connecting pipe where it passes through the wall."@en ;
                                 rdfs:label "Benching Connection Infiltration"@en .
 
 
@@ -4364,7 +4350,7 @@ Created for code DCA (Connection Type, Node Inventory Code), char2."""@en ;
 ###  https://l-jamora.github.io/sdco#Break
 :Break rdf:type owl:Class ;
        rdfs:subClassOf :BreakOrCollapse ;
-       rdfs:comment "pieces of pipe visibly displaced but not missing" ;
+       rdfs:comment "pipe fragments have visibly shifted but are still present" ;
        rdfs:label "Break"@en .
 
 
@@ -4442,11 +4428,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://l-jamora.github.io/sdco#Channel
 :Channel rdf:type owl:Class ;
          rdfs:subClassOf :Inventory ;
-         rdfs:comment """Used to describe DCI char1 and 2:
-
-!Characterisation 1\"  The following information:  channel defective (A); channel not defective (B);  !no channel (C).\"
-
-!Characterisation 2 Further information:  Channel narrows (in the direction of flow) (A); Channel widens (in the direction of flow) (B); Channel has a high point (C); Channel has a low point (D).\""""@en ;
+         rdfs:comment "Groups the values used by DCI (channel in the manhole/chamber). Characterization 1 states the channel's condition: damaged (A), undamaged (B), or no channel present (C). Characterization 2 adds how its geometry changes along the flow: becomes narrower (A), becomes wider (B), rises to a high point (C), dips to a low point (D)."@en ;
          rdfs:label "Channel"@en .
 
 
@@ -4586,16 +4568,14 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://l-jamora.github.io/sdco#ConnectingPipeline
 :ConnectingPipeline rdf:type owl:Class ;
                     rdfs:subClassOf :Inventory ;
-                    rdfs:comment "Details of a pipeline connecting to the manhole or inspection chamber, primarily its cross-sectional shape. Used for DCG char1, with the specific shapes as subclasses; the pipe-side standard has no equivalent code, since a connecting pipeline's shape there is only captured in BCA's remarks." ;
+                    rdfs:comment "Describes a pipe joining the manhole/chamber, mainly the shape of its cross-section. Used for DCG char1, with the specific shapes as subclasses; the pipe-side standard has no equivalent code, since a connecting pipeline's shape there is only captured in BCA's remarks." ;
                     rdfs:label "Connecting Pipeline"@en .
 
 
 ###  https://l-jamora.github.io/sdco#ConnectingPipelineDischargeDirection
 :ConnectingPipelineDischargeDirection rdf:type owl:Class ;
                                       rdfs:subClassOf :OtherObservation ;
-                                      rdfs:comment """To define DCG char2:
-
-Whether the connection is incoming or outgoing or has been sealed:  connection discharges into the manhole or inspection chamber (A); connection discharges from the manhole or inspection chamber (B); connection closed (C)."""@en ;
+                                      rdfs:comment "Groups the values of DCG characterization 2, i.e. whether a connecting pipe flows into the manhole/chamber (A), flows out of it (B) or is closed off (C)."@en ;
                                       rdfs:label "Connecting Pipeline Discharge Direction"@en .
 
 
@@ -4724,9 +4704,7 @@ Whether the connection is incoming or outgoing or has been sealed:  connection d
 ###  https://l-jamora.github.io/sdco#CrossSection
 :CrossSection rdf:type owl:Class ;
               rdfs:subClassOf :Inventory ;
-              rdfs:comment """Used to describe DCO.
-
-DCO Characterisation The shape of the horizontal (plan) cross-section of the manhole or inspection  chamber as follows:  circular (A); rectangular (B);  local section - code to be specified by the employing authority and prefixed by an X (e.g. XA);  !other (Z) – where this is used"""@en ;
+              rdfs:comment "Groups the values used by DCO, the plan shape of the manhole/chamber: round (A), rectangular (B), a locally defined shape whose code the client sets with an X prefix, e.g. XA, or another shape (Z)."@en ;
               rdfs:label "Cross Section"@en .
 
 
@@ -9734,7 +9712,7 @@ DCO Characterisation The shape of the horizontal (plan) cross-section of the man
 ###  https://l-jamora.github.io/sdco#DroppedInvertBrickworkOrMasonry
 :DroppedInvertBrickworkOrMasonry rdf:type owl:Class ;
                                  rdfs:subClassOf :DefectiveBrickworkOrMasonry ;
-                                 rdfs:comment "A section of the invert of a brick or masonry pipeline has dropped relative to the walls, leaving a gap of more than 20 mm. Used only for BAD char1 (C); DIN defines no equivalent DAD value for manholes/chambers." ;
+                                 rdfs:comment "In a brick or masonry pipe, part of the invert has sunk below the walls, opening a gap wider than 20 mm. Used only for BAD char1 (C); DIN defines no equivalent DAD value for manholes/chambers." ;
                                  rdfs:label "Dropped Invert Brickwork Or Masonry"@en .
 
 
@@ -9831,7 +9809,7 @@ DCO Characterisation The shape of the horizontal (plan) cross-section of the man
 ###  https://l-jamora.github.io/sdco#FlowFromIncomingPipe
 :FlowFromIncomingPipe rdf:type owl:Class ;
                       rdfs:subClassOf :OtherObservation ;
-                      rdfs:comment "Information about the wastewater flowing from an incoming/connecting pipe, requiring the connection code (BCA, or DCA+DCG) to also be recorded. Used for BDE (pipe) and DDE (manhole/chamber), with char1 giving the water's appearance (shared with Wastewater) and char2 flagging a wrongly-connected pipe." ;
+                      rdfs:comment "Describes the water arriving through an incoming/connecting pipe, requiring the connection code (BCA, or DCA+DCG) to also be recorded. Used for BDE (pipe) and DDE (manhole/chamber), with char1 giving the water's appearance (shared with Wastewater) and char2 flagging a wrongly-connected pipe." ;
                       rdfs:label "Flow From Incoming Pipe"@en .
 
 
@@ -9886,7 +9864,7 @@ DCO Characterisation The shape of the horizontal (plan) cross-section of the man
 ###  https://l-jamora.github.io/sdco#GeneralPhotograph
 :GeneralPhotograph rdf:type owl:Class ;
                    rdfs:subClassOf :OtherObservation ;
-                   rdfs:comment "A still photograph taken to record the general condition of the pipe or chamber rather than a specific coded feature. Used for BDA (pipe) and DDA (manhole/chamber)." ;
+                   rdfs:comment "General-view photo documenting the overall state of the pipe or chamber rather than one coded feature. Used for BDA (pipe) and DDA (manhole/chamber)." ;
                    rdfs:label "General Photograph"@en .
 
 
@@ -9906,9 +9884,7 @@ DCO Characterisation The shape of the horizontal (plan) cross-section of the man
 ###  https://l-jamora.github.io/sdco#GritTrapUnderCover
 :GritTrapUnderCover rdf:type owl:Class ;
                     rdfs:subClassOf :Inventory ;
-                    rdfs:comment """Used to describe DCM.
-
-DCM This is used to record the presence of a grit trap (bucket) under the cover.  Characterisation The following information:  trap present with no defects (A); trap missing (with evidence that one was provided) (B); trap defective (C)."""@en ;
+                    rdfs:comment "Groups the values used by DCM, which records whether a grit trap (bucket) sits beneath the cover: present and intact (A), absent although there are signs one used to be fitted (B), or damaged (C)."@en ;
                     rdfs:label "Grit Trap Under Cover"@en .
 
 
@@ -10068,7 +10044,7 @@ DCM This is used to record the presence of a grit trap (bucket) under the cover.
 ###  https://l-jamora.github.io/sdco#IngressOfSoil
 :IngressOfSoil rdf:type owl:Class ;
                rdfs:subClassOf :OperationalDefect ;
-               rdfs:comment "Soil from the surrounding ground is intruding into the pipe or chamber. Used for BBD (pipe, with char giving the soil type as subclasses) and DBD (manhole/chamber); DIN gives DBD no characterization codes, so the soil-type subclasses only ever classify pipe individuals." ;
+               rdfs:comment "Earth from outside has entered the pipe or chamber. Used for BBD (pipe, with char giving the soil type as subclasses) and DBD (manhole/chamber); DIN gives DBD no characterization codes, so the soil-type subclasses only ever classify pipe individuals." ;
                rdfs:label "Ingress Of Soil"@en .
 
 
@@ -10213,7 +10189,7 @@ DCM This is used to record the presence of a grit trap (bucket) under the cover.
 ###  https://l-jamora.github.io/sdco#InvertConnectionInfiltration
 :InvertConnectionInfiltration rdf:type owl:Class ;
                               rdfs:subClassOf :Infiltration ;
-                              rdfs:comment "Infiltration through the space between a connecting pipe and the wall of the manhole/chamber, at the invert"@en ;
+                              rdfs:comment "Water entering the manhole/chamber at invert level, around the outside of a connecting pipe where it passes through the wall."@en ;
                               rdfs:label "Invert Connection Infiltration"@en .
 
 
@@ -10234,7 +10210,7 @@ DCM This is used to record the presence of a grit trap (bucket) under the cover.
 ###  https://l-jamora.github.io/sdco#LayerBrickworkOrMasonryVisible
 :LayerBrickworkOrMasonryVisible rdf:type owl:Class ;
                                 rdfs:subClassOf :MissingBrickworkOrMasonry ;
-                                rdfs:comment "Where brickwork or masonry is missing, another layer of brickwork or masonry is visible through the hole. Used for BAD char2 (A) and DAD char2 (A)." ;
+                                rdfs:comment "Bricks or masonry are missing and a further brick or masonry layer shows behind the opening. Used for BAD char2 (A) and DAD char2 (A)." ;
                                 rdfs:label "Layer Brickwork Or Masonry Visible"@en .
 
 
@@ -10300,15 +10276,7 @@ DCM This is used to record the presence of a grit trap (bucket) under the cover.
 ###  https://l-jamora.github.io/sdco#Location
 :Location rdf:type owl:Class ;
           rdfs:subClassOf :Observation ;
-          rdfs:comment """Made for BBH/DBH Vermin: Describes the location of the vermin.
-
-The location of the vermin: 
- in the pipeline (A);
- in a connection (B);
- in an open joint (C);
- !other (Z) – where this is used further details shall be recorded in the remarks section.\"
-
-Has potential to be used to also describe other damage codes with more detail.""" ;
+          rdfs:comment "Made for BBH/DBH Vermin: where the animals were seen, either in the pipe itself (A), inside a connection (B), at an open joint (C), or elsewhere (Z, explained in the remarks). Has potential to be used to also describe other damage codes with more detail." ;
           rdfs:label "Location"@en .
 
 
@@ -10551,7 +10519,7 @@ Has potential to be used to also describe other damage codes with more detail.""
 ###  https://l-jamora.github.io/sdco#NothingVisible
 :NothingVisible rdf:type owl:Class ;
                 rdfs:subClassOf :MissingBrickworkOrMasonry ;
-                rdfs:comment "Where brickwork or masonry is missing, it is not possible to determine what is exposed through the hole. Used for BAD char2 (B) and DAD char2 (B)." ;
+                rdfs:comment "Bricks or masonry are missing and what lies behind the opening cannot be identified. Used for BAD char2 (B) and DAD char2 (B)." ;
                 rdfs:label "Nothing Visible"@en .
 
 
@@ -10718,9 +10686,7 @@ Has potential to be used to also describe other damage codes with more detail.""
 ###  https://l-jamora.github.io/sdco#OtherPipelineThroughManhole
 :OtherPipelineThroughManhole rdf:type owl:Class ;
                              rdfs:subClassOf :Inventory ;
-                             rdfs:comment """To describe DCL.
-
-DCL !There is another wastewater pipeline through the manhole or inspection  chamber.  The connections to the manhole or inspection chamber joined to each end of the pipeline should be coded using DCA and DCG.\" Characterisation 1 There is:  no access to the pipe (A); access is provided – cover in place (B);  !access is provided – cover missing (C).\"  Characterisation 2 !The pipeline is:\"  defective (A); not defective (B)."""@en ;
+                             rdfs:comment "Groups the values used by DCL, for a second sewer pipe running through the manhole/chamber; its connections at either end are coded separately with DCA and DCG. Characterization 1 states access to that pipe: none (A), access with the cover fitted (B), access with the cover missing (C). Characterization 2 states its condition: damaged (A) or undamaged (B)."@en ;
                              rdfs:label "Other Pipeline Through Manhole"@en .
 
 
@@ -10798,7 +10764,7 @@ DCL !There is another wastewater pipeline through the manhole or inspection  cha
 ###  https://l-jamora.github.io/sdco#PartialGapConnection
 :PartialGapConnection rdf:type owl:Class ;
                       rdfs:subClassOf :DefectiveConnection ;
-                      rdfs:comment "There is a gap around only part of the circumference of the connecting pipe's junction. Used for BAH char (C) and DAH char (C), distinguished from GapConnection by covering only part of the circumference." ;
+                      rdfs:comment "The junction of the connecting pipe is open over part of its circumference only. Used for BAH char (C) and DAH char (C), distinguished from GapConnection by covering only part of the circumference." ;
                       rdfs:label "Partial Gap Connection"@en .
 
 
@@ -10993,9 +10959,7 @@ An example:
 ###  https://l-jamora.github.io/sdco#SafetyChainBar
 :SafetyChainBar rdf:type owl:Class ;
                 rdfs:subClassOf :Inventory ;
-                rdfs:comment """To describe DCJ:
-
-DCJ This is used to record the location and condition of safety chains/bars on the  outgoing connections. Characterisation The following information:  safety chain present with no defects (A); safety chain missing (with evidence that one was provided) (B); safety chain defective (C); safety chain in position but coated with debris (D); safety bar present with no defects (E); safety bar missing (with evidence that one was provided) (F); safety bar defective (G); safety bar in position but coated with debris (H)"""@en ;
+                rdfs:comment "Groups the values used by DCJ, the position and state of safety chains or bars at outgoing connections: chain fitted and intact (A), chain absent though signs show one was fitted (B), chain damaged (C), chain fitted but covered in debris (D), and the same four states for a bar (E to H)."@en ;
                 rdfs:label "Safety Chain Bar"@en .
 
 
@@ -11022,7 +10986,7 @@ DCJ This is used to record the location and condition of safety chains/bars on t
 ###  https://l-jamora.github.io/sdco#SewerCurvature
 :SewerCurvature rdf:type owl:Class ;
                 rdfs:subClassOf :Inventory ;
-                rdfs:comment "The route of the drain or sewer deviates by a prefabricated bend rather than at a joint (a curved pipeline), explicitly excluding angular joint displacement (BAJ C). Used for BCC, with char1 (Left/Right) and char2 (Up/Down) recording horizontal and vertical curvature direction; DIN defines no equivalent code for manholes/chambers." ;
+                rdfs:comment "The pipe changes direction through a factory-made bend rather than at a joint (a curved pipeline), explicitly excluding angular joint displacement (BAJ C). Used for BCC, with char1 (Left/Right) and char2 (Up/Down) recording horizontal and vertical curvature direction; DIN defines no equivalent code for manholes/chambers." ;
                 rdfs:label "Sewer Curvature"@en .
 
 
@@ -11036,9 +11000,7 @@ DCJ This is used to record the location and condition of safety chains/bars on t
 ###  https://l-jamora.github.io/sdco#SiltPit
 :SiltPit rdf:type owl:Class ;
          rdfs:subClassOf :Inventory ;
-         rdfs:comment """Used to describe DCN.
-
-Characterisation The following information:  pit not defective (A); pit defective (B)."""@en ;
+         rdfs:comment "Groups the values used by DCN (silt pit): intact (A) or damaged (B)."@en ;
          rdfs:label "Silt Pit"@en .
 
 
@@ -11146,7 +11108,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 ###  https://l-jamora.github.io/sdco#UnknownWastewater
 :UnknownWastewater rdf:type owl:Class ;
                    rdfs:subClassOf :Wastewater ;
-                   rdfs:comment "Records that the incoming pipe's wastewater could not be observed because the water level in the main pipe was too high, using the standard's YY 'not observable' code. Used only for BDE char1 (YY); DIN gives no equivalent YY provision for DDE." ;
+                   rdfs:comment "Records that the flow from the incoming pipe could not be seen because the main pipe was running too full, using the standard's YY 'not observable' code. Used only for BDE char1 (YY); DIN gives no equivalent YY provision for DDE." ;
                    rdfs:label "Unknown Wastewater"@en .
 
 
@@ -11212,7 +11174,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 ###  https://l-jamora.github.io/sdco#WallInfiltration
 :WallInfiltration rdf:type owl:Class ;
                   rdfs:subClassOf :Infiltration ;
-                  rdfs:comment "Infiltration through the wall of the manhole or inspection chamber"@en ;
+                  rdfs:comment "Water entering through the wall of the manhole/chamber"@en ;
                   rdfs:label "Wall Infiltration"@en .
 
 
@@ -11233,7 +11195,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 ###  https://l-jamora.github.io/sdco#WaterLevel
 :WaterLevel rdf:type owl:Class ;
             rdfs:subClassOf :OtherObservation ;
-            rdfs:comment "The level of wastewater above the invert of the pipe or chamber. Used for BDD (pipe, char gives the wastewater's appearance from the Wastewater subtree) and DDD (manhole/chamber, recorded only via the vertical location, with no characterization)." ;
+            rdfs:comment "How high the water stands above the invert of the pipe or chamber. Used for BDD (pipe, char gives the wastewater's appearance from the Wastewater subtree) and DDD (manhole/chamber, recorded only via the vertical location, with no characterization)." ;
             rdfs:label "Water Level"@en .
 
 
@@ -11252,7 +11214,7 @@ Characterisation The following information:  pit not defective (A); pit defectiv
 ###  https://l-jamora.github.io/sdco#WeldFailure
 :WeldFailure rdf:type owl:Class ;
              rdfs:subClassOf :StructuralDefect ;
-             rdfs:comment "A failure in a weld in the fabric of the pipe or chamber. Used for BAM (pipe, char: longitudinal/circumferential/helical) and DAM (manhole/chamber, char: vertical/horizontal/inclined)." ;
+             rdfs:comment "A welded seam in the pipe or chamber wall has failed. Used for BAM (pipe, char: longitudinal/circumferential/helical) and DAM (manhole/chamber, char: vertical/horizontal/inclined)." ;
              rdfs:label "Weld Failure"@en .
 
 

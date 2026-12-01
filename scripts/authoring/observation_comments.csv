@@ -7,18 +7,18 @@ AnotherObjectObstacle,Another Object Obstacle,Obstacle,,,
 ArchShapedConnectingPipeline,Arch Shaped Connecting Pipeline,ConnectingPipeline,,"Table 12, DCG char1 (E)","A pipe cross-section with a circular soffit and a flat invert, joined by parallel sides. Used for DCG char1 (E)."
 AtmosphereWithin,Atmosphere Within,OtherObservation,,"Table 7, BDF; Table 13, DDF","A potentially hazardous atmosphere (oxygen deficiency, hydrogen sulfide, methane) was detected in the pipe or chamber. Used for BDF (pipe) and DDF (manhole/chamber), with char giving the hazard type as its subclasses."
 AttachedDeposits,Attached Deposits,OperationalDefect,,"Table 5, BBB; Table 11, DBB","Material such as encrustation, grease or fouling is attached to the wall of the pipe or chamber. Used for BBB (pipe) and DBB (manhole/chamber), with char giving the material type as its subclasses."
-AuthorityInstruction,Authority Instruction,Cause,,"Table 7, BDC char2 (B); Table 13, DDC char2 (B)",Records that the inspection was terminated on the instruction of the employing authority rather than for a technical reason. Used for BDC char2 (B) and DDC char2 (B).
+AuthorityInstruction,Authority Instruction,Cause,,"Table 7, BDC char2 (B); Table 13, DDC char2 (B)",Records that the client asked for the inspection to be stopped, rather than it ending for a technical reason. Used for BDC char2 (B) and DDC char2 (B).
 BackdropConnection,Backdrop Connection,NodeConnection,,"Table 12, DCA char1 (C)",The connecting pipe discharges via a backdrop: an enclosed vertical pipe carrying flow from a higher-level drain down to the manhole invert. Used for DCA char1 (C).
 Benching,Benching,Inventory,"Describe the benching arrangment of a connection type.
 
 Created for code DCA (Connection Type, Node Inventory Code), char2.",,
 BenchingConnection,Benching Connection,NodeConnection,,"Table 12, DCA char1 (A)",The connecting pipe discharges directly into the benching. Used for DCA char1 (A).
-BenchingConnectionInfiltration,Benching Connection Infiltration,Infiltration,"Infiltration through the space between a connecting pipe and the wall of the manhole/chamber, above benching",,
+BenchingConnectionInfiltration,Benching Connection Infiltration,Infiltration,"Water entering the manhole/chamber above the benching, around the outside of a connecting pipe where it passes through the wall.",,
 BentStep,Bent Step,DefectiveStepOrLadder,,,
 BlisteredOrInternalBulgeLining,Blistered Or Internal Bulge Lining,Lining,,"Table 4, BAK char1 (E); Table 10, DAK char1 (E)","The lining has blistered or bulged inward from the host wall. Used for BAK char1 (E) and DAK char1 (E), distinct from Blistering, which is a bulge in the host wall's own surface rather than the lining."
 Blistering,Blistering,Surface,,"Table 4, BAF char1 (K); Table 10, DAF char1 (K)","An internal bulge in the pipe or chamber wall's own surface, distinct from a lining bulge (BlisteredOrInternalBulgeLining). Used for BAF char1 (K) and DAF char1 (K)."
 BlockedConnection,Blocked Connection,DefectiveConnection,,,
-Break,Break,BreakOrCollapse,pieces of pipe visibly displaced but not missing,,
+Break,Break,BreakOrCollapse,pipe fragments have visibly shifted but are still present,,
 BreakOrCollapse,Break Or Collapse,StructuralDefect,,"Table 4, BAC; Table 10, DAC","A structural failure ranging from displaced but still-present pieces, through missing pieces, to a complete loss of structural integrity. Used for BAC (pipe) and DAC (manhole/chamber), with Break, MissingWallBreakOrCollapse and CollapsedBreakOrCollapse as its char subclasses."
 BrickMasonryLayerVisible,Brick Masonry Layer Visible,DefectiveBrickworkOrMasonry,,,
 BrickOrMasonryObstacle,Brick Or Masonry Obstacle,Obstacle,,,
@@ -41,11 +41,7 @@ Describes the cause of the surface damage. Has potential to be expanded to furth
 Also used to described BDG Loss of vision and its reasons for the vision obstruction to the view of the pipeline.
 
 Also to describe DDC InspectionTermination Reasons",,
-Channel,Channel,Inventory,"Used to describe DCI char1 and 2:
-
-!Characterisation 1""  The following information:  channel defective (A); channel not defective (B);  !no channel (C).""
-
-!Characterisation 2 Further information:  Channel narrows (in the direction of flow) (A); Channel widens (in the direction of flow) (B); Channel has a high point (C); Channel has a low point (D).""",,
+Channel,Channel,Inventory,"Groups the values used by DCI (channel in the manhole/chamber). Characterization 1 states the channel's condition: damaged (A), undamaged (B), or no channel present (C). Characterization 2 adds how its geometry changes along the flow: becomes narrower (A), becomes wider (B), rises to a high point (C), dips to a low point (D).",,
 ChannelInBenching,Channel In Benching,Benching,,"Table 12, DCA char2 (A); Figure 6","The connecting pipe's channel runs within the benching itself, one of four benching-arrangement diagrams in the standard. Used for DCA char2 (A)."
 Chemical,Chemical,Cause,,"Table 4, BAF char2 (B); Table 10, DAF char2 (B)","One of the listed causes of surface damage, denoting general chemical attack on the wall. Used for BAF char2 (B) and DAF char2 (B), and is the parent of ChemicalUpperPart and ChemicalLowerPart, which record where in the cross-section the chemical damage occurs."
 ChemicalLowerPart,Chemical Lower Part,Chemical,,"Table 4, BAF char2 (D); Table 10, DAF char2 (D)","Chemical surface damage located in the lower part of the pipe or channel. Used for BAF char2 (D) and DAF char2 (D), distinguished from ChemicalUpperPart by location in the cross-section."
@@ -66,10 +62,8 @@ CollapsedBrickworkOrMasonry,Collapsed Brickwork Or Masonry,DefectiveBrickworkOrM
 ColouredWastewater,Coloured Wastewater,Wastewater,,"Table 7, BDD (D)/(E); BDE char1 (D)/(E)",The wastewater is coloured; the combined 'turbid and coloured' value (E) is also mapped onto this class. Used for BDD (D)/(E) and BDE char1 (D)/(E).
 Complex,Complex,Orientation,,,
 ComplexMassRoots,Complex Mass Roots,Roots,,,
-ConnectingPipeline,Connecting Pipeline,Inventory,,"Table 12, DCG char1","Details of a pipeline connecting to the manhole or inspection chamber, primarily its cross-sectional shape. Used for DCG char1, with the specific shapes as subclasses; the pipe-side standard has no equivalent code, since a connecting pipeline's shape there is only captured in BCA's remarks."
-ConnectingPipelineDischargeDirection,Connecting Pipeline Discharge Direction,OtherObservation,"To define DCG char2:
-
-Whether the connection is incoming or outgoing or has been sealed:  connection discharges into the manhole or inspection chamber (A); connection discharges from the manhole or inspection chamber (B); connection closed (C).",,
+ConnectingPipeline,Connecting Pipeline,Inventory,,"Table 12, DCG char1","Describes a pipe joining the manhole/chamber, mainly the shape of its cross-section. Used for DCG char1, with the specific shapes as subclasses; the pipe-side standard has no equivalent code, since a connecting pipeline's shape there is only captured in BCA's remarks."
+ConnectingPipelineDischargeDirection,Connecting Pipeline Discharge Direction,OtherObservation,"Groups the values of DCG characterization 2, i.e. whether a connecting pipe flows into the manhole/chamber (A), flows out of it (B) or is closed off (C).",,
 Connection,Connection,Inventory,,"Table 4, BCA",Another pipeline is connected to the pipe being inspected; most such connections are assumed circular unless recorded otherwise. Used for BCA (pipe); the node-side connection concept is instead split across NodeConnection (DCA) and ConnectingPipeline (DCG).
 ConnectionClosed,Connection Closed,ConnectingPipelineDischargeDirection,,,
 ConnectionDischargeBneching,Connection Discharge Bneching,Benching,,"Table 12, DCA char2 (B); Figure 6",The connection discharges across the surface of the benching rather than through a formed channel. Used for DCA char2 (B).
@@ -89,9 +83,7 @@ CoverBelowSurfaceLevel,Cover Below Surface Level,DefectiveCoverOrFrame,,,
 CrackFissure,Crack Fissure,Fissure,,"Table 4, BAB char1 (B); Table 10, DAB char1 (B)",A fissure where crack lines are visible on the wall but the pieces remain in place; more severe than a surface crack but not yet an open fracture. Used for BAB char1 (B) and DAB char1 (B).
 CrackInRepairMaterial,Crack In Repair Material,DefectiveRepair,,,
 CrackOrSplitOrWeldFailure,Crack Or Split Or Weld Failure,Lining,,"Table 4, BAK char1 (I); Table 10, DAK char1 (I)","The lining has a crack, a split, or a failed weld. Used for BAK char1 (I) and DAK char1 (I); DIN treats these three distinct fault types as a single characterization value, which SDCO mirrors in one class rather than splitting them."
-CrossSection,Cross Section,Inventory,"Used to describe DCO.
-
-DCO Characterisation The shape of the horizontal (plan) cross-section of the manhole or inspection  chamber as follows:  circular (A); rectangular (B);  local section - code to be specified by the employing authority and prefixed by an X (e.g. XA);  !other (Z) – where this is used",,
+CrossSection,Cross Section,Inventory,"Groups the values used by DCO, the plan shape of the manhole/chamber: round (A), rectangular (B), a locally defined shape whose code the client sets with an X prefix, e.g. XA, or another shape (Z).",,
 DamagedConnection,Damaged Connection,DefectiveConnection,,,
 Defect,Defect,Observation,,8.2/8.3 headings; 11.2/11.3 headings,"The standard groups its fabric-condition and operation-condition main codes (BA../BB.. for pipes, DA../DB.. for nodes) under these two editorial headings, without restricting how the codes may be combined. SDCO mirrors that split with StructuralDefect and OperationalDefect as the two children of Defect."
 DefectiveBenching,Defective Benching,Benching,,"Table 12, DCH char (A)",Records that the benching is defective. Used for DCH char (A).
@@ -119,7 +111,7 @@ Down,Down,Orientation,,,
 DrilledPlainConnection,Drilled Plain Connection,PipeConnection,,"Table 4, BCA char1 (D)","A connection made without any special fitting, through a neat, drilled hole. Used for BCA char1 (D), distinguished from ChiselledPlainConnection by the hole-forming method."
 DrilledSaddleConnection,Drilled Saddle Connection,PipeConnection,,"Table 4, BCA char1 (B)","A connection made using a saddle fitting through a neat, drilled hole. Used for BCA char1 (B), distinguished from ChiselledSaddleConnection by the hole-forming method."
 DrippingInfiltration,Dripping Infiltration,Infiltration,,"Table 5, BBF char (B); Table 11, DBF char1 (B)",Water enters as intermittent drips rather than a continuous flow. Used for BBF char (B) and DBF char1 (B).
-DroppedInvertBrickworkOrMasonry,Dropped Invert Brickwork Or Masonry,DefectiveBrickworkOrMasonry,,"Table 4, BAD char1 (C)","A section of the invert of a brick or masonry pipeline has dropped relative to the walls, leaving a gap of more than 20 mm. Used only for BAD char1 (C); DIN defines no equivalent DAD value for manholes/chambers."
+DroppedInvertBrickworkOrMasonry,Dropped Invert Brickwork Or Masonry,DefectiveBrickworkOrMasonry,,"Table 4, BAD char1 (C)","In a brick or masonry pipe, part of the invert has sunk below the walls, opening a gap wider than 20 mm. Used only for BAD char1 (C); DIN defines no equivalent DAD value for manholes/chambers."
 EggShapedConnectingPipeline,Egg Shaped Connecting Pipeline,ConnectingPipeline,,"Table 12, DCG char1 (C)","A pipe cross-section shaped like an egg (narrower top, wider bottom). Used for DCG char1 (C)."
 EncrustationAttachedDeposit,Encrustation Attached Deposit,AttachedDeposits,,,
 EndOfLiningNotSealed,End Of Lining Not Sealed,Lining,,,
@@ -134,7 +126,7 @@ Fissure,Fissure,StructuralDefect,,"Table 4, BAB; Table 10, DAB","A crack in the 
 FlapValveFlowControl,Flap Valve Flow Control,FlowControl,,,
 FloatOperatedGateValveFlowControl,Float Operated Gate Valve Flow Control,FlowControl,,,
 FlowControl,Flow Control,Inventory,Used to describe DCK: Flow Control,,
-FlowFromIncomingPipe,Flow From Incoming Pipe,OtherObservation,,"Table 7, BDE; Table 13, DDE","Information about the wastewater flowing from an incoming/connecting pipe, requiring the connection code (BCA, or DCA+DCG) to also be recorded. Used for BDE (pipe) and DDE (manhole/chamber), with char1 giving the water's appearance (shared with Wastewater) and char2 flagging a wrongly-connected pipe."
+FlowFromIncomingPipe,Flow From Incoming Pipe,OtherObservation,,"Table 7, BDE; Table 13, DDE","Describes the water arriving through an incoming/connecting pipe, requiring the connection code (BCA, or DCA+DCG) to also be recorded. Used for BDE (pipe) and DDE (manhole/chamber), with char1 giving the water's appearance (shared with Wastewater) and char2 flagging a wrongly-connected pipe."
 FlowingInfiltration,Flowing Infiltration,Infiltration,,"Table 5, BBF char (C); Table 11, DBF char1 (C)",Water enters as a continuous flow. Used for BBF char (C) and DBF char1 (C).
 FoulingAttachedDeposit,Fouling Attached Deposit,AttachedDeposits,,"Table 5, BBB char (C); Table 11, DBB char (C)","A deposit of organisms (e.g. biofilm) attached to the wall, as opposed to encrustation or grease. Used for BBB char (C) and DBB char (C)."
 FractureFissure,Fracture Fissure,Fissure,,"Table 4, BAB char1 (C); Table 10, DAB char1 (C)","The most severe fissure type: a crack visibly open in the wall, though the pieces are still in place. Used for BAB char1 (C) and DAB char1 (C)."
@@ -142,12 +134,10 @@ FreeDropConnection,Free Drop Connection,NodeConnection,,"Table 12, DCA char1 (B)
 GapConnection,Gap Connection,DefectiveConnection,,"Table 4, BAH char (B); Table 10, DAH char (B)","There is a gap all the way around the connecting pipe's junction with the main pipe or chamber wall. Used for BAH char (B) and DAH char (B), distinguished from PartialGapConnection by extending around the full circumference."
 GateValveFlowControl,Gate Valve Flow Control,FlowControl,,,
 GeneralDeformation,General Deformation,Deformation,,,
-GeneralPhotograph,General Photograph,OtherObservation,,"Table 7, BDA; Table 13, DDA",A still photograph taken to record the general condition of the pipe or chamber rather than a specific coded feature. Used for BDA (pipe) and DDA (manhole/chamber).
+GeneralPhotograph,General Photograph,OtherObservation,,"Table 7, BDA; Table 13, DDA",General-view photo documenting the overall state of the pipe or chamber rather than one coded feature. Used for BDA (pipe) and DDA (manhole/chamber).
 GeneralRemark,General Remark,OtherObservation,,"Table 7, BDB; Table 13, DDB",A free-text remark that cannot be captured by any other code. Used for BDB (pipe) and DDB (manhole/chamber).
 GreaseAttachedDeposit,Grease Attached Deposit,AttachedDeposits,,,
-GritTrapUnderCover,Grit Trap Under Cover,Inventory,"Used to describe DCM.
-
-DCM This is used to record the presence of a grit trap (bucket) under the cover.  Characterisation The following information:  trap present with no defects (A); trap missing (with evidence that one was provided) (B); trap defective (C).",,
+GritTrapUnderCover,Grit Trap Under Cover,Inventory,"Groups the values used by DCM, which records whether a grit trap (bucket) sits beneath the cover: present and intact (A), absent although there are signs one used to be fitted (B), or damaged (C).",,
 GushingInfiltration,Gushing Infiltration,Infiltration,,"Table 5, BBF char (D); Table 11, DBF char1 (D)",The most severe infiltration extent: water entering under pressure. Used for BBF char (D) and DBF char1 (D).
 HardOrCompactedSettledDeposit,Hard Or Compacted Settled Deposit,SettledDeposit,,"Table 5, BBC char (C); Table 11, DBC char (C)",Hard or compacted settled material such as concrete. Used for BBC char (C) and DBC char (C).
 Helical,Helical,Orientation,,,
@@ -172,7 +162,7 @@ IngressOfGravel,Ingress Of Gravel,IngressOfSoil,,,
 IngressOfOtherSoil,Ingress Of Other Soil,IngressOfSoil,,,
 IngressOfPeat,Ingress Of Peat,IngressOfSoil,,,
 IngressOfSand,Ingress Of Sand,IngressOfSoil,,,
-IngressOfSoil,Ingress Of Soil,OperationalDefect,,"Table 5, BBD; Table 11, DBD","Soil from the surrounding ground is intruding into the pipe or chamber. Used for BBD (pipe, with char giving the soil type as subclasses) and DBD (manhole/chamber); DIN gives DBD no characterization codes, so the soil-type subclasses only ever classify pipe individuals."
+IngressOfSoil,Ingress Of Soil,OperationalDefect,,"Table 5, BBD; Table 11, DBD","Earth from outside has entered the pipe or chamber. Used for BBD (pipe, with char giving the soil type as subclasses) and DBD (manhole/chamber); DIN gives DBD no characterization codes, so the soil-type subclasses only ever classify pipe individuals."
 InjectedMortarRepair,Injected Mortar Repair,PointRepair,,"Table 6, BCB char1 (C)","Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); has no someValuesFrom wiring to hasPipeInventoryFeature, so this class is not currently reachable through materialization; DIN's node-side equivalent (DCB C, injection of sealing material) is instead mapped to InjectedSealingMaterialRepair."
 InjectedSealingMaterialRepair,Injected Sealing Material Repair,PointRepair,,"Table 6, BCB char1 (D); Table 12, DCB char (C)","A sealing material other than mortar was injected to repair the defect. Used for DCB char (C); on the pipe side this corresponds to BCB char1 (D), which has no someValuesFrom wiring, so only node individuals currently materialize into this class."
 InspectionChamber,Inspection Chamber,NodeType,,,
@@ -192,10 +182,10 @@ IntrudingSealingRing,Intruding Sealing Ring,IntrudingSealingMaterial,,"Table 4, 
 IntrudingSealingRingAboveCentreline,Intruding Sealing Ring Above Centreline,IntrudingSealingRing,,"Table 4, BAI char2 (B)","The sealing ring is intruding but not broken, with its lowest point above the horizontal centreline. Used only for BAI char2 (B); DIN's node-side char2 has no centreline split; it only distinguishes intruding-but-not-broken (IntrudingButNotBrokenSealingRing) from broken."
 IntrudingSealingRingBelowCentreline,Intruding Sealing Ring Below Centreline,IntrudingSealingRing,,"Table 4, BAI char2 (C)","The sealing ring is intruding but not broken, with its lowest point below the horizontal centreline. Used only for BAI char2 (C); see IntrudingSealingRingAboveCentreline for the corresponding node-side simplification."
 Inventory,Inventory,Observation,,8.4/11.4 headings,"The standard's inventory codes (BC.. for pipes, DC.. for nodes) record permanent fixtures and construction features of the network rather than defects. SDCO groups the corresponding classes (Connection, PointRepair, SewerCurvature, NodeType, Benching, Channel, FlowControl, etc.) under Inventory."
-InvertConnectionInfiltration,Invert Connection Infiltration,Infiltration,"Infiltration through the space between a connecting pipe and the wall of the manhole/chamber, at the invert",,
+InvertConnectionInfiltration,Invert Connection Infiltration,Infiltration,"Water entering the manhole/chamber at invert level, around the outside of a connecting pipe where it passes through the wall.",,
 Junction,Junction,PipeConnection,,"Table 4, BCA char1 (A)","The connection is made using a prefabricated pipe unit with a factory-formed junction, rather than a fitting added on site. Used for BCA char1 (A)."
 LampHole,Lamp Hole,NodeType,,"Table 6, BCD/BCE (D)","A small-diameter vertical access shaft to a drain, too narrow for personnel entry, used mainly for rodding rather than inspection access. Used for BCD (D) and BCE (D)."
-LayerBrickworkOrMasonryVisible,Layer Brickwork Or Masonry Visible,MissingBrickworkOrMasonry,,"Table 4, BAD char2 (A); Table 10, DAD char2 (A)","Where brickwork or masonry is missing, another layer of brickwork or masonry is visible through the hole. Used for BAD char2 (A) and DAD char2 (A)."
+LayerBrickworkOrMasonryVisible,Layer Brickwork Or Masonry Visible,MissingBrickworkOrMasonry,,"Table 4, BAD char2 (A); Table 10, DAD char2 (A)","Bricks or masonry are missing and a further brick or masonry layer shows behind the opening. Used for BAD char2 (A) and DAD char2 (A)."
 Left,Left,Orientation,,,
 Lining,Lining,StructuralDefect,,"Table 4, BAK; Table 10, DAK","A defect observed in a pipe or chamber lining (detachment, discolouration, wrinkling, blistering, cracking, holes and similar). Used for BAK (pipe) and DAK (manhole/chamber), with char1 giving the specific lining fault as its subclasses."
 LiningConnectionDefect,Lining Connection Defect,Lining,,"Table 4, BAK char1 (K); Table 10, DAK char1 (K)",There is a defect where the lining meets a connection rather than in the lining's main run. Used for BAK char1 (K) and DAK char1 (K).
@@ -205,15 +195,7 @@ LocalisedLiningOfManholeOrInspectionChamberRepair,Localised Lining Of Manhole Or
 LocalisedLiningOfPipeRepair,Localised Lining Of Pipe Repair,PointRepair,,"Table 6, BCB char1 (B)","A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization."
 LocallyDefinedConnectingPipeline,Locally Defined Connecting Pipeline,ConnectingPipeline,,,
 LocallyDefinedCrossSection,Locally Defined Cross Section,CrossSection,,,
-Location,Location,Observation,"Made for BBH/DBH Vermin: Describes the location of the vermin.
-
-The location of the vermin: 
- in the pipeline (A);
- in a connection (B);
- in an open joint (C);
- !other (Z) – where this is used further details shall be recorded in the remarks section.""
-
-Has potential to be used to also describe other damage codes with more detail.",,
+Location,Location,Observation,"Made for BBH/DBH Vermin: where the animals were seen, either in the pipe itself (A), inside a connection (B), at an open joint (C), or elsewhere (Z, explained in the remarks). Has potential to be used to also describe other damage codes with more detail.",,
 Longitudinal,Longitudinal,Orientation,,,
 LooseFrame,Loose Frame,DefectiveCoverOrFrame,,,
 LooseLadderSupport,Loose Ladder Support,DefectiveStepOrLadder,,,
@@ -247,7 +229,7 @@ NoDefectsSafetyChain,No Defects Safety Chain,SafetyChainBar,,,
 NodeConnection,Node Connection,Connection,,"Table 12, DCA char1","The node-side connection-type characterization: how a pipeline enters the manhole or inspection chamber (in the benching, free drop, backdrop, internal drop pipe, ramp, ventilation). Used for DCA char1, with the specific arrangement types as subclasses."
 NodeType,Node Type,Inventory,,"Table 6, BCD/BCE","The type of node; manhole, inspection chamber, rodding eye, lamp hole, outfall, major connection without a chamber, or an employing-authority-defined type; at the start or finish of the pipeline inspection. Used for BCD (start node) and BCE (finish node), which share the same characterization values as this class's subclasses."
 NotEvident,Not Evident,Cause,,"Table 4, BAF char2 (E); Table 10, DAF char2 (E)",Records that surface damage was observed but its cause could not be determined. Used for BAF char2 (E) and DAF char2 (E).
-NothingVisible,Nothing Visible,MissingBrickworkOrMasonry,,"Table 4, BAD char2 (B); Table 10, DAD char2 (B)","Where brickwork or masonry is missing, it is not possible to determine what is exposed through the hole. Used for BAD char2 (B) and DAD char2 (B)."
+NothingVisible,Nothing Visible,MissingBrickworkOrMasonry,,"Table 4, BAD char2 (B); Table 10, DAD char2 (B)","Bricks or masonry are missing and what lies behind the opening cannot be identified. Used for BAD char2 (B) and DAD char2 (B)."
 Observation,Observation,,,8.1.1/11.1.1,"DIN EN 13508-2 requires every recorded feature to be tagged with one of its defined main codes, optionally refined by characterization, quantification and location information. SDCO's Observation class is the root of the damage-code taxonomy, spanning both pipe (B-codes) and node (D-codes) observations across its six subtrees (Cause, Defect, Inventory, Location, Orientation, OtherObservation)."
 Obstacle,Obstacle,OperationalDefect,,"Table 11, DBE","An object in the manhole or inspection chamber obstructing its cross-section, used only when none of the other operational codes (roots, deposits, soil) apply. Used for DBE; SDCO maps the pipe-side equivalent (BBE) onto OtherObstacle instead of this class, so Obstacle itself only ever classifies node individuals."
 Obstruction,Obstruction,Cause,,"Table 7, BDC char1 (A); Table 13, DDC char1 (B)","One of the listed reasons an inspection was terminated early, denoting a physical obstruction blocking the camera or equipment. Used for BDC char1 (A) and DDC char1 (B)."
@@ -273,9 +255,7 @@ OtherLiningDefect,Other Lining Defect,Lining,,,
 OtherLocation,Other Location,Location,,,
 OtherObservation,Other Observation,Observation,Describes the codes categorized as 'Other' in DIN EN 13508-2.,,
 OtherObstacle,Other Obstacle,Obstacle,,"Table 5, BBE; Table 11, DBE char (Z)","Covers the pipe-side obstacle code (BBE) generically, plus the catch-all 'other' obstacle type on both sides. Used for BBE, BBE char (Z) and DBE char (Z); this conflates the plain pipe main-code with the DIN 'other' characterization value, unlike the node side, where Obstacle is the main-code parent."
-OtherPipelineThroughManhole,Other Pipeline Through Manhole,Inventory,"To describe DCL.
-
-DCL !There is another wastewater pipeline through the manhole or inspection  chamber.  The connections to the manhole or inspection chamber joined to each end of the pipeline should be coded using DCA and DCG."" Characterisation 1 There is:  no access to the pipe (A); access is provided – cover in place (B);  !access is provided – cover missing (C).""  Characterisation 2 !The pipeline is:""  defective (A); not defective (B).",,
+OtherPipelineThroughManhole,Other Pipeline Through Manhole,Inventory,"Groups the values used by DCL, for a second sewer pipe running through the manhole/chamber; its connections at either end are coded separately with DCA and DCG. Characterization 1 states access to that pipe: none (A), access with the cover fitted (B), access with the cover missing (C). Characterization 2 states its condition: damaged (A) or undamaged (B).",,
 OtherPointRepair,Other Point Repair,PointRepair,,"Table 12, DCB char (Z)","Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent (BCB char1 Z, OtherTrenchlessRepair) has no someValuesFrom wiring."
 OtherSettledDeposit,Other Settled Deposit,SettledDeposit,,,
 OtherSpecialChamber,Other Special Chamber,NodeType,,,
@@ -286,7 +266,7 @@ Outfall,Outfall,NodeType,,,
 OvalConnectingPipeline,Oval Connecting Pipeline,ConnectingPipeline,,"Table 12, DCG char1 (F)","A pipe cross-section with equal-diameter circular invert and soffit, joined by parallel sides. Used for DCG char1 (F)."
 OverflowControl,Overflow Control,FlowControl,,"Table 12, DCK char2 (B)",Records that the flow-control device controls an overflow rather than the continuing flow. Used for DCK char2 (B).
 OxygenDeficiency,Oxygen Deficiency,AtmosphereWithin,,"Table 7, BDF char (A); Table 13, DDF char (A)",A shortage of oxygen was detected in the atmosphere. Used for BDF char (A) and DDF char (A).
-PartialGapConnection,Partial Gap Connection,DefectiveConnection,,"Table 4, BAH char (C); Table 10, DAH char (C)","There is a gap around only part of the circumference of the connecting pipe's junction. Used for BAH char (C) and DAH char (C), distinguished from GapConnection by covering only part of the circumference."
+PartialGapConnection,Partial Gap Connection,DefectiveConnection,,"Table 4, BAH char (C); Table 10, DAH char (C)","The junction of the connecting pipe is open over part of its circumference only. Used for BAH char (C) and DAH char (C), distinguished from GapConnection by covering only part of the circumference."
 PatchSealingDefectiveRepair,Patch Sealing Defective Repair,DefectiveRepair,,"Table 4, BAL char1 (B); Table 10, DAL char (B)",A patch that was used to seal a hole deliberately cut in the wall (e.g. for a connection) has itself become defective. Used for BAL char1 (B) and DAL char (B).
 PiecesOfPipeObstacle,Pieces Of Pipe Obstacle,Obstacle,,,
 PipeConnection,Pipe Connection,Connection,,"Table 4, BCA char1","The pipe-side connection-type characterization: how the connecting pipe was formed into the wall (prefabricated junction, drilled or chiselled saddle/plain fitting, not evident). Used for BCA char1, with the specific fitting types as subclasses."
@@ -310,17 +290,13 @@ Right,Right,Orientation,,,
 RockingCover,Rocking Cover,DefectiveCoverOrFrame,,,
 RoddingEye,Rodding Eye,NodeType,,"Table 6, BCD/BCE (C)",A surface-level access point allowing rodding equipment to be inserted into the pipe without an inspection chamber. Used for BCD (C) and BCE (C).
 Roots,Roots,OperationalDefect,,"Table 5, BBA; Table 11, DBA","Roots of trees or other plants have grown into the pipe or chamber through joints, defects or connections. Used for BBA (pipe) and DBA (manhole/chamber), with char giving the root type (tap root, fine roots, complex mass) as its subclasses."
-SafetyChainBar,Safety Chain Bar,Inventory,"To describe DCJ:
-
-DCJ This is used to record the location and condition of safety chains/bars on the  outgoing connections. Characterisation The following information:  safety chain present with no defects (A); safety chain missing (with evidence that one was provided) (B); safety chain defective (C); safety chain in position but coated with debris (D); safety bar present with no defects (E); safety bar missing (with evidence that one was provided) (F); safety bar defective (G); safety bar in position but coated with debris (H)",,
+SafetyChainBar,Safety Chain Bar,Inventory,"Groups the values used by DCJ, the position and state of safety chains or bars at outgoing connections: chain fitted and intact (A), chain absent though signs show one was fitted (B), chain damaged (C), chain fitted but covered in debris (D), and the same four states for a bar (E to H).",,
 ScreensFlowControl,Screens Flow Control,FlowControl,,,
 SeamCoveringSeparation,Seam Covering Separation,Lining,,"Table 4, BAK char1 (H); Table 10, DAK char1 (H)",The material covering a seam in the lining has separated. Used for BAK char1 (H) and DAK char1 (H).
 SettledDeposit,Settled Deposit,OperationalDefect,,"Table 5, BBC; Table 11, DBC","Material has settled and deposited in the invert of the pipe, or in the invert/benching of a chamber. Used for BBC (pipe) and DBC (manhole/chamber), with char giving the deposit type (fine, coarse, hard/compacted) as its subclasses."
-SewerCurvature,Sewer Curvature,Inventory,,"Table 6, BCC","The route of the drain or sewer deviates by a prefabricated bend rather than at a joint (a curved pipeline), explicitly excluding angular joint displacement (BAJ C). Used for BCC, with char1 (Left/Right) and char2 (Up/Down) recording horizontal and vertical curvature direction; DIN defines no equivalent code for manholes/chambers."
-Silt,Silt,Cause,,"Table 7, BDG char (B); Table 13, DDG char (B)","The view is obstructed by suspended silt in the water. Used for BDG char (B) and DDG char (B)."
-SiltPit,Silt Pit,Inventory,"Used to describe DCN.
-
-Characterisation The following information:  pit not defective (A); pit defective (B).",,
+SewerCurvature,Sewer Curvature,Inventory,,"Table 6, BCC","The pipe changes direction through a factory-made bend rather than at a joint (a curved pipeline), explicitly excluding angular joint displacement (BAJ C). Used for BCC, with char1 (Left/Right) and char2 (Up/Down) recording horizontal and vertical curvature direction; DIN defines no equivalent code for manholes/chambers."
+Silt,Silt,Cause,,"Table 7, BDG char (B); Table 13, DDG char (B)",The view is obstructed by suspended silt in the water. Used for BDG char (B) and DDG char (B).
+SiltPit,Silt Pit,Inventory,"Groups the values used by DCN (silt pit): intact (A) or damaged (B).",,
 SoftLiningMaterial,Soft Lining Material,Lining,,,
 SoilVisibleThroughDefect,Soil Visible Through Defect,StructuralDefect,,"Table 4, BAO; Table 10, DAO",Soil from outside the pipe or chamber wall is visible through an existing defect. Used for BAO (pipe) and DAO (manhole/chamber).
 Spalling,Spalling,Surface,,"Table 4, BAF char1 (B); Table 10, DAF char1 (B)","Small fragments breaking away from the surface of the pipe or chamber fabric, one of the surface-damage types. Used for BAF char1 (B) and DAF char1 (B)."
@@ -336,7 +312,7 @@ TapRoot,Tap Root,Roots,,,
 TurbidWastewater,Turbid Wastewater,Wastewater,,"Table 7, BDD (C); BDE char1 (C); DDE char1 (C)","The wastewater is turbid (cloudy) but not additionally coloured. Used for BDD (C), BDE char1 (C) and DDE char1 (C); SDCO also maps the combined 'turbid and coloured' value (E) onto this class alongside ColouredWastewater."
 UShapeConnectingPipeline,U Shape Connecting Pipeline,ConnectingPipeline,,"Table 12, DCG char1 (D)","A pipe cross-section with a circular invert and a flat top, joined by parallel sides. Used for DCG char1 (D)."
 UnableToLiftCover,Unable To Lift Cover,Cause,,"Table 13, DDC char1 (A)",A node-inspection-only termination reason: the manhole or inspection chamber cover could not be removed. Used only for DDC char1 (A); pipe inspections have no equivalent BDC value since they involve no cover to lift.
-UnknownWastewater,Unknown Wastewater,Wastewater,,"Table 7, BDE char1 (YY)","Records that the incoming pipe's wastewater could not be observed because the water level in the main pipe was too high, using the standard's YY 'not observable' code. Used only for BDE char1 (YY); DIN gives no equivalent YY provision for DDE."
+UnknownWastewater,Unknown Wastewater,Wastewater,,"Table 7, BDE char1 (YY)","Records that the flow from the incoming pipe could not be seen because the main pipe was running too full, using the standard's YY 'not observable' code. Used only for BDE char1 (YY); DIN gives no equivalent YY provision for DDE."
 Up,Up,Orientation,,,
 VentilationPipeConnection,Ventilation Pipe Connection,NodeConnection,,"Table 12, DCA char1 (F)",The connection is a ventilation pipe rather than a wastewater-carrying connection. Used for DCA char1 (F).
 VenturiFlowControl,Venturi Flow Control,FlowControl,,"Table 12, DCK char1 (G)",A measuring flume (e.g. a venturi) used to gauge flow rather than to physically control it. Used for DCK char1 (G).
@@ -346,13 +322,13 @@ VisibleAggregate,Visible Aggregate,Surface,,,
 VisibleReinforcement,Visible Reinforcement,Surface,,,
 VoidVisibleThroughDefect,Void Visible Through Defect,StructuralDefect,,"Table 4, BAP; Table 10, DAP",A void in the ground outside the pipe or chamber wall is visible through an existing defect. Used for BAP (pipe) and DAP (manhole/chamber).
 VortexFlowControl,Vortex Flow Control,FlowControl,,"Table 12, DCK char1 (D)","A vortex-type flow control device, which limits flow rate using a swirling flow pattern rather than a moving mechanical part. Used for DCK char1 (D)."
-WallInfiltration,Wall Infiltration,Infiltration,Infiltration through the wall of the manhole or inspection chamber,,
+WallInfiltration,Wall Infiltration,Infiltration,Water entering through the wall of the manhole/chamber,,
 WallPartRepair,Wall Part Repair,PointRepair,,"Table 12, DCB char (A)","Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is instead mapped to the separate PipeReplacedRepair class, which has no someValuesFrom wiring to hasPipeInventoryFeature, so BCB (A) individuals are not currently materialized into a specific repair-type class."
 Wastewater,Wastewater,OtherObservation,,"Table 7, BDD/BDE char1; Table 13, DDE char1","The visual appearance of the wastewater in the pipe or chamber (clear, discontinued code, turbid, coloured, or turbid-and-coloured), shared by the water-level and incoming-flow codes. Used for BDD, BDE char1 and DDE char1, with the specific appearance values as its subclasses."
-WaterLevel,Water Level,OtherObservation,,"Table 7, BDD; Table 13, DDD","The level of wastewater above the invert of the pipe or chamber. Used for BDD (pipe, char gives the wastewater's appearance from the Wastewater subtree) and DDD (manhole/chamber, recorded only via the vertical location, with no characterization)."
+WaterLevel,Water Level,OtherObservation,,"Table 7, BDD; Table 13, DDD","How high the water stands above the invert of the pipe or chamber. Used for BDD (pipe, char gives the wastewater's appearance from the Wastewater subtree) and DDD (manhole/chamber, recorded only via the vertical location, with no characterization)."
 WedgedInJointObstacle,Wedged In Joint Obstacle,Obstacle,,,
 WeirFlowControl,Weir Flow Control,FlowControl,,,
-WeldFailure,Weld Failure,StructuralDefect,,"Table 4, BAM; Table 10, DAM","A failure in a weld in the fabric of the pipe or chamber. Used for BAM (pipe, char: longitudinal/circumferential/helical) and DAM (manhole/chamber, char: vertical/horizontal/inclined)."
+WeldFailure,Weld Failure,StructuralDefect,,"Table 4, BAM; Table 10, DAM","A welded seam in the pipe or chamber wall has failed. Used for BAM (pipe, char: longitudinal/circumferential/helical) and DAM (manhole/chamber, char: vertical/horizontal/inclined)."
 WidensChannel,Widens Channel,Channel,,"Table 12, DCI char2 (B)",The channel widens in the direction of flow. Used for DCI char2 (B).
 WorkingBenching,Working Benching,Benching,,"Table 12, DCH char (B)",Records that the benching was inspected and found not defective. Used for DCH char (B).
 WorkingChannel,Working Channel,Channel,,"Table 12, DCI char1 (B)",Records that the channel was inspected and found not defective. Used for DCI char1 (B).

@@ -2985,7 +2985,7 @@
         "family": "PipeOther",
         "count": 2,
         "meaning": "Inspection Termination",
-        "comment": "The inspection has been terminated before the intended finish node was reached.  Where the reason is due to an obstruction this obstruction shall be coded separately using the appropriate main code.  !NOTE If the inspection is restarted it is a new inspection.\"\n\nCharacterisation 1\"  The reason for the termination:  obstruction (A);  high water level (B);  equipment failure (C);  !other (Z) – where this is used further details shall be recorded in the remarks section.\n\nCharacterisation 2 Further characterisation as follows:  inspection objective achieved before reaching finish node (A);  inspection terminated on the instruction of the employing authority (B);  when considered with a previous partial inspection, the inspection of the whole pipeline is complete (C);  when considered with a previous partial inspection, the inspection of the whole pipeline is not complete (D);  when considered with a previous partial inspection, it is not known whether the inspection of the whole pipeline is complete (E);  other (Z) – where this is used further details shall be recorded in the remarks section.",
+        "comment": "Characterization 1 gives why the inspection stopped early: blocked by an obstruction (A), water level too high (B), equipment fault (C), or another reason (Z, explained in the remarks).\n\nCharacterization 2 adds context: the inspection goal was met before the finish node (A); the client asked for the inspection to stop (B); together with an earlier partial inspection the whole pipe is covered (C), not covered (D), or its coverage is unknown (E); other (Z, explained in the remarks).\n\nThe inspection stopped before reaching the planned finish node. If an obstruction was the cause, the obstruction itself gets its own code. Resuming the inspection later counts as a separate, new inspection.",
         "quantification": null,
         "equivalentTo": "hasConditionCode value \"BDC\"",
         "implied": [
@@ -6888,7 +6888,7 @@
         "family": "PipeOther",
         "count": 0,
         "meaning": "General Photograph",
-        "comment": "A still photograph has been taken to record the general condition of the drain or sewer and is not related to a particular feature",
+        "comment": "General-view photo of the pipe, taken to document its overall state rather than any single coded observation.",
         "quantification": null,
         "equivalentTo": "hasConditionCode value \"BDA\"",
         "implied": [
@@ -6924,7 +6924,7 @@
         "family": "PipeOther",
         "count": 0,
         "meaning": "General Remark",
-        "comment": "A remark which cannot be included in any other way.",
+        "comment": "Free-text note for information that no other code can capture.",
         "quantification": null,
         "equivalentTo": "hasConditionCode value \"BDB\"",
         "implied": [
@@ -6960,7 +6960,7 @@
         "family": "PipeOther",
         "count": 0,
         "meaning": "Water Level",
-        "comment": "The level of !wastewater\" above the invert of the drain or sewer.\n\nCharacterisation !The wastewater in the pipe is:  clear effluent (the invert is visible) (A); Use of code discontinued (B);  turbid (C);  coloured (D);  turbid and coloured (E).\"",
+        "comment": "Records how high the water stands above the pipe invert. The characterization describes the water: clear with the invert visible (A), code B no longer in use, cloudy (C), discoloured (D), or both cloudy and discoloured (E).",
         "quantification": null,
         "equivalentTo": "hasConditionCode value \"BDD\"",
         "implied": [
@@ -7100,7 +7100,7 @@
         "family": "PipeOther",
         "count": 0,
         "meaning": "Flow From Incoming Pipe",
-        "comment": "Flow from incoming pipe\n\nInformation about the wastewater flowing from an incoming pipe.\"  Where this is used the item for a connection (Code BCA) is also required.\n\nThe wastewater flowing from the incoming pipe is:  \n- clear effluent (the invert of the incoming pipe is visible) (A);  \n- use of code discontinued (B);  \n- turbid (C);  \n- coloured (D); \n- turbid and coloured (E).  \n- If the wastewater flowing from the incoming pipe is not visible because the water level in the main pipe is too high the characterisation code YY shall be used",
+        "comment": "Flow from incoming pipe. Describes the water arriving through a connection; a connection code (BCA) must be recorded as well. Characterization: clear with the connection invert visible (A), code B no longer in use, cloudy (C), discoloured (D), cloudy and discoloured (E). If the incoming flow cannot be seen because the main pipe is running too full, the code YY applies.",
         "quantification": null,
         "equivalentTo": "hasConditionCode value \"BDE\"",
         "implied": [
@@ -13473,8 +13473,8 @@
     }
   },
   "benefits": {
-    "version": "0.4.1",
-    "versionIri": "https://l-jamora.github.io/sdco/0.4.1",
+    "version": "0.4.2",
+    "versionIri": "https://l-jamora.github.io/sdco/0.4.2",
     "imports": [
       "https://l-jamora.github.io/m150-onto"
     ],
@@ -17048,7 +17048,7 @@
       "code": "BDC",
       "count": 2,
       "sdcoClass": "BDC",
-      "comment": "The inspection has been terminated before the intended finish node was reached.  Where the reason is due to an obstruction this obstruction shall be coded separately using the appropriate main code.  !NOTE If the inspection is restarted it is a new inspection.\"\n\nCharacterisation 1\"  The reason for the termination:  obstruction (A);  high water level (B);  equipment failure (C);  !other (Z) – where this is used further details shall be recorded in the remarks section.\n\nCharacterisation 2 Further characterisation as follows:  inspection objective achieved before reaching finish node (A);  inspection terminated on the instruction of the employing authority (B);  when considered with a previous partial inspection, the inspection of the whole pipeline is complete (C);  when considered with a previous partial inspection, the inspection of the whole pipeline is not complete (D);  when considered with a previous partial inspection, it is not known whether the inspection of the whole pipeline is complete (E);  other (Z) – where this is used further details shall be recorded in the remarks section.",
+      "comment": "Characterization 1 gives why the inspection stopped early: blocked by an obstruction (A), water level too high (B), equipment fault (C), or another reason (Z, explained in the remarks).\n\nCharacterization 2 adds context: the inspection goal was met before the finish node (A); the client asked for the inspection to stop (B); together with an earlier partial inspection the whole pipe is covered (C), not covered (D), or its coverage is unknown (E); other (Z, explained in the remarks).\n\nThe inspection stopped before reaching the planned finish node. If an obstruction was the cause, the obstruction itself gets its own code. Resuming the inspection later counts as a separate, new inspection.",
       "family": "PipeOther",
       "meaning": "Inspection Termination"
     },
@@ -17264,7 +17264,7 @@
       "code": "BDA",
       "count": 0,
       "sdcoClass": "BDA",
-      "comment": "A still photograph has been taken to record the general condition of the drain or sewer and is not related to a particular feature",
+      "comment": "General-view photo of the pipe, taken to document its overall state rather than any single coded observation.",
       "family": "PipeOther",
       "meaning": "General Photograph"
     },
@@ -17272,7 +17272,7 @@
       "code": "BDB",
       "count": 0,
       "sdcoClass": "BDB",
-      "comment": "A remark which cannot be included in any other way.",
+      "comment": "Free-text note for information that no other code can capture.",
       "family": "PipeOther",
       "meaning": "General Remark"
     },
@@ -17280,7 +17280,7 @@
       "code": "BDD",
       "count": 0,
       "sdcoClass": "BDD",
-      "comment": "The level of !wastewater\" above the invert of the drain or sewer.\n\nCharacterisation !The wastewater in the pipe is:  clear effluent (the invert is visible) (A); Use of code discontinued (B);  turbid (C);  coloured (D);  turbid and coloured (E).\"",
+      "comment": "Records how high the water stands above the pipe invert. The characterization describes the water: clear with the invert visible (A), code B no longer in use, cloudy (C), discoloured (D), or both cloudy and discoloured (E).",
       "family": "PipeOther",
       "meaning": "Water Level"
     },
@@ -17288,7 +17288,7 @@
       "code": "BDE",
       "count": 0,
       "sdcoClass": "BDE",
-      "comment": "Flow from incoming pipe\n\nInformation about the wastewater flowing from an incoming pipe.\"  Where this is used the item for a connection (Code BCA) is also required.\n\nThe wastewater flowing from the incoming pipe is:  \n- clear effluent (the invert of the incoming pipe is visible) (A);  \n- use of code discontinued (B);  \n- turbid (C);  \n- coloured (D); \n- turbid and coloured (E).  \n- If the wastewater flowing from the incoming pipe is not visible because the water level in the main pipe is too high the characterisation code YY shall be used",
+      "comment": "Flow from incoming pipe. Describes the water arriving through a connection; a connection code (BCA) must be recorded as well. Characterization: clear with the connection invert visible (A), code B no longer in use, cloudy (C), discoloured (D), cloudy and discoloured (E). If the incoming flow cannot be seen because the main pipe is running too full, the code YY applies.",
       "family": "PipeOther",
       "meaning": "Flow From Incoming Pipe"
     },

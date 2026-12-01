@@ -19,3 +19,4 @@ severity/Makefile
 severity/__pycache__/
 # release bundles
 dist/
+docs/DIN13506-2_Analysis.xlsx

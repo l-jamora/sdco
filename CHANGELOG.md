@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.2] - 2026-12-01
+
+Copyright clean-up release. A comparison of all repository files against the English DIN EN 13508-2 (runs of eight or more identical words) found passages of the standard reproduced word for word in `rdfs:comment` annotations, in the explainer and in an analysis spreadsheet. These are replaced by own wording in this release. Classification, taxonomy, labels and `rdfs:isDefinedBy` traces are unchanged; the tests and `make verify` pass with identical results. As in 0.4.0/0.4.1, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments. First release archived on Zenodo.
+
+### Changed
+
+- `SDCO.rdf`: 37 `rdfs:comment` values that reproduced text of DIN EN 13508-2 (code descriptions and characterization lists, e.g. on `BDC`, `BDE`, `SafetyChainBar`, `OtherPipelineThroughManhole`) rewritten in own words; meaning and code/characterization letters kept. `scripts/authoring/observation_comments.csv` and the explainer (`docs/index.html`, `docs/sdco_data.json`) updated accordingly.
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.4.2`.
+
+### Removed
+
+- `docs/DIN13506-2_Analysis.xlsx` (working spreadsheet of the standard's codes containing text of the standard); now git-ignored.
+
 ## [0.4.1] - 2026-11-30
 
 Patch release for the 0.4.0 bundle: the map was empty, and the bundle could only be run on the synthetic example. The ontology content is unchanged apart from the version annotations. As in 0.4.0, the severity layer ships only the `illustrative` rule set: invented round thresholds that demonstrate the mechanism, not the DWA-M 149-3 thresholds, so its condition classes must not be read as DWA-M 149-3 assessments.
