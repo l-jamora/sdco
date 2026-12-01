@@ -1,6 +1,6 @@
 """Extract real data from the SDCO ontology and its DWA-M 150 example dataset
-into docs/sdco_data.json, then inlines it into the self-contained HTML
-explainer page docs/index.html. Every number on that page is measured here --
+into docs/explainer/sdco_data.json, then inlines it into the self-contained HTML
+explainer page docs/explainer/index.html. Every number on that page is measured here --
 nothing hand-typed.
 
 Read-only on all ontology files. Reuses parse_any() from
@@ -27,7 +27,7 @@ from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from materialize_object_properties import CONSTRUCT_QUERY, classify_individuals, parse_any  # noqa: E402
 
-# Token in docs/template.html replaced by the extracted JSON at build time.
+# Token in docs/explainer/template.html replaced by the extracted JSON at build time.
 PLACEHOLDER = "__SDCO_DATA__"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -1280,7 +1280,7 @@ def main() -> int:
     parser.add_argument("--m150-data", default=str(M150_REPO / "m150-onto-parsed.rdf"))
     parser.add_argument("--m150-tbox", default=str(M150_REPO / "m150-onto.rdf"))
     parser.add_argument("--materialized", default=str(REPO_ROOT / "derived" / "m150-onto-parsed_materialized.rdf"))
-    parser.add_argument("--output", default=str(REPO_ROOT / "docs" / "sdco_data.json"))
+    parser.add_argument("--output", default=str(REPO_ROOT / "docs" / "explainer" / "sdco_data.json"))
     parser.add_argument("--template-only", action="store_true",
                         help="skip extraction (slow); re-inject the existing --output JSON into the template")
     args = parser.parse_args()

@@ -50,6 +50,7 @@ EXPECTED = {
     "H02_24_0_BAC": ("BAC BAC_B", "hasPipeFabricDamage=MissingWallBreakOrCollapse"),
     # ---- pipe SYN-H03
     "H03_1_0_BAD": ("BAD BAD1_A BAD2_B", "hasPipeFabricDamage=DisplacedBrickworkOrMasonry,NothingVisible"),
+    "H03_2_0_BAD": ("BAD BAD1_B BAD2_B", "hasPipeFabricDamage=NothingVisible"),  # valid counterpart of H03_1_0_BAD
     "H03_3_0_BAF": ("BAF BAF1_C BAF2_A", "hasPipeFabricDamage=VisibleAggregate;hasDamageCause=Mechanical"),
     "H03_5_0_BAH": ("BAH BAH_A", "hasPipeFabricDamage=IncorrectPositionConnection"),
     "H03_7_0_BAJ": ("BAJ BAJ_B", "hasPipeFabricDamage=DisplacedJoint;hasDamageOrientation=Radial"),
@@ -138,7 +139,8 @@ SEVERITY = {
 CRACK_LENGTH = {"H01_8_0_BAB": 4.0, "H01_12_0_BAB": 4.0, "H02_3_0_BAB": 2.5, "H02_5_5_BAB": 2.5,
                 "H02_9_0_BAB": 3.0, "H02_12_0_BAB": 3.0}
 # make validate: (constraint component, path) per focus report
-VIOLATIONS = {"H04_2_0_BAB": ("InConstraintComponent", "hasCharacterization1"),
+VIOLATIONS = {"H03_1_0_BAD": ("SPARQLConstraintComponent", "hasCharacterization2"),  # char2 B without char1 B
+              "H04_2_0_BAB": ("InConstraintComponent", "hasCharacterization1"),
               "H04_4_0_BBG": ("MaxCountConstraintComponent", "hasCharacterization1"),
               "H04_6_0_XYZ": ("InConstraintComponent", "hasConditionCode")}
 # severity input gaps (SHACL Core shapes in SDCO-severity-shapes.ttl): one message each
@@ -161,7 +163,7 @@ def main():
     reports = {local(r) for r in g.subjects(RDF.type, M.ConditionReport)}
     assert len(set(g.subjects(RDF.type, M.PipeSection))) == 7 and len(set(g.subjects(RDF.type, M.Node))) == 8
     assert len(set(g.subjects(RDF.type, M.InspectionReport))) == 8
-    assert reports == {P + k for k in EXPECTED} and len(reports) == 72, len(reports)
+    assert reports == {P + k for k in EXPECTED} and len(reports) == 73, len(reports)
 
     # ---- classification + materialization
     classify_individuals(g)
@@ -174,7 +176,7 @@ def main():
         gotf = {(local(p), local(o)) for p, o in fill.predicate_objects(r)}
         assert gotf == want, (k, "fillers", gotf, want)
     n_triples = sum(len(f.split(",")) for _, fl in EXPECTED.values() for f in fl.split(";") if f)
-    assert len(fill) == n_triples == 105, (len(fill), n_triples)
+    assert len(fill) == n_triples == 106, (len(fill), n_triples)
 
     # ---- make validate
     import importlib.util

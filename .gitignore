@@ -20,3 +20,7 @@ severity/__pycache__/
 # release bundles
 dist/
 docs/DIN13506-2_Analysis.xlsx
+
+# Explainer temporarily retired from GitHub Pages (2026-12-01); build locally with make explainer
+docs/explainer/index.html
+docs/explainer/sdco_data.json

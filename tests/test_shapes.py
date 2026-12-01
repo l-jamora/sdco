@@ -37,3 +37,24 @@ def test_shapes_flag_exactly_the_invalid_reports(sdco_graph):
         "bad_unknown_code": ["hasConditionCode"],
         "bad_two_codes": ["hasConditionCode"],
     }, got
+
+
+DEP_DATA = """
+@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix ex: <http://example.org/> .
+ex:ok_bad_b a m150:ConditionReport ; m150:hasConditionCode "BAD" ; m150:hasCharacterization1 "B" ; m150:hasCharacterization2 "A" .
+ex:ok_bad_a a m150:ConditionReport ; m150:hasConditionCode "BAD" ; m150:hasCharacterization1 "A" .
+ex:ok_bai_a a m150:ConditionReport ; m150:hasConditionCode "BAI" ; m150:hasCharacterization1 "A" ; m150:hasCharacterization2 "C" .
+ex:ok_bak a m150:ConditionReport ; m150:hasConditionCode "BAK" ; m150:hasCharacterization1 "A" .
+ex:bad_missing_char2 a m150:ConditionReport ; m150:hasConditionCode "DAD" ; m150:hasCharacterization1 "B" .
+ex:bad_forbidden_char2 a m150:ConditionReport ; m150:hasConditionCode "BAD" ; m150:hasCharacterization1 "A" ; m150:hasCharacterization2 "A" .
+"""
+
+
+def test_char2_dependencies(sdco_graph):
+    data = Graph().parse(data=DEP_DATA, format="turtle")
+    conforms, results, _ = validate(sdco_graph, build_shapes(sdco_graph), data)
+    got = {str(results.value(r, SH.focusNode)).removeprefix(EX): str(results.value(r, SH.resultPath)).rsplit("#", 1)[-1]
+           for r in results.subjects(RDF.type, SH.ValidationResult)}
+    assert not conforms
+    assert got == {"bad_missing_char2": "hasCharacterization2", "bad_forbidden_char2": "hasCharacterization2"}, got

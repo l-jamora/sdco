@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-30
 **Repo:** `C:\Users\jluis\Repositories\ICOM\sdco`, branch `dev-classes_approach`
-**Files:** `scripts/pipeline/build_explainer.py`, `docs/template.html`, `docs/sdco_data.json` (generated), `docs/index.html` (generated)
+**Files:** `scripts/pipeline/build_explainer.py`, `docs/explainer/template.html`, `docs/explainer/sdco_data.json` (generated), `docs/explainer/index.html` (generated)
 **Revised:** 2026-10-27 (two-ontology, bilingual, light-theme revamp; sections 3 to 5 below describe the current state)
 
 Read `CLAUDE.md` for repo-wide context (namespace state, modeling approach, materialization pipeline) before touching this.
@@ -22,9 +22,9 @@ m150-onto-parsed.rdf ─┤                              ├─► index.html
 derived/m150-onto-parsed_materialized.rdf ─┘   template.html ─┘
 ```
 
-**Phase 1 — extraction** (`scripts/build_explainer.py`, Python/rdflib). Loads four graphs read-only via `parse_any()` (reused from `materialize_object_properties.py` — same Turtle-vs-RDF/XML sniffing and `xsd:string` literal normalization the materialization pipeline already needed), merges them into one in-memory graph, and runs a series of `build_*()` functions that each answer one question against real data: every condition report and its properties, every one of the ~80 defined codes (used or not) with its taxonomy meaning, the `Observation`/`Reference` class trees pruned to what's actually populated, every pipe/node asset, and six hand-picked SPARQL example queries paired with a `withoutSdco` variant showing what the same question requires without the ontology. Output: `docs/sdco_data.json`.
+**Phase 1 — extraction** (`scripts/build_explainer.py`, Python/rdflib). Loads four graphs read-only via `parse_any()` (reused from `materialize_object_properties.py` — same Turtle-vs-RDF/XML sniffing and `xsd:string` literal normalization the materialization pipeline already needed), merges them into one in-memory graph, and runs a series of `build_*()` functions that each answer one question against real data: every condition report and its properties, every one of the ~80 defined codes (used or not) with its taxonomy meaning, the `Observation`/`Reference` class trees pruned to what's actually populated, every pipe/node asset, and six hand-picked SPARQL example queries paired with a `withoutSdco` variant showing what the same question requires without the ontology. Output: `docs/explainer/sdco_data.json`.
 
-**Phase 2 — injection.** The JSON is serialized compactly, `</` sequences escaped to `<\/` (a literal `</script>` inside the payload would terminate the enclosing `<script>` tag early), and spliced into `docs/template.html` in place of a literal placeholder token (`__SDCO_DATA__`), producing `docs/index.html`. `main()` raises if the placeholder is missing rather than silently writing a stale page.
+**Phase 2 — injection.** The JSON is serialized compactly, `</` sequences escaped to `<\/` (a literal `</script>` inside the payload would terminate the enclosing `<script>` tag early), and spliced into `docs/explainer/template.html` in place of a literal placeholder token (`__SDCO_DATA__`), producing `docs/explainer/index.html`. `main()` raises if the placeholder is missing rather than silently writing a stale page.
 
 **Why inject rather than fetch.** The explainer is meant to be published as a Claude Artifact, which runs under a CSP that blocks `fetch`/XHR to any URL, including a same-directory `sdco_data.json`. Inlining the data as a `<script type="application/json">` block sidesteps that entirely — `index.html` needs no network or filesystem access at render time, and also works over a plain `python -m http.server` for local viewing (not `file://` — browsers treat `file://` as a unique origin per load, which breaks the page in other ways).
 
@@ -98,7 +98,7 @@ Removed relative to the previous page: the code-by-code hero pager, the referenc
 python scripts/pipeline/build_explainer.py
 ```
 
-Pass `--template-only` after editing only `template.html` to re-inject the existing JSON in seconds instead of re-extracting (~4 min). Regenerates both `docs/sdco_data.json` and `docs/index.html` from whatever `SDCO.rdf`/`derived/m150-onto-parsed_materialized.rdf` currently contain — re-run after any ontology or materialization change that should be reflected on the page. Optional flags (`--sdco`, `--m150-data`, `--m150-tbox`, `--materialized`, `--output`) let it point at the benchmark dataset instead of the full one, matching the `--source`/`--catalog` flag pattern already used by `materialize_object_properties.py`.
+Pass `--template-only` after editing only `template.html` to re-inject the existing JSON in seconds instead of re-extracting (~4 min). Regenerates both `docs/explainer/sdco_data.json` and `docs/explainer/index.html` from whatever `SDCO.rdf`/`derived/m150-onto-parsed_materialized.rdf` currently contain — re-run after any ontology or materialization change that should be reflected on the page. Optional flags (`--sdco`, `--m150-data`, `--m150-tbox`, `--materialized`, `--output`) let it point at the benchmark dataset instead of the full one, matching the `--source`/`--catalog` flag pattern already used by `materialize_object_properties.py`.
 
 Serve, don't open directly:
 

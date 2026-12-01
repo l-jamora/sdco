@@ -47,12 +47,12 @@ def main():
             parsed = HERE / f"{STEM}.rdf"  # parser unavailable: continue with the committed file
         mat = t / "materialized.rdf"
         r = run(*py, "scripts/pipeline/materialize_object_properties.py", str(parsed), "--output", str(mat))
-        claim("materialize: 105 triples, identical to the committed file",
-              r.returncode == 0 and "wrote 105 triples" in r.stdout and same_graph(mat, HERE / "sdco-synthetic-materialized.rdf"), r.stdout + r.stderr)
+        claim("materialize: 106 triples, identical to the committed file",
+              r.returncode == 0 and "wrote 106 triples" in r.stdout and same_graph(mat, HERE / "sdco-synthetic-materialized.rdf"), r.stdout + r.stderr)
         shapes = t / "sdco_shapes.ttl"
         r = run(*py, "scripts/pipeline/generate_shapes.py", "--output", str(shapes), "--validate", str(parsed))
-        claim("validate: 72 reports checked, 3 violations",
-              r.returncode == 0 and "72 condition reports checked, 3 violation(s)" in r.stdout, r.stdout + r.stderr)
+        claim("validate: 73 reports checked, 4 violations",
+              r.returncode == 0 and "73 condition reports checked, 4 violation(s)" in r.stdout, r.stdout + r.stderr)
         claim("shapes: generated SHACL shapes identical to the committed derived/sdco_shapes.ttl",
               shapes.exists() and same_graph(shapes, ROOT / "derived" / "sdco_shapes.ttl"))
         r = run(*py, "severity/run_shacl.py", str(parsed), "--rules", "illustrative", "--out-dir", str(t))
@@ -62,8 +62,8 @@ def main():
               and sev.exists() and same_graph(sev, HERE / sev.name), r.stdout + r.stderr)
         r = run(*py, "severity/build_map.py", str(parsed), "--rules", "illustrative", "--out-dir", str(t))
         html = t / f"{STEM}_map_illustrative.html"
-        claim("map: 7 pipes, 8 nodes, 72 reports, identical to the committed HTML",
-              r.returncode == 0 and "7 pipes, 8 nodes, 72 reports" in r.stdout and html.exists()
+        claim("map: 7 pipes, 8 nodes, 73 reports, identical to the committed HTML",
+              r.returncode == 0 and "7 pipes, 8 nodes, 73 reports" in r.stdout and html.exists()
               and html.read_text() == (HERE / html.name).read_text(), r.stdout + r.stderr)
         sys.path.insert(0, str(ROOT / "severity"))
         from check_map_js import check as check_map_js

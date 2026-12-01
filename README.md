@@ -4,17 +4,19 @@
 
 An OWL ontology formalizing **DIN EN 13508-2**, the European coding system for visual inspection of drains/sewers (damage, characterization, inventory/observation codes — ~80 codes total). The standard itself is copyrighted and not included; SDCO's annotations describe the codes in own words and trace each class to the standard via `rdfs:isDefinedBy`.
 
-SDCO complements [m150-onto](../m150-onto), a sibling ontology modeling the DWA M150 data-exchange format (pipe sections, nodes, inspection/condition reports as OWL individuals). Where m150-onto stores condition-report data as literal codes (`hasConditionCode "BAB"`), SDCO gives those codes semantic meaning as a damage-code class taxonomy (`:BAB` ⊑ `Fissure`, etc.) via `owl:imports`, resolved locally through `catalog-v001.xml`.
+SDCO complements [m150-onto](https://github.com/l-jamora/m150-onto), a sibling ontology modeling the DWA M150 data-exchange format (pipe sections, nodes, inspection/condition reports as OWL individuals). Where m150-onto stores condition-report data as literal codes (`hasConditionCode "BAB"`), SDCO gives those codes semantic meaning as a damage-code class taxonomy (`:BAB` ⊑ `Fissure`, etc.) via `owl:imports`, resolved locally through `catalog-v001.xml`.
 
-Full design narrative, competency questions, and SPARQL/SHACL examples: `docs/design-specs/Sewer Damage Classification Ontology SDCO.md`.
+Documentation: https://l-jamora.github.io/sdco/ (generated with WIDOCO from `SDCO.rdf`). Full design narrative, competency questions, and SPARQL/SHACL examples: `docs/design-specs/Sewer Damage Classification Ontology SDCO.md`.
 
 ## Quick start
 
 ```bash
 uv sync                                    # rdflib, owlready2, pytest
 make materialize DATA=<parsed M150 file>   # default: ../m150-onto/m150-onto-parsed.rdf
-make explainer                             # rebuild docs/sdco_data.json and docs/index.html
+make validate                              # SHACL validation of the parsed data (make shapes regenerates the shapes)
 make test                                  # fast pytest tier; make test-reasoner needs a JDK
+make regen                                 # regenerate the generated blocks in SDCO.rdf (after editing it)
+make docs                                  # WIDOCO documentation into docs/ (needs Java + WIDOCO)
 ```
 
 Run `make` for the full target list (use `PYTHON=.venv/bin/python` if the venv is not active).
@@ -37,14 +39,16 @@ To run the whole chain on your own DWA M 150 XML file, use the release bundle: `
 - `SDCO.rdf` — the ontology (Turtle syntax despite the `.rdf` extension).
 - `catalog-v001.xml` — OASIS XML catalog (relative paths) resolving `owl:imports` to the sibling `../m150-onto/m150-onto.rdf`.
 - `derived/` — generated output only (materialized triples). Never hand-edit; regenerate with `make materialize`.
-- `docs/` — design docs (`docs/design-specs/`), the DIN EN 13508-2 standard, and the explainer (`index.html`, `template.html`, `sdco_data.json`).
-- `scripts/pipeline/` — materialization and explainer build; `scripts/authoring/` — generators that edit `SDCO.rdf` and their CSV inputs (see `scripts/README.md`).
+- `docs/` — the GitHub Pages site: WIDOCO documentation (`index.html`, `ontology.{ttl,owl,nt,jsonld}`, `webvowl/`; `make docs`), the logo, and the design docs (`docs/design-specs/`). The standard itself is not included. `docs/explainer/` holds the source of the interactive explainer, which is currently not published.
+- `scripts/pipeline/` — materialization, SHACL shapes and validation, the severity/map chain, and the docs and explainer builds; `scripts/authoring/` — generators that edit `SDCO.rdf` and their CSV inputs (see `scripts/README.md`).
 - `severity/` — severity layer (illustrative rules); `examples/synthetic/` — invented example for `make verify`.
-- `tests/` — pytest suite, including the script self-checks.
+- `tests/` — pytest suite: structural checks, classification, SHACL shapes, mutation (sensitiveness) tests and the script self-checks (Tier 1), plus HermiT reasoning tests (Tier 2, `make test-reasoner`).
 
 ## Modeling approach
 
-Damage codes are modeled as **OWL classes** (branch `dev-classes_approach`), not individuals: `owl:equivalentClass` matches literal condition-report codes, and `rdfs:subClassOf` restrictions use `owl:someValuesFrom` to place damage-code classes into their taxonomy. This lets HermiT-style subsumption reasoning work automatically without punning.
+Damage codes are modeled as **OWL classes**, not individuals: `owl:equivalentClass` matches literal condition-report codes, and `rdfs:subClassOf` restrictions use `owl:someValuesFrom` to place damage-code classes into their taxonomy. This lets subsumption reasoning work automatically without punning.
+
+Every object property has a domain and a range (the reference category, e.g. `hasPipeFabricDamage` → `PipeFabric`/`StructuralDefect`, or `m150-onto:ConditionReport` for shared ones), the six `Observation` categories are pairwise disjoint, and sibling characterizations are disjoint, so a wrong combination makes a report inconsistent rather than silently misclassified. Where DIN EN 13508-2 ties characterization 2 to one value of characterization 1 (BAD/DAD: B, BAI/DAI: A), the char2 classes are subclasses of that char1 class (generated from `scripts/authoring/char_dependencies.csv`), and the SHACL shapes require char2 with that value and forbid it otherwise. SHACL (closed world) complements the reasoner (open world): it reports unknown codes, invalid characterization values and these dependencies on the raw data.
 
 ## Class hierarchy
 
@@ -72,7 +76,7 @@ owl:Thing
 
 Each `Reference` code class (e.g. `:BAA`) is `owl:equivalentClass` to a literal `hasConditionCode` value and `rdfs:subClassOf` a `someValuesFrom` restriction pointing into the `Observation` tree above (e.g. `:BAA` ⊑ `hasPipeFabricDamage some :Deformation`) — that's how a raw code gets its semantic meaning. The full code list isn't reproduced here; see `SDCO.rdf` or `docs/design-specs/Sewer Damage Classification Ontology SDCO.md`.
 
-> Classes imported directly from `m150-onto` (e.g. `ConditionReport`, individuals for pipe sections/nodes) aren't part of this hierarchy — see the sibling [m150-onto](../m150-onto) repo for those.
+> Classes imported directly from `m150-onto` (e.g. `ConditionReport`, individuals for pipe sections/nodes) aren't part of this hierarchy — see the sibling [m150-onto](https://github.com/l-jamora/m150-onto) repo for those.
 
 ## Data pipeline: parsed M150 file → materialized triples
 
@@ -81,37 +85,27 @@ flowchart TD
     A(["parsed M150 file\nm150-onto-parsed.rdf"]):::io --> M
     B{{"SDCO.rdf\ndamage-code taxonomy"}}:::ontology --> M
     C{{"m150-onto.rdf\nbase ontology"}}:::ontology --> M
-    M{"make materialize\nclassify + CONSTRUCT\n(--reason: HermiT oracle)"}:::process --> D(["derived/m150-onto-parsed_materialized.rdf\nliteral damage-code triples"]):::io
-    D -->|"make explainer"| E(["docs/index.html"]):::io
+    M{"make materialize\nclassify + CONSTRUCT\n(--reason: Pellet/HermiT oracle)"}:::process --> D(["derived/m150-onto-parsed_materialized.rdf\nliteral damage-code triples"]):::io
 
     classDef io fill:#2b6cb0,stroke:#1a365d,stroke-width:2px,color:#fff
     classDef ontology fill:#38a169,stroke:#22543d,stroke-width:2px,color:#fff
     classDef process fill:#805ad5,stroke:#44337a,stroke-width:2px,color:#fff
 ```
 
-The parsed file comes from the sibling [m150-onto](../m150-onto) repo (`python -m ontoparser.parser --input <file.xml>`, which creates `PARSED_`-prefixed individuals and `owl:imports` the base ontology). `someValuesFrom` restrictions are existential, so reasoning alone never yields a literal, queryable triple for the filler; `scripts/pipeline/materialize_object_properties.py` closes that gap. It merges SDCO.rdf, the m150-onto base ontology (resolved via `catalog-v001.xml`) and the parsed file, realizes each individual's damage-code classes, and emits the filler triples.
+The parsed file comes from the sibling [m150-onto](https://github.com/l-jamora/m150-onto) repo (`python -m ontoparser.parser --input <file.xml>`, which creates `PARSED_`-prefixed individuals and `owl:imports` the base ontology). `someValuesFrom` restrictions are existential, so reasoning alone never yields a literal, queryable triple for the filler; `scripts/pipeline/materialize_object_properties.py` closes that gap. It merges SDCO.rdf, the m150-onto base ontology (resolved via `catalog-v001.xml`) and the parsed file, realizes each individual's damage-code classes, and emits the filler triples.
 
 ```bash
 make materialize DATA=path/to/parsed.rdf
 ```
 
-By default it forward-chains the `equivalentClass` patterns directly (seconds). Pass `--reason` to the script to run the original HermiT path via `owlready2` as a correctness oracle (minutes+).
+By default it forward-chains the `equivalentClass` patterns directly (seconds). Pass `--reason` to the script to run full DL realization via `owlready2` as a correctness oracle (`--reasoner pellet`, the default, takes minutes on the M150 example and gives identical output; HermiT is only practical on the small test fixtures).
 
-## Explainer
+## Explainer (temporarily retired)
 
-`docs/index.html` is a self-contained HTML walkthrough of the ontology, built from real data (not hand-typed numbers). `scripts/pipeline/build_explainer.py` (`make explainer`) extracts stats/examples from `SDCO.rdf` + the m150 example dataset into `docs/sdco_data.json`, then injects that JSON into `docs/template.html` to produce `docs/index.html`.
-
-Don't open `index.html` via `file://` — browsers treat `file://` pages as unique security origins, which breaks things. Serve it over localhost instead:
-
-```bash
-cd docs
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000/index.html`.
+The interactive explainer (a bilingual walkthrough with real examples, queries and a code browser) is not published on the site for now and will return. Its source stays in the repository: `make explainer` (`scripts/pipeline/build_explainer.py`) builds `docs/explainer/index.html` from `docs/explainer/template.html`, `SDCO.rdf` and the m150 example dataset; the generated files are git-ignored. Serve it over localhost (`cd docs/explainer && python -m http.server 8000`), not via `file://`.
 
 See `CLAUDE.md` for full agent-facing context, including current namespace state, working notes, and script details.
 
 ## Citation
 
-Archived on Zenodo. Cite all versions with the concept DOI [10.5281/zenodo.24705833](https://doi.org/10.5281/zenodo.24705833), or a specific release with its version DOI (0.4.2: [10.5281/zenodo.24705834](https://doi.org/10.5281/zenodo.24705834)). Citation metadata: `CITATION.cff`.
+Archived on Zenodo. Cite all versions with the concept DOI [10.5281/zenodo.24705833](https://doi.org/10.5281/zenodo.24705833), or a specific release with its version DOI, listed on the Zenodo record. Citation metadata: `CITATION.cff`.

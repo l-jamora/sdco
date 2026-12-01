@@ -117,6 +117,10 @@ Against `classified_graph`.
 | `test_typed_literal_does_not_classify` | Negative: `hasConditionCode "BAB"^^xsd:string` classifies as nothing. Pins the datatype-sensitivity trap as intended behavior. Built inline, not from the fixture. |
 | `test_classify_individuals_is_idempotent` | Running `classify_individuals()` twice adds nothing the second time — relevant because `SDCO-dwa-parsed.rdf` imports its own materialized output, a cycle that feeds prior output back in on re-runs. |
 
+### `tests/test_sensitiveness.py` — Tier 1, 9 parametrized tests
+
+Sensitiveness (Gómez-Pérez): each case applies one small deliberate defect to an in-memory copy of `SDCO.rdf` and asserts that the named existing structural test passes on the real graph and raises `AssertionError` on the mutated one (BBC→"BBB" duplicate definition, class name vs characterization value, removed sibling disjointness, missing label, property without domain/range, Observation subclass not disjoint, typed code literal, code without category path, dangling someValuesFrom filler). Not covered: a removed main code (no completeness test exists).
+
 ### `tests/test_reasoning.py` — Tier 2, `@pytest.mark.reasoner`, 5 tests
 
 **Verified 2026-07-22 — 5/5 pass, ~10s total** against the current 4-individual fixture. Two bugs were found and fixed getting here, both in the test code, not the ontology:

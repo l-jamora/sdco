@@ -124,3 +124,31 @@ def test_all_disjoint_classes_group_member_is_inconsistent(sdco_graph):
         )
     ]
     _assert_poisoned_pair_is_inconsistent(members[0], members[1], "neg2")
+
+
+def test_char2_with_wrong_char1_is_inconsistent(sdco_graph):
+    """BAD char2 = A depends on BAD char1 = B; char1 = A contradicts it."""
+    from rdflib import Literal
+
+    import owlready2
+
+    graph = parse_any(REPO / "SDCO.rdf")
+    ind = M150.poison_char
+    for p, v in (("hasConditionCode", "BAD"), ("hasCharacterization1", "A"), ("hasCharacterization2", "A")):
+        graph.add((ind, M150[p], Literal(v)))
+    graph.add((ind, RDF.type, URIRef("http://www.w3.org/2002/07/owl#NamedIndividual")))
+    tmp_dir = Path(tempfile.mkdtemp(prefix="sdco_test_reasoner_char_"))
+    try:
+        src = tmp_dir / "poisoned.ttl"
+        graph.serialize(destination=str(src), format="turtle")
+        owl_path = tmp_dir / "poisoned.owl"
+        source_graph = convert_to_owlxml(src, owl_path)
+        stage_imports(source_graph, load_catalog(REPO / "catalog-v001.xml"), tmp_dir, visited=set())
+        world = owlready2.World()
+        owlready2.onto_path.append(str(tmp_dir))
+        onto = world.get_ontology(owl_path.name).load()
+        with pytest.raises(owlready2.OwlReadyInconsistentOntologyError):
+            with onto:
+                owlready2.sync_reasoner(world, infer_property_values=True)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)

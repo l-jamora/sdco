@@ -4,13 +4,15 @@ Written by hand from DESIGN.md, the axioms in `SDCO.rdf` (read as text) and `sev
 
 ## Counts
 
-- 7 pipe sections, 8 nodes, 8 inspection reports (4 pipes, 4 nodes), 72 condition reports (37 pipe, 35 node).
+- 7 pipe sections, 8 nodes, 8 inspection reports (4 pipes, 4 nodes), 73 condition reports (38 pipe, 35 node).
 - Classification: every report gets its code class and the class of each characterization that SDCO defines (`CODE`, `CODE1_x`/`CODE2_x`, or `CODE_x` when the code has only characterization 1). XYZ gets none.
-- Materialization (most specific filler per property, via `someValuesFrom` restrictions): **105 triples** (61 on pipe reports, 44 on node reports) on 71 reports.
-- `make validate`: **72 condition reports checked, 3 violations**: `H04 6.0 XYZ` (InConstraint on `hasConditionCode`), `H04 2.0 BAB` (InConstraint on `hasCharacterization1`, value Q), `H04 4.0 BBG` (MaxCount on `hasCharacterization1`).
+- Materialization (most specific filler per property, via `someValuesFrom` restrictions): **106 triples** (62 on pipe reports, 44 on node reports) on 72 reports.
+- `make validate`: **73 condition reports checked, 4 violations**: `H03 1.0 BAD` (SPARQLConstraint on `hasCharacterization2`: char 2 only allowed with char 1 B; deliberate), `H04 6.0 XYZ` (InConstraint on `hasConditionCode`), `H04 2.0 BAB` (InConstraint on `hasCharacterization1`, value Q), `H04 4.0 BBG` (MaxCount on `hasCharacterization1`).
 - Severity (illustrative rules): **34 assessments on 24 reports** (23 on 13 BAB reports, 11 on 11 DAF reports), crack length on 6 reports, output **176 triples** (34 x 5 + 6). Two input gaps: BAB 1 B without quantification (`H04 8.0 BAB`) and DAF without zone (`N03 0.3 DAF`).
 - Crack lengths (m): H01 8.0/12.0 = 4.0; H02 3.0/5.5 = 2.5; H02 9.0/12.0 = 3.0. The point BAB at H01 6.0 has none.
-- Map: CRS EPSG:25832, 7 pipes, 8 nodes, 72 reports; H02 12.0 BAB at (460120.000, 5400488.000), H01 6.0 BAB at (460106.000, 5400500.000), H03 9.0 BAK at (460129.000, 5400475.000).
+- Map: CRS EPSG:25832, 7 pipes, 8 nodes, 73 reports; H02 12.0 BAB at (460120.000, 5400488.000), H01 6.0 BAB at (460106.000, 5400500.000), H03 9.0 BAK at (460129.000, 5400475.000).
+
+Note: the synthetic file deliberately contains an invalid char 1/char 2 combination (`H03 1.0 BAD`: char 1 A with char 2 B; `H03 2.0 BAD` is the valid coding B/B). A DL reasoner (`--reason`) therefore reports the file as inconsistent; the fast path and SHACL handle it (the latter flags it).
 
 ## Per report
 
@@ -39,6 +41,7 @@ Severity column: requirement = class (rule id); C = case by case, N = no class d
 | H02 22.0 BAA | BAA BAA_A | hasPipeFabricDamage=Deformation; hasDamageOrientation=Vertical | - |
 | H02 24.0 BAC | BAC BAC_B | hasPipeFabricDamage=MissingWallBreakOrCollapse | - |
 | H03 1.0 BAD | BAD BAD1_A BAD2_B | hasPipeFabricDamage=DisplacedBrickworkOrMasonry,NothingVisible | - |
+| H03 2.0 BAD | BAD BAD1_B BAD2_B | hasPipeFabricDamage=NothingVisible | - |
 | H03 3.0 BAF | BAF BAF1_C BAF2_A | hasPipeFabricDamage=VisibleAggregate; hasDamageCause=Mechanical | - |
 | H03 5.0 BAH | BAH BAH_A | hasPipeFabricDamage=IncorrectPositionConnection | - |
 | H03 7.0 BAJ | BAJ BAJ_B | hasPipeFabricDamage=DisplacedJoint; hasDamageOrientation=Radial | - |

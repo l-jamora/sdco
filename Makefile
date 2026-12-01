@@ -12,13 +12,14 @@ OUT ?= $(if $(findstring examples/,$(DATA)),$(dir $(DATA)),severity/derived)
 RULES ?= illustrative
 PORT ?= 8000
 
-.PHONY: help materialize shapes validate explainer test test-reasoner regen severity map parse serve verify release-bundle
+.PHONY: help materialize shapes validate explainer docs test test-reasoner regen severity map parse serve verify release-bundle
 
 help:
 	@echo "make materialize [DATA=file.rdf]  materialize object-property triples into derived/"
 	@echo "make shapes                       generate SHACL shapes into derived/sdco_shapes.ttl"
 	@echo "make validate [DATA=file.rdf]     check characterization values of DATA against the shapes"
-	@echo "make explainer                    rebuild docs/sdco_data.json and docs/index.html"
+	@echo "make explainer                    rebuild docs/explainer/sdco_data.json and docs/explainer/index.html"
+	@echo "make docs                         regenerate the WIDOCO documentation into docs/ (needs java, ~/.local/share/widoco/widoco.jar)"
 	@echo "make test                         fast pytest tier"
 	@echo "make test-reasoner                HermiT tier (needs JDK, slow)"
 	@echo "make severity [DATA=..] [RULES=illustrative]  preliminary condition classes -> OUT/<stem>_severity_<rules>.ttl"
@@ -27,7 +28,7 @@ help:
 	@echo "make serve [DIR=examples/synthetic]           serve a directory on http://127.0.0.1:8000 (OSM tiles need http)"
 	@echo "make verify                                   reproduce all claims about the synthetic example (PASS/FAIL)"
 	@echo "make release-bundle [M150_TAG=v0.5.0]         dist/sdco-<version>-bundle.zip (run after the release commit)"
-	@echo "make regen                        regenerate labels, isDefinedBy and definitions blocks in SDCO.rdf"
+	@echo "make regen                        regenerate char dependencies, labels, isDefinedBy and definitions blocks in SDCO.rdf"
 
 materialize:
 	$(PYTHON) scripts/pipeline/materialize_object_properties.py "$(DATA)"
@@ -41,6 +42,9 @@ validate:
 explainer:
 	$(PYTHON) scripts/pipeline/build_explainer.py
 
+docs:
+	$(PYTHON) scripts/pipeline/build_docs.py
+
 test:
 	$(PYTHON) -m pytest
 
@@ -48,6 +52,7 @@ test-reasoner:
 	$(PYTHON) -m pytest -m reasoner
 
 regen:
+	$(PYTHON) scripts/authoring/generate_char_dependencies.py
 	$(PYTHON) scripts/authoring/generate_labels.py
 	$(PYTHON) scripts/authoring/generate_isdefinedby.py
 	$(PYTHON) scripts/authoring/generate_definitions.py

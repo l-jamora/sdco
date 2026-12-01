@@ -319,3 +319,44 @@ def test_characterization_class_name_matches_its_value(defined_classes):
         if suffix != str(r["val"]) or (digit[3:] and digit[3:] != n):
             bad.append(f"{name}: char{n}={r['val']}")
     assert not bad, f"class name disagrees with its characterization axiom: {bad}"
+
+
+def test_every_object_property_has_domain_and_range(sdco_graph):
+    props = [
+        p for p in sdco_graph.subjects(RDF.type, OWL.ObjectProperty)
+        if isinstance(p, URIRef) and str(p).startswith(str(SDCO))
+    ]
+    assert props
+
+    def inherited(p, pred):
+        return any(
+            sdco_graph.value(a, pred) is not None
+            for a in sdco_graph.transitive_objects(p, RDFS.subPropertyOf)
+        )
+
+    missing = sorted(
+        f"{p} ({pred.split('#')[-1]})"
+        for p in props for pred in (RDFS.domain, RDFS.range)
+        if not inherited(p, pred)
+    )
+    assert not missing, f"object properties without domain/range (own or inherited): {missing}"
+
+
+def test_observation_subclasses_are_pairwise_disjoint(sdco_graph):
+    subs = {s for s in sdco_graph.subjects(RDFS.subClassOf, SDCO.Observation) if isinstance(s, URIRef)}
+    assert len(subs) == 6, f"expected six Observation subclasses, found {sorted(subs)}"
+
+    def disjoint(a, b):
+        if (a, OWL.disjointWith, b) in sdco_graph or (b, OWL.disjointWith, a) in sdco_graph:
+            return True
+        return any(
+            a in members and b in members
+            for g in sdco_graph.subjects(RDF.type, OWL.AllDisjointClasses)
+            for members in [set(sdco_graph.items(sdco_graph.value(g, OWL.members)))]
+        )
+
+    ordered = sorted(subs)
+    bad = [(a, b) for i, a in enumerate(ordered) for b in ordered[i + 1:] if not disjoint(a, b)]
+    assert not bad, f"Observation subclasses not disjoint: {bad}"
+    assert (SDCO.StructuralDefect, OWL.disjointWith, SDCO.OperationalDefect) in sdco_graph or (
+        SDCO.OperationalDefect, OWL.disjointWith, SDCO.StructuralDefect) in sdco_graph

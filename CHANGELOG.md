@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.5.0] - 2026-12-01
+
+Axiomatization release. The object properties get domains, ranges and stricter characteristics, the disjointness of the observation categories is completed, and characterization 2 of BAD/DAD/BAI/DAI now depends on characterization 1 in both OWL and SHACL. This changes what a reasoner infers (reports are no longer inferred to be `Defect`s) and what validation reports, hence a minor release. Materialization of the DWA-M 150 example is unchanged (141 triples, fast path and Pellet identical). The documentation site is now generated with WIDOCO. As in 0.4.0–0.4.3, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments.
+
+### Added
+
+- `rdfs:domain` and `rdfs:range` for every SDCO object property (own or inherited through `rdfs:subPropertyOf`): the reference category for the specific properties (e.g. `hasPipeFabricDamage` → `PipeFabric`), `m150-onto:ConditionReport` for the shared ones; ranges `StructuralDefect`, `OperationalDefect`, `OtherObservation`, `Orientation`, `Cause`, `Inventory`, `Location`.
+- Disjointness: `Inventory` and `OtherObservation` join the `AllDisjointClasses` group of `Observation`'s subclasses (now all six pairwise disjoint); `StructuralDefect owl:disjointWith OperationalDefect`.
+- `owl:FunctionalProperty` on `hasStartNodeType`, `hasFinishNodeType`, `hasHorizontalCurvatureDirection`, `hasVerticalCurvatureDirection`, `hasConnectionDischargeDirection`, `hasObstructionReason`; asymmetric/irreflexive on `hasLocation`, `hasNodeType`, `hasCurvatureDirection`. `hasTerminationReason` stays non-functional, since BDC uses it for both characterizations (#18).
+- Characterization 2 depending on characterization 1: `scripts/authoring/char_dependencies.csv` (reviewed, letters and table references only) is the single source for `scripts/authoring/generate_char_dependencies.py`, which writes 11 `rdfs:subClassOf` axioms (`BAD2_*`/`DAD2_*` ⊑ char1 B, `BAI2_*`/`DAI2_*` ⊑ char1 A) as a regenerable block (first step of `make regen`), and for two new SHACL constraints per code in `scripts/pipeline/generate_shapes.py` (char2 required with that char1 value, forbidden with any other). A contradicting char1/char2 pair is now inconsistent under a reasoner and a violation under SHACL.
+- Tests: domain/range and Observation disjointness checks (`tests/test_structure.py`), `tests/test_generate_char_dependencies.py`, `tests/test_shapes.py::test_char2_dependencies`, the HermiT negative test `test_char2_with_wrong_char1_is_inconsistent`, and `tests/test_sensitiveness.py`: 9 mutation cases showing that the structural tests detect small deliberate defects (including the earlier BBC, BAI1_Z/BBB_Z and BCA1 defects). 48 tests in total (42 + 6).
+- Synthetic example: report `H03 2.0 BAD` (char1 B, char2 B). `H03 1.0 BAD` (char1 A with char2 B) is kept as a deliberate fourth SHACL violation; because of it, a DL reasoner (`--reason`) reports the synthetic file as inconsistent. Now 73 condition reports, 106 materialized triples, 4 violations (`examples/synthetic/EXPECTED.md`).
+- WIDOCO documentation (`make docs`, `scripts/pipeline/build_docs.py`): `docs/index.html` with WebVOWL, provenance and the serializations `docs/ontology.{ttl,owl,nt,jsonld}`.
+
+### Changed
+
+- `hasDamageOrientation` and `hasDamageCause`: domain `m150-onto:ConditionReport` instead of `Defect`, which made a reasoner type every condition report carrying them as a `Defect`.
+- The site root https://l-jamora.github.io/sdco/ is now the WIDOCO page. The interactive explainer is temporarily retired from the site: its source moved to `docs/explainer/` (`template.html`, `scripts/pipeline/build_explainer.py`), `make explainer` still builds it locally, but the generated `index.html`/`sdco_data.json` are git-ignored and not published until it is brought back.
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.5.0`, `owl:priorVersion` to 0.4.3; labels, definitions (651) and `rdfs:isDefinedBy` regenerated.
+
+### Removed
+
+- The unused object properties `hasCondition` and `hasCost` (no use, no subproperties; costs are outside DIN EN 13508-2).
+
+### Fixed
+
+- CHANGELOG 0.4.3: `skos:definition@en` written inside the backticks.
+
 ## [0.4.3] - 2026-12-01
 
 FAIR release. Raises the FOOPS! score by adding the metadata, definitions and logo it checks for, and removes one orphan class. Classification and the test results are unchanged except for the removed class. As in 0.4.0–0.4.2, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments.
@@ -7,7 +35,7 @@ FAIR release. Raises the FOOPS! score by adding the metadata, definitions and lo
 ### Added
 
 - `SDCO.rdf` header: `dcterms:publisher` (ICoM, RWTH Aachen University), `dcterms:contributor` (Raquel Valles, Peter Gölzhäuser, Hendrik Morgenstern, Katharina Klemt-Albert), `dcterms:source` (DIN EN 13508-2), `dcterms:issued` (2026-09-16, first public release), `dcterms:bibliographicCitation` and `bibo:doi` (Zenodo concept DOI 10.5281/zenodo.24705833), `bibo:status "stable"`, `foaf:logo`, `owl:priorVersion` (0.4.2).
-- `scripts/authoring/generate_definitions.py`: a `skos:definition`@en for every SDCO class and property without a description (653), composed only from SDCO's own labels and axioms (no DIN text), as a regenerable marker-delimited block like the labels and `rdfs:isDefinedBy`. Wired into `make regen`; self-check `tests/test_generate_definitions.py`; `tests/test_structure.py::test_every_sdco_term_has_a_description` keeps the gap closed.
+- `scripts/authoring/generate_definitions.py`: a `skos:definition@en` for every SDCO class and property without a description (653), composed only from SDCO's own labels and axioms (no DIN text), as a regenerable marker-delimited block like the labels and `rdfs:isDefinedBy`. Wired into `make regen`; self-check `tests/test_generate_definitions.py`; `tests/test_structure.py::test_every_sdco_term_has_a_description` keeps the gap closed.
 - `docs/logo.svg`, `docs/logo.png`: SDCO logo (cracked pipe cross-section with water as the O).
 - `tests/test_structure.py::test_ontology_has_fair_metadata` checks the new header fields.
 - The prefix `sdco` is registered on prefix.cc for `https://l-jamora.github.io/sdco#`.

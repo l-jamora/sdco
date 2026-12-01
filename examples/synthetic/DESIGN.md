@@ -27,7 +27,7 @@ Everything in `sdco-synthetic.xml` is invented: no value comes from the DWA M 15
 
 ## Condition reports and what they test
 
-Report id = `PARSED_Condition_SYN_<id>` as the parser names it (component, station or depth with `.` as `_`, code). Coverage: all 8 SDCO code families (PipeFabric, PipeOperation, PipeInventory, PipeOther, NodeFabric, NodeOperation, NodeInventory, NodeOther), every BAB and DAF row of `severity/rules_illustrative.csv`, the crack-length pairs, one point BAB, three `make validate` violations, two severity input gaps.
+Report id = `PARSED_Condition_SYN_<id>` as the parser names it (component, station or depth with `.` as `_`, code). Coverage: all 8 SDCO code families (PipeFabric, PipeOperation, PipeInventory, PipeOther, NodeFabric, NodeOperation, NodeInventory, NodeOther), every BAB and DAF row of `severity/rules_illustrative.csv`, the crack-length pairs, one point BAB, four `make validate` violations, two severity input gaps.
 
 | Component | Station/depth | Code | Char 1 | Char 2 | Other | Purpose |
 |---|---|---|---|---|---|---|
@@ -51,7 +51,8 @@ Report id = `PARSED_Condition_SYN_<id>` as the parser names it (component, stati
 | SYN-H02 | 20.0 | BAB | C |  | q=2 | no characterization 2: only the D row fires, no S rule applies |
 | SYN-H02 | 22.0 | BAA | A |  |  | family PipeFabric: Deformation |
 | SYN-H02 | 24.0 | BAC | B |  |  | family PipeFabric: Break Or Collapse |
-| SYN-H03 | 1.0 | BAD | A | B |  | family PipeFabric: Defective Brickwork Or Masonry |
+| SYN-H03 | 1.0 | BAD | A | B |  | invalid on purpose: char 2 B (nothing visible) only goes with char 1 B, so this is the deliberate 4th `make validate` violation; 2.0 shows the corrected coding |
+| SYN-H03 | 2.0 | BAD | B | B |  | valid counterpart of 1.0: char 2 depends on char 1 B (bricks missing, nothing visible) |
 | SYN-H03 | 3.0 | BAF | C | A |  | family PipeFabric: Surface |
 | SYN-H03 | 5.0 | BAH | A |  |  | family PipeFabric: Defective Connection |
 | SYN-H03 | 7.0 | BAJ | B |  |  | family PipeFabric: Displaced Joint |

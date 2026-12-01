@@ -7,6 +7,9 @@ Each main code gets a NodeShape (sh:targetClass :CODE) with `sh:in` over those v
 or `sh:maxCount 0` if the code has no characterization N. One more shape on
 m150-onto:ConditionReport requires exactly one hasConditionCode from the main codes.
 
+For codes listed in scripts/authoring/char_dependencies.csv (char2 required when char1 has
+the given value, forbidden otherwise) the code's NodeShape also gets two sh:sparql constraints.
+
 Literals are emitted plain (as in SDCO's hasValue restrictions). parse_any() normalizes
 xsd:string data literals to plain on load, so validation sees matching RDF terms.
 
@@ -16,6 +19,7 @@ Usage:
 """
 
 import argparse
+import csv
 import sys
 from collections import Counter
 from pathlib import Path
@@ -29,6 +33,7 @@ from materialize_object_properties import classify_individuals, parse_any  # noq
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 M150 = Namespace("https://l-jamora.github.io/m150-onto#")
 SDCO = Namespace("https://l-jamora.github.io/sdco#")
+DEPENDENCIES_CSV = REPO_ROOT / "scripts" / "authoring" / "char_dependencies.csv"
 DEFAULT_DATA = REPO_ROOT.parent / "m150-onto" / "m150-onto-parsed.rdf"
 
 MAIN_CODES = """
@@ -51,6 +56,33 @@ SELECT ?base ?prop ?val WHERE {
   FILTER (?base != ?restr)
 }
 """
+
+
+# {char1}/{rule} placeholders; STR() makes xsd:string and plain literals compare equal.
+DEPENDENCY_PREFIXES = "PREFIX m150: <https://l-jamora.github.io/m150-onto#> "
+MISSING_CHAR2 = DEPENDENCY_PREFIXES + (
+    'SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = "%s") '
+    "FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }")
+FORBIDDEN_CHAR2 = DEPENDENCY_PREFIXES + (
+    'SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . '
+    'FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = "%s") } '
+    "BIND (m150:hasCharacterization2 AS ?path) }")
+
+
+def add_dependency_constraints(sh: Graph, codes: dict) -> None:
+    with open(DEPENDENCIES_CSV, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            cls = SDCO[row["code"]]
+            assert cls in codes, f"{row['code']} in char_dependencies.csv is not a main code"
+            shape = SDCO[f"{row['code']}Shape"]
+            for query, msg in (
+                (MISSING_CHAR2, f"{row['code']} with characterization 1 = {row['char1']} requires characterization 2"),
+                (FORBIDDEN_CHAR2, f"{row['code']} allows characterization 2 only with characterization 1 = {row['char1']}"),
+            ):
+                c = BNode()
+                sh.add((shape, SH.sparql, c))
+                sh.add((c, SH.message, Literal(msg)))
+                sh.add((c, SH.select, Literal(query % row["char1"])))
 
 
 def build_shapes(sdco: Graph) -> Graph:
@@ -78,6 +110,8 @@ def build_shapes(sdco: Graph) -> Graph:
                 sh.add((ps, SH["in"], head))
             else:
                 sh.add((ps, SH.maxCount, Literal(0)))
+
+    add_dependency_constraints(sh, codes)
 
     shape = SDCO.ConditionReportCodeShape
     ps = BNode()

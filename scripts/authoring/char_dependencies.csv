@@ -1,0 +1,5 @@
+code,char1,char2_rule,din_clause
+BAD,B,required,"Table 4, BAD char2 (A, B)"
+DAD,B,required,"Table 10, DAD char2 (A, B)"
+BAI,A,required,"Table 4, BAI char2 (A-D)"
+DAI,A,required,"Table 10, DAI char2 (A-C)"
