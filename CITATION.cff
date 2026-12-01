@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use SDCO, please cite it using the metadata below."
+title: "Sewer Damage Classification Ontology (SDCO)"
+type: software
+authors:
+  - family-names: Jamora
+    given-names: Luis
+    affiliation: RWTH Aachen University
+    orcid: "https://orcid.org/0009-0007-7722-7798"
+version: 0.4.2
+date-released: 2026-12-01
+doi: 10.5281/zenodo.24705833
+license: MIT
+repository-code: "https://github.com/l-jamora/sdco"
+url: "https://l-jamora.github.io/sdco"
+keywords:
+  - ontology
+  - OWL
+  - sewer inspection
+  - DIN EN 13508-2
+  - DWA-M 150
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24705833
+    description: Concept DOI (all versions)
+  - type: doi
+    value: 10.5281/zenodo.24705834
+    description: Version 0.4.2

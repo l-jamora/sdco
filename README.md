@@ -1,6 +1,8 @@
 # SDCO — Sewer Damage Classification Ontology
 
-An OWL ontology formalizing **DIN EN 13508-2**, the European coding system for visual inspection of drains/sewers (damage, characterization, inventory/observation codes — ~80 codes total). Source standard: `docs/DIN EN 13508-2 ENGLISH.pdf`.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24705833.svg)](https://doi.org/10.5281/zenodo.24705833)
+
+An OWL ontology formalizing **DIN EN 13508-2**, the European coding system for visual inspection of drains/sewers (damage, characterization, inventory/observation codes — ~80 codes total). The standard itself is copyrighted and not included; SDCO's annotations describe the codes in own words and trace each class to the standard via `rdfs:isDefinedBy`.
 
 SDCO complements [m150-onto](../m150-onto), a sibling ontology modeling the DWA M150 data-exchange format (pipe sections, nodes, inspection/condition reports as OWL individuals). Where m150-onto stores condition-report data as literal codes (`hasConditionCode "BAB"`), SDCO gives those codes semantic meaning as a damage-code class taxonomy (`:BAB` ⊑ `Fissure`, etc.) via `owl:imports`, resolved locally through `catalog-v001.xml`.
 
@@ -109,3 +111,7 @@ python -m http.server 8000
 Then visit `http://localhost:8000/index.html`.
 
 See `CLAUDE.md` for full agent-facing context, including current namespace state, working notes, and script details.
+
+## Citation
+
+Archived on Zenodo. Cite all versions with the concept DOI [10.5281/zenodo.24705833](https://doi.org/10.5281/zenodo.24705833), or a specific release with its version DOI (0.4.2: [10.5281/zenodo.24705834](https://doi.org/10.5281/zenodo.24705834)). Citation metadata: `CITATION.cff`.
