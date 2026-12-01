@@ -28,6 +28,8 @@ make serve      # then open http://127.0.0.1:8000/sdco-synthetic-parsed_map_illu
 
 `examples/synthetic/VERIFY.md` lists each claim and where it is checked. The severity layer ships with illustrative thresholds only; the real DWA-M 149-3 thresholds are copyrighted and not included (`severity/README.md`).
 
+To run the whole chain on your own DWA M 150 XML file, use the release bundle: `make run XML="file.xml"` at the bundle root writes `output/<NAME>/` (see `examples/bundle/README.md`).
+
 ## Repository layout
 
 - `SDCO.rdf` — the ontology (Turtle syntax despite the `.rdf` extension).

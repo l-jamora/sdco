@@ -65,6 +65,12 @@ def main():
         claim("map: 7 pipes, 8 nodes, 72 reports, identical to the committed HTML",
               r.returncode == 0 and "7 pipes, 8 nodes, 72 reports" in r.stdout and html.exists()
               and html.read_text() == (HERE / html.name).read_text(), r.stdout + r.stderr)
+        sys.path.insert(0, str(ROOT / "severity"))
+        from check_map_js import check as check_map_js
+        status, msg = check_map_js(html)
+        if status != "SKIP":  # no node: print SKIP, not PASS, and do not count it
+            results.append(("map script", status == "PASS"))
+        print(f"{status}  map script: runs in node against stubs, one layer per pipe, pipe report and node ({msg})", flush=True)
         r = run(*py, "severity/check_generate_shapes.py")
         claim("rules: CSV rows == generated SHACL rules, idempotent (skips absent licensed sets)", r.returncode == 0, r.stdout + r.stderr)
         r = run(*py, "examples/synthetic/check_synthetic.py")

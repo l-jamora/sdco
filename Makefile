@@ -74,6 +74,6 @@ release-bundle:
 	rm -rf dist/stage && mkdir -p dist/stage/sdco dist/stage/m150-onto
 	git archive HEAD | tar -x -C dist/stage/sdco
 	git -C $(M150_DIR) archive $(M150_TAG) | tar -x -C dist/stage/m150-onto
-	cp examples/BUNDLE_README.md dist/stage/README.md
-	rm -f dist/sdco-$(VERSION)-bundle.zip && cd dist/stage && python3 -m zipfile -c ../sdco-$(VERSION)-bundle.zip sdco m150-onto README.md
+	cp examples/bundle/README.md examples/bundle/Makefile dist/stage/
+	rm -f dist/sdco-$(VERSION)-bundle.zip && cd dist/stage && python3 -m zipfile -c ../sdco-$(VERSION)-bundle.zip sdco m150-onto README.md Makefile
 	rm -rf dist/stage && echo "wrote dist/sdco-$(VERSION)-bundle.zip"

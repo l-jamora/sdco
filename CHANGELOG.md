@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.1] - 2026-11-30
+
+Patch release for the 0.4.0 bundle: the map was empty, and the bundle could only be run on the synthetic example. The ontology content is unchanged apart from the version annotations. As in 0.4.0, the severity layer ships only the `illustrative` rule set: invented round thresholds that demonstrate the mechanism, not the DWA-M 149-3 thresholds, so its condition classes must not be read as DWA-M 149-3 assessments.
+
+### Fixed
+
+- `severity/map_template.html`: the `const layer = L.layerGroup().addTo(map);` line was missing, so the 0.4.0 map script threw a `ReferenceError` and showed no pipes or damages. The shipped synthetic map was rebuilt.
+
+### Added
+
+- Bundle-level `make run XML="file.xml" [NAME=...] [RULES=illustrative]` (`examples/bundle/Makefile`, copied next to the bundle README by `make release-bundle`): parse, materialize, validate, severity and map for any DWA M 150 XML file into `output/<NAME>/`, with a `summary.txt` of counts, timings and skipped steps. `make serve [NAME=...]` serves the output over http, `make list` lists runs. Implemented by `scripts/pipeline/run_chain.py`, which only calls the existing scripts. `examples/BUNDLE_README.md` moved to `examples/bundle/README.md` and documents the new targets.
+- Robustness of the map for real-world files: no geometry or an unknown CoordinateSystem label skips the map with the reason (`build_map.py` exits 3 with a message naming the `CRS` dict); pipes and nodes without coordinates are left out and counted; vertex-style geometry designations (`<top> - <bottom> - <i>`) are drawn from their first and last vertex, and nodes then take the end point of an attached pipe; GP005/GP006 coordinates given as strings are accepted and `32`-prefixed UTM eastings are stripped; geometry point designations are matched exactly (or as `<node>_<suffix>`) instead of by prefix; the map uses the canvas renderer and circle markers for networks of more than 200 nodes.
+- `severity/check_map_js.py` and a `make verify` claim: runs the map's inline script in `node` against stubs for Leaflet, proj4js and the DOM, and checks one layer per pipe, pipe report and node (prints SKIP, not PASS, without node).
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.4.1`.
+
 ## [0.4.0] - 2026-11-30
 
 Reproducibility package for the SDCO journal paper: the severity layer (mechanism and illustrative rules only) and a synthetic DWA M 150 example become public. The ontology content is unchanged apart from the version annotations; hence a minor version bump for the new public tooling.

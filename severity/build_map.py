@@ -24,6 +24,10 @@ CRS = {
 }
 
 
+class MapSkip(Exception):
+    """The map cannot be built for this data; the message says why (main() prints it and exits 3)."""
+
+
 def lit(g, s, p):
     v = g.value(s, p)
     v = v.toPython() if v is not None else None
@@ -62,18 +66,28 @@ def build(data: Path, rules: str = "illustrative", out_dir: Path = HERE / "deriv
         cs = g.value(p, M.hasCoordinateSystem)
         csl = label(cs) if cs else None
         if csl not in CRS:
-            sys.exit(f"unknown coordinate system label {csl!r} on {p}; add it to CRS")
-        pts[lit(g, p, M.hasGeometryPointDesignation)] = (lit(g, p, M.hasEasting) or lit(g, p, M.hasEastCoordinate),  # GP003/GP004, else GP005/GP006
-                                                          lit(g, p, M.hasNorthing) or lit(g, p, M.hasNorthCoordinate), csl)
+            raise MapSkip(f"unknown coordinate system label {csl!r} on geometry point {local(p)}: "
+                          f"add it to the CRS dict in severity/build_map.py (label -> EPSG code and proj4 definition)")
+        e = lit(g, p, M.hasEasting) or lit(g, p, M.hasEastCoordinate)  # GP003/GP004, else GP005/GP006
+        n = lit(g, p, M.hasNorthing) or lit(g, p, M.hasNorthCoordinate)
+        try:  # GP005/GP006 come as strings in some exports
+            e, n = float(e), float(n)
+        except (TypeError, ValueError):
+            continue
+        if csl == "UTM" and e >= 1e7:  # shortcut: "32" zone-prefixed eastings (32302122) -> 302122; other prefixes need their own CRS entry
+            e = e % 1e6
+        pts[lit(g, p, M.hasGeometryPointDesignation)] = (e, n, csl)
+    if not pts:
+        raise MapSkip("no geometry points with coordinates in the data (no GP records): nothing to draw")
     csls = {v[2] for v in pts.values()}
     if len(csls) != 1:
-        sys.exit(f"mixed coordinate systems {csls}")
+        raise MapSkip(f"mixed coordinate systems {sorted(csls)}: the map handles one")
     crs = CRS[csls.pop()][0]
 
     def point_for(desig, among=None):
-        # first geometry point whose designation starts with desig (optionally restricted to a set)
+        # first geometry point named exactly desig or desig_<suffix> (optionally restricted to a set)
         for d in sorted(among if among is not None else pts):
-            if d.startswith(str(desig)):
+            if d == str(desig) or d.startswith(f"{desig}_"):
                 return pts[d][:2]
         return None
 
@@ -115,17 +129,26 @@ def build(data: Path, rules: str = "illustrative", out_dir: Path = HERE / "deriv
         tgt = g.value(insp, M.inspects) if insp is not None else None
         reports_of.setdefault(tgt, []).append(r)
 
-    pipes, seen = [], set()
+    pipes, seen, ends = [], set(), {}
+    no_geom = {"pipes": 0, "nodes": 0, "pipe_reports": 0, "node_reports": 0}
     for ps in sorted(g.subjects(RDF.type, M.PipeSection)):
         top, bot = g.value(ps, M.hasPipeSectionTopNodeDesignation), g.value(ps, M.hasPipeSectionBottomNodeDesignation)
         td, bd = lit(g, top, M.hasDesignation), lit(g, bot, M.hasDesignation)
         gp = {lit(g, p, M.hasGeometryPointDesignation)
               for p in g.objects(g.value(ps, M.hasGeometryObjectData), M.hasGeometryPointData)}
-        tp, bp = point_for(td, gp), None
+        tp = point_for(td, gp)
         # bottom = the object's other point (the one not starting with the top designation)
-        bp = point_for(bd, gp - {d for d in gp if d.startswith(str(td))}) or point_for(bd, gp)
-        if tp is None or bp is None:
-            sys.exit(f"cannot find end points of {ps}")
+        bp = point_for(bd, gp - {d for d in gp if d.startswith(str(td))}) or point_for(bd, gp) if tp else None
+        if tp is None or bp is None:  # vertex-style designations "<top> - <bottom> - <i>": first and last vertex
+            vs = sorted((d for d in gp if d in pts), key=lambda d: (len(d), d))
+            tp, bp = (pts[vs[0]][:2], pts[vs[-1]][:2]) if len(vs) >= 2 else (None, None)
+        if tp is None:
+            no_geom["pipes"] += 1
+            no_geom["pipe_reports"] += len(reports_of.get(ps, []))
+            seen.update(reports_of.get(ps, []))
+            continue
+        ends.setdefault(td, tp)
+        ends.setdefault(bd, bp)
         length = lit(g, ps, M.hasPipeSectionLength)
         rs = []
         for r in sorted(reports_of.get(ps, [])):
@@ -142,14 +165,19 @@ def build(data: Path, rules: str = "illustrative", out_dir: Path = HERE / "deriv
             "length": length, "top": td, "bottom": bd, "coords": [list(tp), list(bp)], "reports": rs})
     nodes = []
     for n in sorted(g.subjects(RDF.type, M.Node)):
-        xy = point_for(lit(g, n, M.hasDesignation))
+        xy = point_for(lit(g, n, M.hasDesignation)) or ends.get(lit(g, n, M.hasDesignation))  # else the end of an attached pipe
+        if xy is None:
+            no_geom["nodes"] += 1
+            no_geom["node_reports"] += len(reports_of.get(n, []))
+            seen.update(reports_of.get(n, []))
+            continue
         rs = [report(r, list(xy) if xy else None) for r in sorted(reports_of.get(n, []))]
         seen.update(reports_of.get(n, []))
         nodes.append({"id": local(n), "designation": lit(g, n, M.hasDesignation), "coords": list(xy) if xy else None, "reports": rs})
-    missed = set(g.subjects(RDF.type, M.ConditionReport)) - seen
-    if missed:
-        sys.exit(f"{len(missed)} condition reports not linked to a pipe/node, e.g. {sorted(missed)[0]}")
-    return {"banner": BANNER.get(rules, rules), "crs": crs, "proj4": {c: d for c, d in CRS.values()}, "pipes": pipes, "nodes": nodes}
+    if not pipes and not nodes:
+        raise MapSkip("no pipe or node has coordinates: nothing to draw")
+    no_geom["unlinked_reports"] = len(set(g.subjects(RDF.type, M.ConditionReport)) - seen)
+    return {"skipped": no_geom, "banner": BANNER.get(rules, rules), "crs": crs, "proj4": {c: d for c, d in CRS.values()}, "pipes": pipes, "nodes": nodes}
 
 
 def main():
@@ -159,12 +187,20 @@ def main():
     ap.add_argument("--out-dir", default=str(HERE / "derived"))
     a = ap.parse_args()
     data, out_dir = Path(a.data), Path(a.out_dir)
-    payload = build(data, a.rules, out_dir)
+    try:
+        payload = build(data, a.rules, out_dir)
+    except MapSkip as e:
+        print(f"map skipped: {e}")
+        sys.exit(3)
     html = (HERE / "map_template.html").read_text().replace("/*__PAYLOAD__*/null", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
     dest = out_dir / f"{data.stem}_map_{a.rules}.html"
     dest.write_text(html)
     print(f"wrote {dest}: {len(payload['pipes'])} pipes, {len(payload['nodes'])} nodes, "
           f"{sum(len(p['reports']) for p in payload['pipes']) + sum(len(n['reports']) for n in payload['nodes'])} reports")
+    k = payload["skipped"]
+    if any(k.values()):
+        print(f"left out (no coordinates): {k['pipes']} pipes ({k['pipe_reports']} reports), {k['nodes']} nodes ({k['node_reports']} reports); "
+              f"{k['unlinked_reports']} reports not linked to a pipe/node")
 
 
 if __name__ == "__main__":
