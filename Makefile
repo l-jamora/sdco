@@ -27,7 +27,7 @@ help:
 	@echo "make serve [DIR=examples/synthetic]           serve a directory on http://127.0.0.1:8000 (OSM tiles need http)"
 	@echo "make verify                                   reproduce all claims about the synthetic example (PASS/FAIL)"
 	@echo "make release-bundle [M150_TAG=v0.5.0]         dist/sdco-<version>-bundle.zip (run after the release commit)"
-	@echo "make regen                        regenerate labels and isDefinedBy blocks in SDCO.rdf"
+	@echo "make regen                        regenerate labels, isDefinedBy and definitions blocks in SDCO.rdf"
 
 materialize:
 	$(PYTHON) scripts/pipeline/materialize_object_properties.py "$(DATA)"
@@ -50,6 +50,7 @@ test-reasoner:
 regen:
 	$(PYTHON) scripts/authoring/generate_labels.py
 	$(PYTHON) scripts/authoring/generate_isdefinedby.py
+	$(PYTHON) scripts/authoring/generate_definitions.py
 
 severity:
 	$(PYTHON) severity/run_shacl.py "$(DATA)" --rules $(RULES) --out-dir "$(OUT)"

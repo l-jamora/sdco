@@ -12,11 +12,12 @@ Two directories, split by job. Scripts import siblings as bare modules (`sys.pat
 
 ## `authoring/` — scripts that edit `SDCO.rdf`
 
-They import `pipeline/` modules (`parse_any`, `build_explainer` helpers) and each other: `apply_comments.py` imports `generate_node_codes.py`; `generate_labels.py` imports `build_explainer.py` and `generate_node_codes.py`; `generate_isdefinedby.py` imports all of those.
+They import `pipeline/` modules (`parse_any`, `build_explainer` helpers) and each other: `apply_comments.py` imports `generate_node_codes.py`; `generate_labels.py` imports `build_explainer.py` and `generate_node_codes.py`; `generate_isdefinedby.py` imports all of those; `generate_definitions.py` imports `build_explainer.py`, `generate_labels.py` and `generate_node_codes.py`.
 
 - `generate_node_codes.py` — generates OWL class axioms for Node damage/inventory/operation/other codes from `node_codes.csv` and inserts them into `SDCO.rdf`.
 - `generate_labels.py` — derives an `@en` `rdfs:label` for every class and appends gap-fill-only labels as a regenerable marker-delimited block.
-- `generate_isdefinedby.py` — adds `rdfs:isDefinedBy` tracing classes to DIN EN 13508-2 (code classes from their axioms, Observation classes from `observation_comments.csv` or the code classes pointing at them). `make regen` runs labels then isDefinedBy.
+- `generate_isdefinedby.py` — adds `rdfs:isDefinedBy` tracing classes to DIN EN 13508-2 (code classes from their axioms, Observation classes from `observation_comments.csv` or the code classes pointing at them). `make regen` runs labels, then isDefinedBy, then definitions.
+- `generate_definitions.py` — adds a `skos:definition@en` to every sdco# term without `rdfs:comment`, `skos:definition` or `dcterms:description`, composed from labels and axioms only (never from DIN text or existing comments).
 - `apply_comments.py` — splices reviewed `rdfs:comment` values from `observation_comments.csv` into `SDCO.rdf` by text-locating each class's declaration block (no rdflib round-trip write).
 - `node_codes.csv`, `observation_comments.csv`, `nodeclasses_wip.xlsx` — input data.
 

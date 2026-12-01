@@ -13473,8 +13473,8 @@
     }
   },
   "benefits": {
-    "version": "0.4.2",
-    "versionIri": "https://l-jamora.github.io/sdco/0.4.2",
+    "version": "0.4.3",
+    "versionIri": "https://l-jamora.github.io/sdco/0.4.3",
     "imports": [
       "https://l-jamora.github.io/m150-onto"
     ],
@@ -17953,11 +17953,6 @@
                   "name": "DefectiveBrickworkOrMasonry",
                   "children": [
                     {
-                      "name": "BrickMasonryLayerVisible",
-                      "children": [],
-                      "reportCount": 0
-                    },
-                    {
                       "name": "CollapsedBrickworkOrMasonry",
                       "children": [],
                       "reportCount": 0
@@ -20335,14 +20330,14 @@
   ],
   "stats": {
     "tripleCounts": {
-      "SDCO.rdf": 12004,
+      "SDCO.rdf": 12666,
       "m150-onto-parsed.rdf": 2291,
       "m150-onto.rdf": 3161,
       "m150-onto-parsed_materialized.rdf": 145
     },
     "axioms": {
       "equivalentClass": 504,
-      "namedClasses": 839,
+      "namedClasses": 838,
       "someValuesFrom": 509,
       "allDisjointClasses": 119,
       "objectProperties": 29

@@ -233,6 +233,19 @@ def test_every_sdco_class_has_a_label(sdco_graph):
     assert not missing, f"SDCO classes with no rdfs:label ({len(missing)}): {missing[:10]}"
 
 
+def test_every_sdco_term_has_a_description(sdco_graph):
+    skos_definition = URIRef("http://www.w3.org/2004/02/skos/core#definition")
+    missing = sorted(
+        str(s) for t in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
+        for s in sdco_graph.subjects(RDF.type, t)
+        if isinstance(s, URIRef)
+        and str(s).startswith(str(SDCO))
+        and sdco_graph.value(s, RDFS.comment) is None
+        and sdco_graph.value(s, skos_definition) is None
+    )
+    assert not missing, f"SDCO terms with no rdfs:comment or skos:definition ({len(missing)}): {missing[:10]}"
+
+
 def test_every_property_has_a_label(sdco_graph):
     missing = sorted(
         str(s) for t in (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
@@ -244,9 +257,11 @@ def test_every_property_has_a_label(sdco_graph):
 
 def test_ontology_has_fair_metadata(sdco_graph):
     onto = URIRef("https://l-jamora.github.io/sdco")
-    for p in ("title", "description", "creator", "license", "created", "modified"):
+    for p in ("title", "description", "creator", "license", "created", "modified",
+              "issued", "publisher", "contributor", "source", "bibliographicCitation"):
         assert (onto, DCTERMS[p], None) in sdco_graph, f"owl:Ontology lacks dcterms:{p}"
     assert (onto, VANN.preferredNamespacePrefix, Literal("sdco")) in sdco_graph
+    assert (onto, URIRef("http://purl.org/ontology/bibo/doi"), None) in sdco_graph, "owl:Ontology lacks bibo:doi"
 
 
 def test_every_code_class_is_traced_to_the_standard(sdco_graph):
@@ -261,10 +276,9 @@ def test_every_code_class_is_traced_to_the_standard(sdco_graph):
 
 
 
-# SDCO's own groupings (no DIN concept behind them), plus one unreferenced leaf.
+# SDCO's own groupings (no DIN concept behind them).
 UNTRACED_OBSERVATION_CLASSES = {
     "Cause", "Location", "OtherObservation", "ConnectingPipelineDischargeDirection",
-    "BrickMasonryLayerVisible",  # likely duplicate of LayerBrickworkOrMasonryVisible
 }
 
 

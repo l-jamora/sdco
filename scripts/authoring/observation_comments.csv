@@ -20,7 +20,6 @@ Blistering,Blistering,Surface,,"Table 4, BAF char1 (K); Table 10, DAF char1 (K)"
 BlockedConnection,Blocked Connection,DefectiveConnection,,,
 Break,Break,BreakOrCollapse,pipe fragments have visibly shifted but are still present,,
 BreakOrCollapse,Break Or Collapse,StructuralDefect,,"Table 4, BAC; Table 10, DAC","A structural failure ranging from displaced but still-present pieces, through missing pieces, to a complete loss of structural integrity. Used for BAC (pipe) and DAC (manhole/chamber), with Break, MissingWallBreakOrCollapse and CollapsedBreakOrCollapse as its char subclasses."
-BrickMasonryLayerVisible,Brick Masonry Layer Visible,DefectiveBrickworkOrMasonry,,,
 BrickOrMasonryObstacle,Brick Or Masonry Obstacle,Obstacle,,,
 BrokenCover,Broken Cover,DefectiveCoverOrFrame,,,
 BrokenFrame,Broken Frame,DefectiveCoverOrFrame,,,

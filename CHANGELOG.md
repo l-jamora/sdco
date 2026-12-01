@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.4.3] - 2026-12-01
+
+FAIR release. Raises the FOOPS! score by adding the metadata, definitions and logo it checks for, and removes one orphan class. Classification and the test results are unchanged except for the removed class. As in 0.4.0–0.4.2, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments.
+
+### Added
+
+- `SDCO.rdf` header: `dcterms:publisher` (ICoM, RWTH Aachen University), `dcterms:contributor` (Raquel Valles, Peter Gölzhäuser, Hendrik Morgenstern, Katharina Klemt-Albert), `dcterms:source` (DIN EN 13508-2), `dcterms:issued` (2026-09-16, first public release), `dcterms:bibliographicCitation` and `bibo:doi` (Zenodo concept DOI 10.5281/zenodo.24705833), `bibo:status "stable"`, `foaf:logo`, `owl:priorVersion` (0.4.2).
+- `scripts/authoring/generate_definitions.py`: a `skos:definition`@en for every SDCO class and property without a description (653), composed only from SDCO's own labels and axioms (no DIN text), as a regenerable marker-delimited block like the labels and `rdfs:isDefinedBy`. Wired into `make regen`; self-check `tests/test_generate_definitions.py`; `tests/test_structure.py::test_every_sdco_term_has_a_description` keeps the gap closed.
+- `docs/logo.svg`, `docs/logo.png`: SDCO logo (cracked pipe cross-section with water as the O).
+- `tests/test_structure.py::test_ontology_has_fair_metadata` checks the new header fields.
+- The prefix `sdco` is registered on prefix.cc for `https://l-jamora.github.io/sdco#`.
+
+### Removed
+
+- `:BrickMasonryLayerVisible`: an unreferenced duplicate of `:LayerBrickworkOrMasonryVisible` (the class `BAD2_A`/`DAD2_A` point to) left over from the initial commit; also removed from `observation_comments.csv` and the untraced-class exemption list.
+
+### Changed
+
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.4.3`, `dcterms:modified` to 2026-12-01; explainer rebuilt.
+
 ## [0.4.2] - 2026-12-01
 
 Copyright clean-up release. A comparison of all repository files against the English DIN EN 13508-2 (runs of eight or more identical words) found passages of the standard reproduced word for word in `rdfs:comment` annotations, in the explainer and in an analysis spreadsheet. These are replaced by own wording in this release. Classification, taxonomy, labels and `rdfs:isDefinedBy` traces are unchanged; the tests and `make verify` pass with identical results. As in 0.4.0/0.4.1, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments. First release archived on Zenodo.
