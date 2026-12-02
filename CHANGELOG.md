@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.1] - 2026-12-02
+
+Reproducibility release for the journal paper: the competency-question queries behind its baseline comparison are now published and checked. The ontology content is unchanged apart from the version annotations. As in 0.4.0–0.5.0, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments.
+
+### Added
+
+- `scripts/pipeline/competency_questions.py` (`make cq [DATA=<parsed file>]`): the competency questions CQ1–CQ4 over `SDCO.rdf`, and CQ5–CQ9 over a parsed DWA M 150 file twice, via SDCO (taxonomy and materialized triples) and via a baseline over the raw M150-Onto literals. Exits 1 if any answer differs; prints the SDCO classes, code literals and triple patterns of each query. On the DWA-M 150 example: 3, 3, 2, 8 and 5 answers, all identical to the baseline.
+- Synthetic example: CQ5–CQ9 answers 4, 3, 1, 9 and 3, written by hand from the per-report table in `examples/synthetic/EXPECTED.md` before the run and asserted in `check_synthetic.py` (`CQ_ANSWERS`), so `make verify` covers them.
+
+### Changed
+
+- The release bundle and `make verify` use the sibling `m150-onto` at tag v0.6.1 (was v0.5.0).
+- `owl:versionIRI`/`owl:versionInfo` bumped to `0.5.1`, `owl:priorVersion` to 0.5.0, `dcterms:modified` 2026-12-02; WIDOCO documentation regenerated.
+
 ## [0.5.0] - 2026-12-01
 
 Axiomatization release. The object properties get domains, ranges and stricter characteristics, the disjointness of the observation categories is completed, and characterization 2 of BAD/DAD/BAI/DAI now depends on characterization 1 in both OWL and SHACL. This changes what a reasoner infers (reports are no longer inferred to be `Defect`s) and what validation reports, hence a minor release. Materialization of the DWA-M 150 example is unchanged (141 triples, fast path and Pellet identical). The documentation site is now generated with WIDOCO. As in 0.4.0–0.4.3, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3), so its condition classes must not be read as DWA-M 149-3 assessments.

@@ -1,5 +1,5 @@
 <https://l-jamora.github.io/sdco> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://l-jamora.github.io/sdco/0.5.0> .
+<https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://l-jamora.github.io/sdco/0.5.1> .
 <https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#imports> <https://l-jamora.github.io/m150-onto> .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" .
@@ -11,7 +11,7 @@
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/issued> "2026-09-16"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> .
-<https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/modified> "2026-12-01"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/modified> "2026-12-02"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/publisher> "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/source> "DIN EN 13508-2" .
 <https://l-jamora.github.io/sdco> <http://purl.org/dc/terms/title> "Sewer Damage Classification Ontology (SDCO)"@en .
@@ -20,8 +20,8 @@
 <https://l-jamora.github.io/sdco> <http://purl.org/vocab/vann/preferredNamespacePrefix> "sdco" .
 <https://l-jamora.github.io/sdco> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://l-jamora.github.io/sdco#" .
 <https://l-jamora.github.io/sdco> <http://www.w3.org/2000/01/rdf-schema#label> "Sewer Damage Classification Ontology" .
-<https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://l-jamora.github.io/sdco/0.4.3> .
-<https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.5.0" .
+<https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://l-jamora.github.io/sdco/0.5.0> .
+<https://l-jamora.github.io/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.5.1" .
 <https://l-jamora.github.io/sdco> <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 # 
 # 

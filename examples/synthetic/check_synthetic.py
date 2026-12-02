@@ -1,7 +1,7 @@
 """Self-check for the synthetic example. Run from the repo root: uv run python examples/synthetic/check_synthetic.py
 
 All expected values below were written BY HAND from DESIGN.md, SDCO.rdf (axioms read as text) and
-severity/rules_illustrative.csv BEFORE the pipeline was run on sdco-synthetic.xml. They are not copied from output.
+severity/rules_illustrative.csv (CQ_ANSWERS: from the per-report table in EXPECTED.md) BEFORE the pipeline was run on sdco-synthetic.xml. They are not copied from output.
 Needs examples/synthetic/sdco-synthetic-parsed.rdf (parser output, see README of the parser) and runs the
 pipeline stages in-process: classify_individuals + CONSTRUCT (materialize), SHACL validation, severity rules, map payload.
 """
@@ -149,6 +149,16 @@ INPUT_GAPS = {"BAB with characterization 1 B/C needs the width/quantification (w
 # map: hand-computed point for pipe reports, linear along top->bottom (SYN-H02: N02 (460120, 5400500) -> N03 (460120, 5400475), 25 m)
 MAP_POINTS = {"H02_12_0_BAB": (460120.0, 5400488.0), "H01_6_0_BAB": (460106.0, 5400500.0),
               "H03_9_0_BAK": (460129.0, 5400475.0)}  # H03: N03 (460120, 5400475) -> N04 (460138, 5400475), 18 m
+# competency questions CQ5-CQ9 (paper, Table "baseline"), derived by hand from the per-report table in EXPECTED.md
+_INSP = {"H01": "12_03_2024_09_00_00", "H03": "13_03_2024_08_15_00", "H04": "14_03_2024_11_00_00"}
+CQ_ANSWERS = {
+    "CQ5": {f"PARSED_PipeSection_SYN_{h}" for h in ("H01", "H02", "H03", "H04")},  # any BAB
+    "CQ6": {f"PARSED_PipeSection_SYN_{h}" for h in ("H01", "H02", "H04")},  # BAB char1 B (H03 has only A)
+    "CQ7": {"PARSED_Node_SYN_N03"},  # DAB B/A
+    "CQ8": {P + k for k in ("H01_15_0_BBA", "H01_18_0_BBC", "H03_12_0_BBH", "H03_13_0_BBG", "H03_14_0_BBF",
+                            "H04_4_0_BBG", "N04_0_0_DBA", "N04_0_4_DBC", "N04_0_8_DBF")},
+    "CQ9": {f"PARSED_Inspection_SYN_{h}_{t}" for h, t in _INSP.items()},  # BA* and BB* on one inspection; N04 has no DA*
+}
 
 
 def local(u):
@@ -225,8 +235,14 @@ def main():
     by = {r["id"][len(P):]: r for p in pay["pipes"] for r in p["reports"]}
     for k, (e, n) in MAP_POINTS.items():
         assert abs(by[k]["coords"][0] - e) < 0.01 and abs(by[k]["coords"][1] - n) < 0.01, (k, by[k]["coords"])
+    # ---- competency questions: SDCO answer == literal baseline (asserted inside) == hand-written answer
+    from competency_questions import answer_data_cqs
+    got = {cq: {r[0] for r in rows} for cq, rows in answer_data_cqs(DATA, base).items()}
+    assert got == CQ_ANSWERS, {cq: (got[cq], CQ_ANSWERS[cq]) for cq in got if got[cq] != CQ_ANSWERS[cq]}
+
     print(f"OK: {len(EXPECTED)} reports, {n_triples} materialized triples, {len(VIOLATIONS)} validate violations, "
-          f"{len(SEVERITY)} reports with severity ({sum(len(v) for v in SEVERITY.values())} assessments), map payload")
+          f"{len(SEVERITY)} reports with severity ({sum(len(v) for v in SEVERITY.values())} assessments), map payload, "
+          f"CQ5-CQ9 {'/'.join(str(len(v)) for v in CQ_ANSWERS.values())}")
 
 
 if __name__ == "__main__":

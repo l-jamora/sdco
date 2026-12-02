@@ -5,17 +5,18 @@ DATA ?= ../m150-onto/m150-onto-parsed.rdf
 
 .DEFAULT_GOAL := help
 M150_DIR ?= ../m150-onto
-M150_TAG ?= v0.5.0
+M150_TAG ?= v0.6.1
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
 # Severity/map output: next to the data for the public examples, else severity/derived (gitignored).
 OUT ?= $(if $(findstring examples/,$(DATA)),$(dir $(DATA)),severity/derived)
 RULES ?= illustrative
 PORT ?= 8000
 
-.PHONY: help materialize shapes validate explainer docs test test-reasoner regen severity map parse serve verify release-bundle
+.PHONY: help materialize cq shapes validate explainer docs test test-reasoner regen severity map parse serve verify release-bundle
 
 help:
 	@echo "make materialize [DATA=file.rdf]  materialize object-property triples into derived/"
+	@echo "make cq [DATA=file.rdf]           competency questions CQ1-CQ9; CQ5-CQ9 over SDCO and a literal baseline, must agree"
 	@echo "make shapes                       generate SHACL shapes into derived/sdco_shapes.ttl"
 	@echo "make validate [DATA=file.rdf]     check characterization values of DATA against the shapes"
 	@echo "make explainer                    rebuild docs/explainer/sdco_data.json and docs/explainer/index.html"
@@ -27,11 +28,14 @@ help:
 	@echo "make parse XML=in.xml OUT=out.rdf             parse a DWA M 150 XML file with ../m150-onto's OntoParser"
 	@echo "make serve [DIR=examples/synthetic]           serve a directory on http://127.0.0.1:8000 (OSM tiles need http)"
 	@echo "make verify                                   reproduce all claims about the synthetic example (PASS/FAIL)"
-	@echo "make release-bundle [M150_TAG=v0.5.0]         dist/sdco-<version>-bundle.zip (run after the release commit)"
+	@echo "make release-bundle [M150_TAG=v0.6.1]         dist/sdco-<version>-bundle.zip (run after the release commit)"
 	@echo "make regen                        regenerate char dependencies, labels, isDefinedBy and definitions blocks in SDCO.rdf"
 
 materialize:
 	$(PYTHON) scripts/pipeline/materialize_object_properties.py "$(DATA)"
+
+cq:
+	$(PYTHON) scripts/pipeline/competency_questions.py "$(DATA)"
 
 shapes:
 	$(PYTHON) scripts/pipeline/generate_shapes.py
