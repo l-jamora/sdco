@@ -11,6 +11,12 @@ version: 0.5.1
 date-released: 2026-12-02
 doi: 10.5281/zenodo.24705833
 license: MIT
+abstract: >-
+  The Sewer Damage Classification Ontology (SDCO) is an OWL ontology that formalizes the visual-inspection coding system of DIN EN 13508-2 for drains and sewers. It models all 80 main codes and their characterizations as a class taxonomy, so that condition reports in the DWA-M 150 exchange format, represented as individuals of the sibling ontology M150-Onto, are classified into damage types and categories such as structural and operational defects.
+
+  The repository contains the ontology (SDCO.rdf), a materialization step that derives explicit, queryable triples from this classification, SHACL shapes generated from the ontology to validate inspection data, a severity layer that derives preliminary condition classes, and an automated test suite. A synthetic DWA-M 150 dataset with expected results written by hand reproduces every step with one command (make verify). The release bundle contains the matching M150-Onto version to run the full chain on any DWA-M 150 XML file.
+
+  The severity layer ships with illustrative thresholds only; the thresholds of DWA-M 149-3 are copyrighted and not included. SDCO was developed at ICoM, RWTH Aachen University, within the KaSyTwin project. Changes per version are listed in CHANGELOG.md and the GitHub release notes.
 repository-code: "https://github.com/l-jamora/sdco"
 url: "https://l-jamora.github.io/sdco"
 keywords:
@@ -26,3 +32,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24705834
     description: Version 0.4.2
+  - type: doi
+    value: 10.5281/zenodo.24735813
+    description: Version 0.5.1
