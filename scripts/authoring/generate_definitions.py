@@ -33,7 +33,7 @@ from rdflib.term import URIRef
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
-from build_explainer import humanize, local_name  # noqa: E402
+from build_explainer import label_en, humanize, local_name  # noqa: E402
 from generate_labels import SDCO_NS, _char_restriction, _esc  # noqa: E402
 from generate_node_codes import insert_before_footer  # noqa: E402
 
@@ -63,7 +63,7 @@ def ensure_skos_prefix(text: str) -> str:
 
 
 def _label(g: Graph, x) -> str:
-    return str(g.value(x, RDFS.label) or humanize(local_name(x)))
+    return str(label_en(g, x) or humanize(local_name(x)))
 
 
 def _lc(text: str) -> str:

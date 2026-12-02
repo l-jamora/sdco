@@ -360,3 +360,48 @@ def test_observation_subclasses_are_pairwise_disjoint(sdco_graph):
     assert not bad, f"Observation subclasses not disjoint: {bad}"
     assert (SDCO.StructuralDefect, OWL.disjointWith, SDCO.OperationalDefect) in sdco_graph or (
         SDCO.OperationalDefect, OWL.disjointWith, SDCO.StructuralDefect) in sdco_graph
+
+
+def test_every_sdco_term_has_a_german_label(sdco_graph):
+    bad = {}
+    for t in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty):
+        for s in sdco_graph.subjects(RDF.type, t):
+            if not (isinstance(s, URIRef) and str(s).startswith(str(SDCO))):
+                continue
+            labels = list(sdco_graph.objects(s, RDFS.label))
+            if not any(getattr(l, "language", None) == "en" for l in labels):
+                continue
+            n_de = sum(1 for l in labels if getattr(l, "language", None) == "de")
+            if n_de != 1:
+                bad[str(s)] = n_de
+    assert not bad, f"SDCO terms without exactly one @de rdfs:label ({len(bad)}): {list(bad.items())[:10]}"
+
+
+# Hand-written from DIN EN 13508-2 (Table 12 DCH/DCM, Table 13 DDE; same values as Table 7 BDE char2),
+# not read from SDCO.rdf. Regression for the letter defects fixed in 0.6.0 (DCH, DCM, DDE2, DAE, the E values).
+DIN_LETTER_FILLERS = {
+    # DCH: A = benching defective, B = benching not defective, C = no benching
+    "DCH_A": "DefectiveBenching", "DCH_B": "WorkingBenching", "DCH_C": "NoBenching",
+    # DCM: A = trap present with no defects, B = trap missing, C = trap defective
+    "DCM_A": "WorkingGritTrap", "DCM_B": "MissingGritTrap", "DCM_C": "DefectiveGritTrap",
+    # DDE char2: A = wastewater discharging into a surface-water drain, B = surface water into a wastewater drain, C = not wrongly connected
+    "DDE2_A": "WronglyConnectedIncomingWastewaterPipe", "DDE2_B": "WronglyConnectedIncomingSurfaceWaterPipe",
+    "DDE2_C": "CorrectConnection",
+    # DAE (Table 10): mortar missing, as BAE (Table 4)
+    "DAE": "MissingMortar", "BAE": "MissingMortar",
+    # BDD / BDE char1 / DDE char1 E (Tables 7, 13): turbid and coloured, so both fillers
+    "BDD_E": {"TurbidWastewater", "ColouredWastewater"},
+    "BDE1_E": {"TurbidWastewater", "ColouredWastewater"},
+    "DDE1_E": {"TurbidWastewater", "ColouredWastewater"},
+}
+
+
+def test_code_letters_match_din(sdco_graph):
+    for cls, expected in DIN_LETTER_FILLERS.items():
+        fillers = {
+            str(sdco_graph.value(r, OWL.someValuesFrom)).rsplit("#", 1)[1]
+            for r in sdco_graph.objects(SDCO[cls], RDFS.subClassOf)
+            if sdco_graph.value(r, OWL.someValuesFrom) is not None
+        }
+        expected = expected if isinstance(expected, set) else {expected}
+        assert fillers == expected, f"{cls}: {fillers}, DIN says {expected}"

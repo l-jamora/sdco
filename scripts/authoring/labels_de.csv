@@ -1,0 +1,362 @@
+sdco_name,label_de,din_ref,confidence
+AccesablePipeCoverMissing,Öffnungsmöglichkeit mit fehlender Abdeckung,"Table 12, DCL char1 (C)",sure
+AccessablePipeCoverInPlace,Öffnungsmöglichkeit mit Abdeckung am Platz,"Table 12, DCL char1 (B)",sure
+AggregateProjectingFromSurface,Einragende Zuschlagstoffe,"Table 10, DAF char1 (D)",sure
+Angular,Verlauf im Winkel,"Table 10, DAJ char1 (C)",sure
+AnotherObjectObstacle,Hindernis durch anderen Gegenstand,"Table 11, DBE char1 (C)",sure
+ArchShapedConnectingPipeline,Bogenförmige Anschlussleitung,"Table 12, DCG char1 (E)",sure
+AtmosphereWithin,Atmosphäre in der Leitung,"Table 7, BDF",check
+AttachedDeposits,Anhaftende Stoffe,"Table 11, DBB",sure
+AuthorityInstruction,Abbruch auf Anweisung des Auftraggebers,"Table 13, DDC char2 (B)",sure
+BackdropConnection,Anschluss mit außenliegendem Untersturz,"Table 12, DCA char1 (C)",sure
+Benching,Auftritt,"Table 12, DCH",sure
+BenchingConnection,Anschluss im Auftritt,"Table 12, DCA char1 (A)",sure
+BenchingConnectionInfiltration,Infiltration am Anschluss oberhalb des Auftritts,"Table 11, DBF char2 (C)",sure
+BentStep,Verbogenes Steigeisen,"Table 10, DAQ char1 (D)",sure
+BlisteredOrInternalBulgeLining,Auskleidung mit Blasen oder Beulen nach innen,"Table 10, DAK char1 (E)",sure
+Blistering,Blasenbildung,"Table 4, BAF char1 (K)",sure
+BlockedConnection,Verstopfter Anschluss,"Table 10, DAH char1 (E)",sure
+Break,Bruch,"Table 10, DAC char1 (A)",sure
+BreakOrCollapse,Bruch/Einsturz,"Table 10, DAC",check
+BrickOrMasonryObstacle,Hindernis aus Ziegeln oder Mauerwerk,"Table 11, DBE char1 (A)",sure
+BrokenCover,Gebrochene Abdeckung,"Table 10, DAR char1 (A)",sure
+BrokenFrame,Gebrochener Rahmen,"Table 10, DAR char1 (D)",sure
+BrokenPlasticEncapsulationOfStep,Gebrochene Kunststoffverkleidung des Steigeisens,"Table 10, DAQ char1 (E)",sure
+BuiltIntoStructureObstacle,Hindernis durch in das Bauwerk eingebauten Gegenstand,"Table 11, DBE char1 (H)",sure
+CameraUnderwater,Kamera unter Wasser,"Table 13, DDG char1 (A)",sure
+Cause,Ursache,,check
+Channel,Gerinne,"Table 12, DCI",sure
+ChannelInBenching,Gerinne im Auftritt,"Table 12, DCA char2 (A)",sure
+Chemical,"Chemische Ursache, allgemein","Table 10, DAF char2 (B)",sure
+ChemicalLowerPart,Chemische Ursache im unteren Teil,"Table 4, BAF char2 (D)",sure
+ChemicalUpperPart,Chemische Ursache im oberen Teil,"Table 4, BAF char2 (C)",sure
+ChiselledPlainConnection,Gemeißelter einfacher Anschluss,"Table 6, BCA char1 (E)",sure
+ChiselledSaddleConnection,Gemeißelter Sattelanschluss,"Table 6, BCA char1 (C)",sure
+CircularConnectingPipeline,Kreisförmige Anschlussleitung,"Table 12, DCG char1 (A)",sure
+CircularCrossSection,Kreisförmiger Querschnitt,"Table 12, DCO char1 (A)",sure
+Circumferential,Verlauf am Rohrumfang,"Table 4, BAM char1 (B)",sure
+ClearEffluentWastewater,Klares Abwasser,"Table 7, BDD char1 (A)",sure
+ClosedConnection,Geschlossener Anschluss,"Table 6, BCA char2 (B)",sure
+CoarseSettledDeposit,Grobe Ablagerung,"Table 11, DBC char1 (B)",sure
+CoatedDebrisSafetyBar,Mit Ablagerungen belegter Sicherheitsbalken,"Table 12, DCJ char1 (H)",sure
+CoatedDebrisSafetyChain,Mit Ablagerungen belegte Sicherheitskette,"Table 12, DCJ char1 (D)",sure
+CockroachVermin,Ungeziefer: Küchenschabe/Kakerlake,"Table 11, DBH char1 (B)",sure
+CollapsedBreakOrCollapse,Einsturz,"Table 10, DAC char1 (C)",sure
+CollapsedBrickworkOrMasonry,Eingestürztes Mauerwerk,"Table 10, DAD char1 (C)",sure
+ColouredWastewater,Gefärbtes Abwasser,"Table 7, BDD char1 (D)",sure
+Complex,Komplexer Verlauf,"Table 10, DAB char2 (C)",sure
+ComplexMassRoots,Komplexes Wurzelwerk,"Table 11, DBA char1 (C)",sure
+ConnectingPipeline,Anschlussleitung,"Table 12, DCG",sure
+ConnectingPipelineDischargeDirection,Entwässerungsrichtung der Anschlussleitung,,check
+Connection,Anschluss,"Table 6, BCA",sure
+ConnectionClosed,Verschlossener Anschluss,"Table 12, DCG char2 (C)",sure
+ConnectionDischargeBenching,Anschluss mit Ableitung über den Auftritt,"Table 12, DCA char2 (B)",sure
+ConnectionDischargeFromNode,Anschluss mit Ableitung aus dem Schacht,"Table 12, DCG char2 (B)",sure
+ConnectionDischargeIntoNode,Anschluss mit Ableitung in den Schacht,"Table 12, DCG char2 (A)",sure
+ConnectionNotEvident,Unbekannter Anschluss,"Table 6, BCA char1 (G)",sure
+ContinuationFlowControl,Weiterleitende Durchflussregulierung,"Table 12, DCK char2 (A)",sure
+CorrectConnection,Kein erkennbarer Fehlanschluss,"Table 7, BDE char2 (C)",sure
+CorrodedLadderHandrail,Korrodierter Handlauf der Steigleiter,"Table 10, DAQ char1 (F)",sure
+CorrodedLadderRunner,Korrodierte Leitersprossen,"Table 10, DAQ char1 (J)",sure
+CorrodedLadderSupport,Korrodierte Absturzsicherung der Leiter,"Table 10, DAQ char1 (I)",sure
+CorrodedReinforcement,Korrodierte Bewehrung,"Table 10, DAF char1 (H)",sure
+CorrodedStep,Korrodiertes Steigeisen,"Table 10, DAQ char1 (C)",sure
+CorrosionProductsOnSurface,Korrosionserscheinungen an der Oberfläche,"Table 10, DAF char1 (J)",check
+CoverAboveSurfaceLevel,Abdeckung oberhalb der Geländeoberfläche,"Table 10, DAR char1 (H)",sure
+CoverBelowSurfaceLevel,Abdeckung unterhalb der Geländeoberfläche,"Table 10, DAR char1 (G)",check
+CrackFissure,Riss,"Table 10, DAB char1 (B)",sure
+CrackInRepairMaterial,Riss im Reparaturwerkstoff,"Table 10, DAL char1 (G)",sure
+CrackOrSplitOrWeldFailure,"Riss, Spalt oder Schweißnahtschaden","Table 10, DAK char1 (I)",sure
+CrossSection,Querschnitt,"Table 12, DCO",sure
+DamagedConnection,Beschädigter Anschluss,"Table 10, DAH char1 (D)",sure
+Defect,Schaden,8.2/8.3 headings,check
+DefectiveBenching,Schadhafter Auftritt,"Table 12, DCH char1 (A)",sure
+DefectiveBrickworkOrMasonry,Defektes Mauerwerk,"Table 10, DAD",sure
+DefectiveChannel,Schadhaftes Gerinne,"Table 12, DCI char1 (A)",sure
+DefectiveConnection,Schadhafter Anschluss,"Table 10, DAH",sure
+DefectiveCoverOrFrame,Schäden an Abdeckung oder Rahmen,"Table 10, DAR",sure
+DefectiveEndOfLining,Schadhafte Endstelle der Auskleidung,"Table 10, DAK char1 (C)",sure
+DefectiveGritTrap,Schadhafter Schmutzfänger,"Table 12, DCM char1 (C)",sure
+DefectiveOtherPipelineThroughManhole,Schadhafte Rohrdurchführung,"Table 12, DCL char2 (A)",sure
+DefectiveRepair,Schadhafte Reparatur,"Table 10, DAL",sure
+DefectiveSafetyBar,Schadhafter Sicherheitsbalken,"Table 12, DCJ char1 (G)",sure
+DefectiveSafetyChain,Schadhafte Sicherheitskette,"Table 12, DCJ char1 (C)",sure
+DefectiveSiltPit,Schadhafter Schlammfang,"Table 12, DCN char1 (B)",sure
+DefectiveStepOrLadder,Schadhafte Steighilfen,"Table 10, DAQ",sure
+DefectiveToeHole,Schadhafter Steigkasten,"Table 10, DAQ char1 (K)",sure
+Deformation,Verformung,"Table 10, DAA",sure
+DetachedLining,Abgelöste Innenauskleidung,"Table 10, DAK char1 (A)",sure
+DiscoloredLining,Verfärbte Innenauskleidung,"Table 10, DAK char1 (B)",sure
+DiscountinuedWastewaterCode,Abwasserkode nicht fortgeführt,"Table 13, DDE char1 (B)",sure
+DisplacedBrickworkOrMasonry,Verschobenes Mauerwerk,"Table 10, DAD char1 (A)",sure
+DisplacedJoint,Verschobene Verbindung,"Table 10, DAJ",sure
+DisplacedSealingRing,Verschobener Dichtring,"Table 10, DAI char2 (A)",sure
+Down,Krümmung nach unten,"Table 6, BCC char2 (B)",sure
+DrilledPlainConnection,Gebohrter einfacher Anschluss,"Table 6, BCA char1 (D)",sure
+DrilledSaddleConnection,Gebohrter Sattelanschluss,"Table 6, BCA char1 (B)",sure
+DrippingInfiltration,Tropfende Infiltration,"Table 11, DBF char1 (B)",sure
+DroppedInvertBrickworkOrMasonry,Mauerwerk mit abgesackter Sohle,"Table 4, BAD char1 (C)",sure
+EggShapedConnectingPipeline,Eiförmige Anschlussleitung,"Table 12, DCG char1 (C)",sure
+EncrustationAttachedDeposit,Anhaftende Inkrustation,"Table 11, DBB char1 (A)",sure
+EndOfLiningNotSealed,Nicht abgedichtetes Ende der Auskleidung,"Table 10, DAK char1 (N)",sure
+EnteringThroughConnectionObstacle,Hindernis durch Gegenstand aus einem Anschluss,"Table 11, DBE char1 (F)",sure
+EquipmentFailure,Versagen der Ausrüstung,"Table 13, DDC char1 (D)",sure
+ExcessRepairMaterial,Überschüssiger Reparaturwerkstoff,"Table 10, DAL char1 (E)",sure
+Exfiltration,Exfiltration,"Table 11, DBG",sure
+ExternalBulgeLining,Auskleidung mit Beulen außen,"Table 10, DAK char1 (F)",sure
+ExternalPipesOrCablesBuiltThroughStructureObstacle,Hindernis durch fremde Leitungen oder Kabel im Bauwerk,"Table 11, DBE char1 (G)",sure
+FineSettledDeposit,Feine Ablagerung,"Table 11, DBC char1 (A)",sure
+Fissure,Rissbildung,"Table 10, DAB",sure
+FlapValveFlowControl,Durchflussregulierung durch Rückschlagklappe,"Table 12, DCK char1 (H)",sure
+FloatOperatedGateValveFlowControl,Durchflussregulierung durch abflussabhängigen Absperrschieber,"Table 12, DCK char1 (F)",sure
+FlowControl,Durchflussregulierung (Bauwerk),"Table 12, DCK",check
+FlowFromIncomingPipe,Zufluss aus einem Anschluss,"Table 13, DDE",sure
+FlowingInfiltration,Fließende Infiltration,"Table 11, DBF char1 (C)",sure
+FoulingAttachedDeposit,Anhaftende Fäulnis,"Table 11, DBB char1 (C)",sure
+FractureFissure,Klaffender Riss,"Table 10, DAB char1 (C)",sure
+FreeDropConnection,Anschluss mit freiem Zulauf ins Gerinne,"Table 12, DCA char1 (B)",sure
+GapConnection,Anschluss mit Spalt zum Rohr,"Table 4, BAH char1 (B)",sure
+GateValveFlowControl,Durchflussregulierung durch Absperrschieber,"Table 12, DCK char1 (E)",sure
+GeneralDeformation,Allgemeine Verformung,"Table 10, DAA char1 (A)",sure
+GeneralPhotograph,Allgemeines Foto,"Table 13, DDA",sure
+GeneralRemark,Allgemeine Anmerkung,"Table 13, DDB",sure
+GreaseAttachedDeposit,Anhaftendes Fett,"Table 11, DBB char1 (B)",sure
+GritTrapUnderCover,Schmutzfänger unter der Abdeckung,"Table 12, DCM",sure
+GushingInfiltration,Spritzende Infiltration,"Table 11, DBF char1 (D)",sure
+HardOrCompactedSettledDeposit,Harte oder verdichtete Ablagerung,"Table 11, DBC char1 (C)",sure
+Helical,Spiralförmiger Verlauf,"Table 10, DAK char2 (D)",sure
+HighPointChannel,Gerinne mit Hochpunkt,"Table 12, DCI char2 (C)",sure
+HighWaterLevel,Hoher Wasserstand,"Table 13, DDC char1 (C)",sure
+HoleInLining,Loch in der Auskleidung,"Table 10, DAK char1 (J)",sure
+HoleInRepairMaterial,Loch im Reparaturwerkstoff,"Table 10, DAL char1 (F)",sure
+HoleRepair,Lochreparatur,"Table 12, DCB char1 (D)",sure
+Horizontal,Horizontaler Verlauf,"Table 10, DAB char2 (B)",sure
+HydrogenSulfide,Schwefelwasserstoff,"Table 13, DDF char1 (B)",sure
+InConnection,Vorkommen in einem Anschluss,"Table 11, DBH char2 (B)",sure
+InManholeOrInspectionChamber,Vorkommen im Schacht oder in der Inspektionsöffnung,"Table 11, DBH char2 (A)",sure
+InOpenJoint,Vorkommen in einer offenen Rohrverbindung,"Table 11, DBH char2 (C)",sure
+InPipeline,Vorkommen in der Rohrleitung,"Table 5, BBH char2 (A)",sure
+Inclined,Geneigter Verlauf,"Table 10, DAB char2 (D)",sure
+IncorrectPositionConnection,Anschluss mit falscher Position,"Table 10, DAH char1 (A)",sure
+IncreasedRoughness,Erhöhte Rauheit,"Table 10, DAF char1 (A)",sure
+IndependentFineRoots,Einzelne feine Wurzeln,"Table 11, DBA char1 (B)",sure
+Infiltration,Infiltration,"Table 11, DBF",sure
+IngressOfFineMaterial,Eindringen von Feinmaterial,"Table 5, BBD char1 (C)",sure
+IngressOfGravel,Eindringen von Grobmaterial,"Table 5, BBD char1 (D)",sure
+IngressOfOtherSoil,Eindringen von anderem Bodenmaterial,"Table 5, BBD char1 (Z)",sure
+IngressOfPeat,Eindringen von Torf,"Table 5, BBD char1 (B)",sure
+IngressOfSand,Eindringen von Sand,"Table 5, BBD char1 (A)",sure
+IngressOfSoil,Eindringen von Bodenmaterial,"Table 11, DBD",sure
+InjectedMortarRepair,Reparatur durch Mörtelinjizierung,"Table 6, BCB char1 (C)",sure
+InjectedSealingMaterialRepair,Reparatur durch Injektion von Dichtmittel,"Table 12, DCB char1 (C)",sure
+InspectionChamber,Inspektionsöffnung,"Table 6, BCD char1 (B)",sure
+InspectionComplete,Inspektionsziel vorzeitig erreicht,"Table 7, BDC char2 (A)",sure
+InspectionCompleteWithPreviousPartialInspection,Inspektion mit früherer Teilinspektion abgeschlossen,"Table 7, BDC char2 (C)",sure
+InspectionIncomplete,Inspektion mit früherer Teilinspektion nicht abgeschlossen,"Table 7, BDC char2 (D)",sure
+InspectionStatus,Status der Inspektion,"Table 7, BDC char2",check
+InspectionStatusUnknown,Inspektionsstatus mit früherer Teilinspektion unbekannt,"Table 7, BDC char2 (E)",sure
+InspectionTermination,Abbruch der Inspektion,"Table 7, BDC",sure
+InternalDropPipeConnection,Anschluss mit innenliegendem Untersturz,"Table 12, DCA char1 (D)",sure
+InternalFilmOrCoatingSeparation,Ablösung der Innenhaut/Beschichtung,"Table 10, DAK char1 (G)",sure
+IntrudingBrokenSealingRing,Einragender gebrochener Dichtring,"Table 10, DAI char2 (C)",sure
+IntrudingButNotBrokenSealingRing,"Einragender, nicht gebrochener Dichtring","Table 10, DAI char2 (B)",sure
+IntrudingConnection,Einragender Anschluss,"Table 10, DAG",sure
+IntrudingOtherSealant,Andere einragende Dichtungsart,"Table 10, DAI char1 (Z)",sure
+IntrudingSealingMaterial,Einragendes Dichtungsmaterial,"Table 10, DAI",sure
+IntrudingSealingRing,Einragender Dichtring,"Table 10, DAI char1 (A)",sure
+IntrudingSealingRingAboveCentreline,Einragender Dichtring oberhalb der Mittellinie,"Table 4, BAI char2 (B)",check
+IntrudingSealingRingBelowCentreline,Einragender Dichtring unterhalb der Mittellinie,"Table 4, BAI char2 (C)",check
+Inventory,Bestandsaufnahme,8.4/11.4 headings,sure
+InvertConnectionInfiltration,Infiltration am Anschluss im Sohlbereich,"Table 11, DBF char2 (B)",sure
+Junction,Abzweig,"Table 6, BCA char1 (A)",sure
+LampHole,Lampenschacht,"Table 6, BCD char1 (D)",sure
+LayerBrickworkOrMasonryVisible,Weitere Mauerwerksschicht sichtbar,"Table 10, DAD char2 (A)",sure
+Left,Krümmung nach links,"Table 6, BCC char1 (A)",sure
+Lining,Feststellung der Innenauskleidung,"Table 10, DAK",sure
+LiningConnectionDefect,Defekte Auskleidungsverbindung,"Table 10, DAK char1 (K)",sure
+LocalisedDeformation,Punktuelle Verformung,"Table 10, DAA char1 (B)",sure
+LocalisedLiningOfConnectionRepair,Reparatur durch örtliche Innenauskleidung des Anschlusses,"Table 12, DCB char1 (E)",sure
+LocalisedLiningOfManholeOrInspectionChamberRepair,Reparatur durch örtliche Innenauskleidung des Schachts,"Table 12, DCB char1 (B)",sure
+LocalisedLiningOfPipeRepair,Reparatur durch örtliche Innenauskleidung des Rohrs,"Table 6, BCB char1 (B)",sure
+LocallyDefinedConnectingPipeline,Örtlich definierte Anschlussleitung,"Table 12, DCG char1 (X)",check
+LocallyDefinedCrossSection,Örtlich definierter Querschnitt,"Table 12, DCO char1 (X)",check
+Location,Lage,,check
+Longitudinal,Verlauf in Längsrichtung,"Table 4, BAB char2 (A)",sure
+LooseFrame,Lockerer Rahmen,"Table 10, DAR char1 (E)",sure
+LooseLadderSupport,Lockere Absturzsicherung der Leiter,"Table 10, DAQ char1 (G)",sure
+LooseStep,Lockeres Steigeisen,"Table 10, DAQ char1 (A)",sure
+LossOfVision,Keine Sicht,"Table 13, DDG",sure
+LowPointChannel,Gerinne mit Niedrigpunkt,"Table 12, DCI char2 (D)",sure
+MajorConnectionWithoutManholeOrInspectionChamber,Kanalverbindung ohne Schacht oder Inspektionsöffnung,"Table 6, BCD char1 (F)",sure
+Manhole,Schacht,"Table 6, BCD char1 (A)",sure
+Mechanical,Mechanische Ursache,"Table 10, DAF char2 (A)",sure
+Methane,Methan,"Table 13, DDF char1 (C)",sure
+MissingAggregate,Fehlende Zuschlagstoffe,"Table 10, DAF char1 (E)",sure
+MissingBrickworkOrMasonry,Fehlendes Mauerwerk,"Table 10, DAD char1 (B)",sure
+MissingCover,Fehlende Abdeckung,"Table 10, DAR char1 (C)",sure
+MissingFrame,Fehlender Rahmen,"Table 10, DAR char1 (F)",sure
+MissingGritTrap,Fehlender Schmutzfänger,"Table 12, DCM char1 (B)",sure
+MissingLadderSupport,Fehlende Absturzsicherung der Leiter,"Table 10, DAQ char1 (H)",sure
+MissingMortar,Fehlender Mörtel,"Table 4, BAE",sure
+MissingRepairMaterial,Fehlender Reparaturwerkstoff,"Table 10, DAL char1 (D)",sure
+MissingSafetyBar,Fehlender Sicherheitsbalken,"Table 12, DCJ char1 (F)",sure
+MissingSafetyChain,Fehlende Sicherheitskette,"Table 12, DCJ char1 (B)",sure
+MissingStep,Fehlendes Steigeisen,"Table 10, DAQ char1 (B)",sure
+MissingWallBreakOrCollapse,Fehlende Wandteile,"Table 10, DAC char1 (B)",sure
+MissingWallDefectiveRepair,Schadhafte Reparatur mit fehlender Wand,"Table 10, DAL char1 (A)",sure
+MissingWallSurface,Fehlende Wand,"Table 10, DAF char1 (I)",sure
+NarrowsChannel,Verengtes Gerinne,"Table 12, DCI char2 (A)",sure
+NoAccessToPipe,Keine Öffnungsmöglichkeit an der Rohrdurchführung,"Table 12, DCL char1 (A)",sure
+NoBenching,Kein Auftritt,"Table 12, DCH char1 (C)",sure
+NoChannel,Kein Gerinne,"Table 12, DCI char1 (C)",sure
+NoDefectsSafetyBar,Sicherheitsbalken ohne Schäden,"Table 12, DCJ char1 (E)",sure
+NoDefectsSafetyChain,Sicherheitskette ohne Schäden,"Table 12, DCJ char1 (A)",sure
+NodeConnection,Anschluss am Knoten,"Table 12, DCA",check
+NodeFabric,Struktur von Schächten und Inspektionsöffnungen,,sure
+NodeInventory,Bestandsaufnahme von Schächten und Inspektionsöffnungen,,check
+NodeOperation,Betrieb von Schächten und Inspektionsöffnungen,,sure
+NodeOther,Weitere Kodes für Schächte und Inspektionsöffnungen,,check
+NodeType,Knotentyp,"Table 6, BCE",check
+NotEvident,Schadensursache nicht feststellbar,"Table 10, DAF char2 (E)",check
+NothingVisible,Nichts sichtbar,"Table 10, DAD char2 (B)",sure
+Observation,Zustandsmerkmal,8.1.1/11.1.1,check
+Obstacle,Andere Hindernisse,"Table 11, DBE",sure
+Obstruction,Hindernis,"Table 13, DDC char1 (B)",sure
+OpenConnection,Offener Anschluss,"Table 6, BCA char2 (A)",sure
+OperationalDefect,Betrieblicher Schaden,8.3 heading,check
+Orientation,Verlauf,8.1.5/Table 3,check
+OrificePlateFlowControl,Durchflussregulierung durch Öffnungsklappe,"Table 12, DCK char1 (C)",sure
+OtherAtmosphereWithin,Andere Atmosphäre,"Table 13, DDF char1 (Z)",check
+OtherAttachedDeposit,Andere anhaftende Stoffe,"Table 11, DBB char1 (Z)",check
+OtherBenching,Anderer Auftritt,"Table 12, DCA char2 (Z)",check
+OtherCause,Andere Ursache,"Table 13, DDC char1 (Z)",check
+OtherConnectingPipeline,Andere Anschlussleitung,"Table 12, DCG char1 (Z)",check
+OtherConnection,Anderer Anschluss,"Table 6, BCA char1 (Z)",check
+OtherConnectionRepair,Andere Reparatur des Anschlusses,"Table 12, DCB char1 (F)",sure
+OtherCrossSection,Anderer Querschnitt,"Table 12, DCO char1 (Z)",check
+OtherDefectiveConnection,Anderer schadhafter Anschluss,"Table 10, DAH char1 (Z)",check
+OtherDefectiveCoverOrFrame,Andere Schäden an Abdeckung oder Rahmen,"Table 10, DAR char1 (Z)",check
+OtherDefectiveRepair,Andere schadhafte Reparatur,"Table 10, DAL char1 (Z)",check
+OtherDefectiveStepOrLadder,Andere schadhafte Steighilfe,"Table 10, DAQ char1 (Z)",check
+OtherFlowControl,Andere Durchflussregulierung,"Table 12, DCK char1 (Z)",check
+OtherInjectedSealingMaterialRepair,Reparatur durch Injizierung mit anderem Dichtmittel,"Table 6, BCB char1 (D)",sure
+OtherLiningDefect,Anderer Auskleidungsschaden,"Table 10, DAK char1 (Z)",sure
+OtherLocation,Andere Lage,"Table 11, DBH char2 (Z)",check
+OtherObservation,Weiteres Zustandsmerkmal,,check
+OtherObstacle,Anderes Hindernis,"Table 11, DBE char1 (Z)",check
+OtherPipelineThroughManhole,Rohrdurchführung durch andere Abwasserleitung,"Table 12, DCL",check
+OtherPointRepair,Andere punktuelle Reparatur,"Table 12, DCB char1 (Z)",check
+OtherRepairOfConnection,Andere Reparatur des Anschlusses,"Table 6, BCB char1 (G)",sure
+OtherSettledDeposit,Andere Ablagerung,"Table 11, DBC char1 (Z)",sure
+OtherSpecialChamber,Anderes Bauwerk,"Table 6, BCD char1 (Z)",sure
+OtherSurfaceDamage,Anderer Oberflächenschaden,"Table 4, BAF char1 (Z)",check
+OtherTrenchlessRepair,Anderes grabenloses Reparaturverfahren,"Table 6, BCB char1 (Z)",sure
+OtherVermin,Anderes Ungeziefer,"Table 11, DBH char1 (Z)",check
+Outfall,Auslauf,"Table 6, BCD char1 (E)",sure
+OvalConnectingPipeline,Ovale Anschlussleitung,"Table 12, DCG char1 (F)",sure
+OverflowControl,Abschlagsregulierung,"Table 12, DCK char2 (B)",sure
+OxygenDeficiency,Sauerstoffmangel,"Table 13, DDF char1 (A)",sure
+PartialGapConnection,Anschluss mit teilweisem Spalt am Umfang,"Table 10, DAH char1 (C)",sure
+PatchSealingDefectiveRepair,Schadhafte Abdichtung eines Loches,"Table 10, DAL char1 (B)",sure
+PiecesOfPipeObstacle,Hindernis durch Rohrteile,"Table 11, DBE char1 (B)",sure
+PipeConnection,Art des Anschlusses an das Rohr,"Table 4, BCA char1",check
+PipeFabric,Struktur der Rohrleitung,,sure
+PipeInventory,Bestandsaufnahme der Rohrleitung,,check
+PipeOperation,Betrieb der Rohrleitung,,sure
+PipeOther,Weitere Kodes der Rohrleitung,,check
+PipeReplacedRepair,Reparatur durch Rohraustausch,"Table 6, BCB char1 (A)",sure
+PipeUnderBenching,Rohr unter dem Auftritt,"Table 12, DCA char2 (D)",sure
+PointRepair,Punktuelle Reparatur,"Table 12, DCB",sure
+PorousPipe,Poröses Rohr,"Table 4, BAN",sure
+PorousWall,Poröse Wand,"Table 10, DAN",sure
+PreviousPartialInspection,Frühere Teilinspektion,"Table 7, BDC char2 (C)/(D)/(E)",check
+ProtrudingThroughWallObstacle,Hindernis durch einragenden Gegenstand,"Table 11, DBE char1 (D)",sure
+Radial,Radialer Verlauf,"Table 4, BAJ char1 (B)",sure
+RampChannelBenching,Absturz mit Schussgerinne im Auftritt,"Table 12, DCA char2 (C)",sure
+RampConnection,Anschluss mit Absturz und Schussgerinne,"Table 12, DCA char1 (E)",sure
+RatVermin,Ungeziefer: Ratte,"Table 11, DBH char1 (A)",sure
+RectangularConnectingPipeline,Rechteckige Anschlussleitung,"Table 12, DCG char1 (B)",sure
+RectangularCrossSection,Rechteckiger Querschnitt,"Table 12, DCO char1 (B)",sure
+Reference,Bezug,,check
+ReinforcementProjectingFromSurface,Einragende Bewehrung,"Table 10, DAF char1 (G)",sure
+RepairMaterialSeparated,Abgelöster Reparaturwerkstoff,"Table 10, DAL char1 (C)",sure
+ResinMissingFromLaminate,Fehlendes Harz im Laminat,"Table 10, DAK char1 (M)",sure
+Right,Krümmung nach rechts,"Table 6, BCC char1 (B)",sure
+RockingCover,Wackelnde Abdeckung,"Table 10, DAR char1 (B)",sure
+RoddingEye,Reinigungsöffnung,"Table 6, BCD char1 (C)",sure
+Roots,Wurzeln,"Table 11, DBA",sure
+SafetyChainBar,Sicherheitsketten/-balken,"Table 12, DCJ",sure
+ScreensFlowControl,Durchflussregulierung durch Rechen/Sieb,"Table 12, DCK char1 (I)",sure
+SeamCoveringSeparation,Ablösung der Abdeckung der Verbindungsnaht,"Table 10, DAK char1 (H)",sure
+SettledDeposit,Ablagerungen,"Table 11, DBC",sure
+SewerCurvature,Krümmung der Leitung,"Table 6, BCC",sure
+Silt,Verschlammung,"Table 13, DDG char1 (B)",sure
+SiltPit,Schlammfang in der Sohle,"Table 12, DCN",sure
+SoftLiningMaterial,Weicher Auskleidungswerkstoff,"Table 10, DAK char1 (L)",sure
+SoilVisibleThroughDefect,Sichtbarer Boden,"Table 10, DAO",sure
+Spalling,Abplatzung,"Table 10, DAF char1 (B)",sure
+SpecialNodeType,Örtlich definierter Knotentyp,"Table 6, BCD/BCE (X)",check
+StarFissure,Sternförmige Rissbildung,"Table 4, BAB char2 (E)",check
+Steam,Dämpfe,"Table 13, DDG char1 (C)",sure
+StructuralDefect,Struktureller Schaden,8.2 heading,check
+Surface,Oberflächenschaden,"Table 10, DAF",sure
+SurfaceCrackFissure,Oberflächenriss,"Table 10, DAB char1 (A)",sure
+SweatingInfiltration,Schwitzende Infiltration,"Table 11, DBF char1 (A)",sure
+SyphonFlowControl,Durchflussregulierung durch Heber,"Table 12, DCK char1 (B)",sure
+TapRoot,Pfahlwurzel,"Table 11, DBA char1 (A)",sure
+TurbidWastewater,Trübes Abwasser,"Table 13, DDE char1 (C)",sure
+UShapeConnectingPipeline,U-förmige Anschlussleitung,"Table 12, DCG char1 (D)",sure
+UnableToLiftCover,Nicht zu öffnende Abdeckung,"Table 13, DDC char1 (A)",sure
+UnknownWastewater,Unbekanntes Abwasser,"Table 7, BDE char1 (YY)",sure
+Up,Krümmung nach oben,"Table 6, BCC char2 (A)",sure
+VentilationPipeConnection,Anschluss mit Belüftungsrohr,"Table 12, DCA char1 (F)",sure
+VenturiFlowControl,Durchflussregulierung durch Messgerinne,"Table 12, DCK char1 (G)",sure
+Vermin,Ungeziefer,"Table 11, DBH",sure
+Vertical,Vertikaler Verlauf,"Table 10, DAB char2 (A)",sure
+VisibleAggregate,Sichtbare Zuschlagstoffe,"Table 10, DAF char1 (C)",sure
+VisibleReinforcement,Sichtbare Bewehrung,"Table 10, DAF char1 (F)",sure
+VoidVisibleThroughDefect,Sichtbarer Hohlraum,"Table 10, DAP",sure
+VortexFlowControl,Durchflussregulierung durch Wirbeldrossel,"Table 12, DCK char1 (D)",sure
+WallInfiltration,Infiltration durch die Schachtwand,"Table 11, DBF char2 (A)",sure
+WallPartRepair,Reparatur durch Austausch eines Wandteils,"Table 12, DCB char1 (A)",sure
+Wastewater,Abwasser,"Table 7, BDD/BDE char1",check
+WaterLevel,Wasserspiegel,"Table 13, DDD",sure
+WedgedInJointObstacle,Hindernis durch in der Verbindung eingekeilten Gegenstand,"Table 11, DBE char1 (E)",sure
+WeirFlowControl,Durchflussregulierung durch Wehr,"Table 12, DCK char1 (A)",sure
+WeldFailure,Schadhafte Schweißnaht,"Table 10, DAM",sure
+WidensChannel,Erweitertes Gerinne,"Table 12, DCI char2 (B)",sure
+WorkingBenching,Nicht schadhafter Auftritt,"Table 12, DCH char1 (B)",sure
+WorkingChannel,Nicht schadhaftes Gerinne,"Table 12, DCI char1 (B)",sure
+WorkingGritTrap,Schmutzfänger ohne Schäden,"Table 12, DCM char1 (A)",sure
+WorkingOtherPipelineThroughManhole,Nicht schadhafte Rohrdurchführung,"Table 12, DCL char2 (B)",sure
+WorkingSiltPit,Nicht schadhafter Schlammfang,"Table 12, DCN char1 (A)",sure
+WrinkledLining,Auskleidung mit Falten,"Table 4, BAK char1 (D)",sure
+WronglyConnectedIncomingSurfaceWaterPipe,Fehlanschluss: Regenwasser in Schmutzwasserleitung,"Table 7, BDE char2 (B)",sure
+WronglyConnectedIncomingWastewaterPipe,Fehlanschluss: Schmutzwasser in Regenwasserleitung,"Table 7, BDE char2 (A)",sure
+hasConnectionDischargeDirection,hat Entwässerungsrichtung des Anschlusses,,check
+hasCurvatureDirection,hat Krümmungsrichtung,,check
+hasDamage,hat Schaden,,check
+hasDamageCause,hat Schadensursache,,check
+hasDamageOrientation,hat Schadensverlauf,,check
+hasFeature,hat Merkmal,,check
+hasFinishNodeType,hat Endknotentyp,,check
+hasHorizontalCurvatureDirection,hat horizontale Krümmungsrichtung,,check
+hasInventoryFeature,hat Bestandsmerkmal,,check
+hasLocalizedRepair,hat punktuelle Reparatur,,check
+hasLocation,hat Lage,,check
+hasNodeDamage,hat Knotenschaden,,check
+hasNodeFabricDamage,hat Strukturschaden am Knoten,,check
+hasNodeFeature,hat Knotenmerkmal,,check
+hasNodeInventoryFeature,hat Knotenbestandsmerkmal,,check
+hasNodeOperationDamage,hat Betriebsschaden am Knoten,,check
+hasNodeType,hat Knotentyp,,check
+hasObstructionReason,hat Hindernisgrund,,check
+hasPipeDamage,hat Rohrschaden,,check
+hasPipeFabricDamage,hat Strukturschaden am Rohr,,check
+hasPipeFeature,hat Rohrmerkmal,,check
+hasPipeInventoryFeature,hat Rohrbestandsmerkmal,,check
+hasPipeOperationDamage,hat Betriebsschaden am Rohr,,check
+hasStartNodeType,hat Anfangsknotentyp,,check
+hasTerminationReason,hat Abbruchgrund,,check
+hasVerticalCurvatureDirection,hat vertikale Krümmungsrichtung,,check
+hasWater,hat Wasser,,check

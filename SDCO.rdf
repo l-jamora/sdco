@@ -12,10 +12,10 @@
 @base <https://l-jamora.github.io/sdco#> .
 
 <https://l-jamora.github.io/sdco> rdf:type owl:Ontology ;
-                                   owl:versionIRI <https://l-jamora.github.io/sdco/0.5.1> ;
+                                   owl:versionIRI <https://l-jamora.github.io/sdco/0.6.0> ;
                                    owl:imports <https://l-jamora.github.io/m150-onto> ;
                                    rdfs:label "Sewer Damage Classification Ontology" ;
-                                   owl:versionInfo "0.5.1" ;
+                                   owl:versionInfo "0.6.0" ;
                                    dcterms:title "Sewer Damage Classification Ontology (SDCO)"@en ;
                                    dcterms:description "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                                    dcterms:creator "Luis Jamora" ;
@@ -24,7 +24,7 @@
                                    dcterms:modified "2026-12-02"^^xsd:date ;
                                    vann:preferredNamespacePrefix "sdco" ;
                                    vann:preferredNamespaceUri "https://l-jamora.github.io/sdco#" ;
-                                   owl:priorVersion <https://l-jamora.github.io/sdco/0.5.0> ;
+                                   owl:priorVersion <https://l-jamora.github.io/sdco/0.5.1> ;
                                    dcterms:issued "2026-09-16"^^xsd:date ;
                                    dcterms:publisher "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en ;
                                    dcterms:contributor "Raquel Valles" , "Peter Gölzhäuser" , "Hendrik Morgenstern" , "Katharina Klemt-Albert" ;
@@ -3965,18 +3965,15 @@ Circumferntial Location: Should be recorded""" ;
                              rdf:type owl:Class
                            ] ;
        rdfs:subClassOf :BDD ,
-                       [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                owl:onProperty :hasWater ;
-                                                owl:someValuesFrom :ColouredWastewater
-                                              ]
-                                              [ rdf:type owl:Restriction ;
-                                                owl:onProperty :hasWater ;
-                                                owl:someValuesFrom :TurbidWastewater
-                                              ]
-                                            ) ;
-                         rdf:type owl:Class
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasWater ;
+                         owl:someValuesFrom :TurbidWastewater
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasWater ;
+                         owl:someValuesFrom :ColouredWastewater
                        ] ;
-       rdfs:label "BDD char1=E"@en .
+       rdfs:label "BDD char1=E (Turbid And Coloured Wastewater)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#BDE
@@ -4077,18 +4074,15 @@ Circumferntial Location: Should be recorded""" ;
                               rdf:type owl:Class
                             ] ;
         rdfs:subClassOf :BDE ,
-                        [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                 owl:onProperty :hasWater ;
-                                                 owl:someValuesFrom :ColouredWastewater
-                                               ]
-                                               [ rdf:type owl:Restriction ;
-                                                 owl:onProperty :hasWater ;
-                                                 owl:someValuesFrom :TurbidWastewater
-                                               ]
-                                             ) ;
-                          rdf:type owl:Class
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasWater ;
+                          owl:someValuesFrom :TurbidWastewater
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasWater ;
+                          owl:someValuesFrom :ColouredWastewater
                         ] ;
-        rdfs:label "BDE char1=E"@en .
+        rdfs:label "BDE char1=E (Turbid And Coloured Wastewater)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#BDE1_YY
@@ -4587,7 +4581,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://l-jamora.github.io/sdco#ColouredWastewater
 :ColouredWastewater rdf:type owl:Class ;
                     rdfs:subClassOf :Wastewater ;
-                    rdfs:comment "The wastewater is coloured; the combined 'turbid and coloured' value (E) is also mapped onto this class. Used for BDD (D)/(E) and BDE char1 (D)/(E)." ;
+                    rdfs:comment "The wastewater is coloured. Used for BDD (D)/(E), BDE char1 (D)/(E) and DDE char1 (D)/(E). The combined value 'turbid and coloured' (E) is modeled as both TurbidWastewater and ColouredWastewater." ;
                     rdfs:label "Coloured Wastewater"@en .
 
 
@@ -4630,11 +4624,11 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                   rdfs:label "Connection Closed"@en .
 
 
-###  https://l-jamora.github.io/sdco#ConnectionDischargeBneching
-:ConnectionDischargeBneching rdf:type owl:Class ;
+###  https://l-jamora.github.io/sdco#ConnectionDischargeBenching
+:ConnectionDischargeBenching rdf:type owl:Class ;
                              rdfs:subClassOf :Benching ;
                              rdfs:comment "The connection discharges across the surface of the benching rather than through a formed channel. Used for DCA char2 (B)." ;
-                             rdfs:label "Connection Discharge Bneching"@en .
+                             rdfs:label "Connection Discharge Benching"@en .
 
 
 ###  https://l-jamora.github.io/sdco#ConnectionDischargeFromNode
@@ -5139,9 +5133,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
      rdfs:subClassOf :NodeFabric ,
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
-                       owl:someValuesFrom :MissingBrickworkOrMasonry
+                       owl:someValuesFrom :MissingMortar
                      ] ;
-     rdfs:label "DAE (Missing Brickwork Or Masonry)"@en .
+     rdfs:label "DAE (Missing Mortar)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DAF
@@ -7719,9 +7713,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
         rdfs:subClassOf :DCA ,
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeInventoryFeature ;
-                          owl:someValuesFrom :ConnectionDischargeBneching
+                          owl:someValuesFrom :ConnectionDischargeBenching
                         ] ;
-        rdfs:label "DCA char2=B (Connection Discharge Bneching)"@en .
+        rdfs:label "DCA char2=B (Connection Discharge Benching)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DCA2_C
@@ -8158,9 +8152,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        rdfs:subClassOf :DCH ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeInventoryFeature ;
-                         owl:someValuesFrom :NoBenching
+                         owl:someValuesFrom :DefectiveBenching
                        ] ;
-       rdfs:label "DCH char1=A (No Benching)"@en .
+       rdfs:label "DCH char1=A (Defective Benching)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DCH_B
@@ -8176,9 +8170,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        rdfs:subClassOf :DCH ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeInventoryFeature ;
-                         owl:someValuesFrom :DefectiveBenching
+                         owl:someValuesFrom :WorkingBenching
                        ] ;
-       rdfs:label "DCH char1=B (Defective Benching)"@en .
+       rdfs:label "DCH char1=B (Working Benching)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DCH_C
@@ -8194,9 +8188,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        rdfs:subClassOf :DCH ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeInventoryFeature ;
-                         owl:someValuesFrom :WorkingBenching
+                         owl:someValuesFrom :NoBenching
                        ] ;
-       rdfs:label "DCH char1=C (Working Benching)"@en .
+       rdfs:label "DCH char1=C (No Benching)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DCI
@@ -8860,9 +8854,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        rdfs:subClassOf :DCM ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeInventoryFeature ;
-                         owl:someValuesFrom :DefectiveGritTrap
+                         owl:someValuesFrom :WorkingGritTrap
                        ] ;
-       rdfs:label "DCM char1=A (Defective Grit Trap)"@en .
+       rdfs:label "DCM char1=A (Working Grit Trap)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DCM_B
@@ -8896,9 +8890,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        rdfs:subClassOf :DCM ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeInventoryFeature ;
-                         owl:someValuesFrom :WorkingGritTrap
+                         owl:someValuesFrom :DefectiveGritTrap
                        ] ;
-       rdfs:label "DCM char1=C (Working Grit Trap)"@en .
+       rdfs:label "DCM char1=C (Defective Grit Trap)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DCN
@@ -9338,8 +9332,12 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasWater ;
                           owl:someValuesFrom :TurbidWastewater
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasWater ;
+                          owl:someValuesFrom :ColouredWastewater
                         ] ;
-        rdfs:label "DDE char1=E (Turbid Wastewater)"@en .
+        rdfs:label "DDE char1=E (Turbid And Coloured Wastewater)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DDE2_A
@@ -9355,9 +9353,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
         rdfs:subClassOf :DDE ,
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFeature ;
-                          owl:someValuesFrom :WronglyConnectedIncomingSurfaceWaterPipe
+                          owl:someValuesFrom :WronglyConnectedIncomingWastewaterPipe
                         ] ;
-        rdfs:label "DDE char2=A (Wrongly Connected Incoming Surface Water Pipe)"@en .
+        rdfs:label "DDE char2=A (Wrongly Connected Incoming Wastewater Pipe)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DDE2_B
@@ -9373,9 +9371,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
         rdfs:subClassOf :DDE ,
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFeature ;
-                          owl:someValuesFrom :WronglyConnectedIncomingWastewaterPipe
+                          owl:someValuesFrom :WronglyConnectedIncomingSurfaceWaterPipe
                         ] ;
-        rdfs:label "DDE char2=B (Wrongly Connected Incoming Wastewater Pipe)"@en .
+        rdfs:label "DDE char2=B (Wrongly Connected Incoming Surface Water Pipe)"@en .
 
 
 ###  https://l-jamora.github.io/sdco#DDE2_C
@@ -10392,7 +10390,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://l-jamora.github.io/sdco#MissingBrickworkOrMasonry
 :MissingBrickworkOrMasonry rdf:type owl:Class ;
                            rdfs:subClassOf :DefectiveBrickworkOrMasonry ;
-                           rdfs:comment "Bricks or masonry units are missing from the pipe or chamber wall. Used for BAD char1 (B) and DAD char1 (B); SDCO also maps the separate node-only DAE (Missing mortar) code onto this class rather than a distinct node-side MissingMortar class, so this class conflates two different DIN observations for manhole individuals." ;
+                           rdfs:comment "Bricks or masonry units are missing from the pipe or chamber wall. Used for BAD char1 (B) and DAD char1 (B)." ;
                            rdfs:label "Missing Brickwork Or Masonry"@en .
 
 
@@ -10423,7 +10421,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://l-jamora.github.io/sdco#MissingMortar
 :MissingMortar rdf:type owl:Class ;
                rdfs:subClassOf :StructuralDefect ;
-               rdfs:comment "All or part of the mortar bedding a brick or masonry pipe wall is missing. Used only for BAE (pipe); SDCO maps DAE, the mirroring node-side missing-mortar code, onto MissingBrickworkOrMasonry instead of this class, so MissingMortar never classifies node individuals." ;
+               rdfs:comment "All or part of the mortar bedding a brick or masonry wall is missing. Used for BAE (pipe) and DAE (node)." ;
                rdfs:label "Missing Mortar"@en .
 
 
@@ -11126,7 +11124,7 @@ An example:
 ###  https://l-jamora.github.io/sdco#TurbidWastewater
 :TurbidWastewater rdf:type owl:Class ;
                   rdfs:subClassOf :Wastewater ;
-                  rdfs:comment "The wastewater is turbid (cloudy) but not additionally coloured. Used for BDD (C), BDE char1 (C) and DDE char1 (C); SDCO also maps the combined 'turbid and coloured' value (E) onto this class alongside ColouredWastewater." ;
+                  rdfs:comment "The wastewater is turbid (cloudy). Used for BDD (C)/(E), BDE char1 (C)/(E) and DDE char1 (C)/(E). The combined value 'turbid and coloured' (E) is modeled as both TurbidWastewater and ColouredWastewater." ;
                   rdfs:label "Turbid Wastewater"@en .
 
 
@@ -11305,14 +11303,14 @@ An example:
 ###  https://l-jamora.github.io/sdco#WronglyConnectedIncomingSurfaceWaterPipe
 :WronglyConnectedIncomingSurfaceWaterPipe rdf:type owl:Class ;
                                           rdfs:subClassOf :FlowFromIncomingPipe ;
-                                          rdfs:comment "Surface water is observed discharging into a wastewater drain or sewer, indicating a wrongly connected surface-water pipe. Used for BDE char2 (B) and DDE char2 (A); the two codes swap the A/B ordering of this and the wastewater case." ;
+                                          rdfs:comment "Surface water is observed discharging into a wastewater drain or sewer, indicating a wrongly connected surface-water pipe. Used for BDE char2 (B) and DDE char2 (B)." ;
                                           rdfs:label "Wrongly Connected Incoming Surface Water Pipe"@en .
 
 
 ###  https://l-jamora.github.io/sdco#WronglyConnectedIncomingWastewaterPipe
 :WronglyConnectedIncomingWastewaterPipe rdf:type owl:Class ;
                                         rdfs:subClassOf :FlowFromIncomingPipe ;
-                                        rdfs:comment "Wastewater is observed discharging into a surface-water drain or sewer, indicating a wrongly connected foul pipe. Used for BDE char2 (A) and DDE char2 (B); the two codes swap the A/B ordering of this and the surface-water case." ;
+                                        rdfs:comment "Wastewater is observed discharging into a surface-water drain or sewer, indicating a wrongly connected foul pipe. Used for BDE char2 (A) and DDE char2 (A)." ;
                                         rdfs:label "Wrongly Connected Incoming Wastewater Pipe"@en .
 
 
@@ -11935,7 +11933,7 @@ An example:
 
 [ rdf:type owl:AllDisjointClasses ;
   owl:members ( :ChannelInBenching
-                :ConnectionDischargeBneching
+                :ConnectionDischargeBenching
                 :PipeUnderBenching
                 :RampChannelBenching
               )
@@ -12950,13 +12948,13 @@ An example:
 :CockroachVermin rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBH char1 (B); Table 11, DBH char1 (B)" .
 :CollapsedBreakOrCollapse rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAC char1 (C); Table 10, DAC char1 (C)" .
 :CollapsedBrickworkOrMasonry rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD char1 (D); Table 10, DAD char1 (C)" .
-:ColouredWastewater rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD (D)/(E); BDE char1 (D)/(E)" .
+:ColouredWastewater rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD (D)/(E); BDE char1 (D)/(E); Table 13, DDE char1 (D)/(E)" .
 :Complex rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAB char2 (C); Table 4, BAK char2 (C); Table 4, BAL char2 (C); Table 10, DAB char2 (C); Table 10, DAK char2 (C)" .
 :ComplexMassRoots rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBA char1 (C); Table 11, DBA char1 (C)" .
 :ConnectingPipeline rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char1" .
 :Connection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA" .
 :ConnectionClosed rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char2 (C)" .
-:ConnectionDischargeBneching rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char2 (B); Figure 6" .
+:ConnectionDischargeBenching rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char2 (B); Figure 6" .
 :ConnectionDischargeFromNode rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char2 (B)" .
 :ConnectionDischargeIntoNode rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char2 (A)" .
 :ConnectionNotEvident rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char1 (G)" .
@@ -13259,7 +13257,7 @@ An example:
 :DefectiveConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAH; Table 10, DAH" .
 :DefectiveCoverOrFrame rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR" .
 :DefectiveEndOfLining rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (C); Table 10, DAK char1 (C)" .
-:DefectiveGritTrap rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCM char1 (A)" .
+:DefectiveGritTrap rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCM char1 (C)" .
 :DefectiveOtherPipelineThroughManhole rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCL char2 (A)" .
 :DefectiveRepair rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAL; Table 10, DAL" .
 :DefectiveSafetyBar rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (G)" .
@@ -13374,12 +13372,12 @@ An example:
 :Mechanical rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char2 (A); Table 10, DAF char2 (A)" .
 :Methane rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF char (C); Table 13, DDF char (C)" .
 :MissingAggregate rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char1 (E); Table 10, DAF char1 (E)" .
-:MissingBrickworkOrMasonry rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD char1 (B); Table 10, DAD char1 (B), DAE" .
+:MissingBrickworkOrMasonry rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD char1 (B); Table 10, DAD char1 (B)" .
 :MissingCover rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR char1 (C)" .
 :MissingFrame rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR char1 (F)" .
 :MissingGritTrap rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCM char1 (B)" .
 :MissingLadderSupport rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ char1 (H)" .
-:MissingMortar rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAE" .
+:MissingMortar rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAE; Table 10, DAE" .
 :MissingRepairMaterial rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAL char1 (D); Table 10, DAL char1 (D)" .
 :MissingSafetyBar rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (F)" .
 :MissingSafetyChain rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (B)" .
@@ -13476,7 +13474,7 @@ An example:
 :SweatingInfiltration rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBF char (A); Table 11, DBF char1 (A)" .
 :SyphonFlowControl rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCK char1 (B)" .
 :TapRoot rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBA char1 (A); Table 11, DBA char1 (A)" .
-:TurbidWastewater rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD (C); BDE char1 (C); DDE char1 (C)" .
+:TurbidWastewater rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD (C)/(E); BDE char1 (C)/(E); Table 13, DDE char1 (C)/(E)" .
 :UShapeConnectingPipeline rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char1 (D)" .
 :UnableToLiftCover rdfs:isDefinedBy "DIN EN 13508-2, Table 13, DDC char1 (A)" .
 :UnknownWastewater rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char1 (YY)" .
@@ -13499,12 +13497,12 @@ An example:
 :WidensChannel rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI char2 (B)" .
 :WorkingBenching rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCH char (B)" .
 :WorkingChannel rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI char1 (B)" .
-:WorkingGritTrap rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCM char1 (C)" .
+:WorkingGritTrap rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCM char1 (A)" .
 :WorkingOtherPipelineThroughManhole rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCL char2 (B)" .
 :WorkingSiltPit rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCN char1 (A)" .
 :WrinkledLining rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (D); Table 10, DAK char1 (D)" .
-:WronglyConnectedIncomingSurfaceWaterPipe rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char2 (B); Table 13, DDE char2 (A)" .
-:WronglyConnectedIncomingWastewaterPipe rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char2 (A); Table 13, DDE char2 (B)" .
+:WronglyConnectedIncomingSurfaceWaterPipe rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char2 (B); Table 13, DDE char2 (B)" .
+:WronglyConnectedIncomingWastewaterPipe rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char2 (A); Table 13, DDE char2 (A)" .
 ###  ---- END GENERATED ISDEFINEDBY ----
 
 
@@ -13707,12 +13705,12 @@ An example:
 :BDD_B skos:definition "Condition report with the main code BDD whose first characterization is B. It is linked to the class DiscountinuedWastewaterCode (discountinued wastewater code) through the property hasWater."@en .
 :BDD_C skos:definition "Condition report with the main code BDD whose first characterization is C. It is linked to the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
 :BDD_D skos:definition "Condition report with the main code BDD whose first characterization is D. It is linked to the class ColouredWastewater (coloured wastewater) through the property hasWater."@en .
-:BDD_E skos:definition "Condition report with the main code BDD whose first characterization is E."@en .
+:BDD_E skos:definition "Condition report with the main code BDD whose first characterization is E. It is linked to the class ColouredWastewater (coloured wastewater) through the property hasWater and the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
 :BDE1_A skos:definition "Condition report with the main code BDE whose first characterization is A. It is linked to the class ClearEffluentWastewater (clear effluent wastewater) through the property hasWater."@en .
 :BDE1_B skos:definition "Condition report with the main code BDE whose first characterization is B. It is linked to the class DiscountinuedWastewaterCode (discountinued wastewater code) through the property hasWater."@en .
 :BDE1_C skos:definition "Condition report with the main code BDE whose first characterization is C. It is linked to the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
 :BDE1_D skos:definition "Condition report with the main code BDE whose first characterization is D. It is linked to the class ColouredWastewater (coloured wastewater) through the property hasWater."@en .
-:BDE1_E skos:definition "Condition report with the main code BDE whose first characterization is E."@en .
+:BDE1_E skos:definition "Condition report with the main code BDE whose first characterization is E. It is linked to the class ColouredWastewater (coloured wastewater) through the property hasWater and the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
 :BDE1_YY skos:definition "Condition report with the main code BDE whose first characterization is YY. It is linked to the class UnknownWastewater (unknown wastewater) through the property hasWater."@en .
 :BDE2_A skos:definition "Condition report with the main code BDE whose second characterization is A. It is linked to the class WronglyConnectedIncomingWastewaterPipe (wrongly connected incoming wastewater pipe) through the property hasPipeFeature."@en .
 :BDE2_B skos:definition "Condition report with the main code BDE whose second characterization is B. It is linked to the class WronglyConnectedIncomingSurfaceWaterPipe (wrongly connected incoming surface water pipe) through the property hasPipeFeature."@en .
@@ -13774,7 +13772,7 @@ An example:
 :DAD1_A skos:definition "Condition report with the main code DAD whose first characterization is A. It is linked to the class DisplacedBrickworkOrMasonry (displaced brickwork or masonry) through the property hasNodeFabricDamage."@en .
 :DAD1_B skos:definition "Condition report with the main code DAD whose first characterization is B. It is linked to the class MissingBrickworkOrMasonry (missing brickwork or masonry) through the property hasNodeFabricDamage."@en .
 :DAD1_C skos:definition "Condition report with the main code DAD whose first characterization is C. It is linked to the class CollapsedBrickworkOrMasonry (collapsed brickwork or masonry) through the property hasNodeFabricDamage."@en .
-:DAE skos:definition "Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingBrickworkOrMasonry (missing brickwork or masonry) through the property hasNodeFabricDamage."@en .
+:DAE skos:definition "Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage."@en .
 :DAF skos:definition "Condition report recorded with the main code DAF of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Surface (surface) through the property hasNodeFabricDamage."@en .
 :DAF1_A skos:definition "Condition report with the main code DAF whose first characterization is A. It is linked to the class IncreasedRoughness (increased roughness) through the property hasNodeFabricDamage."@en .
 :DAF1_B skos:definition "Condition report with the main code DAF whose first characterization is B. It is linked to the class Spalling (spalling) through the property hasNodeFabricDamage."@en .
@@ -13919,7 +13917,7 @@ An example:
 :DCA1_F skos:definition "Condition report with the main code DCA whose first characterization is F. It is linked to the class VentilationPipeConnection (ventilation pipe connection) through the property hasNodeInventoryFeature."@en .
 :DCA1_Z skos:definition "Condition report with the main code DCA whose first characterization is Z. It is linked to the class OtherConnection (other connection) through the property hasNodeInventoryFeature."@en .
 :DCA2_A skos:definition "Condition report with the main code DCA whose second characterization is A. It is linked to the class ChannelInBenching (channel in benching) through the property hasNodeInventoryFeature."@en .
-:DCA2_B skos:definition "Condition report with the main code DCA whose second characterization is B. It is linked to the class ConnectionDischargeBneching (connection discharge bneching) through the property hasNodeInventoryFeature."@en .
+:DCA2_B skos:definition "Condition report with the main code DCA whose second characterization is B. It is linked to the class ConnectionDischargeBenching (connection discharge benching) through the property hasNodeInventoryFeature."@en .
 :DCA2_C skos:definition "Condition report with the main code DCA whose second characterization is C. It is linked to the class RampChannelBenching (ramp channel benching) through the property hasNodeInventoryFeature."@en .
 :DCA2_D skos:definition "Condition report with the main code DCA whose second characterization is D. It is linked to the class PipeUnderBenching (pipe under benching) through the property hasNodeInventoryFeature."@en .
 :DCA2_Z skos:definition "Condition report with the main code DCA whose second characterization is Z. It is linked to the class OtherBenching (other benching) through the property hasNodeInventoryFeature."@en .
@@ -13943,9 +13941,9 @@ An example:
 :DCG2_B skos:definition "Condition report with the main code DCG whose second characterization is B. It is linked to the class ConnectionDischargeFromNode (connection discharge from node) through the property hasConnectionDischargeDirection."@en .
 :DCG2_C skos:definition "Condition report with the main code DCG whose second characterization is C. It is linked to the class ConnectionClosed (connection closed) through the property hasConnectionDischargeDirection."@en .
 :DCH skos:definition "Condition report recorded with the main code DCH of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Benching (benching) through the property hasNodeInventoryFeature."@en .
-:DCH_A skos:definition "Condition report with the main code DCH whose first characterization is A. It is linked to the class NoBenching (no benching) through the property hasNodeInventoryFeature."@en .
-:DCH_B skos:definition "Condition report with the main code DCH whose first characterization is B. It is linked to the class DefectiveBenching (defective benching) through the property hasNodeInventoryFeature."@en .
-:DCH_C skos:definition "Condition report with the main code DCH whose first characterization is C. It is linked to the class WorkingBenching (working benching) through the property hasNodeInventoryFeature."@en .
+:DCH_A skos:definition "Condition report with the main code DCH whose first characterization is A. It is linked to the class DefectiveBenching (defective benching) through the property hasNodeInventoryFeature."@en .
+:DCH_B skos:definition "Condition report with the main code DCH whose first characterization is B. It is linked to the class WorkingBenching (working benching) through the property hasNodeInventoryFeature."@en .
+:DCH_C skos:definition "Condition report with the main code DCH whose first characterization is C. It is linked to the class NoBenching (no benching) through the property hasNodeInventoryFeature."@en .
 :DCI skos:definition "Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature."@en .
 :DCI1_A skos:definition "Condition report with the main code DCI whose first characterization is A. It is linked to the class DefectiveChannel (defective channel) through the property hasNodeInventoryFeature."@en .
 :DCI1_B skos:definition "Condition report with the main code DCI whose first characterization is B. It is linked to the class WorkingChannel (working channel) through the property hasNodeInventoryFeature."@en .
@@ -13983,9 +13981,9 @@ An example:
 :DCL2_A skos:definition "Condition report with the main code DCL whose second characterization is A. It is linked to the class DefectiveOtherPipelineThroughManhole (defective other pipeline through manhole) through the property hasNodeInventoryFeature."@en .
 :DCL2_B skos:definition "Condition report with the main code DCL whose second characterization is B. It is linked to the class WorkingOtherPipelineThroughManhole (working other pipeline through manhole) through the property hasNodeInventoryFeature."@en .
 :DCM skos:definition "Condition report recorded with the main code DCM of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class GritTrapUnderCover (grit trap under cover) through the property hasNodeInventoryFeature."@en .
-:DCM_A skos:definition "Condition report with the main code DCM whose first characterization is A. It is linked to the class DefectiveGritTrap (defective grit trap) through the property hasNodeInventoryFeature."@en .
+:DCM_A skos:definition "Condition report with the main code DCM whose first characterization is A. It is linked to the class WorkingGritTrap (working grit trap) through the property hasNodeInventoryFeature."@en .
 :DCM_B skos:definition "Condition report with the main code DCM whose first characterization is B. It is linked to the class MissingGritTrap (missing grit trap) through the property hasNodeInventoryFeature."@en .
-:DCM_C skos:definition "Condition report with the main code DCM whose first characterization is C. It is linked to the class WorkingGritTrap (working grit trap) through the property hasNodeInventoryFeature."@en .
+:DCM_C skos:definition "Condition report with the main code DCM whose first characterization is C. It is linked to the class DefectiveGritTrap (defective grit trap) through the property hasNodeInventoryFeature."@en .
 :DCN skos:definition "Condition report recorded with the main code DCN of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class SiltPit (silt pit) through the property hasNodeInventoryFeature."@en .
 :DCN_A skos:definition "Condition report with the main code DCN whose first characterization is A. It is linked to the class WorkingSiltPit (working silt pit) through the property hasNodeInventoryFeature."@en .
 :DCN_B skos:definition "Condition report with the main code DCN whose first characterization is B. It is linked to the class DefectiveSiltPit (defective silt pit) through the property hasNodeInventoryFeature."@en .
@@ -14011,9 +14009,9 @@ An example:
 :DDE1_B skos:definition "Condition report with the main code DDE whose first characterization is B. It is linked to the class DiscountinuedWastewaterCode (discountinued wastewater code) through the property hasWater."@en .
 :DDE1_C skos:definition "Condition report with the main code DDE whose first characterization is C. It is linked to the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
 :DDE1_D skos:definition "Condition report with the main code DDE whose first characterization is D. It is linked to the class ColouredWastewater (coloured wastewater) through the property hasWater."@en .
-:DDE1_E skos:definition "Condition report with the main code DDE whose first characterization is E. It is linked to the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
-:DDE2_A skos:definition "Condition report with the main code DDE whose second characterization is A. It is linked to the class WronglyConnectedIncomingSurfaceWaterPipe (wrongly connected incoming surface water pipe) through the property hasNodeFeature."@en .
-:DDE2_B skos:definition "Condition report with the main code DDE whose second characterization is B. It is linked to the class WronglyConnectedIncomingWastewaterPipe (wrongly connected incoming wastewater pipe) through the property hasNodeFeature."@en .
+:DDE1_E skos:definition "Condition report with the main code DDE whose first characterization is E. It is linked to the class ColouredWastewater (coloured wastewater) through the property hasWater and the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
+:DDE2_A skos:definition "Condition report with the main code DDE whose second characterization is A. It is linked to the class WronglyConnectedIncomingWastewaterPipe (wrongly connected incoming wastewater pipe) through the property hasNodeFeature."@en .
+:DDE2_B skos:definition "Condition report with the main code DDE whose second characterization is B. It is linked to the class WronglyConnectedIncomingSurfaceWaterPipe (wrongly connected incoming surface water pipe) through the property hasNodeFeature."@en .
 :DDE2_C skos:definition "Condition report with the main code DDE whose second characterization is C. It is linked to the class CorrectConnection (correct connection) through the property hasNodeFeature."@en .
 :DDF skos:definition "Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature."@en .
 :DDF_A skos:definition "Condition report with the main code DDF whose first characterization is A. It is linked to the class OxygenDeficiency (oxygen deficiency) through the property hasNodeFeature."@en .
@@ -14027,7 +14025,7 @@ An example:
 :DDG_Z skos:definition "Condition report with the main code DDG whose first characterization is Z. It is linked to the class OtherCause (other cause) through the property hasObstructionReason."@en .
 :DamagedConnection skos:definition "Observation recorded by the codes BAH_D and DAH_D."@en .
 :DefectiveEndOfLining skos:definition "Observation recorded by the codes BAK1_C and DAK1_C."@en .
-:DefectiveGritTrap skos:definition "Observation recorded by the code DCM_A."@en .
+:DefectiveGritTrap skos:definition "Observation recorded by the code DCM_C."@en .
 :DefectiveOtherPipelineThroughManhole skos:definition "Observation recorded by the code DCL2_A."@en .
 :DefectiveSafetyBar skos:definition "Observation recorded by the code DCJ_G."@en .
 :DefectiveSafetyChain skos:definition "Observation recorded by the code DCJ_C."@en .
@@ -14135,7 +14133,7 @@ An example:
 :VisibleReinforcement skos:definition "Observation recorded by the codes BAF1_F and DAF1_F."@en .
 :WedgedInJointObstacle skos:definition "Observation recorded by the codes BBE_E and DBE_E."@en .
 :WeirFlowControl skos:definition "Observation recorded by the code DCK1_A."@en .
-:WorkingGritTrap skos:definition "Observation recorded by the code DCM_C."@en .
+:WorkingGritTrap skos:definition "Observation recorded by the code DCM_A."@en .
 :WorkingOtherPipelineThroughManhole skos:definition "Observation recorded by the code DCL2_B."@en .
 :WorkingSiltPit skos:definition "Observation recorded by the code DCN_A."@en .
 :WrinkledLining skos:definition "Observation recorded by the codes BAK1_D and DAK1_D."@en .
@@ -14161,6 +14159,875 @@ An example:
 :hasVerticalCurvatureDirection skos:definition "Property linking a condition report to observation classes such as down and up. Subproperty of has curvature direction."@en .
 :hasWater skos:definition "Property linking a condition report to an other observation."@en .
 ###  ---- END GENERATED DEFINITIONS ----
+
+
+###  ---- BEGIN GENERATED LABELS DE (scripts/authoring/generate_labels_de.py -- do not hand-edit) ----
+:AccesablePipeCoverMissing rdfs:label "Öffnungsmöglichkeit mit fehlender Abdeckung"@de .
+:AccessablePipeCoverInPlace rdfs:label "Öffnungsmöglichkeit mit Abdeckung am Platz"@de .
+:AggregateProjectingFromSurface rdfs:label "Einragende Zuschlagstoffe"@de .
+:Angular rdfs:label "Verlauf im Winkel"@de .
+:AnotherObjectObstacle rdfs:label "Hindernis durch anderen Gegenstand"@de .
+:ArchShapedConnectingPipeline rdfs:label "Bogenförmige Anschlussleitung"@de .
+:AtmosphereWithin rdfs:label "Atmosphäre in der Leitung"@de .
+:AttachedDeposits rdfs:label "Anhaftende Stoffe"@de .
+:AuthorityInstruction rdfs:label "Abbruch auf Anweisung des Auftraggebers"@de .
+:BAA rdfs:label "BAA (Verformung)"@de .
+:BAA_A rdfs:label "BAA Charakterisierung 1=A (Vertikaler Verlauf)"@de .
+:BAA_B rdfs:label "BAA Charakterisierung 1=B (Horizontaler Verlauf)"@de .
+:BAB rdfs:label "BAB (Rissbildung)"@de .
+:BAB1_A rdfs:label "BAB Charakterisierung 1=A (Oberflächenriss)"@de .
+:BAB1_B rdfs:label "BAB Charakterisierung 1=B (Riss)"@de .
+:BAB1_C rdfs:label "BAB Charakterisierung 1=C (Klaffender Riss)"@de .
+:BAB2_A rdfs:label "BAB Charakterisierung 2=A (Verlauf in Längsrichtung)"@de .
+:BAB2_B rdfs:label "BAB Charakterisierung 2=B (Verlauf am Rohrumfang)"@de .
+:BAB2_C rdfs:label "BAB Charakterisierung 2=C (Komplexer Verlauf)"@de .
+:BAB2_D rdfs:label "BAB Charakterisierung 2=D (Spiralförmiger Verlauf)"@de .
+:BAB2_E rdfs:label "BAB Charakterisierung 2=E (Sternförmige Rissbildung)"@de .
+:BAC rdfs:label "BAC (Bruch/Einsturz)"@de .
+:BAC_A rdfs:label "BAC Charakterisierung 1=A (Bruch)"@de .
+:BAC_B rdfs:label "BAC Charakterisierung 1=B (Fehlende Wandteile)"@de .
+:BAC_C rdfs:label "BAC Charakterisierung 1=C (Einsturz)"@de .
+:BAD rdfs:label "BAD (Defektes Mauerwerk)"@de .
+:BAD1_A rdfs:label "BAD Charakterisierung 1=A (Verschobenes Mauerwerk)"@de .
+:BAD1_B rdfs:label "BAD Charakterisierung 1=B (Fehlendes Mauerwerk)"@de .
+:BAD1_C rdfs:label "BAD Charakterisierung 1=C (Mauerwerk mit abgesackter Sohle)"@de .
+:BAD1_D rdfs:label "BAD Charakterisierung 1=D (Eingestürztes Mauerwerk)"@de .
+:BAD2_A rdfs:label "BAD Charakterisierung 2=A (Weitere Mauerwerksschicht sichtbar)"@de .
+:BAD2_B rdfs:label "BAD Charakterisierung 2=B (Nichts sichtbar)"@de .
+:BAE rdfs:label "BAE (Fehlender Mörtel)"@de .
+:BAF rdfs:label "BAF (Oberflächenschaden)"@de .
+:BAF1_A rdfs:label "BAF Charakterisierung 1=A (Erhöhte Rauheit)"@de .
+:BAF1_B rdfs:label "BAF Charakterisierung 1=B (Abplatzung)"@de .
+:BAF1_C rdfs:label "BAF Charakterisierung 1=C (Sichtbare Zuschlagstoffe)"@de .
+:BAF1_D rdfs:label "BAF Charakterisierung 1=D (Einragende Zuschlagstoffe)"@de .
+:BAF1_E rdfs:label "BAF Charakterisierung 1=E (Fehlende Zuschlagstoffe)"@de .
+:BAF1_F rdfs:label "BAF Charakterisierung 1=F (Sichtbare Bewehrung)"@de .
+:BAF1_G rdfs:label "BAF Charakterisierung 1=G (Einragende Bewehrung)"@de .
+:BAF1_H rdfs:label "BAF Charakterisierung 1=H (Korrodierte Bewehrung)"@de .
+:BAF1_I rdfs:label "BAF Charakterisierung 1=I (Fehlende Wand)"@de .
+:BAF1_J rdfs:label "BAF Charakterisierung 1=J (Korrosionserscheinungen an der Oberfläche)"@de .
+:BAF1_K rdfs:label "BAF Charakterisierung 1=K (Blasenbildung)"@de .
+:BAF1_Z rdfs:label "BAF Charakterisierung 1=Z (Anderer Oberflächenschaden)"@de .
+:BAF2_A rdfs:label "BAF Charakterisierung 2=A (Mechanische Ursache)"@de .
+:BAF2_B rdfs:label "BAF Charakterisierung 2=B (Chemische Ursache, allgemein)"@de .
+:BAF2_C rdfs:label "BAF Charakterisierung 2=C (Chemische Ursache im oberen Teil)"@de .
+:BAF2_D rdfs:label "BAF Charakterisierung 2=D (Chemische Ursache im unteren Teil)"@de .
+:BAF2_E rdfs:label "BAF Charakterisierung 2=E (Schadensursache nicht feststellbar)"@de .
+:BAF2_Z rdfs:label "BAF Charakterisierung 2=Z (Andere Ursache)"@de .
+:BAG rdfs:label "BAG (Einragender Anschluss)"@de .
+:BAH rdfs:label "BAH (Schadhafter Anschluss)"@de .
+:BAH_A rdfs:label "BAH Charakterisierung 1=A (Anschluss mit falscher Position)"@de .
+:BAH_B rdfs:label "BAH Charakterisierung 1=B (Anschluss mit Spalt zum Rohr)"@de .
+:BAH_C rdfs:label "BAH Charakterisierung 1=C (Anschluss mit teilweisem Spalt am Umfang)"@de .
+:BAH_D rdfs:label "BAH Charakterisierung 1=D (Beschädigter Anschluss)"@de .
+:BAH_E rdfs:label "BAH Charakterisierung 1=E (Verstopfter Anschluss)"@de .
+:BAH_Z rdfs:label "BAH Charakterisierung 1=Z (Anderer schadhafter Anschluss)"@de .
+:BAI rdfs:label "BAI (Einragendes Dichtungsmaterial)"@de .
+:BAI1_A rdfs:label "BAI Charakterisierung 1=A (Einragender Dichtring)"@de .
+:BAI1_Z rdfs:label "BAI Charakterisierung 1=Z (Andere einragende Dichtungsart)"@de .
+:BAI2_A rdfs:label "BAI Charakterisierung 2=A (Verschobener Dichtring)"@de .
+:BAI2_B rdfs:label "BAI Charakterisierung 2=B (Einragender Dichtring oberhalb der Mittellinie)"@de .
+:BAI2_C rdfs:label "BAI Charakterisierung 2=C (Einragender Dichtring unterhalb der Mittellinie)"@de .
+:BAI2_D rdfs:label "BAI Charakterisierung 2=D (Einragender gebrochener Dichtring)"@de .
+:BAJ rdfs:label "BAJ (Verschobene Verbindung)"@de .
+:BAJ_A rdfs:label "BAJ Charakterisierung 1=A (Verlauf in Längsrichtung)"@de .
+:BAJ_B rdfs:label "BAJ Charakterisierung 1=B (Radialer Verlauf)"@de .
+:BAJ_C rdfs:label "BAJ Charakterisierung 1=C (Verlauf im Winkel)"@de .
+:BAK rdfs:label "BAK (Feststellung der Innenauskleidung)"@de .
+:BAK1_A rdfs:label "BAK Charakterisierung 1=A (Abgelöste Innenauskleidung)"@de .
+:BAK1_B rdfs:label "BAK Charakterisierung 1=B (Verfärbte Innenauskleidung)"@de .
+:BAK1_C rdfs:label "BAK Charakterisierung 1=C (Schadhafte Endstelle der Auskleidung)"@de .
+:BAK1_D rdfs:label "BAK Charakterisierung 1=D (Auskleidung mit Falten)"@de .
+:BAK1_E rdfs:label "BAK Charakterisierung 1=E (Auskleidung mit Blasen oder Beulen nach innen)"@de .
+:BAK1_F rdfs:label "BAK Charakterisierung 1=F (Auskleidung mit Beulen außen)"@de .
+:BAK1_G rdfs:label "BAK Charakterisierung 1=G (Ablösung der Innenhaut/Beschichtung)"@de .
+:BAK1_H rdfs:label "BAK Charakterisierung 1=H (Ablösung der Abdeckung der Verbindungsnaht)"@de .
+:BAK1_I rdfs:label "BAK Charakterisierung 1=I (Riss, Spalt oder Schweißnahtschaden)"@de .
+:BAK1_J rdfs:label "BAK Charakterisierung 1=J (Loch in der Auskleidung)"@de .
+:BAK1_K rdfs:label "BAK Charakterisierung 1=K (Defekte Auskleidungsverbindung)"@de .
+:BAK1_L rdfs:label "BAK Charakterisierung 1=L (Weicher Auskleidungswerkstoff)"@de .
+:BAK1_M rdfs:label "BAK Charakterisierung 1=M (Fehlendes Harz im Laminat)"@de .
+:BAK1_N rdfs:label "BAK Charakterisierung 1=N (Nicht abgedichtetes Ende der Auskleidung)"@de .
+:BAK1_Z rdfs:label "BAK Charakterisierung 1=Z (Anderer Auskleidungsschaden)"@de .
+:BAK2_A rdfs:label "BAK Charakterisierung 2=A (Verlauf in Längsrichtung)"@de .
+:BAK2_B rdfs:label "BAK Charakterisierung 2=B (Verlauf am Rohrumfang)"@de .
+:BAK2_C rdfs:label "BAK Charakterisierung 2=C (Komplexer Verlauf)"@de .
+:BAK2_D rdfs:label "BAK Charakterisierung 2=D (Spiralförmiger Verlauf)"@de .
+:BAL rdfs:label "BAL (Schadhafte Reparatur)"@de .
+:BAL1_A rdfs:label "BAL Charakterisierung 1=A (Schadhafte Reparatur mit fehlender Wand)"@de .
+:BAL1_B rdfs:label "BAL Charakterisierung 1=B (Schadhafte Abdichtung eines Loches)"@de .
+:BAL1_C rdfs:label "BAL Charakterisierung 1=C (Abgelöster Reparaturwerkstoff)"@de .
+:BAL1_D rdfs:label "BAL Charakterisierung 1=D (Fehlender Reparaturwerkstoff)"@de .
+:BAL1_E rdfs:label "BAL Charakterisierung 1=E (Überschüssiger Reparaturwerkstoff)"@de .
+:BAL1_F rdfs:label "BAL Charakterisierung 1=F (Loch im Reparaturwerkstoff)"@de .
+:BAL1_G rdfs:label "BAL Charakterisierung 1=G (Riss im Reparaturwerkstoff)"@de .
+:BAL1_Z rdfs:label "BAL Charakterisierung 1=Z (Andere schadhafte Reparatur)"@de .
+:BAL2_A rdfs:label "BAL Charakterisierung 2=A (Verlauf in Längsrichtung)"@de .
+:BAL2_B rdfs:label "BAL Charakterisierung 2=B (Verlauf am Rohrumfang)"@de .
+:BAL2_C rdfs:label "BAL Charakterisierung 2=C (Komplexer Verlauf)"@de .
+:BAL2_D rdfs:label "BAL Charakterisierung 2=D (Spiralförmiger Verlauf)"@de .
+:BAM rdfs:label "BAM (Schadhafte Schweißnaht)"@de .
+:BAM_A rdfs:label "BAM Charakterisierung 1=A (Verlauf in Längsrichtung)"@de .
+:BAM_B rdfs:label "BAM Charakterisierung 1=B (Verlauf am Rohrumfang)"@de .
+:BAM_C rdfs:label "BAM Charakterisierung 1=C (Spiralförmiger Verlauf)"@de .
+:BAN rdfs:label "BAN (Poröses Rohr)"@de .
+:BAO rdfs:label "BAO (Sichtbarer Boden)"@de .
+:BAP rdfs:label "BAP (Sichtbarer Hohlraum)"@de .
+:BBA rdfs:label "BBA (Wurzeln)"@de .
+:BBA_A rdfs:label "BBA Charakterisierung 1=A (Pfahlwurzel)"@de .
+:BBA_B rdfs:label "BBA Charakterisierung 1=B (Einzelne feine Wurzeln)"@de .
+:BBA_C rdfs:label "BBA Charakterisierung 1=C (Komplexes Wurzelwerk)"@de .
+:BBB rdfs:label "BBB (Anhaftende Stoffe)"@de .
+:BBB_A rdfs:label "BBB Charakterisierung 1=A (Anhaftende Inkrustation)"@de .
+:BBB_B rdfs:label "BBB Charakterisierung 1=B (Anhaftendes Fett)"@de .
+:BBB_C rdfs:label "BBB Charakterisierung 1=C (Anhaftende Fäulnis)"@de .
+:BBB_Z rdfs:label "BBB Charakterisierung 1=Z (Andere anhaftende Stoffe)"@de .
+:BBC rdfs:label "BBC (Ablagerungen)"@de .
+:BBC_A rdfs:label "BBC Charakterisierung 1=A (Feine Ablagerung)"@de .
+:BBC_B rdfs:label "BBC Charakterisierung 1=B (Grobe Ablagerung)"@de .
+:BBC_C rdfs:label "BBC Charakterisierung 1=C (Harte oder verdichtete Ablagerung)"@de .
+:BBC_Z rdfs:label "BBC Charakterisierung 1=Z (Andere Ablagerung)"@de .
+:BBD rdfs:label "BBD (Eindringen von Bodenmaterial)"@de .
+:BBD_A rdfs:label "BBD Charakterisierung 1=A (Eindringen von Sand)"@de .
+:BBD_B rdfs:label "BBD Charakterisierung 1=B (Eindringen von Torf)"@de .
+:BBD_C rdfs:label "BBD Charakterisierung 1=C (Eindringen von Feinmaterial)"@de .
+:BBD_D rdfs:label "BBD Charakterisierung 1=D (Eindringen von Grobmaterial)"@de .
+:BBD_Z rdfs:label "BBD Charakterisierung 1=Z (Eindringen von anderem Bodenmaterial)"@de .
+:BBE rdfs:label "BBE (Andere Hindernisse)"@de .
+:BBE_A rdfs:label "BBE Charakterisierung 1=A (Hindernis aus Ziegeln oder Mauerwerk)"@de .
+:BBE_B rdfs:label "BBE Charakterisierung 1=B (Hindernis durch Rohrteile)"@de .
+:BBE_C rdfs:label "BBE Charakterisierung 1=C (Hindernis durch anderen Gegenstand)"@de .
+:BBE_D rdfs:label "BBE Charakterisierung 1=D (Hindernis durch einragenden Gegenstand)"@de .
+:BBE_E rdfs:label "BBE Charakterisierung 1=E (Hindernis durch in der Verbindung eingekeilten Gegenstand)"@de .
+:BBE_F rdfs:label "BBE Charakterisierung 1=F (Hindernis durch Gegenstand aus einem Anschluss)"@de .
+:BBE_G rdfs:label "BBE Charakterisierung 1=G (Hindernis durch fremde Leitungen oder Kabel im Bauwerk)"@de .
+:BBE_H rdfs:label "BBE Charakterisierung 1=H (Hindernis durch in das Bauwerk eingebauten Gegenstand)"@de .
+:BBE_Z rdfs:label "BBE Charakterisierung 1=Z (Anderes Hindernis)"@de .
+:BBF rdfs:label "BBF (Infiltration)"@de .
+:BBF_A rdfs:label "BBF Charakterisierung 1=A (Schwitzende Infiltration)"@de .
+:BBF_B rdfs:label "BBF Charakterisierung 1=B (Tropfende Infiltration)"@de .
+:BBF_C rdfs:label "BBF Charakterisierung 1=C (Fließende Infiltration)"@de .
+:BBF_D rdfs:label "BBF Charakterisierung 1=D (Spritzende Infiltration)"@de .
+:BBG rdfs:label "BBG (Exfiltration)"@de .
+:BBH rdfs:label "BBH (Ungeziefer)"@de .
+:BBH1_A rdfs:label "BBH Charakterisierung 1=A (Ungeziefer: Ratte)"@de .
+:BBH1_B rdfs:label "BBH Charakterisierung 1=B (Ungeziefer: Küchenschabe/Kakerlake)"@de .
+:BBH1_Z rdfs:label "BBH Charakterisierung 1=Z (Anderes Ungeziefer)"@de .
+:BBH2_A rdfs:label "BBH Charakterisierung 2=A (Vorkommen in der Rohrleitung)"@de .
+:BBH2_B rdfs:label "BBH Charakterisierung 2=B (Vorkommen in einem Anschluss)"@de .
+:BBH2_C rdfs:label "BBH Charakterisierung 2=C (Vorkommen in einer offenen Rohrverbindung)"@de .
+:BBH2_Z rdfs:label "BBH Charakterisierung 2=Z (Andere Lage)"@de .
+:BCA rdfs:label "BCA (Anschluss)"@de .
+:BCA1_A rdfs:label "BCA Charakterisierung 1=A (Abzweig)"@de .
+:BCA1_B rdfs:label "BCA Charakterisierung 1=B (Gebohrter Sattelanschluss)"@de .
+:BCA1_C rdfs:label "BCA Charakterisierung 1=C (Gemeißelter Sattelanschluss)"@de .
+:BCA1_D rdfs:label "BCA Charakterisierung 1=D (Gebohrter einfacher Anschluss)"@de .
+:BCA1_E rdfs:label "BCA Charakterisierung 1=E (Gemeißelter einfacher Anschluss)"@de .
+:BCA1_G rdfs:label "BCA Charakterisierung 1=G (Unbekannter Anschluss)"@de .
+:BCA1_Z rdfs:label "BCA Charakterisierung 1=Z (Anderer Anschluss)"@de .
+:BCA2_A rdfs:label "BCA Charakterisierung 2=A (Offener Anschluss)"@de .
+:BCA2_B rdfs:label "BCA Charakterisierung 2=B (Geschlossener Anschluss)"@de .
+:BCB rdfs:label "BCB (Punktuelle Reparatur)"@de .
+:BCB_A rdfs:label "BCB Charakterisierung 1=A (Reparatur durch Rohraustausch)"@de .
+:BCB_B rdfs:label "BCB Charakterisierung 1=B (Reparatur durch örtliche Innenauskleidung des Rohrs)"@de .
+:BCB_C rdfs:label "BCB Charakterisierung 1=C (Reparatur durch Mörtelinjizierung)"@de .
+:BCB_D rdfs:label "BCB Charakterisierung 1=D (Reparatur durch Injizierung mit anderem Dichtmittel)"@de .
+:BCB_E rdfs:label "BCB Charakterisierung 1=E (Lochreparatur)"@de .
+:BCB_F rdfs:label "BCB Charakterisierung 1=F (Reparatur durch örtliche Innenauskleidung des Anschlusses)"@de .
+:BCB_G rdfs:label "BCB Charakterisierung 1=G (Andere Reparatur des Anschlusses)"@de .
+:BCB_Z rdfs:label "BCB Charakterisierung 1=Z (Anderes grabenloses Reparaturverfahren)"@de .
+:BCC rdfs:label "BCC (Krümmung der Leitung)"@de .
+:BCC1_A rdfs:label "BCC Charakterisierung 1=A (Krümmung nach links)"@de .
+:BCC1_B rdfs:label "BCC Charakterisierung 1=B (Krümmung nach rechts)"@de .
+:BCC2_A rdfs:label "BCC Charakterisierung 2=A (Krümmung nach oben)"@de .
+:BCC2_B rdfs:label "BCC Charakterisierung 2=B (Krümmung nach unten)"@de .
+:BCD rdfs:label "BCD (Knotentyp)"@de .
+:BCD_A rdfs:label "BCD Charakterisierung 1=A (Schacht)"@de .
+:BCD_B rdfs:label "BCD Charakterisierung 1=B (Inspektionsöffnung)"@de .
+:BCD_C rdfs:label "BCD Charakterisierung 1=C (Reinigungsöffnung)"@de .
+:BCD_D rdfs:label "BCD Charakterisierung 1=D (Lampenschacht)"@de .
+:BCD_E rdfs:label "BCD Charakterisierung 1=E (Auslauf)"@de .
+:BCD_F rdfs:label "BCD Charakterisierung 1=F (Kanalverbindung ohne Schacht oder Inspektionsöffnung)"@de .
+:BCD_X rdfs:label "BCD Charakterisierung 1=X (Örtlich definierter Knotentyp)"@de .
+:BCD_Z rdfs:label "BCD Charakterisierung 1=Z (Anderes Bauwerk)"@de .
+:BCE rdfs:label "BCE (Knotentyp)"@de .
+:BCE_A rdfs:label "BCE Charakterisierung 1=A (Schacht)"@de .
+:BCE_B rdfs:label "BCE Charakterisierung 1=B (Inspektionsöffnung)"@de .
+:BCE_C rdfs:label "BCE Charakterisierung 1=C (Reinigungsöffnung)"@de .
+:BCE_D rdfs:label "BCE Charakterisierung 1=D (Lampenschacht)"@de .
+:BCE_E rdfs:label "BCE Charakterisierung 1=E (Auslauf)"@de .
+:BCE_F rdfs:label "BCE Charakterisierung 1=F (Kanalverbindung ohne Schacht oder Inspektionsöffnung)"@de .
+:BCE_X rdfs:label "BCE Charakterisierung 1=X (Örtlich definierter Knotentyp)"@de .
+:BCE_Z rdfs:label "BCE Charakterisierung 1=Z (Anderes Bauwerk)"@de .
+:BDA rdfs:label "BDA (Allgemeines Foto)"@de .
+:BDB rdfs:label "BDB (Allgemeine Anmerkung)"@de .
+:BDC rdfs:label "BDC (Abbruch der Inspektion)"@de .
+:BDC1_A rdfs:label "BDC Charakterisierung 1=A (Hindernis)"@de .
+:BDC1_B rdfs:label "BDC Charakterisierung 1=B (Hoher Wasserstand)"@de .
+:BDC1_C rdfs:label "BDC Charakterisierung 1=C (Versagen der Ausrüstung)"@de .
+:BDC1_Z rdfs:label "BDC Charakterisierung 1=Z (Andere Ursache)"@de .
+:BDC2_A rdfs:label "BDC Charakterisierung 2=A (Inspektionsziel vorzeitig erreicht)"@de .
+:BDC2_B rdfs:label "BDC Charakterisierung 2=B (Abbruch auf Anweisung des Auftraggebers)"@de .
+:BDC2_C rdfs:label "BDC Charakterisierung 2=C (Inspektion mit früherer Teilinspektion abgeschlossen; Frühere Teilinspektion)"@de .
+:BDC2_D rdfs:label "BDC Charakterisierung 2=D (Inspektion mit früherer Teilinspektion nicht abgeschlossen; Frühere Teilinspektion)"@de .
+:BDC2_E rdfs:label "BDC Charakterisierung 2=E (Inspektionsstatus mit früherer Teilinspektion unbekannt; Frühere Teilinspektion)"@de .
+:BDC2_Z rdfs:label "BDC Charakterisierung 2=Z (Andere Ursache)"@de .
+:BDD rdfs:label "BDD (Wasserspiegel)"@de .
+:BDD_A rdfs:label "BDD Charakterisierung 1=A (Klares Abwasser)"@de .
+:BDD_B rdfs:label "BDD Charakterisierung 1=B (Abwasserkode nicht fortgeführt)"@de .
+:BDD_C rdfs:label "BDD Charakterisierung 1=C (Trübes Abwasser)"@de .
+:BDD_D rdfs:label "BDD Charakterisierung 1=D (Gefärbtes Abwasser)"@de .
+:BDD_E rdfs:label "BDD Charakterisierung 1=E (Trübes Abwasser; Gefärbtes Abwasser)"@de .
+:BDE rdfs:label "BDE (Zufluss aus einem Anschluss)"@de .
+:BDE1_A rdfs:label "BDE Charakterisierung 1=A (Klares Abwasser)"@de .
+:BDE1_B rdfs:label "BDE Charakterisierung 1=B (Abwasserkode nicht fortgeführt)"@de .
+:BDE1_C rdfs:label "BDE Charakterisierung 1=C (Trübes Abwasser)"@de .
+:BDE1_D rdfs:label "BDE Charakterisierung 1=D (Gefärbtes Abwasser)"@de .
+:BDE1_E rdfs:label "BDE Charakterisierung 1=E (Trübes Abwasser; Gefärbtes Abwasser)"@de .
+:BDE1_YY rdfs:label "BDE Charakterisierung 1=YY (Unbekanntes Abwasser)"@de .
+:BDE2_A rdfs:label "BDE Charakterisierung 2=A (Fehlanschluss: Schmutzwasser in Regenwasserleitung)"@de .
+:BDE2_B rdfs:label "BDE Charakterisierung 2=B (Fehlanschluss: Regenwasser in Schmutzwasserleitung)"@de .
+:BDE2_C rdfs:label "BDE Charakterisierung 2=C (Kein erkennbarer Fehlanschluss)"@de .
+:BDF rdfs:label "BDF (Atmosphäre in der Leitung)"@de .
+:BDF_A rdfs:label "BDF Charakterisierung 1=A (Sauerstoffmangel)"@de .
+:BDF_B rdfs:label "BDF Charakterisierung 1=B (Schwefelwasserstoff)"@de .
+:BDF_C rdfs:label "BDF Charakterisierung 1=C (Methan)"@de .
+:BDF_Z rdfs:label "BDF Charakterisierung 1=Z (Andere Atmosphäre)"@de .
+:BDG rdfs:label "BDG (Keine Sicht)"@de .
+:BDG_A rdfs:label "BDG Charakterisierung 1=A (Kamera unter Wasser)"@de .
+:BDG_B rdfs:label "BDG Charakterisierung 1=B (Verschlammung)"@de .
+:BDG_C rdfs:label "BDG Charakterisierung 1=C (Dämpfe)"@de .
+:BDG_Z rdfs:label "BDG Charakterisierung 1=Z (Andere Ursache)"@de .
+:BackdropConnection rdfs:label "Anschluss mit außenliegendem Untersturz"@de .
+:Benching rdfs:label "Auftritt"@de .
+:BenchingConnection rdfs:label "Anschluss im Auftritt"@de .
+:BenchingConnectionInfiltration rdfs:label "Infiltration am Anschluss oberhalb des Auftritts"@de .
+:BentStep rdfs:label "Verbogenes Steigeisen"@de .
+:BlisteredOrInternalBulgeLining rdfs:label "Auskleidung mit Blasen oder Beulen nach innen"@de .
+:Blistering rdfs:label "Blasenbildung"@de .
+:BlockedConnection rdfs:label "Verstopfter Anschluss"@de .
+:Break rdfs:label "Bruch"@de .
+:BreakOrCollapse rdfs:label "Bruch/Einsturz"@de .
+:BrickOrMasonryObstacle rdfs:label "Hindernis aus Ziegeln oder Mauerwerk"@de .
+:BrokenCover rdfs:label "Gebrochene Abdeckung"@de .
+:BrokenFrame rdfs:label "Gebrochener Rahmen"@de .
+:BrokenPlasticEncapsulationOfStep rdfs:label "Gebrochene Kunststoffverkleidung des Steigeisens"@de .
+:BuiltIntoStructureObstacle rdfs:label "Hindernis durch in das Bauwerk eingebauten Gegenstand"@de .
+:CameraUnderwater rdfs:label "Kamera unter Wasser"@de .
+:Cause rdfs:label "Ursache"@de .
+:Channel rdfs:label "Gerinne"@de .
+:ChannelInBenching rdfs:label "Gerinne im Auftritt"@de .
+:Chemical rdfs:label "Chemische Ursache, allgemein"@de .
+:ChemicalLowerPart rdfs:label "Chemische Ursache im unteren Teil"@de .
+:ChemicalUpperPart rdfs:label "Chemische Ursache im oberen Teil"@de .
+:ChiselledPlainConnection rdfs:label "Gemeißelter einfacher Anschluss"@de .
+:ChiselledSaddleConnection rdfs:label "Gemeißelter Sattelanschluss"@de .
+:CircularConnectingPipeline rdfs:label "Kreisförmige Anschlussleitung"@de .
+:CircularCrossSection rdfs:label "Kreisförmiger Querschnitt"@de .
+:Circumferential rdfs:label "Verlauf am Rohrumfang"@de .
+:ClearEffluentWastewater rdfs:label "Klares Abwasser"@de .
+:ClosedConnection rdfs:label "Geschlossener Anschluss"@de .
+:CoarseSettledDeposit rdfs:label "Grobe Ablagerung"@de .
+:CoatedDebrisSafetyBar rdfs:label "Mit Ablagerungen belegter Sicherheitsbalken"@de .
+:CoatedDebrisSafetyChain rdfs:label "Mit Ablagerungen belegte Sicherheitskette"@de .
+:CockroachVermin rdfs:label "Ungeziefer: Küchenschabe/Kakerlake"@de .
+:CollapsedBreakOrCollapse rdfs:label "Einsturz"@de .
+:CollapsedBrickworkOrMasonry rdfs:label "Eingestürztes Mauerwerk"@de .
+:ColouredWastewater rdfs:label "Gefärbtes Abwasser"@de .
+:Complex rdfs:label "Komplexer Verlauf"@de .
+:ComplexMassRoots rdfs:label "Komplexes Wurzelwerk"@de .
+:ConnectingPipeline rdfs:label "Anschlussleitung"@de .
+:ConnectingPipelineDischargeDirection rdfs:label "Entwässerungsrichtung der Anschlussleitung"@de .
+:Connection rdfs:label "Anschluss"@de .
+:ConnectionClosed rdfs:label "Verschlossener Anschluss"@de .
+:ConnectionDischargeBenching rdfs:label "Anschluss mit Ableitung über den Auftritt"@de .
+:ConnectionDischargeFromNode rdfs:label "Anschluss mit Ableitung aus dem Schacht"@de .
+:ConnectionDischargeIntoNode rdfs:label "Anschluss mit Ableitung in den Schacht"@de .
+:ConnectionNotEvident rdfs:label "Unbekannter Anschluss"@de .
+:ContinuationFlowControl rdfs:label "Weiterleitende Durchflussregulierung"@de .
+:CorrectConnection rdfs:label "Kein erkennbarer Fehlanschluss"@de .
+:CorrodedLadderHandrail rdfs:label "Korrodierter Handlauf der Steigleiter"@de .
+:CorrodedLadderRunner rdfs:label "Korrodierte Leitersprossen"@de .
+:CorrodedLadderSupport rdfs:label "Korrodierte Absturzsicherung der Leiter"@de .
+:CorrodedReinforcement rdfs:label "Korrodierte Bewehrung"@de .
+:CorrodedStep rdfs:label "Korrodiertes Steigeisen"@de .
+:CorrosionProductsOnSurface rdfs:label "Korrosionserscheinungen an der Oberfläche"@de .
+:CoverAboveSurfaceLevel rdfs:label "Abdeckung oberhalb der Geländeoberfläche"@de .
+:CoverBelowSurfaceLevel rdfs:label "Abdeckung unterhalb der Geländeoberfläche"@de .
+:CrackFissure rdfs:label "Riss"@de .
+:CrackInRepairMaterial rdfs:label "Riss im Reparaturwerkstoff"@de .
+:CrackOrSplitOrWeldFailure rdfs:label "Riss, Spalt oder Schweißnahtschaden"@de .
+:CrossSection rdfs:label "Querschnitt"@de .
+:DAA rdfs:label "DAA (Verformung)"@de .
+:DAA_A rdfs:label "DAA Charakterisierung 1=A (Allgemeine Verformung)"@de .
+:DAA_B rdfs:label "DAA Charakterisierung 1=B (Punktuelle Verformung)"@de .
+:DAB rdfs:label "DAB (Rissbildung)"@de .
+:DAB1_A rdfs:label "DAB Charakterisierung 1=A (Oberflächenriss)"@de .
+:DAB1_B rdfs:label "DAB Charakterisierung 1=B (Riss)"@de .
+:DAB1_C rdfs:label "DAB Charakterisierung 1=C (Klaffender Riss)"@de .
+:DAB2_A rdfs:label "DAB Charakterisierung 2=A (Vertikaler Verlauf)"@de .
+:DAB2_B rdfs:label "DAB Charakterisierung 2=B (Horizontaler Verlauf)"@de .
+:DAB2_C rdfs:label "DAB Charakterisierung 2=C (Komplexer Verlauf)"@de .
+:DAB2_D rdfs:label "DAB Charakterisierung 2=D (Geneigter Verlauf)"@de .
+:DAB2_E rdfs:label "DAB Charakterisierung 2=E (Sternförmige Rissbildung)"@de .
+:DAC rdfs:label "DAC (Bruch/Einsturz)"@de .
+:DAC_A rdfs:label "DAC Charakterisierung 1=A (Bruch)"@de .
+:DAC_B rdfs:label "DAC Charakterisierung 1=B (Fehlende Wandteile)"@de .
+:DAC_C rdfs:label "DAC Charakterisierung 1=C (Einsturz)"@de .
+:DAD rdfs:label "DAD (Defektes Mauerwerk)"@de .
+:DAD1_A rdfs:label "DAD Charakterisierung 1=A (Verschobenes Mauerwerk)"@de .
+:DAD1_B rdfs:label "DAD Charakterisierung 1=B (Fehlendes Mauerwerk)"@de .
+:DAD1_C rdfs:label "DAD Charakterisierung 1=C (Eingestürztes Mauerwerk)"@de .
+:DAD2_A rdfs:label "DAD Charakterisierung 2=A (Weitere Mauerwerksschicht sichtbar)"@de .
+:DAD2_B rdfs:label "DAD Charakterisierung 2=B (Nichts sichtbar)"@de .
+:DAE rdfs:label "DAE (Fehlender Mörtel)"@de .
+:DAF rdfs:label "DAF (Oberflächenschaden)"@de .
+:DAF1_A rdfs:label "DAF Charakterisierung 1=A (Erhöhte Rauheit)"@de .
+:DAF1_B rdfs:label "DAF Charakterisierung 1=B (Abplatzung)"@de .
+:DAF1_C rdfs:label "DAF Charakterisierung 1=C (Sichtbare Zuschlagstoffe)"@de .
+:DAF1_D rdfs:label "DAF Charakterisierung 1=D (Einragende Zuschlagstoffe)"@de .
+:DAF1_E rdfs:label "DAF Charakterisierung 1=E (Fehlende Zuschlagstoffe)"@de .
+:DAF1_F rdfs:label "DAF Charakterisierung 1=F (Sichtbare Bewehrung)"@de .
+:DAF1_G rdfs:label "DAF Charakterisierung 1=G (Einragende Bewehrung)"@de .
+:DAF1_H rdfs:label "DAF Charakterisierung 1=H (Korrodierte Bewehrung)"@de .
+:DAF1_I rdfs:label "DAF Charakterisierung 1=I (Fehlende Wand)"@de .
+:DAF1_J rdfs:label "DAF Charakterisierung 1=J (Korrosionserscheinungen an der Oberfläche)"@de .
+:DAF1_K rdfs:label "DAF Charakterisierung 1=K (Blasenbildung)"@de .
+:DAF1_Z rdfs:label "DAF Charakterisierung 1=Z (Anderer Oberflächenschaden)"@de .
+:DAF2_A rdfs:label "DAF Charakterisierung 2=A (Mechanische Ursache)"@de .
+:DAF2_B rdfs:label "DAF Charakterisierung 2=B (Chemische Ursache, allgemein)"@de .
+:DAF2_C rdfs:label "DAF Charakterisierung 2=C (Chemische Ursache im oberen Teil)"@de .
+:DAF2_D rdfs:label "DAF Charakterisierung 2=D (Chemische Ursache im unteren Teil)"@de .
+:DAF2_E rdfs:label "DAF Charakterisierung 2=E (Schadensursache nicht feststellbar)"@de .
+:DAF2_Z rdfs:label "DAF Charakterisierung 2=Z (Andere Ursache)"@de .
+:DAG rdfs:label "DAG (Einragender Anschluss)"@de .
+:DAH rdfs:label "DAH (Schadhafter Anschluss)"@de .
+:DAH_A rdfs:label "DAH Charakterisierung 1=A (Anschluss mit falscher Position)"@de .
+:DAH_B rdfs:label "DAH Charakterisierung 1=B (Anschluss mit Spalt zum Rohr)"@de .
+:DAH_C rdfs:label "DAH Charakterisierung 1=C (Anschluss mit teilweisem Spalt am Umfang)"@de .
+:DAH_D rdfs:label "DAH Charakterisierung 1=D (Beschädigter Anschluss)"@de .
+:DAH_E rdfs:label "DAH Charakterisierung 1=E (Verstopfter Anschluss)"@de .
+:DAH_Z rdfs:label "DAH Charakterisierung 1=Z (Anderer schadhafter Anschluss)"@de .
+:DAI rdfs:label "DAI (Einragendes Dichtungsmaterial)"@de .
+:DAI1_A rdfs:label "DAI Charakterisierung 1=A (Einragender Dichtring)"@de .
+:DAI1_Z rdfs:label "DAI Charakterisierung 1=Z (Andere einragende Dichtungsart)"@de .
+:DAI2_A rdfs:label "DAI Charakterisierung 2=A (Verschobener Dichtring)"@de .
+:DAI2_B rdfs:label "DAI Charakterisierung 2=B (Einragender, nicht gebrochener Dichtring)"@de .
+:DAI2_C rdfs:label "DAI Charakterisierung 2=C (Einragender gebrochener Dichtring)"@de .
+:DAJ rdfs:label "DAJ (Verschobene Verbindung)"@de .
+:DAJ_A rdfs:label "DAJ Charakterisierung 1=A (Vertikaler Verlauf)"@de .
+:DAJ_B rdfs:label "DAJ Charakterisierung 1=B (Horizontaler Verlauf)"@de .
+:DAJ_C rdfs:label "DAJ Charakterisierung 1=C (Verlauf im Winkel)"@de .
+:DAK rdfs:label "DAK (Feststellung der Innenauskleidung)"@de .
+:DAK1_A rdfs:label "DAK Charakterisierung 1=A (Abgelöste Innenauskleidung)"@de .
+:DAK1_B rdfs:label "DAK Charakterisierung 1=B (Verfärbte Innenauskleidung)"@de .
+:DAK1_C rdfs:label "DAK Charakterisierung 1=C (Schadhafte Endstelle der Auskleidung)"@de .
+:DAK1_D rdfs:label "DAK Charakterisierung 1=D (Auskleidung mit Falten)"@de .
+:DAK1_E rdfs:label "DAK Charakterisierung 1=E (Auskleidung mit Blasen oder Beulen nach innen)"@de .
+:DAK1_F rdfs:label "DAK Charakterisierung 1=F (Auskleidung mit Beulen außen)"@de .
+:DAK1_G rdfs:label "DAK Charakterisierung 1=G (Ablösung der Innenhaut/Beschichtung)"@de .
+:DAK1_H rdfs:label "DAK Charakterisierung 1=H (Ablösung der Abdeckung der Verbindungsnaht)"@de .
+:DAK1_I rdfs:label "DAK Charakterisierung 1=I (Riss, Spalt oder Schweißnahtschaden)"@de .
+:DAK1_J rdfs:label "DAK Charakterisierung 1=J (Loch in der Auskleidung)"@de .
+:DAK1_K rdfs:label "DAK Charakterisierung 1=K (Defekte Auskleidungsverbindung)"@de .
+:DAK1_L rdfs:label "DAK Charakterisierung 1=L (Weicher Auskleidungswerkstoff)"@de .
+:DAK1_M rdfs:label "DAK Charakterisierung 1=M (Fehlendes Harz im Laminat)"@de .
+:DAK1_N rdfs:label "DAK Charakterisierung 1=N (Nicht abgedichtetes Ende der Auskleidung)"@de .
+:DAK1_Z rdfs:label "DAK Charakterisierung 1=Z (Anderer Auskleidungsschaden)"@de .
+:DAK2_A rdfs:label "DAK Charakterisierung 2=A (Vertikaler Verlauf)"@de .
+:DAK2_B rdfs:label "DAK Charakterisierung 2=B (Horizontaler Verlauf)"@de .
+:DAK2_C rdfs:label "DAK Charakterisierung 2=C (Komplexer Verlauf)"@de .
+:DAK2_D rdfs:label "DAK Charakterisierung 2=D (Spiralförmiger Verlauf)"@de .
+:DAL rdfs:label "DAL (Schadhafte Reparatur)"@de .
+:DAL_A rdfs:label "DAL Charakterisierung 1=A (Schadhafte Reparatur mit fehlender Wand)"@de .
+:DAL_B rdfs:label "DAL Charakterisierung 1=B (Schadhafte Abdichtung eines Loches)"@de .
+:DAL_C rdfs:label "DAL Charakterisierung 1=C (Abgelöster Reparaturwerkstoff)"@de .
+:DAL_D rdfs:label "DAL Charakterisierung 1=D (Fehlender Reparaturwerkstoff)"@de .
+:DAL_E rdfs:label "DAL Charakterisierung 1=E (Überschüssiger Reparaturwerkstoff)"@de .
+:DAL_F rdfs:label "DAL Charakterisierung 1=F (Loch im Reparaturwerkstoff)"@de .
+:DAL_G rdfs:label "DAL Charakterisierung 1=G (Riss im Reparaturwerkstoff)"@de .
+:DAL_Z rdfs:label "DAL Charakterisierung 1=Z (Andere schadhafte Reparatur)"@de .
+:DAM rdfs:label "DAM (Schadhafte Schweißnaht)"@de .
+:DAM_A rdfs:label "DAM Charakterisierung 1=A (Vertikaler Verlauf)"@de .
+:DAM_B rdfs:label "DAM Charakterisierung 1=B (Horizontaler Verlauf)"@de .
+:DAM_C rdfs:label "DAM Charakterisierung 1=C (Geneigter Verlauf)"@de .
+:DAN rdfs:label "DAN (Poröse Wand)"@de .
+:DAO rdfs:label "DAO (Sichtbarer Boden)"@de .
+:DAP rdfs:label "DAP (Sichtbarer Hohlraum)"@de .
+:DAQ rdfs:label "DAQ (Schadhafte Steighilfen)"@de .
+:DAQ_A rdfs:label "DAQ Charakterisierung 1=A (Lockeres Steigeisen)"@de .
+:DAQ_B rdfs:label "DAQ Charakterisierung 1=B (Fehlendes Steigeisen)"@de .
+:DAQ_C rdfs:label "DAQ Charakterisierung 1=C (Korrodiertes Steigeisen)"@de .
+:DAQ_D rdfs:label "DAQ Charakterisierung 1=D (Verbogenes Steigeisen)"@de .
+:DAQ_E rdfs:label "DAQ Charakterisierung 1=E (Gebrochene Kunststoffverkleidung des Steigeisens)"@de .
+:DAQ_F rdfs:label "DAQ Charakterisierung 1=F (Korrodierter Handlauf der Steigleiter)"@de .
+:DAQ_G rdfs:label "DAQ Charakterisierung 1=G (Lockere Absturzsicherung der Leiter)"@de .
+:DAQ_H rdfs:label "DAQ Charakterisierung 1=H (Fehlende Absturzsicherung der Leiter)"@de .
+:DAQ_I rdfs:label "DAQ Charakterisierung 1=I (Korrodierte Absturzsicherung der Leiter)"@de .
+:DAQ_J rdfs:label "DAQ Charakterisierung 1=J (Korrodierte Leitersprossen)"@de .
+:DAQ_K rdfs:label "DAQ Charakterisierung 1=K (Schadhafter Steigkasten)"@de .
+:DAQ_Z rdfs:label "DAQ Charakterisierung 1=Z (Andere schadhafte Steighilfe)"@de .
+:DAR rdfs:label "DAR (Schäden an Abdeckung oder Rahmen)"@de .
+:DAR_A rdfs:label "DAR Charakterisierung 1=A (Gebrochene Abdeckung)"@de .
+:DAR_B rdfs:label "DAR Charakterisierung 1=B (Wackelnde Abdeckung)"@de .
+:DAR_C rdfs:label "DAR Charakterisierung 1=C (Fehlende Abdeckung)"@de .
+:DAR_D rdfs:label "DAR Charakterisierung 1=D (Gebrochener Rahmen)"@de .
+:DAR_E rdfs:label "DAR Charakterisierung 1=E (Lockerer Rahmen)"@de .
+:DAR_F rdfs:label "DAR Charakterisierung 1=F (Fehlender Rahmen)"@de .
+:DAR_G rdfs:label "DAR Charakterisierung 1=G (Abdeckung unterhalb der Geländeoberfläche)"@de .
+:DAR_H rdfs:label "DAR Charakterisierung 1=H (Abdeckung oberhalb der Geländeoberfläche)"@de .
+:DAR_Z rdfs:label "DAR Charakterisierung 1=Z (Andere Schäden an Abdeckung oder Rahmen)"@de .
+:DBA rdfs:label "DBA (Wurzeln)"@de .
+:DBA_A rdfs:label "DBA Charakterisierung 1=A (Pfahlwurzel)"@de .
+:DBA_B rdfs:label "DBA Charakterisierung 1=B (Einzelne feine Wurzeln)"@de .
+:DBA_C rdfs:label "DBA Charakterisierung 1=C (Komplexes Wurzelwerk)"@de .
+:DBB rdfs:label "DBB (Anhaftende Stoffe)"@de .
+:DBB_A rdfs:label "DBB Charakterisierung 1=A (Anhaftende Inkrustation)"@de .
+:DBB_B rdfs:label "DBB Charakterisierung 1=B (Anhaftendes Fett)"@de .
+:DBB_C rdfs:label "DBB Charakterisierung 1=C (Anhaftende Fäulnis)"@de .
+:DBB_Z rdfs:label "DBB Charakterisierung 1=Z (Andere anhaftende Stoffe)"@de .
+:DBC rdfs:label "DBC (Ablagerungen)"@de .
+:DBC_A rdfs:label "DBC Charakterisierung 1=A (Feine Ablagerung)"@de .
+:DBC_B rdfs:label "DBC Charakterisierung 1=B (Grobe Ablagerung)"@de .
+:DBC_C rdfs:label "DBC Charakterisierung 1=C (Harte oder verdichtete Ablagerung)"@de .
+:DBC_Z rdfs:label "DBC Charakterisierung 1=Z (Andere Ablagerung)"@de .
+:DBD rdfs:label "DBD (Eindringen von Bodenmaterial)"@de .
+:DBE rdfs:label "DBE (Andere Hindernisse)"@de .
+:DBE_A rdfs:label "DBE Charakterisierung 1=A (Hindernis aus Ziegeln oder Mauerwerk)"@de .
+:DBE_B rdfs:label "DBE Charakterisierung 1=B (Hindernis durch Rohrteile)"@de .
+:DBE_C rdfs:label "DBE Charakterisierung 1=C (Hindernis durch anderen Gegenstand)"@de .
+:DBE_D rdfs:label "DBE Charakterisierung 1=D (Hindernis durch einragenden Gegenstand)"@de .
+:DBE_E rdfs:label "DBE Charakterisierung 1=E (Hindernis durch in der Verbindung eingekeilten Gegenstand)"@de .
+:DBE_F rdfs:label "DBE Charakterisierung 1=F (Hindernis durch Gegenstand aus einem Anschluss)"@de .
+:DBE_G rdfs:label "DBE Charakterisierung 1=G (Hindernis durch fremde Leitungen oder Kabel im Bauwerk)"@de .
+:DBE_H rdfs:label "DBE Charakterisierung 1=H (Hindernis durch in das Bauwerk eingebauten Gegenstand)"@de .
+:DBE_Z rdfs:label "DBE Charakterisierung 1=Z (Anderes Hindernis)"@de .
+:DBF rdfs:label "DBF (Infiltration)"@de .
+:DBF1_A rdfs:label "DBF Charakterisierung 1=A (Schwitzende Infiltration)"@de .
+:DBF1_B rdfs:label "DBF Charakterisierung 1=B (Tropfende Infiltration)"@de .
+:DBF1_C rdfs:label "DBF Charakterisierung 1=C (Fließende Infiltration)"@de .
+:DBF1_D rdfs:label "DBF Charakterisierung 1=D (Spritzende Infiltration)"@de .
+:DBF2_A rdfs:label "DBF Charakterisierung 2=A (Infiltration durch die Schachtwand)"@de .
+:DBF2_B rdfs:label "DBF Charakterisierung 2=B (Infiltration am Anschluss im Sohlbereich)"@de .
+:DBF2_C rdfs:label "DBF Charakterisierung 2=C (Infiltration am Anschluss oberhalb des Auftritts)"@de .
+:DBG rdfs:label "DBG (Exfiltration)"@de .
+:DBH rdfs:label "DBH (Ungeziefer)"@de .
+:DBH1_A rdfs:label "DBH Charakterisierung 1=A (Ungeziefer: Ratte)"@de .
+:DBH1_B rdfs:label "DBH Charakterisierung 1=B (Ungeziefer: Küchenschabe/Kakerlake)"@de .
+:DBH1_Z rdfs:label "DBH Charakterisierung 1=Z (Anderes Ungeziefer)"@de .
+:DBH2_A rdfs:label "DBH Charakterisierung 2=A (Vorkommen im Schacht oder in der Inspektionsöffnung)"@de .
+:DBH2_B rdfs:label "DBH Charakterisierung 2=B (Vorkommen in einem Anschluss)"@de .
+:DBH2_C rdfs:label "DBH Charakterisierung 2=C (Vorkommen in einer offenen Rohrverbindung)"@de .
+:DBH2_Z rdfs:label "DBH Charakterisierung 2=Z (Andere Lage)"@de .
+:DCA rdfs:label "DCA (Anschluss am Knoten)"@de .
+:DCA1_A rdfs:label "DCA Charakterisierung 1=A (Anschluss im Auftritt)"@de .
+:DCA1_B rdfs:label "DCA Charakterisierung 1=B (Anschluss mit freiem Zulauf ins Gerinne)"@de .
+:DCA1_C rdfs:label "DCA Charakterisierung 1=C (Anschluss mit außenliegendem Untersturz)"@de .
+:DCA1_D rdfs:label "DCA Charakterisierung 1=D (Anschluss mit innenliegendem Untersturz)"@de .
+:DCA1_E rdfs:label "DCA Charakterisierung 1=E (Anschluss mit Absturz und Schussgerinne)"@de .
+:DCA1_F rdfs:label "DCA Charakterisierung 1=F (Anschluss mit Belüftungsrohr)"@de .
+:DCA1_Z rdfs:label "DCA Charakterisierung 1=Z (Anderer Anschluss)"@de .
+:DCA2_A rdfs:label "DCA Charakterisierung 2=A (Gerinne im Auftritt)"@de .
+:DCA2_B rdfs:label "DCA Charakterisierung 2=B (Anschluss mit Ableitung über den Auftritt)"@de .
+:DCA2_C rdfs:label "DCA Charakterisierung 2=C (Absturz mit Schussgerinne im Auftritt)"@de .
+:DCA2_D rdfs:label "DCA Charakterisierung 2=D (Rohr unter dem Auftritt)"@de .
+:DCA2_Z rdfs:label "DCA Charakterisierung 2=Z (Anderer Auftritt)"@de .
+:DCB rdfs:label "DCB (Punktuelle Reparatur)"@de .
+:DCB_A rdfs:label "DCB Charakterisierung 1=A (Reparatur durch Austausch eines Wandteils)"@de .
+:DCB_B rdfs:label "DCB Charakterisierung 1=B (Reparatur durch örtliche Innenauskleidung des Schachts)"@de .
+:DCB_C rdfs:label "DCB Charakterisierung 1=C (Reparatur durch Injektion von Dichtmittel)"@de .
+:DCB_D rdfs:label "DCB Charakterisierung 1=D (Lochreparatur)"@de .
+:DCB_E rdfs:label "DCB Charakterisierung 1=E (Reparatur durch örtliche Innenauskleidung des Anschlusses)"@de .
+:DCB_F rdfs:label "DCB Charakterisierung 1=F (Andere Reparatur des Anschlusses)"@de .
+:DCB_Z rdfs:label "DCB Charakterisierung 1=Z (Andere punktuelle Reparatur)"@de .
+:DCG rdfs:label "DCG (Anschlussleitung)"@de .
+:DCG1_A rdfs:label "DCG Charakterisierung 1=A (Kreisförmige Anschlussleitung)"@de .
+:DCG1_B rdfs:label "DCG Charakterisierung 1=B (Rechteckige Anschlussleitung)"@de .
+:DCG1_C rdfs:label "DCG Charakterisierung 1=C (Eiförmige Anschlussleitung)"@de .
+:DCG1_D rdfs:label "DCG Charakterisierung 1=D (U-förmige Anschlussleitung)"@de .
+:DCG1_E rdfs:label "DCG Charakterisierung 1=E (Bogenförmige Anschlussleitung)"@de .
+:DCG1_F rdfs:label "DCG Charakterisierung 1=F (Ovale Anschlussleitung)"@de .
+:DCG1_X rdfs:label "DCG Charakterisierung 1=X (Örtlich definierte Anschlussleitung)"@de .
+:DCG1_Z rdfs:label "DCG Charakterisierung 1=Z (Andere Anschlussleitung)"@de .
+:DCG2_A rdfs:label "DCG Charakterisierung 2=A (Anschluss mit Ableitung in den Schacht)"@de .
+:DCG2_B rdfs:label "DCG Charakterisierung 2=B (Anschluss mit Ableitung aus dem Schacht)"@de .
+:DCG2_C rdfs:label "DCG Charakterisierung 2=C (Verschlossener Anschluss)"@de .
+:DCH rdfs:label "DCH (Auftritt)"@de .
+:DCH_A rdfs:label "DCH Charakterisierung 1=A (Schadhafter Auftritt)"@de .
+:DCH_B rdfs:label "DCH Charakterisierung 1=B (Nicht schadhafter Auftritt)"@de .
+:DCH_C rdfs:label "DCH Charakterisierung 1=C (Kein Auftritt)"@de .
+:DCI rdfs:label "DCI (Gerinne)"@de .
+:DCI1_A rdfs:label "DCI Charakterisierung 1=A (Schadhaftes Gerinne)"@de .
+:DCI1_B rdfs:label "DCI Charakterisierung 1=B (Nicht schadhaftes Gerinne)"@de .
+:DCI1_C rdfs:label "DCI Charakterisierung 1=C (Kein Gerinne)"@de .
+:DCI2_A rdfs:label "DCI Charakterisierung 2=A (Verengtes Gerinne)"@de .
+:DCI2_B rdfs:label "DCI Charakterisierung 2=B (Erweitertes Gerinne)"@de .
+:DCI2_C rdfs:label "DCI Charakterisierung 2=C (Gerinne mit Hochpunkt)"@de .
+:DCI2_D rdfs:label "DCI Charakterisierung 2=D (Gerinne mit Niedrigpunkt)"@de .
+:DCJ rdfs:label "DCJ (Sicherheitsketten/-balken)"@de .
+:DCJ_A rdfs:label "DCJ Charakterisierung 1=A (Sicherheitskette ohne Schäden)"@de .
+:DCJ_B rdfs:label "DCJ Charakterisierung 1=B (Fehlende Sicherheitskette)"@de .
+:DCJ_C rdfs:label "DCJ Charakterisierung 1=C (Schadhafte Sicherheitskette)"@de .
+:DCJ_D rdfs:label "DCJ Charakterisierung 1=D (Mit Ablagerungen belegte Sicherheitskette)"@de .
+:DCJ_E rdfs:label "DCJ Charakterisierung 1=E (Sicherheitsbalken ohne Schäden)"@de .
+:DCJ_F rdfs:label "DCJ Charakterisierung 1=F (Fehlender Sicherheitsbalken)"@de .
+:DCJ_G rdfs:label "DCJ Charakterisierung 1=G (Schadhafter Sicherheitsbalken)"@de .
+:DCJ_H rdfs:label "DCJ Charakterisierung 1=H (Mit Ablagerungen belegter Sicherheitsbalken)"@de .
+:DCK rdfs:label "DCK (Durchflussregulierung (Bauwerk))"@de .
+:DCK1_A rdfs:label "DCK Charakterisierung 1=A (Durchflussregulierung durch Wehr)"@de .
+:DCK1_B rdfs:label "DCK Charakterisierung 1=B (Durchflussregulierung durch Heber)"@de .
+:DCK1_C rdfs:label "DCK Charakterisierung 1=C (Durchflussregulierung durch Öffnungsklappe)"@de .
+:DCK1_D rdfs:label "DCK Charakterisierung 1=D (Durchflussregulierung durch Wirbeldrossel)"@de .
+:DCK1_E rdfs:label "DCK Charakterisierung 1=E (Durchflussregulierung durch Absperrschieber)"@de .
+:DCK1_F rdfs:label "DCK Charakterisierung 1=F (Durchflussregulierung durch abflussabhängigen Absperrschieber)"@de .
+:DCK1_G rdfs:label "DCK Charakterisierung 1=G (Durchflussregulierung durch Messgerinne)"@de .
+:DCK1_H rdfs:label "DCK Charakterisierung 1=H (Durchflussregulierung durch Rückschlagklappe)"@de .
+:DCK1_I rdfs:label "DCK Charakterisierung 1=I (Durchflussregulierung durch Rechen/Sieb)"@de .
+:DCK1_Z rdfs:label "DCK Charakterisierung 1=Z (Andere Durchflussregulierung)"@de .
+:DCK2_A rdfs:label "DCK Charakterisierung 2=A (Weiterleitende Durchflussregulierung)"@de .
+:DCK2_B rdfs:label "DCK Charakterisierung 2=B (Abschlagsregulierung)"@de .
+:DCL rdfs:label "DCL (Rohrdurchführung durch andere Abwasserleitung)"@de .
+:DCL1_A rdfs:label "DCL Charakterisierung 1=A (Keine Öffnungsmöglichkeit an der Rohrdurchführung)"@de .
+:DCL1_B rdfs:label "DCL Charakterisierung 1=B (Öffnungsmöglichkeit mit Abdeckung am Platz)"@de .
+:DCL1_C rdfs:label "DCL Charakterisierung 1=C (Öffnungsmöglichkeit mit fehlender Abdeckung)"@de .
+:DCL2_A rdfs:label "DCL Charakterisierung 2=A (Schadhafte Rohrdurchführung)"@de .
+:DCL2_B rdfs:label "DCL Charakterisierung 2=B (Nicht schadhafte Rohrdurchführung)"@de .
+:DCM rdfs:label "DCM (Schmutzfänger unter der Abdeckung)"@de .
+:DCM_A rdfs:label "DCM Charakterisierung 1=A (Schmutzfänger ohne Schäden)"@de .
+:DCM_B rdfs:label "DCM Charakterisierung 1=B (Fehlender Schmutzfänger)"@de .
+:DCM_C rdfs:label "DCM Charakterisierung 1=C (Schadhafter Schmutzfänger)"@de .
+:DCN rdfs:label "DCN (Schlammfang in der Sohle)"@de .
+:DCN_A rdfs:label "DCN Charakterisierung 1=A (Nicht schadhafter Schlammfang)"@de .
+:DCN_B rdfs:label "DCN Charakterisierung 1=B (Schadhafter Schlammfang)"@de .
+:DCO rdfs:label "DCO (Querschnitt)"@de .
+:DCO_A rdfs:label "DCO Charakterisierung 1=A (Kreisförmiger Querschnitt)"@de .
+:DCO_B rdfs:label "DCO Charakterisierung 1=B (Rechteckiger Querschnitt)"@de .
+:DCO_X rdfs:label "DCO Charakterisierung 1=X (Örtlich definierter Querschnitt)"@de .
+:DCO_Z rdfs:label "DCO Charakterisierung 1=Z (Anderer Querschnitt)"@de .
+:DDA rdfs:label "DDA (Allgemeines Foto)"@de .
+:DDB rdfs:label "DDB (Allgemeine Anmerkung)"@de .
+:DDC rdfs:label "DDC (Abbruch der Inspektion)"@de .
+:DDC1_A rdfs:label "DDC Charakterisierung 1=A (Nicht zu öffnende Abdeckung)"@de .
+:DDC1_B rdfs:label "DDC Charakterisierung 1=B (Hindernis)"@de .
+:DDC1_C rdfs:label "DDC Charakterisierung 1=C (Hoher Wasserstand)"@de .
+:DDC1_D rdfs:label "DDC Charakterisierung 1=D (Versagen der Ausrüstung)"@de .
+:DDC1_Z rdfs:label "DDC Charakterisierung 1=Z (Andere Ursache)"@de .
+:DDC2_A rdfs:label "DDC Charakterisierung 2=A (Inspektionsziel vorzeitig erreicht)"@de .
+:DDC2_B rdfs:label "DDC Charakterisierung 2=B (Abbruch auf Anweisung des Auftraggebers)"@de .
+:DDC2_Z rdfs:label "DDC Charakterisierung 2=Z (Andere Ursache)"@de .
+:DDD rdfs:label "DDD (Wasserspiegel)"@de .
+:DDE rdfs:label "DDE (Zufluss aus einem Anschluss)"@de .
+:DDE1_A rdfs:label "DDE Charakterisierung 1=A (Klares Abwasser)"@de .
+:DDE1_B rdfs:label "DDE Charakterisierung 1=B (Abwasserkode nicht fortgeführt)"@de .
+:DDE1_C rdfs:label "DDE Charakterisierung 1=C (Trübes Abwasser)"@de .
+:DDE1_D rdfs:label "DDE Charakterisierung 1=D (Gefärbtes Abwasser)"@de .
+:DDE1_E rdfs:label "DDE Charakterisierung 1=E (Trübes Abwasser; Gefärbtes Abwasser)"@de .
+:DDE2_A rdfs:label "DDE Charakterisierung 2=A (Fehlanschluss: Schmutzwasser in Regenwasserleitung)"@de .
+:DDE2_B rdfs:label "DDE Charakterisierung 2=B (Fehlanschluss: Regenwasser in Schmutzwasserleitung)"@de .
+:DDE2_C rdfs:label "DDE Charakterisierung 2=C (Kein erkennbarer Fehlanschluss)"@de .
+:DDF rdfs:label "DDF (Atmosphäre in der Leitung)"@de .
+:DDF_A rdfs:label "DDF Charakterisierung 1=A (Sauerstoffmangel)"@de .
+:DDF_B rdfs:label "DDF Charakterisierung 1=B (Schwefelwasserstoff)"@de .
+:DDF_C rdfs:label "DDF Charakterisierung 1=C (Methan)"@de .
+:DDF_Z rdfs:label "DDF Charakterisierung 1=Z (Andere Atmosphäre)"@de .
+:DDG rdfs:label "DDG (Keine Sicht)"@de .
+:DDG_A rdfs:label "DDG Charakterisierung 1=A (Kamera unter Wasser)"@de .
+:DDG_B rdfs:label "DDG Charakterisierung 1=B (Verschlammung)"@de .
+:DDG_C rdfs:label "DDG Charakterisierung 1=C (Dämpfe)"@de .
+:DDG_Z rdfs:label "DDG Charakterisierung 1=Z (Andere Ursache)"@de .
+:DamagedConnection rdfs:label "Beschädigter Anschluss"@de .
+:Defect rdfs:label "Schaden"@de .
+:DefectiveBenching rdfs:label "Schadhafter Auftritt"@de .
+:DefectiveBrickworkOrMasonry rdfs:label "Defektes Mauerwerk"@de .
+:DefectiveChannel rdfs:label "Schadhaftes Gerinne"@de .
+:DefectiveConnection rdfs:label "Schadhafter Anschluss"@de .
+:DefectiveCoverOrFrame rdfs:label "Schäden an Abdeckung oder Rahmen"@de .
+:DefectiveEndOfLining rdfs:label "Schadhafte Endstelle der Auskleidung"@de .
+:DefectiveGritTrap rdfs:label "Schadhafter Schmutzfänger"@de .
+:DefectiveOtherPipelineThroughManhole rdfs:label "Schadhafte Rohrdurchführung"@de .
+:DefectiveRepair rdfs:label "Schadhafte Reparatur"@de .
+:DefectiveSafetyBar rdfs:label "Schadhafter Sicherheitsbalken"@de .
+:DefectiveSafetyChain rdfs:label "Schadhafte Sicherheitskette"@de .
+:DefectiveSiltPit rdfs:label "Schadhafter Schlammfang"@de .
+:DefectiveStepOrLadder rdfs:label "Schadhafte Steighilfen"@de .
+:DefectiveToeHole rdfs:label "Schadhafter Steigkasten"@de .
+:Deformation rdfs:label "Verformung"@de .
+:DetachedLining rdfs:label "Abgelöste Innenauskleidung"@de .
+:DiscoloredLining rdfs:label "Verfärbte Innenauskleidung"@de .
+:DiscountinuedWastewaterCode rdfs:label "Abwasserkode nicht fortgeführt"@de .
+:DisplacedBrickworkOrMasonry rdfs:label "Verschobenes Mauerwerk"@de .
+:DisplacedJoint rdfs:label "Verschobene Verbindung"@de .
+:DisplacedSealingRing rdfs:label "Verschobener Dichtring"@de .
+:Down rdfs:label "Krümmung nach unten"@de .
+:DrilledPlainConnection rdfs:label "Gebohrter einfacher Anschluss"@de .
+:DrilledSaddleConnection rdfs:label "Gebohrter Sattelanschluss"@de .
+:DrippingInfiltration rdfs:label "Tropfende Infiltration"@de .
+:DroppedInvertBrickworkOrMasonry rdfs:label "Mauerwerk mit abgesackter Sohle"@de .
+:EggShapedConnectingPipeline rdfs:label "Eiförmige Anschlussleitung"@de .
+:EncrustationAttachedDeposit rdfs:label "Anhaftende Inkrustation"@de .
+:EndOfLiningNotSealed rdfs:label "Nicht abgedichtetes Ende der Auskleidung"@de .
+:EnteringThroughConnectionObstacle rdfs:label "Hindernis durch Gegenstand aus einem Anschluss"@de .
+:EquipmentFailure rdfs:label "Versagen der Ausrüstung"@de .
+:ExcessRepairMaterial rdfs:label "Überschüssiger Reparaturwerkstoff"@de .
+:Exfiltration rdfs:label "Exfiltration"@de .
+:ExternalBulgeLining rdfs:label "Auskleidung mit Beulen außen"@de .
+:ExternalPipesOrCablesBuiltThroughStructureObstacle rdfs:label "Hindernis durch fremde Leitungen oder Kabel im Bauwerk"@de .
+:FineSettledDeposit rdfs:label "Feine Ablagerung"@de .
+:Fissure rdfs:label "Rissbildung"@de .
+:FlapValveFlowControl rdfs:label "Durchflussregulierung durch Rückschlagklappe"@de .
+:FloatOperatedGateValveFlowControl rdfs:label "Durchflussregulierung durch abflussabhängigen Absperrschieber"@de .
+:FlowControl rdfs:label "Durchflussregulierung (Bauwerk)"@de .
+:FlowFromIncomingPipe rdfs:label "Zufluss aus einem Anschluss"@de .
+:FlowingInfiltration rdfs:label "Fließende Infiltration"@de .
+:FoulingAttachedDeposit rdfs:label "Anhaftende Fäulnis"@de .
+:FractureFissure rdfs:label "Klaffender Riss"@de .
+:FreeDropConnection rdfs:label "Anschluss mit freiem Zulauf ins Gerinne"@de .
+:GapConnection rdfs:label "Anschluss mit Spalt zum Rohr"@de .
+:GateValveFlowControl rdfs:label "Durchflussregulierung durch Absperrschieber"@de .
+:GeneralDeformation rdfs:label "Allgemeine Verformung"@de .
+:GeneralPhotograph rdfs:label "Allgemeines Foto"@de .
+:GeneralRemark rdfs:label "Allgemeine Anmerkung"@de .
+:GreaseAttachedDeposit rdfs:label "Anhaftendes Fett"@de .
+:GritTrapUnderCover rdfs:label "Schmutzfänger unter der Abdeckung"@de .
+:GushingInfiltration rdfs:label "Spritzende Infiltration"@de .
+:HardOrCompactedSettledDeposit rdfs:label "Harte oder verdichtete Ablagerung"@de .
+:Helical rdfs:label "Spiralförmiger Verlauf"@de .
+:HighPointChannel rdfs:label "Gerinne mit Hochpunkt"@de .
+:HighWaterLevel rdfs:label "Hoher Wasserstand"@de .
+:HoleInLining rdfs:label "Loch in der Auskleidung"@de .
+:HoleInRepairMaterial rdfs:label "Loch im Reparaturwerkstoff"@de .
+:HoleRepair rdfs:label "Lochreparatur"@de .
+:Horizontal rdfs:label "Horizontaler Verlauf"@de .
+:HydrogenSulfide rdfs:label "Schwefelwasserstoff"@de .
+:InConnection rdfs:label "Vorkommen in einem Anschluss"@de .
+:InManholeOrInspectionChamber rdfs:label "Vorkommen im Schacht oder in der Inspektionsöffnung"@de .
+:InOpenJoint rdfs:label "Vorkommen in einer offenen Rohrverbindung"@de .
+:InPipeline rdfs:label "Vorkommen in der Rohrleitung"@de .
+:Inclined rdfs:label "Geneigter Verlauf"@de .
+:IncorrectPositionConnection rdfs:label "Anschluss mit falscher Position"@de .
+:IncreasedRoughness rdfs:label "Erhöhte Rauheit"@de .
+:IndependentFineRoots rdfs:label "Einzelne feine Wurzeln"@de .
+:Infiltration rdfs:label "Infiltration"@de .
+:IngressOfFineMaterial rdfs:label "Eindringen von Feinmaterial"@de .
+:IngressOfGravel rdfs:label "Eindringen von Grobmaterial"@de .
+:IngressOfOtherSoil rdfs:label "Eindringen von anderem Bodenmaterial"@de .
+:IngressOfPeat rdfs:label "Eindringen von Torf"@de .
+:IngressOfSand rdfs:label "Eindringen von Sand"@de .
+:IngressOfSoil rdfs:label "Eindringen von Bodenmaterial"@de .
+:InjectedMortarRepair rdfs:label "Reparatur durch Mörtelinjizierung"@de .
+:InjectedSealingMaterialRepair rdfs:label "Reparatur durch Injektion von Dichtmittel"@de .
+:InspectionChamber rdfs:label "Inspektionsöffnung"@de .
+:InspectionComplete rdfs:label "Inspektionsziel vorzeitig erreicht"@de .
+:InspectionCompleteWithPreviousPartialInspection rdfs:label "Inspektion mit früherer Teilinspektion abgeschlossen"@de .
+:InspectionIncomplete rdfs:label "Inspektion mit früherer Teilinspektion nicht abgeschlossen"@de .
+:InspectionStatus rdfs:label "Status der Inspektion"@de .
+:InspectionStatusUnknown rdfs:label "Inspektionsstatus mit früherer Teilinspektion unbekannt"@de .
+:InspectionTermination rdfs:label "Abbruch der Inspektion"@de .
+:InternalDropPipeConnection rdfs:label "Anschluss mit innenliegendem Untersturz"@de .
+:InternalFilmOrCoatingSeparation rdfs:label "Ablösung der Innenhaut/Beschichtung"@de .
+:IntrudingBrokenSealingRing rdfs:label "Einragender gebrochener Dichtring"@de .
+:IntrudingButNotBrokenSealingRing rdfs:label "Einragender, nicht gebrochener Dichtring"@de .
+:IntrudingConnection rdfs:label "Einragender Anschluss"@de .
+:IntrudingOtherSealant rdfs:label "Andere einragende Dichtungsart"@de .
+:IntrudingSealingMaterial rdfs:label "Einragendes Dichtungsmaterial"@de .
+:IntrudingSealingRing rdfs:label "Einragender Dichtring"@de .
+:IntrudingSealingRingAboveCentreline rdfs:label "Einragender Dichtring oberhalb der Mittellinie"@de .
+:IntrudingSealingRingBelowCentreline rdfs:label "Einragender Dichtring unterhalb der Mittellinie"@de .
+:Inventory rdfs:label "Bestandsaufnahme"@de .
+:InvertConnectionInfiltration rdfs:label "Infiltration am Anschluss im Sohlbereich"@de .
+:Junction rdfs:label "Abzweig"@de .
+:LampHole rdfs:label "Lampenschacht"@de .
+:LayerBrickworkOrMasonryVisible rdfs:label "Weitere Mauerwerksschicht sichtbar"@de .
+:Left rdfs:label "Krümmung nach links"@de .
+:Lining rdfs:label "Feststellung der Innenauskleidung"@de .
+:LiningConnectionDefect rdfs:label "Defekte Auskleidungsverbindung"@de .
+:LocalisedDeformation rdfs:label "Punktuelle Verformung"@de .
+:LocalisedLiningOfConnectionRepair rdfs:label "Reparatur durch örtliche Innenauskleidung des Anschlusses"@de .
+:LocalisedLiningOfManholeOrInspectionChamberRepair rdfs:label "Reparatur durch örtliche Innenauskleidung des Schachts"@de .
+:LocalisedLiningOfPipeRepair rdfs:label "Reparatur durch örtliche Innenauskleidung des Rohrs"@de .
+:LocallyDefinedConnectingPipeline rdfs:label "Örtlich definierte Anschlussleitung"@de .
+:LocallyDefinedCrossSection rdfs:label "Örtlich definierter Querschnitt"@de .
+:Location rdfs:label "Lage"@de .
+:Longitudinal rdfs:label "Verlauf in Längsrichtung"@de .
+:LooseFrame rdfs:label "Lockerer Rahmen"@de .
+:LooseLadderSupport rdfs:label "Lockere Absturzsicherung der Leiter"@de .
+:LooseStep rdfs:label "Lockeres Steigeisen"@de .
+:LossOfVision rdfs:label "Keine Sicht"@de .
+:LowPointChannel rdfs:label "Gerinne mit Niedrigpunkt"@de .
+:MajorConnectionWithoutManholeOrInspectionChamber rdfs:label "Kanalverbindung ohne Schacht oder Inspektionsöffnung"@de .
+:Manhole rdfs:label "Schacht"@de .
+:Mechanical rdfs:label "Mechanische Ursache"@de .
+:Methane rdfs:label "Methan"@de .
+:MissingAggregate rdfs:label "Fehlende Zuschlagstoffe"@de .
+:MissingBrickworkOrMasonry rdfs:label "Fehlendes Mauerwerk"@de .
+:MissingCover rdfs:label "Fehlende Abdeckung"@de .
+:MissingFrame rdfs:label "Fehlender Rahmen"@de .
+:MissingGritTrap rdfs:label "Fehlender Schmutzfänger"@de .
+:MissingLadderSupport rdfs:label "Fehlende Absturzsicherung der Leiter"@de .
+:MissingMortar rdfs:label "Fehlender Mörtel"@de .
+:MissingRepairMaterial rdfs:label "Fehlender Reparaturwerkstoff"@de .
+:MissingSafetyBar rdfs:label "Fehlender Sicherheitsbalken"@de .
+:MissingSafetyChain rdfs:label "Fehlende Sicherheitskette"@de .
+:MissingStep rdfs:label "Fehlendes Steigeisen"@de .
+:MissingWallBreakOrCollapse rdfs:label "Fehlende Wandteile"@de .
+:MissingWallDefectiveRepair rdfs:label "Schadhafte Reparatur mit fehlender Wand"@de .
+:MissingWallSurface rdfs:label "Fehlende Wand"@de .
+:NarrowsChannel rdfs:label "Verengtes Gerinne"@de .
+:NoAccessToPipe rdfs:label "Keine Öffnungsmöglichkeit an der Rohrdurchführung"@de .
+:NoBenching rdfs:label "Kein Auftritt"@de .
+:NoChannel rdfs:label "Kein Gerinne"@de .
+:NoDefectsSafetyBar rdfs:label "Sicherheitsbalken ohne Schäden"@de .
+:NoDefectsSafetyChain rdfs:label "Sicherheitskette ohne Schäden"@de .
+:NodeConnection rdfs:label "Anschluss am Knoten"@de .
+:NodeFabric rdfs:label "Struktur von Schächten und Inspektionsöffnungen"@de .
+:NodeInventory rdfs:label "Bestandsaufnahme von Schächten und Inspektionsöffnungen"@de .
+:NodeOperation rdfs:label "Betrieb von Schächten und Inspektionsöffnungen"@de .
+:NodeOther rdfs:label "Weitere Kodes für Schächte und Inspektionsöffnungen"@de .
+:NodeType rdfs:label "Knotentyp"@de .
+:NotEvident rdfs:label "Schadensursache nicht feststellbar"@de .
+:NothingVisible rdfs:label "Nichts sichtbar"@de .
+:Observation rdfs:label "Zustandsmerkmal"@de .
+:Obstacle rdfs:label "Andere Hindernisse"@de .
+:Obstruction rdfs:label "Hindernis"@de .
+:OpenConnection rdfs:label "Offener Anschluss"@de .
+:OperationalDefect rdfs:label "Betrieblicher Schaden"@de .
+:Orientation rdfs:label "Verlauf"@de .
+:OrificePlateFlowControl rdfs:label "Durchflussregulierung durch Öffnungsklappe"@de .
+:OtherAtmosphereWithin rdfs:label "Andere Atmosphäre"@de .
+:OtherAttachedDeposit rdfs:label "Andere anhaftende Stoffe"@de .
+:OtherBenching rdfs:label "Anderer Auftritt"@de .
+:OtherCause rdfs:label "Andere Ursache"@de .
+:OtherConnectingPipeline rdfs:label "Andere Anschlussleitung"@de .
+:OtherConnection rdfs:label "Anderer Anschluss"@de .
+:OtherConnectionRepair rdfs:label "Andere Reparatur des Anschlusses"@de .
+:OtherCrossSection rdfs:label "Anderer Querschnitt"@de .
+:OtherDefectiveConnection rdfs:label "Anderer schadhafter Anschluss"@de .
+:OtherDefectiveCoverOrFrame rdfs:label "Andere Schäden an Abdeckung oder Rahmen"@de .
+:OtherDefectiveRepair rdfs:label "Andere schadhafte Reparatur"@de .
+:OtherDefectiveStepOrLadder rdfs:label "Andere schadhafte Steighilfe"@de .
+:OtherFlowControl rdfs:label "Andere Durchflussregulierung"@de .
+:OtherInjectedSealingMaterialRepair rdfs:label "Reparatur durch Injizierung mit anderem Dichtmittel"@de .
+:OtherLiningDefect rdfs:label "Anderer Auskleidungsschaden"@de .
+:OtherLocation rdfs:label "Andere Lage"@de .
+:OtherObservation rdfs:label "Weiteres Zustandsmerkmal"@de .
+:OtherObstacle rdfs:label "Anderes Hindernis"@de .
+:OtherPipelineThroughManhole rdfs:label "Rohrdurchführung durch andere Abwasserleitung"@de .
+:OtherPointRepair rdfs:label "Andere punktuelle Reparatur"@de .
+:OtherRepairOfConnection rdfs:label "Andere Reparatur des Anschlusses"@de .
+:OtherSettledDeposit rdfs:label "Andere Ablagerung"@de .
+:OtherSpecialChamber rdfs:label "Anderes Bauwerk"@de .
+:OtherSurfaceDamage rdfs:label "Anderer Oberflächenschaden"@de .
+:OtherTrenchlessRepair rdfs:label "Anderes grabenloses Reparaturverfahren"@de .
+:OtherVermin rdfs:label "Anderes Ungeziefer"@de .
+:Outfall rdfs:label "Auslauf"@de .
+:OvalConnectingPipeline rdfs:label "Ovale Anschlussleitung"@de .
+:OverflowControl rdfs:label "Abschlagsregulierung"@de .
+:OxygenDeficiency rdfs:label "Sauerstoffmangel"@de .
+:PartialGapConnection rdfs:label "Anschluss mit teilweisem Spalt am Umfang"@de .
+:PatchSealingDefectiveRepair rdfs:label "Schadhafte Abdichtung eines Loches"@de .
+:PiecesOfPipeObstacle rdfs:label "Hindernis durch Rohrteile"@de .
+:PipeConnection rdfs:label "Art des Anschlusses an das Rohr"@de .
+:PipeFabric rdfs:label "Struktur der Rohrleitung"@de .
+:PipeInventory rdfs:label "Bestandsaufnahme der Rohrleitung"@de .
+:PipeOperation rdfs:label "Betrieb der Rohrleitung"@de .
+:PipeOther rdfs:label "Weitere Kodes der Rohrleitung"@de .
+:PipeReplacedRepair rdfs:label "Reparatur durch Rohraustausch"@de .
+:PipeUnderBenching rdfs:label "Rohr unter dem Auftritt"@de .
+:PointRepair rdfs:label "Punktuelle Reparatur"@de .
+:PorousPipe rdfs:label "Poröses Rohr"@de .
+:PorousWall rdfs:label "Poröse Wand"@de .
+:PreviousPartialInspection rdfs:label "Frühere Teilinspektion"@de .
+:ProtrudingThroughWallObstacle rdfs:label "Hindernis durch einragenden Gegenstand"@de .
+:Radial rdfs:label "Radialer Verlauf"@de .
+:RampChannelBenching rdfs:label "Absturz mit Schussgerinne im Auftritt"@de .
+:RampConnection rdfs:label "Anschluss mit Absturz und Schussgerinne"@de .
+:RatVermin rdfs:label "Ungeziefer: Ratte"@de .
+:RectangularConnectingPipeline rdfs:label "Rechteckige Anschlussleitung"@de .
+:RectangularCrossSection rdfs:label "Rechteckiger Querschnitt"@de .
+:Reference rdfs:label "Bezug"@de .
+:ReinforcementProjectingFromSurface rdfs:label "Einragende Bewehrung"@de .
+:RepairMaterialSeparated rdfs:label "Abgelöster Reparaturwerkstoff"@de .
+:ResinMissingFromLaminate rdfs:label "Fehlendes Harz im Laminat"@de .
+:Right rdfs:label "Krümmung nach rechts"@de .
+:RockingCover rdfs:label "Wackelnde Abdeckung"@de .
+:RoddingEye rdfs:label "Reinigungsöffnung"@de .
+:Roots rdfs:label "Wurzeln"@de .
+:SafetyChainBar rdfs:label "Sicherheitsketten/-balken"@de .
+:ScreensFlowControl rdfs:label "Durchflussregulierung durch Rechen/Sieb"@de .
+:SeamCoveringSeparation rdfs:label "Ablösung der Abdeckung der Verbindungsnaht"@de .
+:SettledDeposit rdfs:label "Ablagerungen"@de .
+:SewerCurvature rdfs:label "Krümmung der Leitung"@de .
+:Silt rdfs:label "Verschlammung"@de .
+:SiltPit rdfs:label "Schlammfang in der Sohle"@de .
+:SoftLiningMaterial rdfs:label "Weicher Auskleidungswerkstoff"@de .
+:SoilVisibleThroughDefect rdfs:label "Sichtbarer Boden"@de .
+:Spalling rdfs:label "Abplatzung"@de .
+:SpecialNodeType rdfs:label "Örtlich definierter Knotentyp"@de .
+:StarFissure rdfs:label "Sternförmige Rissbildung"@de .
+:Steam rdfs:label "Dämpfe"@de .
+:StructuralDefect rdfs:label "Struktureller Schaden"@de .
+:Surface rdfs:label "Oberflächenschaden"@de .
+:SurfaceCrackFissure rdfs:label "Oberflächenriss"@de .
+:SweatingInfiltration rdfs:label "Schwitzende Infiltration"@de .
+:SyphonFlowControl rdfs:label "Durchflussregulierung durch Heber"@de .
+:TapRoot rdfs:label "Pfahlwurzel"@de .
+:TurbidWastewater rdfs:label "Trübes Abwasser"@de .
+:UShapeConnectingPipeline rdfs:label "U-förmige Anschlussleitung"@de .
+:UnableToLiftCover rdfs:label "Nicht zu öffnende Abdeckung"@de .
+:UnknownWastewater rdfs:label "Unbekanntes Abwasser"@de .
+:Up rdfs:label "Krümmung nach oben"@de .
+:VentilationPipeConnection rdfs:label "Anschluss mit Belüftungsrohr"@de .
+:VenturiFlowControl rdfs:label "Durchflussregulierung durch Messgerinne"@de .
+:Vermin rdfs:label "Ungeziefer"@de .
+:Vertical rdfs:label "Vertikaler Verlauf"@de .
+:VisibleAggregate rdfs:label "Sichtbare Zuschlagstoffe"@de .
+:VisibleReinforcement rdfs:label "Sichtbare Bewehrung"@de .
+:VoidVisibleThroughDefect rdfs:label "Sichtbarer Hohlraum"@de .
+:VortexFlowControl rdfs:label "Durchflussregulierung durch Wirbeldrossel"@de .
+:WallInfiltration rdfs:label "Infiltration durch die Schachtwand"@de .
+:WallPartRepair rdfs:label "Reparatur durch Austausch eines Wandteils"@de .
+:Wastewater rdfs:label "Abwasser"@de .
+:WaterLevel rdfs:label "Wasserspiegel"@de .
+:WedgedInJointObstacle rdfs:label "Hindernis durch in der Verbindung eingekeilten Gegenstand"@de .
+:WeirFlowControl rdfs:label "Durchflussregulierung durch Wehr"@de .
+:WeldFailure rdfs:label "Schadhafte Schweißnaht"@de .
+:WidensChannel rdfs:label "Erweitertes Gerinne"@de .
+:WorkingBenching rdfs:label "Nicht schadhafter Auftritt"@de .
+:WorkingChannel rdfs:label "Nicht schadhaftes Gerinne"@de .
+:WorkingGritTrap rdfs:label "Schmutzfänger ohne Schäden"@de .
+:WorkingOtherPipelineThroughManhole rdfs:label "Nicht schadhafte Rohrdurchführung"@de .
+:WorkingSiltPit rdfs:label "Nicht schadhafter Schlammfang"@de .
+:WrinkledLining rdfs:label "Auskleidung mit Falten"@de .
+:WronglyConnectedIncomingSurfaceWaterPipe rdfs:label "Fehlanschluss: Regenwasser in Schmutzwasserleitung"@de .
+:WronglyConnectedIncomingWastewaterPipe rdfs:label "Fehlanschluss: Schmutzwasser in Regenwasserleitung"@de .
+:hasConnectionDischargeDirection rdfs:label "hat Entwässerungsrichtung des Anschlusses"@de .
+:hasCurvatureDirection rdfs:label "hat Krümmungsrichtung"@de .
+:hasDamage rdfs:label "hat Schaden"@de .
+:hasDamageCause rdfs:label "hat Schadensursache"@de .
+:hasDamageOrientation rdfs:label "hat Schadensverlauf"@de .
+:hasFeature rdfs:label "hat Merkmal"@de .
+:hasFinishNodeType rdfs:label "hat Endknotentyp"@de .
+:hasHorizontalCurvatureDirection rdfs:label "hat horizontale Krümmungsrichtung"@de .
+:hasInventoryFeature rdfs:label "hat Bestandsmerkmal"@de .
+:hasLocalizedRepair rdfs:label "hat punktuelle Reparatur"@de .
+:hasLocation rdfs:label "hat Lage"@de .
+:hasNodeDamage rdfs:label "hat Knotenschaden"@de .
+:hasNodeFabricDamage rdfs:label "hat Strukturschaden am Knoten"@de .
+:hasNodeFeature rdfs:label "hat Knotenmerkmal"@de .
+:hasNodeInventoryFeature rdfs:label "hat Knotenbestandsmerkmal"@de .
+:hasNodeOperationDamage rdfs:label "hat Betriebsschaden am Knoten"@de .
+:hasNodeType rdfs:label "hat Knotentyp"@de .
+:hasObstructionReason rdfs:label "hat Hindernisgrund"@de .
+:hasPipeDamage rdfs:label "hat Rohrschaden"@de .
+:hasPipeFabricDamage rdfs:label "hat Strukturschaden am Rohr"@de .
+:hasPipeFeature rdfs:label "hat Rohrmerkmal"@de .
+:hasPipeInventoryFeature rdfs:label "hat Rohrbestandsmerkmal"@de .
+:hasPipeOperationDamage rdfs:label "hat Betriebsschaden am Rohr"@de .
+:hasStartNodeType rdfs:label "hat Anfangsknotentyp"@de .
+:hasTerminationReason rdfs:label "hat Abbruchgrund"@de .
+:hasVerticalCurvatureDirection rdfs:label "hat vertikale Krümmungsrichtung"@de .
+:hasWater rdfs:label "hat Wasser"@de .
+###  ---- END GENERATED LABELS DE ----
 
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

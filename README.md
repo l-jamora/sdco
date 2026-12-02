@@ -23,7 +23,7 @@ Run `make` for the full target list (use `PYTHON=.venv/bin/python` if the venv i
 
 ## Reproducing the paper
 
-The journal paper's pipeline is reproducible on an invented example (`examples/synthetic/`; no real network data). With [uv](https://docs.astral.sh/uv/) and the sibling `../m150-onto` checked out at tag `v0.6.1` (or from the release bundle `dist/sdco-<version>-bundle.zip`, which contains both repositories):
+The journal paper's pipeline is reproducible on an invented example (`examples/synthetic/`; no real network data). With [uv](https://docs.astral.sh/uv/) and the sibling `../m150-onto` checked out at tag `v0.8.0` (or from the release bundle `dist/sdco-<version>-bundle.zip`, which contains both repositories):
 
 ```bash
 make verify     # parse -> materialize -> validate -> severity -> map -> tests; PASS/FAIL per claim
@@ -85,7 +85,7 @@ flowchart TD
     A(["parsed M150 file\nm150-onto-parsed.rdf"]):::io --> M
     B{{"SDCO.rdf\ndamage-code taxonomy"}}:::ontology --> M
     C{{"m150-onto.rdf\nbase ontology"}}:::ontology --> M
-    M{"make materialize\nclassify + CONSTRUCT\n(--reason: Pellet/HermiT oracle)"}:::process --> D(["derived/m150-onto-parsed_materialized.rdf\nliteral damage-code triples"]):::io
+    M{"make materialize\nclassify + CONSTRUCT\n(--reason: Pellet oracle)"}:::process --> D(["derived/m150-onto-parsed_materialized.rdf\nliteral damage-code triples"]):::io
 
     classDef io fill:#2b6cb0,stroke:#1a365d,stroke-width:2px,color:#fff
     classDef ontology fill:#38a169,stroke:#22543d,stroke-width:2px,color:#fff

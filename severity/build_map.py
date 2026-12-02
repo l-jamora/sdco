@@ -135,7 +135,7 @@ def build(data: Path, rules: str = "illustrative", out_dir: Path = HERE / "deriv
         top, bot = g.value(ps, M.hasPipeSectionTopNodeDesignation), g.value(ps, M.hasPipeSectionBottomNodeDesignation)
         td, bd = lit(g, top, M.hasDesignation), lit(g, bot, M.hasDesignation)
         gp = {lit(g, p, M.hasGeometryPointDesignation)
-              for p in g.objects(g.value(ps, M.hasGeometryObjectData), M.hasGeometryPointData)}
+              for p in g.objects(g.value(ps, M.hasGeometryObject), M.hasGeometryPoint)}
         tp = point_for(td, gp)
         # bottom = the object's other point (the one not starting with the top designation)
         bp = point_for(bd, gp - {d for d in gp if d.startswith(str(td))}) or point_for(bd, gp) if tp else None

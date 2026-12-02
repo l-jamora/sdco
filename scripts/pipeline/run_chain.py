@@ -79,13 +79,15 @@ def main() -> int:
     done("materialize", "ok" if r.returncode == 0 and m else "FAILED", t, "" if m else log.strip()[-300:])
 
     if n_rep == 0:
-        facts["validation violations"] = "n/a"
+        facts["validation violations"] = facts["validation warnings"] = facts["validation infos"] = "n/a"
         done("validate", "SKIPPED", 0, "no condition reports in the data (master data only): nothing to check")
     else:
         r, t, log = sh(*py, "scripts/pipeline/generate_shapes.py", "--output", str(out / f"{name}_shapes.ttl"), "--validate", str(parsed))
         (out / f"{name}_validation.txt").write_text(log)
-        m = re.search(r"(\d+) condition reports checked, (\d+) violation", log)
+        m = re.search(r"(\d+) condition reports checked, (\d+) violation\(s\), (\d+) warning\(s\), (\d+) info", log)
         facts["validation violations"] = m.group(2) if m else "n/a"
+        facts["validation warnings"] = m.group(3) if m else "n/a"
+        facts["validation infos"] = m.group(4) if m else "n/a"
         done("validate", "ok" if r.returncode == 0 and m else "FAILED", t, f"report: {name}_validation.txt" if m else log.strip()[-300:])
 
     shapes, csv = ROOT / "severity" / f"shapes_{rules}.ttl", ROOT / "severity" / f"rules_{rules}.csv"

@@ -20,6 +20,7 @@ They import `pipeline/` modules (`parse_any`, `build_explainer` helpers) and eac
 - `generate_labels.py` — derives an `@en` `rdfs:label` for every class and appends gap-fill-only labels as a regenerable marker-delimited block.
 - `generate_isdefinedby.py` — adds `rdfs:isDefinedBy` tracing classes to DIN EN 13508-2 (code classes from their axioms, Observation classes from `observation_comments.csv` or the code classes pointing at them). `make regen` runs labels, then isDefinedBy, then definitions.
 - `generate_definitions.py` — adds a `skos:definition@en` to every sdco# term without `rdfs:comment`, `skos:definition` or `dcterms:description`, composed from labels and axioms only (never from DIN text or existing comments).
+- `generate_labels_de.py` — writes an `@de` `rdfs:label` for every class and property that has an `@en` one, as a marker-delimited block (`---- BEGIN/END GENERATED LABELS DE ----`). Base terms come from the reviewed `labels_de.csv` (German edition of DIN EN 13508-2, labels only, `confidence` sure|check); code classes are composed from them like the English labels. Run last in `make regen`.
 - `apply_comments.py` — splices reviewed `rdfs:comment` values from `observation_comments.csv` into `SDCO.rdf` by text-locating each class's declaration block (no rdflib round-trip write).
 - `node_codes.csv`, `observation_comments.csv`, `nodeclasses_wip.xlsx` — input data.
 

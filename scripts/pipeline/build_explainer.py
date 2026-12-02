@@ -70,6 +70,11 @@ def local_name(uri) -> str:
     return s.rsplit("#", 1)[-1] if "#" in s else s.rsplit("/", 1)[-1]
 
 
+def label_en(g, x):
+    """The non-German rdfs:label of x (SDCO also carries @de labels), or None."""
+    return next((l for l in sorted(g.objects(x, RDFS.label)) if getattr(l, "language", None) != "de"), None)
+
+
 def humanize(name: str) -> str:
     """CrackFissure -> 'Crack Fissure'."""
     return re.sub(r"(?<!^)(?=[A-Z])", " ", name)
@@ -117,7 +122,7 @@ def meaning_of(g: Graph, cls: URIRef):
         if (restr, RDF.type, OWL.Restriction) in g:
             filler = g.value(restr, OWL.someValuesFrom)
             if filler is not None:
-                fillers.append(str(g.value(filler, RDFS.label) or humanize(local_name(filler))))
+                fillers.append(str(label_en(g, filler) or humanize(local_name(filler))))
     return "; ".join(fillers) if fillers else None
 
 
@@ -594,7 +599,7 @@ def class_axioms(g: Graph, cls: URIRef) -> dict:
             equiv.append(restriction_text(g, node))
     subs = [restriction_text(g, o) for o in g.objects(cls, RDFS.subClassOf) if (o, RDF.type, OWL.Restriction) in g]
     named = [local_name(o) for o in g.objects(cls, RDFS.subClassOf) if isinstance(o, URIRef)]
-    label = g.value(cls, RDFS.label)
+    label = label_en(g, cls)
     return {"name": local_name(cls), "label": str(label) if label else None,
             "equivalentTo": equiv, "subClassOf": subs, "namedSupers": sorted(named)}
 
@@ -955,9 +960,9 @@ def build_explorer(sdco_graph: Graph, m150_tbox: Graph, codes: list, edges: dict
             if (r, RDF.type, OWL.Restriction) in sdco_graph and (r, OWL.someValuesFrom, None) in sdco_graph:
                 f = sdco_graph.value(r, OWL.someValuesFrom)
                 ch = shortest_chain(edges, f, obs_root) or [f]
-                lab = sdco_graph.value(f, RDFS.label)
+                lab = label_en(sdco_graph, f)
                 return {"name": local_name(f), "label": str(lab) if lab else humanize(local_name(f)),
-                        "chain": [str(sdco_graph.value(c, RDFS.label) or humanize(local_name(c))) for c in ch]}
+                        "chain": [str(label_en(sdco_graph, c) or humanize(local_name(c))) for c in ch]}
         return None
 
     # characterisation subclasses: exactly the (base code class) AND (one hasValue) shape

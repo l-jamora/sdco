@@ -1,6 +1,6 @@
 # Verification: claim -> where it is checked
 
-`make verify` (repository root; needs uv and the sibling `../m150-onto` at tag v0.6.1) runs `verify.py`. It writes everything into a scratch directory, never into the repository, compares each result with the shipped copy (RDF by graph isomorphism, because Turtle and RDF/XML serialization order is not stable), and prints PASS or FAIL per claim.
+`make verify` (repository root; needs uv and the sibling `../m150-onto` at tag v0.8.0) runs `verify.py`. It writes everything into a scratch directory, never into the repository, compares each result with the shipped copy (RDF by graph isomorphism, because Turtle and RDF/XML serialization order is not stable), and prints PASS or FAIL per claim.
 
 | Claim | Checked by |
 |---|---|

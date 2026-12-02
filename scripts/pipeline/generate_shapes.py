@@ -4,11 +4,21 @@ For every main code class (plain hasValue equivalentClass on m150-onto:hasCondit
 the allowed hasCharacterization1/2 values are collected from its characterization
 subclasses (intersection axioms `( :CODE [hasCharacterizationN hasValue "V"] )`).
 Each main code gets a NodeShape (sh:targetClass :CODE) with `sh:in` over those values,
-or `sh:maxCount 0` if the code has no characterization N. One more shape on
+or `sh:maxCount 0` if the code has no characterization N. A code with characterization 1
+values also gets an `sh:minCount 1` with severity sh:Warning: DIN EN 13508-2 (8.1.3, 11.1.3)
+expects the characterizations to be recorded (YY if not observable), but a missing one is
+incomplete data, not invalid data. One more shape on
 m150-onto:ConditionReport requires exactly one hasConditionCode from the main codes.
 
 For codes listed in scripts/authoring/char_dependencies.csv (char2 required when char1 has
 the given value, forbidden otherwise) the code's NodeShape also gets two sh:sparql constraints.
+
+scripts/authoring/code_requirements.csv (filled by hand from DIN EN 13508-2 Tables 4-7, 10-13) lists per
+main code the quantification (hasQuantification1) and clock positions (hasPositionFrom, plus hasPositionTo
+for start/finish) that DIN asks for: missing values are sh:Warning ("required") or sh:Info ("recommended").
+Rows without char1 letters become sh:minCount 1 on the code's NodeShape; rows that apply only to some
+characterization 1 letters get their own NodeShape (:<CODE><Field>Shape) with an sh:sparql constraint.
+A clock value "00" (M150's placeholder for no position) counts as missing.
 
 Literals are emitted plain (as in SDCO's hasValue restrictions). parse_any() normalizes
 xsd:string data literals to plain on load, so validation sees matching RDF terms.
@@ -34,6 +44,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 M150 = Namespace("https://l-jamora.github.io/m150-onto#")
 SDCO = Namespace("https://l-jamora.github.io/sdco#")
 DEPENDENCIES_CSV = REPO_ROOT / "scripts" / "authoring" / "char_dependencies.csv"
+REQUIREMENTS_CSV = REPO_ROOT / "scripts" / "authoring" / "code_requirements.csv"
 DEFAULT_DATA = REPO_ROOT.parent / "m150-onto" / "m150-onto-parsed.rdf"
 
 MAIN_CODES = """
@@ -85,6 +96,52 @@ def add_dependency_constraints(sh: Graph, codes: dict) -> None:
                 sh.add((c, SH.select, Literal(query % row["char1"])))
 
 
+REQUIREMENT_PATHS = {"quantification": ("hasQuantification1",), "clock": ("hasPositionFrom",),
+                     "clock_start_finish": ("hasPositionFrom", "hasPositionTo")}
+REQUIREMENT_LEVELS = {"required": SH.Warning, "recommended": SH.Info}
+NO_CLOCK = "00"  # M150 files fill HZ/KZ006/007 with 00 when no position is given; DIN Table 3 uses 01-12
+MISSING_FOR_CHAR1 = DEPENDENCY_PREFIXES + (
+    "SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (%s)) "
+    'FILTER NOT EXISTS { $this m150:%s ?v . FILTER (STR(?v) != "%s") } BIND (m150:%s AS ?path) }')
+
+
+def add_requirement_constraints(sh: Graph, codes: dict, allowed: dict) -> None:
+    with open(REQUIREMENTS_CSV, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            code, letters = row["code"], row["char1"].split()
+            cls = SDCO[code]
+            assert cls in codes, f"{code} in code_requirements.csv is not a main code"
+            assert set(letters) <= {str(v) for v in allowed[cls][1]}, f"{code}: char1 {letters} not all defined in SDCO"
+            severity, verb = REQUIREMENT_LEVELS[row["level"]], row["level"].replace("ed", "s")
+            when = f" when characterization 1 is {'/'.join(letters)}" if letters else ""
+            if letters:
+                shape = SDCO[f"{code}{''.join(w.title() for w in row['field'].split('_'))}Shape"]
+                sh.add((shape, RDF.type, SH.NodeShape))
+                sh.add((shape, SH.targetClass, cls))
+                sh.add((shape, SH.severity, severity))
+            for prop in REQUIREMENT_PATHS[row["field"]]:
+                msg = Literal(f"{code} without {prop}{when}: DIN EN 13508-2 {row['din_clause']} ({verb} it)")
+                if letters:
+                    c = BNode()
+                    sh.add((shape, SH.sparql, c))
+                    sh.add((c, SH.message, msg))
+                    sh.add((c, SH.select, Literal(MISSING_FOR_CHAR1 % (", ".join(f'"{x}"' for x in letters), prop, NO_CLOCK, prop))))
+                else:
+                    ps = BNode()
+                    sh.add((SDCO[f"{code}Shape"], SH.property, ps))
+                    sh.add((ps, SH.path, M150[prop]))
+                    if prop.startswith("hasPosition"):
+                        q, n = BNode(), BNode()
+                        sh.add((ps, SH.qualifiedValueShape, q))
+                        sh.add((q, SH["not"], n))
+                        sh.add((n, SH.hasValue, Literal(NO_CLOCK)))
+                        sh.add((ps, SH.qualifiedMinCount, Literal(1)))
+                    else:
+                        sh.add((ps, SH.minCount, Literal(1)))
+                    sh.add((ps, SH.severity, severity))
+                    sh.add((ps, SH.message, msg))
+
+
 def build_shapes(sdco: Graph) -> Graph:
     codes = {cls: val for cls, val in sdco.query(MAIN_CODES)}
     allowed = {cls: {1: set(), 2: set()} for cls in codes}
@@ -110,8 +167,16 @@ def build_shapes(sdco: Graph) -> Graph:
                 sh.add((ps, SH["in"], head))
             else:
                 sh.add((ps, SH.maxCount, Literal(0)))
+        if allowed[cls][1]:
+            ps = BNode()
+            sh.add((shape, SH.property, ps))
+            sh.add((ps, SH.path, M150.hasCharacterization1))
+            sh.add((ps, SH.minCount, Literal(1)))
+            sh.add((ps, SH.severity, SH.Warning))
+            sh.add((ps, SH.message, Literal(f"{codes[cls]} without characterization 1 (incomplete record)")))
 
     add_dependency_constraints(sh, codes)
+    add_requirement_constraints(sh, codes, allowed)
 
     shape = SDCO.ConditionReportCodeShape
     ps = BNode()
@@ -129,13 +194,13 @@ def build_shapes(sdco: Graph) -> Graph:
 
 def validate(sdco: Graph, shapes: Graph, data: Graph):
     """Classify data (typing reports with their code class), run pySHACL.
-    Returns (conforms, results_graph, data_graph)."""
+    Returns (conforms, results_graph, data_graph); warnings do not break conformance."""
     from pyshacl import validate as shacl_validate
     g = Graph()
     for t in (*sdco, *data):
         g.add(t)
     classify_individuals(g)
-    conforms, results, _ = shacl_validate(g, shacl_graph=shapes, inference="none")
+    conforms, results, _ = shacl_validate(g, shacl_graph=shapes, inference="none", allow_warnings=True)
     return conforms, results, g
 
 
@@ -145,13 +210,18 @@ def summarize(results: Graph, data: Graph) -> str:
     kinds = Counter()
     examples = {}
     for r in rows:
-        key = (str(results.value(r, SH.sourceConstraintComponent)).rsplit("#", 1)[-1],
+        key = (str(results.value(r, SH.resultSeverity)).rsplit("#", 1)[-1],
+               str(results.value(r, SH.sourceConstraintComponent)).rsplit("#", 1)[-1],
                str(results.value(r, SH.resultPath)).rsplit("#", 1)[-1])
         kinds[key] += 1
         examples.setdefault(key, (str(results.value(r, SH.focusNode)).rsplit("#", 1)[-1], results.value(r, SH.value)))
-    out = [f"{n_reports} condition reports checked, {len(rows)} violation(s)"]
-    for (comp, path), n in kinds.most_common():
-        out.append(f"  {n:4d}  {comp} on {path}  e.g. {examples[(comp, path)]}")
+    n = Counter()
+    for k, c in kinds.items():
+        n[k[0]] += c
+    out = [f"{n_reports} condition reports checked, {n['Violation']} violation(s), {n['Warning']} warning(s), {n['Info']} info(s)"]
+    order = {"Violation": 0, "Warning": 1, "Info": 2}
+    for (sev, comp, path), n in sorted(kinds.items(), key=lambda kv: (order.get(kv[0][0], 0), -kv[1])):
+        out.append(f"  {n:4d}  {sev}: {comp} on {path}  e.g. {examples[(sev, comp, path)]}")
     return "\n".join(out)
 
 

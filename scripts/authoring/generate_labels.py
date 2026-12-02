@@ -32,7 +32,7 @@ from rdflib.term import URIRef
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
-from build_explainer import humanize, local_name, meaning_of  # noqa: E402
+from build_explainer import humanize, label_en, local_name, meaning_of  # noqa: E402
 from generate_node_codes import insert_before_footer  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -67,7 +67,7 @@ def _char_restriction(g: Graph, node):
     return (m.group(1), str(val)) if m else None
 
 
-def compose(g: Graph, cls: URIRef) -> str:
+def compose(g: Graph, cls: URIRef, char_fmt: str = "char{n}", filler_of=meaning_of) -> str:
     """Label for one class; first matching branch wins.
 
     1. equivalentClass -> plain Restriction on hasConditionCode/hasValue
@@ -89,7 +89,7 @@ def compose(g: Graph, cls: URIRef) -> str:
             prop = g.value(eq, OWL.onProperty)
             val = g.value(eq, OWL.hasValue)
             if prop is not None and str(prop).endswith("hasConditionCode") and val is not None:
-                filler = meaning_of(g, cls)
+                filler = filler_of(g, cls)
                 return f"{val} ({filler})" if filler else str(val)
 
         inter = g.value(eq, OWL.intersectionOf)
@@ -98,8 +98,8 @@ def compose(g: Graph, cls: URIRef) -> str:
             base = next((m for m in members if isinstance(m, URIRef)), None)
             char = next((c for c in (_char_restriction(g, m) for m in members) if c), None)
             if base is not None and char is not None:
-                core = f"{local_name(base)} char{char[0]}={char[1]}"
-                filler = meaning_of(g, cls)
+                core = f"{local_name(base)} {char_fmt.format(n=char[0])}={char[1]}"
+                filler = filler_of(g, cls)
                 return f"{core} ({filler})" if filler else core
 
     if _SIMPLE_NAME_RE.match(name):
@@ -126,7 +126,7 @@ def build_block(g: Graph) -> tuple[str, int, int]:
     )
     lines, skipped = [], 0
     for cls in [*classes, *props]:
-        if g.value(cls, RDFS.label) is not None:
+        if label_en(g, cls) is not None:
             skipped += 1
             continue
         subj = f":{local_name(cls)}" if str(cls).startswith(SDCO_NS) else f"<{cls}>"

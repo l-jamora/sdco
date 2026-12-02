@@ -100,9 +100,9 @@ EXPECTED = {
     "N04_0_0_DBA": ("DBA DBA_A", "hasNodeOperationDamage=TapRoot"),
     "N04_0_4_DBC": ("DBC DBC_B", "hasNodeOperationDamage=CoarseSettledDeposit"),
     "N04_0_8_DBF": ("DBF DBF1_A DBF2_B", "hasNodeOperationDamage=SweatingInfiltration,InvertConnectionInfiltration"),
-    "N04_1_2_DCA": ("DCA DCA1_A DCA2_B", "hasNodeInventoryFeature=BenchingConnection,ConnectionDischargeBneching"),
+    "N04_1_2_DCA": ("DCA DCA1_A DCA2_B", "hasNodeInventoryFeature=BenchingConnection,ConnectionDischargeBenching"),
     "N04_1_6_DCG": ("DCG DCG1_B DCG2_A", "hasNodeInventoryFeature=RectangularConnectingPipeline;hasConnectionDischargeDirection=ConnectionDischargeIntoNode"),
-    "N04_2_0_DCH": ("DCH DCH_B", "hasNodeInventoryFeature=DefectiveBenching"),
+    "N04_2_0_DCH": ("DCH DCH_B", "hasNodeInventoryFeature=WorkingBenching"),
     "N04_2_4_DCI": ("DCI DCI1_A DCI2_B", "hasNodeInventoryFeature=DefectiveChannel,WidensChannel"),
     "N04_2_8_DCN": ("DCN DCN_A", "hasNodeInventoryFeature=WorkingSiltPit"),
     "N04_3_2_DDC": ("DDC DDC1_A", "hasNodeFeature=InspectionTermination;hasTerminationReason=UnableToLiftCover"),
@@ -143,6 +143,23 @@ VIOLATIONS = {"H03_1_0_BAD": ("SPARQLConstraintComponent", "hasCharacterization2
               "H04_2_0_BAB": ("InConstraintComponent", "hasCharacterization1"),
               "H04_4_0_BBG": ("MaxCountConstraintComponent", "hasCharacterization1"),
               "H04_6_0_XYZ": ("InConstraintComponent", "hasConditionCode")}
+# make validate, DIN quantification/clock requirements (scripts/authoring/code_requirements.csv), worked out by hand
+# per report from its code, char 1, HZ003 and HZ006 (00 = no position; all pipe reports have 00, node reports none)
+QU, CL = "hasQuantification1", "hasPositionFrom"
+WARNINGS = ({(k, QU) for k in ("H01_15_0_BBA H01_18_0_BBC H01_19_0_BDD H01_2_5_BCA H01_4_0_BAB H02_22_0_BAA H03_11_0_BAB "
+                              "H03_12_0_BBH H03_15_0_BCC H03_7_0_BAJ H03_9_0_BAK H04_2_0_BAB H04_8_0_BAB "
+                              "N03_0_6_DAB N03_1_2_DAQ N04_0_4_DBC N04_1_6_DCG N04_2_4_DCI").split()}
+            | {("H03_7_0_BAJ", CL), ("N03_0_0_DDA", CL)})  # BAJ char 1 B needs the direction; DDA the camera direction
+INFOS = ({(k, QU) for k in ("H02_24_0_BAC", "N03_0_9_DAC")}
+         | {(k, CL) for k in ("H01_12_0_BAB H01_15_0_BBA H01_18_0_BBC H01_2_5_BCA H01_4_0_BAB H01_6_0_BAB H01_8_0_BAB "
+                             "H02_12_0_BAB H02_14_0_BAB H02_16_0_BAB H02_18_0_BAB H02_20_0_BAB H02_3_0_BAB H02_5_5_BAB "
+                             "H02_9_0_BAB H02_22_0_BAA H02_24_0_BAC H03_10_0_BAN H03_11_0_BAB H03_13_0_BBG H03_14_0_BBF "
+                             "H03_16_0_BCB H03_1_0_BAD H03_2_0_BAD H03_3_0_BAF H03_5_0_BAH H03_9_0_BAK H04_2_0_BAB "
+                             "H04_4_0_BBG H04_8_0_BAB N01_0_5_DAF N01_0_9_DAF N01_1_2_DAF N01_1_5_DAF N01_1_8_DAF "
+                             "N01_2_1_DAF N02_0_6_DAF N02_0_9_DAF N02_1_2_DAF N02_1_5_DAF N02_1_8_DAF N02_2_1_DAF "
+                             "N02_2_4_DAF N02_2_7_DAF N02_3_0_DAF N02_3_3_DAF N03_0_3_DAF N03_0_6_DAB N03_0_9_DAC "
+                             "N03_1_8_DAN N04_0_0_DBA N04_0_4_DBC N04_0_8_DBF N04_1_2_DCA N04_1_6_DCG").split()})
+assert len(WARNINGS) == 20 and len(INFOS) == 57
 # severity input gaps (SHACL Core shapes in SDCO-severity-shapes.ttl): one message each
 INPUT_GAPS = {"BAB with characterization 1 B/C needs the width/quantification (width-based rule rows).",
               "DAF other than characterization 1 J needs the manhole area (zone)."}
@@ -196,12 +213,19 @@ def main():
     build_shapes, validate = ps.build_shapes, ps.validate
     conforms, res, _ = validate(base, build_shapes(base), data)
     from rdflib.namespace import SH
-    got = {}
+    got, other = {}, {"Warning": set(), "Info": set()}
     for v in res.subjects(RDF.type, SH.ValidationResult):
         k = local(res.value(v, SH.focusNode))[len(P):]
+        sev = local(res.value(v, SH.resultSeverity))
+        if sev != "Violation":
+            assert (k, local(res.value(v, SH.resultPath))) not in other[sev], ("two results for", k)
+            other[sev].add((k, local(res.value(v, SH.resultPath))))
+            continue
         assert k not in got, ("two results for", k)
         got[k] = (local(res.value(v, SH.sourceConstraintComponent)), local(res.value(v, SH.resultPath)))
     assert not conforms and got == VIOLATIONS, got
+    assert other["Warning"] == WARNINGS, other["Warning"] ^ WARNINGS
+    assert other["Info"] == INFOS, other["Info"] ^ INFOS
 
     # ---- severity (illustrative rule set)
     import run_shacl

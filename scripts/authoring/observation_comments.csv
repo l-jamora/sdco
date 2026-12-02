@@ -58,14 +58,14 @@ CoatedDebrisSafetyChain,Coated Debris Safety Chain,SafetyChainBar,,,
 CockroachVermin,Cockroach Vermin,Vermin,,,
 CollapsedBreakOrCollapse,Collapsed Break Or Collapse,BreakOrCollapse,complete loss of structural integrity,,
 CollapsedBrickworkOrMasonry,Collapsed Brickwork Or Masonry,DefectiveBrickworkOrMasonry,,,
-ColouredWastewater,Coloured Wastewater,Wastewater,,"Table 7, BDD (D)/(E); BDE char1 (D)/(E)",The wastewater is coloured; the combined 'turbid and coloured' value (E) is also mapped onto this class. Used for BDD (D)/(E) and BDE char1 (D)/(E).
+ColouredWastewater,Coloured Wastewater,Wastewater,,"Table 7, BDD (D)/(E); BDE char1 (D)/(E); Table 13, DDE char1 (D)/(E)",The wastewater is coloured. Used for BDD (D)/(E), BDE char1 (D)/(E) and DDE char1 (D)/(E). The combined value 'turbid and coloured' (E) is modeled as both TurbidWastewater and ColouredWastewater.
 Complex,Complex,Orientation,,,
 ComplexMassRoots,Complex Mass Roots,Roots,,,
 ConnectingPipeline,Connecting Pipeline,Inventory,,"Table 12, DCG char1","Describes a pipe joining the manhole/chamber, mainly the shape of its cross-section. Used for DCG char1, with the specific shapes as subclasses; the pipe-side standard has no equivalent code, since a connecting pipeline's shape there is only captured in BCA's remarks."
 ConnectingPipelineDischargeDirection,Connecting Pipeline Discharge Direction,OtherObservation,"Groups the values of DCG characterization 2, i.e. whether a connecting pipe flows into the manhole/chamber (A), flows out of it (B) or is closed off (C).",,
 Connection,Connection,Inventory,,"Table 4, BCA",Another pipeline is connected to the pipe being inspected; most such connections are assumed circular unless recorded otherwise. Used for BCA (pipe); the node-side connection concept is instead split across NodeConnection (DCA) and ConnectingPipeline (DCG).
 ConnectionClosed,Connection Closed,ConnectingPipelineDischargeDirection,,,
-ConnectionDischargeBneching,Connection Discharge Bneching,Benching,,"Table 12, DCA char2 (B); Figure 6",The connection discharges across the surface of the benching rather than through a formed channel. Used for DCA char2 (B).
+ConnectionDischargeBenching,Connection Discharge Benching,Benching,,"Table 12, DCA char2 (B); Figure 6",The connection discharges across the surface of the benching rather than through a formed channel. Used for DCA char2 (B).
 ConnectionDischargeFromNode,Connection Discharge From Node,ConnectingPipelineDischargeDirection,,,
 ConnectionDischargeIntoNode,Connection Discharge Into Node,ConnectingPipelineDischargeDirection,,,
 ConnectionNotEvident,Connection Not Evident,PipeConnection,,"Table 4, BCA char1 (G)",Records that the type of connection fitting could not be determined during inspection. Used for BCA char1 (G).
@@ -206,12 +206,12 @@ Manhole,Manhole,NodeType,,,
 Mechanical,Mechanical,Cause,,"Table 4, BAF char2 (A); Table 10, DAF char2 (A)","One of the listed causes of surface damage, denoting physical/mechanical action rather than chemical attack. Used for BAF char2 (A) and DAF char2 (A), the cause dimension of the Surface Damage code."
 Methane,Methane,AtmosphereWithin,,"Table 7, BDF char (C); Table 13, DDF char (C)",Methane gas was detected in the atmosphere. Used for BDF char (C) and DDF char (C).
 MissingAggregate,Missing Aggregate,Surface,,,
-MissingBrickworkOrMasonry,Missing Brickwork Or Masonry,DefectiveBrickworkOrMasonry,,"Table 4, BAD char1 (B); Table 10, DAD char1 (B), DAE","Bricks or masonry units are missing from the pipe or chamber wall. Used for BAD char1 (B) and DAD char1 (B); SDCO also maps the separate node-only DAE (Missing mortar) code onto this class rather than a distinct node-side MissingMortar class, so this class conflates two different DIN observations for manhole individuals."
+MissingBrickworkOrMasonry,Missing Brickwork Or Masonry,DefectiveBrickworkOrMasonry,,"Table 4, BAD char1 (B); Table 10, DAD char1 (B)","Bricks or masonry units are missing from the pipe or chamber wall. Used for BAD char1 (B) and DAD char1 (B)."
 MissingCover,Missing Cover,DefectiveCoverOrFrame,,,
 MissingFrame,Missing Frame,DefectiveCoverOrFrame,,,
 MissingGritTrap,Missing Grit Trap,GritTrapUnderCover,,,
 MissingLadderSupport,Missing Ladder Support,DefectiveStepOrLadder,,,
-MissingMortar,Missing Mortar,StructuralDefect,,"Table 4, BAE","All or part of the mortar bedding a brick or masonry pipe wall is missing. Used only for BAE (pipe); SDCO maps DAE, the mirroring node-side missing-mortar code, onto MissingBrickworkOrMasonry instead of this class, so MissingMortar never classifies node individuals."
+MissingMortar,Missing Mortar,StructuralDefect,,"Table 4, BAE; Table 10, DAE","All or part of the mortar bedding a brick or masonry wall is missing. Used for BAE (pipe) and DAE (node)."
 MissingRepairMaterial,Missing Repair Material,DefectiveRepair,,,
 MissingSafetyBar,Missing Safety Bar,SafetyChainBar,,,
 MissingSafetyChain,Missing Safety Chain,SafetyChainBar,,,
@@ -308,7 +308,7 @@ SurfaceCrackFissure,Surface Crack Fissure,Fissure,,"Table 4, BAB char1 (A); Tabl
 SweatingInfiltration,Sweating Infiltration,Infiltration,,"Table 5, BBF char (A); Table 11, DBF char1 (A)",The mildest infiltration extent: a slow ingress of water with no visible drips. Used for BBF char (A) and DBF char1 (A).
 SyphonFlowControl,Syphon Flow Control,FlowControl,,,
 TapRoot,Tap Root,Roots,,,
-TurbidWastewater,Turbid Wastewater,Wastewater,,"Table 7, BDD (C); BDE char1 (C); DDE char1 (C)","The wastewater is turbid (cloudy) but not additionally coloured. Used for BDD (C), BDE char1 (C) and DDE char1 (C); SDCO also maps the combined 'turbid and coloured' value (E) onto this class alongside ColouredWastewater."
+TurbidWastewater,Turbid Wastewater,Wastewater,,"Table 7, BDD (C)/(E); BDE char1 (C)/(E); Table 13, DDE char1 (C)/(E)","The wastewater is turbid (cloudy). Used for BDD (C)/(E), BDE char1 (C)/(E) and DDE char1 (C)/(E). The combined value 'turbid and coloured' (E) is modeled as both TurbidWastewater and ColouredWastewater."
 UShapeConnectingPipeline,U Shape Connecting Pipeline,ConnectingPipeline,,"Table 12, DCG char1 (D)","A pipe cross-section with a circular invert and a flat top, joined by parallel sides. Used for DCG char1 (D)."
 UnableToLiftCover,Unable To Lift Cover,Cause,,"Table 13, DDC char1 (A)",A node-inspection-only termination reason: the manhole or inspection chamber cover could not be removed. Used only for DDC char1 (A); pipe inspections have no equivalent BDC value since they involve no cover to lift.
 UnknownWastewater,Unknown Wastewater,Wastewater,,"Table 7, BDE char1 (YY)","Records that the flow from the incoming pipe could not be seen because the main pipe was running too full, using the standard's YY 'not observable' code. Used only for BDE char1 (YY); DIN gives no equivalent YY provision for DDE."
@@ -335,5 +335,5 @@ WorkingGritTrap,Working Grit Trap,GritTrapUnderCover,,,
 WorkingOtherPipelineThroughManhole,Working Other Pipeline Through Manhole,OtherPipelineThroughManhole,,,
 WorkingSiltPit,Working Silt Pit,SiltPit,,,
 WrinkledLining,Wrinkled Lining,Lining,,,
-WronglyConnectedIncomingSurfaceWaterPipe,Wrongly Connected Incoming Surface Water Pipe,FlowFromIncomingPipe,,"Table 7, BDE char2 (B); Table 13, DDE char2 (A)","Surface water is observed discharging into a wastewater drain or sewer, indicating a wrongly connected surface-water pipe. Used for BDE char2 (B) and DDE char2 (A); the two codes swap the A/B ordering of this and the wastewater case."
-WronglyConnectedIncomingWastewaterPipe,Wrongly Connected Incoming Wastewater Pipe,FlowFromIncomingPipe,,"Table 7, BDE char2 (A); Table 13, DDE char2 (B)","Wastewater is observed discharging into a surface-water drain or sewer, indicating a wrongly connected foul pipe. Used for BDE char2 (A) and DDE char2 (B); the two codes swap the A/B ordering of this and the surface-water case."
+WronglyConnectedIncomingSurfaceWaterPipe,Wrongly Connected Incoming Surface Water Pipe,FlowFromIncomingPipe,,"Table 7, BDE char2 (B); Table 13, DDE char2 (B)","Surface water is observed discharging into a wastewater drain or sewer, indicating a wrongly connected surface-water pipe. Used for BDE char2 (B) and DDE char2 (B)."
+WronglyConnectedIncomingWastewaterPipe,Wrongly Connected Incoming Wastewater Pipe,FlowFromIncomingPipe,,"Table 7, BDE char2 (A); Table 13, DDE char2 (A)","Wastewater is observed discharging into a surface-water drain or sewer, indicating a wrongly connected foul pipe. Used for BDE char2 (A) and DDE char2 (A)."
