@@ -73,7 +73,7 @@ $(function(){
 <body>
 <div class="container">
 <div class="head">
-<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+
 <h1>Sewer Damage Classification Ontology (SDCO)</h1>
 <img src="https://l-jamora.github.io/sdco/logo.png" height="160" alt="SDCO logo">
 <h2>Release: 2026-12-03</h2>
@@ -84,7 +84,7 @@ $(function(){
 <dt>This version:</dt>
 <dd><a href="https://w3id.org/sdco/0.7.1">https://w3id.org/sdco/0.7.1</a></dd>
 <dt>Latest version:</dt>
-<dd><a href="https://w3id.org/sdco#">https://w3id.org/sdco#</a></dd>
+<dd><a href="https://w3id.org/sdco">https://w3id.org/sdco</a></dd>
 <dt>Previous version:</dt>
 <dd><a href="https://w3id.org/sdco/0.7.0">https://w3id.org/sdco/0.7.0</a></dd>
 <dt>Revision:</dt>
@@ -100,14 +100,14 @@ $(function(){
 <dt>Publisher:</dt>
 <dd>Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University</dd>
 <dt>Source:</dt>
-<dd><a href="DIN EN 13508-2">DIN EN 13508-2</a></dd>
+<dd>DIN EN 13508-2</dd>
 
 <dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://opensource.org/licenses/MIT" target="_blank"><img src="https://img.shields.io/badge/License-https://opensource.org/licenses/MIT-blue.svg" alt="https://opensource.org/licenses/MIT" /></a>
 </dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
 <!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
 <dd>Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833</dd>
 <dt>DOI:</dt>
-<dd><a href="http://dx.doi.org/10.5281/zenodo.24705833"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.24705833-blue.svg" alt="10.5281/zenodo.24705833" /></a></dd>
+<dd><a href="https://doi.org/10.5281/zenodo.24705833"><img src ="https://img.shields.io/badge/DOI-10.5281/zenodo.24705833-blue.svg" alt="10.5281/zenodo.24705833" /></a></dd>
 </dl>
 
 <a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
@@ -125,10 +125,9 @@ SDCO formalizes the visual-inspection codes for drains and sewers (DIN EN 13508-
     <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 <span class="markdown">
 
-<p>SDCO gives the literal condition codes of M150-Onto (for example <code>BAB</code> with its characterizations) a semantic definition.
-Each code is an OWL class defined by an <code>owl:equivalentClass</code> pattern over the code literals and placed in a taxonomy of
-damage groups, so a reasoner (or the forward-chaining script shipped with the repository) classifies inspection data automatically.
-Source: <a href="https://github.com/l-jamora/sdco">github.com/l-jamora/sdco</a>; archived releases:
+<p>Visual inspections of drains and sewers are recorded in the coding system of DIN EN 13508-2, in which each observation is described by a main code, such as <code>BAB</code> for a fissure, and up to two characterizations. In the DWA-M 150 exchange format and its ontology M150-Onto, however, these codes are stored as literal values, leaving their meaning to the reader of the standard rather than to the machine. SDCO closes this gap by defining every code as an OWL class through an <code>owl:equivalentClass</code> pattern over the code literals, placing it within a taxonomy of damage groups such as <code>Fissure</code> or <code>Deformation</code>. This structure enables a reasoner, or the forward-chaining script provided in the repository, to classify inspection data automatically, allowing condition reports to be queried by the damage they describe rather than by their literal code.</p>
+<p>SDCO was developed within the KaSyTwin project, which investigates the digital-twin-based management of sewer systems (Hartmann et al. 2025), and builds on M150-Onto, whose condition reports it classifies. Every code class is traced back to the standard through <code>rdfs:isDefinedBy</code>, while English and German labels and a definition for every term document the ontology itself.</p>
+<p>Source: <a href="https://github.com/l-jamora/sdco">github.com/l-jamora/sdco</a>; archived releases:
 <a href="https://doi.org/10.5281/zenodo.24705833">doi:10.5281/zenodo.24705833</a>.</p>
 </span>
 <div id="namespacedeclarations">
@@ -24117,7 +24116,15 @@ This section provides details for each class and property defined by Sewer Damag
   <div id="references">
 <h2 id="ref" class="list">References <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 <span class="markdown">
-Add your references here. It is recommended to have them as a list.</span>
+
+<ul>
+<li>DIN EN 13508-2:2011. <i>Untersuchung und Beurteilung von Entwässerungssystemen außerhalb von Gebäuden &ndash; Teil 2: Kodiersystem für die optische Inspektion</i>. Beuth Verlag.</li>
+<li>DWA-M 150 (2010). <i>Datenaustauschformat für die Zustandserfassung von Entwässerungssystemen</i>. DWA, Hennef.</li>
+<li>Jamora, L. (2026). M150-Onto. Zenodo. <a href="https://doi.org/10.5281/zenodo.24711762">https://doi.org/10.5281/zenodo.24711762</a></li>
+<li>Valles Gómez, R., Jamora, J. L., Gölzhäuser, P., Hartmann, S., Babaei Ravandi, A., Morgenstern, H., &amp; Klemt-Albert, K. (2025). An Ontology-Based Approach for Sewer Infrastructure Management. <i>36. Forum Bauinformatik 2025</i>, 163&ndash;170. <a href="https://doi.org/10.18154/RWTH-CONV-254905">https://doi.org/10.18154/RWTH-CONV-254905</a></li>
+<li>Hartmann, S., et al. (2025). Digital-Twin-Based Management of Sewer Systems: Research Strategy for the KaSyTwin Project. <i>Water</i>, 17(3), 299. <a href="https://doi.org/10.3390/w17030299">https://doi.org/10.3390/w17030299</a></li>
+</ul>
+</span>
 
 </div>
    
