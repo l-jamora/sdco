@@ -2,7 +2,7 @@
 @prefix dc: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix : <> .
-<https://w3id.org/sdco/0.7.0> a prov:Entity;
+<https://w3id.org/sdco/0.7.1> a prov:Entity;
 	 dc:title "Sewer Damage Classification Ontology (SDCO)";
 	 prov:wasAttributedTo :agent0;
 	 prov:wasAttributedTo :agent1;
@@ -11,7 +11,7 @@
 	 prov:wasAttributedTo :agent4;
 	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
 	 prov:specializationOf <https://w3id.org/sdco#>;
-	 prov:wasRevisionOf <https://l-jamora.github.io/sdco/0.6.0>;
+	 prov:wasRevisionOf <https://w3id.org/sdco/0.7.0>;
 	 prov:wasGeneratedAt "2026-12-03";
 .
 :agent0 a prov:Agent; foaf:name "Luis Jamora".

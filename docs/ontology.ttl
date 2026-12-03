@@ -7,7 +7,7 @@
 @base <https://w3id.org/sdco#> .
 
 <https://w3id.org/sdco> rdf:type owl:Ontology ;
-                         owl:versionIRI <https://w3id.org/sdco/0.7.0> ;
+                         owl:versionIRI <https://w3id.org/sdco/0.7.1> ;
                          owl:imports <https://w3id.org/m150-onto> ;
                          <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" ;
                          <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" ,
@@ -29,8 +29,8 @@
                          <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" ;
                          rdfs:comment "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          rdfs:label "Sewer Damage Classification Ontology" ;
-                         owl:priorVersion <https://l-jamora.github.io/sdco/0.6.0> ;
-                         owl:versionInfo "0.7.0" ;
+                         owl:priorVersion <https://w3id.org/sdco/0.7.0> ;
+                         owl:versionInfo "0.7.1" ;
                          <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 
 #################################################################
