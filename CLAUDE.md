@@ -11,7 +11,7 @@ Full design narrative, competency questions, and SPARQL/SHACL examples: `docs/de
 ## Key files
 
 - `SDCO.rdf` — the ontology, repo root. **Turtle syntax despite the `.rdf` extension** — reasoning tools (owlready2/HermiT) need RDF/XML, so convert via `rdflib` first (see scripts).
-- `catalog-v001.xml` — the one OASIS XML catalog (relative paths) resolving `owl:imports <https://l-jamora.github.io/m150-onto>` to the sibling `../m150-onto/m150-onto.rdf`, so imports work offline.
+- `catalog-v001.xml` — the one OASIS XML catalog (relative paths) resolving `owl:imports <https://w3id.org/m150-onto>` to the sibling `../m150-onto/m150-onto.rdf`, so imports work offline.
 - `Makefile` — entry points: `make materialize [DATA=<parsed file>]`, `explainer`, `test`, `test-reasoner`, `regen`. Dependencies live in `pyproject.toml` (`uv sync`).
 - `derived/` — generated output only (materialized triples). Never hand-edit; regenerate via scripts.
 - `docs/` — design doc, DIN EN 13508-2 PDFs, refactor/handover writeups. Read before large structural changes — several past decisions (punning removal, materialization approach) are recorded there with rationale, not just in commit messages.
@@ -19,9 +19,9 @@ Full design narrative, competency questions, and SPARQL/SHACL examples: `docs/de
 
 ## Namespace state (fixed and committed)
 
-`SDCO.rdf`'s `:` prefix and `@base` are `https://l-jamora.github.io/sdco#` — native SDCO terms (`:BAB`, `:PipeFabric`, `:hasPipeFabricDamage`, `:Fissure`, `:CrackFissure`, etc.) live there; `m150-onto`-defined terms (`ConditionReport`, `hasConditionCode`, `hasCharacterization1/2`, etc., referenced via the `m150-onto:` prefix) stay in `https://l-jamora.github.io/m150-onto#`. This is the two-prefix layout `docs/` describes.
+The ontology IRI is the persistent `https://w3id.org/sdco` (redirect registered via w3id.org, pointing to the GitHub Pages docs; version IRIs `https://w3id.org/sdco/<version>` resolve to the tagged `docs/ontology.*` via jsDelivr). `SDCO.rdf`'s `:` prefix and `@base` are `https://w3id.org/sdco#` — native SDCO terms (`:BAB`, `:PipeFabric`, `:hasPipeFabricDamage`, `:Fissure`, `:CrackFissure`, etc.) live there; `m150-onto`-defined terms (`ConditionReport`, `hasConditionCode`, `hasCharacterization1/2`, etc., referenced via the `m150-onto:` prefix) stay in `https://w3id.org/m150-onto#` (m150-onto 0.9.0 and later). This is the two-prefix layout `docs/` describes. Human-facing URLs (documentation page, `logo.png`) stay on `https://l-jamora.github.io/sdco/`.
 
-History: commit `5c38450` ("Directly imports M150-Onto.rdf, as defined in catalog-v001.xml") had collapsed SDCO's own `:` prefix onto the m150-onto namespace and, as collateral damage, deleted ~243 `owl:equivalentClass` axioms. Both were fixed and committed: the axioms were restored (`scripts/obsolete/restore_equivalentclass_axioms.py`, now a no-op kept for history) and the namespace was moved back to `sdco#` in commits `d772723`/`d1afe80`. Currently 504 `owl:equivalentClass` definitions total — roughly doubled from the earlier 243 once the Node-side (D-family) codes were added in full. When writing new SPARQL against `SDCO.rdf`, use `sdco#` for damage-code/taxonomy terms and `m150-onto#` for data-exchange-format terms — check `SDCO.rdf`'s actual `@prefix`/`@base` lines if in doubt, since this has flipped before.
+History: until 0.6.0 both namespaces were under `https://l-jamora.github.io/` (moved to w3id.org in 0.7.0 for FOOPS! persistence checks, issues #21/#24). Earlier, commit `5c38450` had collapsed SDCO's own `:` prefix onto the m150-onto namespace and deleted ~243 `owl:equivalentClass` axioms; restored in `d772723`/`d1afe80`. Currently 504 `owl:equivalentClass` definitions. When writing new SPARQL against `SDCO.rdf`, use `sdco#` for damage-code/taxonomy terms and `m150-onto#` for data-exchange-format terms — check `SDCO.rdf`'s actual `@prefix`/`@base` lines if in doubt, since this has flipped before.
 
 ## Modeling approach (classes approach, merged to `main`)
 

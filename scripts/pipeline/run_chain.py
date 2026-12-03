@@ -15,8 +15,8 @@ from rdflib import RDF, Graph, Namespace
 
 ROOT = Path(__file__).resolve().parents[2]
 M150_DIR = Path(os.environ.get("M150_DIR", ROOT.parent / "m150-onto")).resolve()
-M = Namespace("https://l-jamora.github.io/m150-onto#")
-SEV = Namespace("https://l-jamora.github.io/sdco/severity#")
+M = Namespace("https://w3id.org/m150-onto#")
+SEV = Namespace("https://w3id.org/sdco/severity#")
 
 
 def safe_name(xml: Path) -> str:

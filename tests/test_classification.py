@@ -6,8 +6,8 @@ from rdflib import RDF, XSD, Graph, Literal, Namespace
 
 from materialize_object_properties import CONSTRUCT_QUERY, classify_individuals
 
-M150 = Namespace("https://l-jamora.github.io/m150-onto#")
-SDCO = Namespace("https://l-jamora.github.io/sdco#")
+M150 = Namespace("https://w3id.org/m150-onto#")
+SDCO = Namespace("https://w3id.org/sdco#")
 
 
 def test_every_code_classifies(classified_graph):

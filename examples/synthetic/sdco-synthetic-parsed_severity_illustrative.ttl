@@ -1,69 +1,69 @@
-@prefix sev: <https://l-jamora.github.io/sdco/severity#> .
+@prefix sev: <https://w3id.org/sdco/severity#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB> sev:crackLength 4.0 ;
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB> sev:crackLength 4.0 ;
     sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H01_12_0_BAB__ILL-BAB-02a,
         sev:PARSED_Condition_SYN_H01_12_0_BAB__ILL-BAB-04a .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H01_4_0_BAB__ILL-BAB-01 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H01_4_0_BAB__ILL-BAB-01 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H01_6_0_BAB__ILL-BAB-02a,
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H01_6_0_BAB__ILL-BAB-02a,
         sev:PARSED_Condition_SYN_H01_6_0_BAB__ILL-BAB-03a .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB> sev:crackLength 4.0 ;
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB> sev:crackLength 4.0 ;
     sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H01_8_0_BAB__ILL-BAB-02a,
         sev:PARSED_Condition_SYN_H01_8_0_BAB__ILL-BAB-04a .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB> sev:crackLength 3.0 ;
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB> sev:crackLength 3.0 ;
     sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_12_0_BAB__ILL-BAB-02b,
         sev:PARSED_Condition_SYN_H02_12_0_BAB__ILL-BAB-04b .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_14_0_BAB__ILL-BAB-02b,
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_14_0_BAB__ILL-BAB-02b,
         sev:PARSED_Condition_SYN_H02_14_0_BAB__ILL-BAB-05 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_16_0_BAB__ILL-BAB-02a,
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_16_0_BAB__ILL-BAB-02a,
         sev:PARSED_Condition_SYN_H02_16_0_BAB__ILL-BAB-06 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_18_0_BAB__ILL-BAB-02a,
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_18_0_BAB__ILL-BAB-02a,
         sev:PARSED_Condition_SYN_H02_18_0_BAB__ILL-BAB-06 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_20_0_BAB__ILL-BAB-02b .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_20_0_BAB__ILL-BAB-02b .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB> sev:crackLength 2.5 ;
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB> sev:crackLength 2.5 ;
     sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_3_0_BAB__ILL-BAB-02b,
         sev:PARSED_Condition_SYN_H02_3_0_BAB__ILL-BAB-03b .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB> sev:crackLength 2.5 ;
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB> sev:crackLength 2.5 ;
     sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_5_5_BAB__ILL-BAB-02b,
         sev:PARSED_Condition_SYN_H02_5_5_BAB__ILL-BAB-03b .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB> sev:crackLength 3.0 ;
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB> sev:crackLength 3.0 ;
     sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H02_9_0_BAB__ILL-BAB-02b,
         sev:PARSED_Condition_SYN_H02_9_0_BAB__ILL-BAB-04b .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H03_11_0_BAB__ILL-BAB-01 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_H03_11_0_BAB__ILL-BAB-01 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_0_5_DAF__ILL-DAF-01 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_0_5_DAF__ILL-DAF-01 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_0_9_DAF__ILL-DAF-03 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_0_9_DAF__ILL-DAF-03 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_1_2_DAF__ILL-DAF-01 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_1_2_DAF__ILL-DAF-01 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_1_5_DAF__ILL-DAF-02 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_1_5_DAF__ILL-DAF-02 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_1_8_DAF__ILL-DAF-03 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_1_8_DAF__ILL-DAF-03 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_2_1_DAF__ILL-DAF-04 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N01_2_1_DAF__ILL-DAF-04 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N02_0_9_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_0_9_DAF__ILL-DAF-05 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_9_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_0_9_DAF__ILL-DAF-05 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_1_2_DAF__ILL-DAF-06 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_1_2_DAF__ILL-DAF-06 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_2_1_DAF__ILL-DAF-07 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_2_1_DAF__ILL-DAF-07 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_2_4_DAF__ILL-DAF-07 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_2_4_DAF__ILL-DAF-07 .
 
-<https://l-jamora.github.io/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_3_3_DAF__ILL-DAF-02 .
+<https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF> sev:hasPreliminaryAssessment sev:PARSED_Condition_SYN_N02_3_3_DAF__ILL-DAF-02 .
 
 sev:PARSED_Condition_SYN_H01_12_0_BAB__ILL-BAB-02a a sev:PreliminaryAssessment ;
     sev:conditionClass 1 ;

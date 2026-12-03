@@ -11,8 +11,8 @@ from rdflib.namespace import SKOS
 
 from generate_definitions import BEGIN_MARKER, build_block, ensure_skos_prefix, strip_block
 
-S = Namespace("https://l-jamora.github.io/sdco#")
-M = Namespace("https://l-jamora.github.io/m150-onto#")
+S = Namespace("https://w3id.org/sdco#")
+M = Namespace("https://w3id.org/m150-onto#")
 
 
 def _restriction(g, prop, *, has_value=None, some_values_from=None):

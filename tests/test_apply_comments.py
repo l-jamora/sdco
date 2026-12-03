@@ -16,26 +16,26 @@ from apply_comments import (
     validate,
 )
 
-SNIPPET = """@prefix : <https://l-jamora.github.io/sdco#> .
+SNIPPET = """@prefix : <https://w3id.org/sdco#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 
 
-###  https://l-jamora.github.io/sdco#Angular
+###  https://w3id.org/sdco#Angular
 :Angular rdf:type owl:Class ;
          rdfs:subClassOf :Orientation ;
          rdfs:label "Angular"@en .
 
 
-###  https://l-jamora.github.io/sdco#BAB
+###  https://w3id.org/sdco#BAB
 :BAB rdf:type owl:Class ;
      rdfs:subClassOf :PipeFabric ;
      rdfs:comment "Already has one." ;
      rdfs:label "BAB"@en .
 
 
-###  https://l-jamora.github.io/sdco#BAA1_A
+###  https://w3id.org/sdco#BAA1_A
 :BAA1_A rdf:type owl:Class ;
         rdfs:subClassOf :BAA ,
                         [ rdf:type owl:Restriction ;

@@ -40,7 +40,7 @@ def test_shapes_flag_exactly_the_invalid_reports(sdco_graph):
 
 
 DEP_DATA = """
-@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix m150: <https://w3id.org/m150-onto#> .
 @prefix ex: <http://example.org/> .
 ex:ok_bad_b a m150:ConditionReport ; m150:hasConditionCode "BAD" ; m150:hasCharacterization1 "B" ; m150:hasCharacterization2 "A" .
 ex:ok_bad_a a m150:ConditionReport ; m150:hasConditionCode "BAD" ; m150:hasCharacterization1 "A" .
@@ -62,7 +62,7 @@ def test_char2_dependencies(sdco_graph):
 
 # Expected by hand from DIN EN 13508-2 8.1.3/8.2: BAH and BBC define characterization 1, BDB (general remark) has none.
 WARN_DATA = """
-@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix m150: <https://w3id.org/m150-onto#> .
 @prefix ex: <http://example.org/> .
 ex:warn_bah a m150:ConditionReport ; m150:hasConditionCode "BAH" .
 ex:warn_bbc a m150:ConditionReport ; m150:hasConditionCode "BBC" .
@@ -86,7 +86,7 @@ def test_missing_char1_is_a_warning_not_a_violation(sdco_graph):
 # ring (Z), start/finish for a ring (A); DAR quantification only for char1 G/H; BDF quantification where
 # available (recommended), no clock; BDB has neither. Clock "00" = no position (M150 placeholder).
 REQ_DATA = """
-@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix m150: <https://w3id.org/m150-onto#> .
 @prefix ex: <http://example.org/> .
 ex:bab_complete a m150:ConditionReport ; m150:hasConditionCode "BAB" ; m150:hasCharacterization1 "B" ; m150:hasQuantification1 2.0 ; m150:hasPositionFrom "03" .
 ex:bab_bare a m150:ConditionReport ; m150:hasConditionCode "BAB" ; m150:hasCharacterization1 "B" .

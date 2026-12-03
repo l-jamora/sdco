@@ -41,15 +41,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from materialize_object_properties import classify_individuals, parse_any  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-M150 = Namespace("https://l-jamora.github.io/m150-onto#")
-SDCO = Namespace("https://l-jamora.github.io/sdco#")
+M150 = Namespace("https://w3id.org/m150-onto#")
+SDCO = Namespace("https://w3id.org/sdco#")
 DEPENDENCIES_CSV = REPO_ROOT / "scripts" / "authoring" / "char_dependencies.csv"
 REQUIREMENTS_CSV = REPO_ROOT / "scripts" / "authoring" / "code_requirements.csv"
 DEFAULT_DATA = REPO_ROOT.parent / "m150-onto" / "m150-onto-parsed.rdf"
 
 MAIN_CODES = """
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?cls ?val WHERE {
   ?cls owl:equivalentClass [ a owl:Restriction ; owl:onProperty m150:hasConditionCode ; owl:hasValue ?val ] .
 }
@@ -70,7 +70,7 @@ SELECT ?base ?prop ?val WHERE {
 
 
 # {char1}/{rule} placeholders; STR() makes xsd:string and plain literals compare equal.
-DEPENDENCY_PREFIXES = "PREFIX m150: <https://l-jamora.github.io/m150-onto#> "
+DEPENDENCY_PREFIXES = "PREFIX m150: <https://w3id.org/m150-onto#> "
 MISSING_CHAR2 = DEPENDENCY_PREFIXES + (
     'SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = "%s") '
     "FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }")

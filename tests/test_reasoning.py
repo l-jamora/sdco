@@ -23,7 +23,7 @@ from materialize_object_properties import (
 pytestmark = pytest.mark.reasoner
 
 REPO = Path(__file__).resolve().parent.parent
-M150 = Namespace("https://l-jamora.github.io/m150-onto#")
+M150 = Namespace("https://w3id.org/m150-onto#")
 
 
 def onto_defined_type_closure(onto_iri: str, defined_universe: set) -> set:

@@ -2,7 +2,7 @@
 # derived by hand from the code tables in SDCO.rdf: BAB char1 A-C, char2 A-E;
 # BAA char1 A-B, no char2. Some literals are xsd:string-typed (as OntoParser writes
 # them), some plain.
-@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix m150: <https://w3id.org/m150-onto#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex: <http://example.org/> .
 

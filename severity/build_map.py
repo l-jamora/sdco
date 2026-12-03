@@ -14,8 +14,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts" / "pipeline"))
 from materialize_object_properties import CONSTRUCT_QUERY, DEFAULT_DATA, REPO_ROOT, SDCO, classify_individuals, parse_any  # noqa: E402
 
-M = Namespace("https://l-jamora.github.io/m150-onto#")
-SEV = Namespace("https://l-jamora.github.io/sdco/severity#")
+M = Namespace("https://w3id.org/m150-onto#")
+SEV = Namespace("https://w3id.org/sdco/severity#")
 # CoordinateSystem label -> (EPSG code, proj4 definition); add datasets here.
 CRS = {
     "GK": ("EPSG:31466", "+proj=tmerc +lat_0=0 +lon_0=6 +k=1 +x_0=2500000 +y_0=0 +ellps=bessel "

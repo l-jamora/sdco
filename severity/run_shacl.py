@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts" / "pipeline"))
 from materialize_object_properties import DEFAULT_DATA, REPO_ROOT, classify_individuals, parse_any  # noqa: E402
 
-SEV = "https://l-jamora.github.io/sdco/severity#"
+SEV = "https://w3id.org/sdco/severity#"
 SHAPES = HERE / "SDCO-severity-shapes.ttl"
 
 

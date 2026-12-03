@@ -60,8 +60,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 from materialize_object_properties import parse_any  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-NS = "https://l-jamora.github.io/sdco#"
-M150_NS = "https://l-jamora.github.io/m150-onto#"
+NS = "https://w3id.org/sdco#"
+M150_NS = "https://w3id.org/m150-onto#"
 NODE = Namespace(NS)
 
 NODE_CATEGORIES = {"NodeFabric", "NodeInventory", "NodeOperation", "NodeOther"}

@@ -17,8 +17,8 @@ from rdflib import XSD, Graph, Literal
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from materialize_object_properties import CONSTRUCT_QUERY, REPO_ROOT, classify_individuals, parse_any  # noqa: E402
 
-PFX = """PREFIX : <https://l-jamora.github.io/sdco#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PFX = """PREFIX : <https://w3id.org/sdco#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

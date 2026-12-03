@@ -12,8 +12,8 @@ from rdflib.collection import Collection
 
 from generate_isdefinedby import BEGIN_MARKER, build_block, code_path, strip_block
 
-S = Namespace("https://l-jamora.github.io/sdco#")
-M = Namespace("https://l-jamora.github.io/m150-onto#")
+S = Namespace("https://w3id.org/sdco#")
+M = Namespace("https://w3id.org/m150-onto#")
 
 
 def _code(g, cls, code):

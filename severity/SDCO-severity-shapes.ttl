@@ -4,17 +4,17 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix m: <https://l-jamora.github.io/m150-onto#> .
-@prefix sdco: <https://l-jamora.github.io/sdco#> .
-@prefix sev: <https://l-jamora.github.io/sdco/severity#> .
-@prefix sevsh: <https://l-jamora.github.io/sdco/severity/shapes#> .
+@prefix m: <https://w3id.org/m150-onto#> .
+@prefix sdco: <https://w3id.org/sdco#> .
+@prefix sev: <https://w3id.org/sdco/severity#> .
+@prefix sevsh: <https://w3id.org/sdco/severity/shapes#> .
 
-<https://l-jamora.github.io/sdco/severity/shapes> a owl:Ontology ;
+<https://w3id.org/sdco/severity/shapes> a owl:Ontology ;
     rdfs:label "SDCO severity shapes (rule-set independent part)"@en ;
     sh:declare
-      [ sh:prefix "m" ; sh:namespace "https://l-jamora.github.io/m150-onto#"^^xsd:anyURI ] ,
-      [ sh:prefix "sdco" ; sh:namespace "https://l-jamora.github.io/sdco#"^^xsd:anyURI ] ,
-      [ sh:prefix "sev" ; sh:namespace "https://l-jamora.github.io/sdco/severity#"^^xsd:anyURI ] ,
+      [ sh:prefix "m" ; sh:namespace "https://w3id.org/m150-onto#"^^xsd:anyURI ] ,
+      [ sh:prefix "sdco" ; sh:namespace "https://w3id.org/sdco#"^^xsd:anyURI ] ,
+      [ sh:prefix "sev" ; sh:namespace "https://w3id.org/sdco/severity#"^^xsd:anyURI ] ,
       [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
 
 # ---- (a) Input checks (SHACL Core): a violation = an input a rule row needs is missing ----
@@ -30,7 +30,7 @@ sevsh:DAFAreaShape a sh:NodeShape ; sh:targetClass sdco:DAF ;
 # Continuous observation A<n> (start) / B<n> (finish), same code, same inspection report, stations in metres.
 # Unlabelled A/B pair only if unambiguous. Both records get the length. An explicit sev:crackLength is kept.
 sevsh:CrackLengthShape a sh:NodeShape ; sh:targetClass sdco:BAB ; sh:order 0 ; sh:rule sevsh:CrackLengthRule .
-sevsh:CrackLengthRule a sh:SPARQLRule ; sh:order 0 ; sh:prefixes <https://l-jamora.github.io/sdco/severity/shapes> ;
+sevsh:CrackLengthRule a sh:SPARQLRule ; sh:order 0 ; sh:prefixes <https://w3id.org/sdco/severity/shapes> ;
     sh:construct """CONSTRUCT { $this sev:crackLength ?len . ?b sev:crackLength ?len }
 WHERE {
   BIND($this AS ?a)

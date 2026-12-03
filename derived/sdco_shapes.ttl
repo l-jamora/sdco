@@ -1,77 +1,79 @@
-@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix m150: <https://w3id.org/m150-onto#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix sdco: <https://l-jamora.github.io/sdco#> .
+@prefix sdco: <https://w3id.org/sdco#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 sdco:BAAShape a sh:NodeShape ;
-    sh:property [ sh:message "BAA without hasPositionFrom: DIN EN 13508-2 Table 4, BAA circumferential location (recommends it)" ;
-            sh:path m150:hasPositionFrom ;
-            sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:message "BAA without hasQuantification1: DIN EN 13508-2 Table 4, BAA quantification (requirs it)" ;
+    sh:property [ sh:message "BAA without hasQuantification1: DIN EN 13508-2 Table 4, BAA quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
         [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BAA without hasPositionFrom: DIN EN 13508-2 Table 4, BAA circumferential location (recommends it)" ;
+            sh:path m150:hasPositionFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
+            sh:severity sh:Info ],
         [ sh:message "BAA without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:BAA .
 
 sdco:BABShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "BAB without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" ) ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "BAB without hasPositionFrom: DIN EN 13508-2 Table 4, BAB circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAB without hasQuantification1: DIN EN 13508-2 Table 4, BAB quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "E" ) ;
-            sh:path m150:hasCharacterization2 ] ;
+        [ sh:message "BAB without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:BAB .
 
 sdco:BACShape a sh:NodeShape ;
-    sh:property [ sh:message "BAC without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "BAC without hasQuantification1: DIN EN 13508-2 Table 4, BAC quantification (recommends it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BAC without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAC without hasPositionFrom: DIN EN 13508-2 Table 4, BAC circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:message "BAC without hasQuantification1: DIN EN 13508-2 Table 4, BAC quantification (recommends it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Info ] ;
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BAC .
 
 sdco:BADQuantificationShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "BAD without hasQuantification1 when characterization 1 is C: DIN EN 13508-2 Table 4, BAD quantification (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"C\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"C\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
     sh:targetClass sdco:BAD .
 
 sdco:BADShape a sh:NodeShape ;
-    sh:property [ sh:message "BAD without characterization 1 (incomplete record)" ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "BAD without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
@@ -80,62 +82,60 @@ sdco:BADShape a sh:NodeShape ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:in ( "A" "B" "C" "D" ) ;
             sh:path m150:hasCharacterization1 ] ;
-    sh:sparql [ sh:message "BAD allows characterization 2 only with characterization 1 = B" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"B\") } BIND (m150:hasCharacterization2 AS ?path) }" ],
-        [ sh:message "BAD with characterization 1 = B requires characterization 2" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"B\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
+    sh:sparql [ sh:message "BAD with characterization 1 = B requires characterization 2" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"B\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ],
+        [ sh:message "BAD allows characterization 2 only with characterization 1 = B" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"B\") } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
     sh:targetClass sdco:BAD .
 
 sdco:BAEShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BAE without hasQuantification1: DIN EN 13508-2 Table 4, BAE quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAE without hasPositionFrom: DIN EN 13508-2 Table 4, BAE circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ] ;
-    sh:targetClass sdco:BAE .
-
-sdco:BAFShape a sh:NodeShape ;
-    sh:property [ sh:message "BAF without hasPositionFrom: DIN EN 13508-2 Table 4, BAF circumferential location (recommends it)" ;
-            sh:path m150:hasPositionFrom ;
-            sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "BAF without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
-            sh:path m150:hasCharacterization2 ] ;
-    sh:targetClass sdco:BAF .
-
-sdco:BAGShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "BAG without hasQuantification1: DIN EN 13508-2 Table 4, BAG quantification (requirs it)" ;
+        [ sh:message "BAE without hasQuantification1: DIN EN 13508-2 Table 4, BAE quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
         [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
+    sh:targetClass sdco:BAE .
+
+sdco:BAFShape a sh:NodeShape ;
+    sh:property [ sh:message "BAF without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:message "BAG without hasPositionFrom: DIN EN 13508-2 Table 4, BAG circumferential location (recommends it)" ;
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BAF without hasPositionFrom: DIN EN 13508-2 Table 4, BAF circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ] ;
+    sh:targetClass sdco:BAF .
+
+sdco:BAGShape a sh:NodeShape ;
+    sh:property [ sh:message "BAG without hasQuantification1: DIN EN 13508-2 Table 4, BAG quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BAG without hasPositionFrom: DIN EN 13508-2 Table 4, BAG circumferential location (recommends it)" ;
+            sh:path m150:hasPositionFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
+            sh:severity sh:Info ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BAG .
 
 sdco:BAHShape a sh:NodeShape ;
@@ -144,28 +144,28 @@ sdco:BAHShape a sh:NodeShape ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "BAH without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:BAH .
 
 sdco:BAIClockStartFinishShape a sh:NodeShape ;
     sh:severity sh:Warning ;
-    sh:sparql [ sh:message "BAI without hasPositionTo when characterization 1 is A: DIN EN 13508-2 Table 4, BAI circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionTo ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionTo AS ?path) }" ],
-        [ sh:message "BAI without hasPositionFrom when characterization 1 is A: DIN EN 13508-2 Table 4, BAI circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
+    sh:sparql [ sh:message "BAI without hasPositionFrom when characterization 1 is A: DIN EN 13508-2 Table 4, BAI circumferential location (requirs it)" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ],
+        [ sh:message "BAI without hasPositionTo when characterization 1 is A: DIN EN 13508-2 Table 4, BAI circumferential location (requirs it)" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionTo ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionTo AS ?path) }" ] ;
     sh:targetClass sdco:BAI .
 
 sdco:BAIQuantificationShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "BAI without hasQuantification1 when characterization 1 is Z: DIN EN 13508-2 Table 4, BAI quantification (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
     sh:targetClass sdco:BAI .
 
 sdco:BAIShape a sh:NodeShape ;
@@ -173,30 +173,32 @@ sdco:BAIShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:in ( "A" "B" "C" "D" ) ;
             sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAI without hasPositionFrom: DIN EN 13508-2 Table 4, BAI circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ] ;
     sh:sparql [ sh:message "BAI with characterization 1 = A requires characterization 2" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"A\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ],
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"A\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ],
         [ sh:message "BAI allows characterization 2 only with characterization 1 = A" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"A\") } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"A\") } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
     sh:targetClass sdco:BAI .
 
 sdco:BAJClockShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "BAJ without hasPositionFrom when characterization 1 is B/C: DIN EN 13508-2 Table 4, BAJ circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
     sh:targetClass sdco:BAJ .
 
 sdco:BAJShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAJ without hasQuantification1: DIN EN 13508-2 Table 4, BAJ quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
@@ -204,25 +206,23 @@ sdco:BAJShape a sh:NodeShape ;
         [ sh:message "BAJ without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:BAJ .
 
 sdco:BAKQuantificationShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "BAK without hasQuantification1 when characterization 1 is A/D/E/F/I/J/Z: DIN EN 13508-2 Table 4, BAK quantification (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\", \"D\", \"E\", \"F\", \"I\", \"J\", \"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\", \"D\", \"E\", \"F\", \"I\", \"J\", \"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
     sh:targetClass sdco:BAK .
 
 sdco:BAKShape a sh:NodeShape ;
-    sh:property [ sh:message "BAK without hasPositionFrom: DIN EN 13508-2 Table 4, BAK circumferential location (recommends it)" ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BAK without hasPositionFrom: DIN EN 13508-2 Table 4, BAK circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAK without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
@@ -234,12 +234,12 @@ sdco:BAKShape a sh:NodeShape ;
 sdco:BALShape a sh:NodeShape ;
     sh:property [ sh:in ( "A" "B" "C" "D" ) ;
             sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAL without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "BAL without hasQuantification1: DIN EN 13508-2 Table 4, BAL quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
@@ -249,38 +249,38 @@ sdco:BALShape a sh:NodeShape ;
 sdco:BAMClockShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "BAM without hasPositionFrom when characterization 1 is A: DIN EN 13508-2 Table 4, BAM circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
     sh:targetClass sdco:BAM .
 
 sdco:BAMClockStartFinishShape a sh:NodeShape ;
     sh:severity sh:Warning ;
-    sh:sparql [ sh:message "BAM without hasPositionFrom when characterization 1 is B/C: DIN EN 13508-2 Table 4, BAM circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ],
-        [ sh:message "BAM without hasPositionTo when characterization 1 is B/C: DIN EN 13508-2 Table 4, BAM circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionTo ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionTo AS ?path) }" ] ;
+    sh:sparql [ sh:message "BAM without hasPositionTo when characterization 1 is B/C: DIN EN 13508-2 Table 4, BAM circumferential location (requirs it)" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionTo ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionTo AS ?path) }" ],
+        [ sh:message "BAM without hasPositionFrom when characterization 1 is B/C: DIN EN 13508-2 Table 4, BAM circumferential location (requirs it)" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
     sh:targetClass sdco:BAM .
 
 sdco:BAMShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
             sh:path m150:hasCharacterization1 ],
         [ sh:message "BAM without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BAM .
 
 sdco:BANShape a sh:NodeShape ;
-    sh:property [ sh:message "BAN without hasPositionFrom: DIN EN 13508-2 Table 4, BAN circumferential location (recommends it)" ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BAN without hasPositionFrom: DIN EN 13508-2 Table 4, BAN circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ] ;
+            sh:severity sh:Info ] ;
     sh:targetClass sdco:BAN .
 
 sdco:BAOShape a sh:NodeShape ;
@@ -296,50 +296,50 @@ sdco:BAOShape a sh:NodeShape ;
     sh:targetClass sdco:BAO .
 
 sdco:BAPShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BAP without hasPositionFrom: DIN EN 13508-2 Table 4, BAP circumferential location (recommends it)" ;
+    sh:property [ sh:message "BAP without hasPositionFrom: DIN EN 13508-2 Table 4, BAP circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BAP .
 
 sdco:BBAShape a sh:NodeShape ;
-    sh:property [ sh:message "BBA without hasQuantification1: DIN EN 13508-2 Table 5, BBA quantification (requirs it)" ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "BBA without hasQuantification1: DIN EN 13508-2 Table 5, BBA quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BBA without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
         [ sh:message "BBA without hasPositionFrom: DIN EN 13508-2 Table 5, BBA circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BBA without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Info ] ;
     sh:targetClass sdco:BBA .
 
 sdco:BBBShape a sh:NodeShape ;
-    sh:property [ sh:message "BBB without characterization 1 (incomplete record)" ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "BBB without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BBB without hasQuantification1: DIN EN 13508-2 Table 5, BBB quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "BBB without hasPositionFrom: DIN EN 13508-2 Table 5, BBB circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
@@ -348,15 +348,13 @@ sdco:BBBShape a sh:NodeShape ;
     sh:targetClass sdco:BBB .
 
 sdco:BBCShape a sh:NodeShape ;
-    sh:property [ sh:message "BBC without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BBC without hasQuantification1: DIN EN 13508-2 Table 5, BBC quantification (requirs it)" ;
+    sh:property [ sh:message "BBC without hasQuantification1: DIN EN 13508-2 Table 5, BBC quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:message "BBC without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
         [ sh:message "BBC without hasPositionFrom: DIN EN 13508-2 Table 5, BBC circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
@@ -364,22 +362,24 @@ sdco:BBCShape a sh:NodeShape ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
         [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BBC .
 
 sdco:BBDShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "C" "D" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "BBD without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "BBD without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "BBD without hasQuantification1: DIN EN 13508-2 Table 5, BBD quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BBD without hasPositionFrom: DIN EN 13508-2 Table 5, BBD circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
@@ -388,62 +388,62 @@ sdco:BBDShape a sh:NodeShape ;
     sh:targetClass sdco:BBD .
 
 sdco:BBEShape a sh:NodeShape ;
-    sh:property [ sh:message "BBE without hasPositionFrom: DIN EN 13508-2 Table 5, BBE circumferential location (recommends it)" ;
-            sh:path m150:hasPositionFrom ;
-            sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "BBE without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
+        [ sh:message "BBE without hasPositionFrom: DIN EN 13508-2 Table 5, BBE circumferential location (recommends it)" ;
+            sh:path m150:hasPositionFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
+            sh:severity sh:Info ],
         [ sh:message "BBE without hasQuantification1: DIN EN 13508-2 Table 5, BBE quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BBE .
 
 sdco:BBFShape a sh:NodeShape ;
-    sh:property [ sh:message "BBF without hasPositionFrom: DIN EN 13508-2 Table 5, BBF circumferential location (recommends it)" ;
+    sh:property [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "BBF without hasPositionFrom: DIN EN 13508-2 Table 5, BBF circumferential location (recommends it)" ;
+            sh:path m150:hasPositionFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
+            sh:severity sh:Info ],
+        [ sh:message "BBF without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass sdco:BBF .
+
+sdco:BBGShape a sh:NodeShape ;
+    sh:property [ sh:message "BBG without hasPositionFrom: DIN EN 13508-2 Table 5, BBG circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BBF without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" ) ;
-            sh:path m150:hasCharacterization1 ] ;
-    sh:targetClass sdco:BBF .
-
-sdco:BBGShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:message "BBG without hasPositionFrom: DIN EN 13508-2 Table 5, BBG circumferential location (recommends it)" ;
-            sh:path m150:hasPositionFrom ;
-            sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ] ;
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BBG .
 
 sdco:BBHShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "Z" ) ;
+    sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
         [ sh:message "BBH without hasQuantification1: DIN EN 13508-2 Table 5, BBH quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "BBH without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
@@ -451,50 +451,50 @@ sdco:BBHShape a sh:NodeShape ;
     sh:targetClass sdco:BBH .
 
 sdco:BCAShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BCA without hasPositionFrom: DIN EN 13508-2 Table 6, BCA circumferential location (recommends it)" ;
+    sh:property [ sh:message "BCA without hasPositionFrom: DIN EN 13508-2 Table 6, BCA circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "BCA without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "E" "G" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "BCA without hasQuantification1: DIN EN 13508-2 Table 6, BCA quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "D" "E" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:BCA .
 
 sdco:BCBShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
+    sh:property [ sh:message "BCB without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
         [ sh:message "BCB without hasPositionFrom: DIN EN 13508-2 Table 6, BCB circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BCB without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BCB .
 
 sdco:BCCShape a sh:NodeShape ;
-    sh:property [ sh:message "BCC without characterization 1 (incomplete record)" ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "BCC without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
         [ sh:in ( "A" "B" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "BCC without hasQuantification1: DIN EN 13508-2 Table 6, BCC quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
@@ -502,44 +502,44 @@ sdco:BCCShape a sh:NodeShape ;
     sh:targetClass sdco:BCC .
 
 sdco:BCDShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "BCD without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "BCD without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
         [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BCD .
 
 sdco:BCEShape a sh:NodeShape ;
     sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "BCE without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BCE .
 
 sdco:BDAShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "BDA without hasPositionFrom: DIN EN 13508-2 Table 7, BDA circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ] ;
+            sh:severity sh:Info ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:BDA .
 
 sdco:BDBShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
+            sh:path m150:hasCharacterization1 ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BDB .
 
 sdco:BDCShape a sh:NodeShape ;
@@ -547,71 +547,71 @@ sdco:BDCShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
-            sh:path m150:hasCharacterization2 ] ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:BDC .
 
 sdco:BDDShape a sh:NodeShape ;
-    sh:property [ sh:message "BDD without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "BDD without hasQuantification1: DIN EN 13508-2 Table 7, BDD quantification (requirs it)" ;
             sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
+            sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
         [ sh:in ( "A" "B" "C" "D" "E" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:message "BDD without hasQuantification1: DIN EN 13508-2 Table 7, BDD quantification (requirs it)" ;
+        [ sh:message "BDD without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
+            sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
         [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:BDD .
 
 sdco:BDEShape a sh:NodeShape ;
-    sh:property [ sh:message "BDE without hasQuantification1: DIN EN 13508-2 Table 7, BDE quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
-        [ sh:message "BDE without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:message "BDE without hasPositionFrom: DIN EN 13508-2 Table 7, BDE circumferential location (recommends it)" ;
+    sh:property [ sh:message "BDE without hasPositionFrom: DIN EN 13508-2 Table 7, BDE circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" "D" "E" "YY" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BDE without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
         [ sh:in ( "A" "B" "C" ) ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" "D" "E" "YY" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+        [ sh:message "BDE without hasQuantification1: DIN EN 13508-2 Table 7, BDE quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:BDE .
 
 sdco:BDFShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "BDF without hasQuantification1: DIN EN 13508-2 Table 7, BDF quantification (recommends it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "BDF without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass sdco:BDF .
+
+sdco:BDGShape a sh:NodeShape ;
     sh:property [ sh:in ( "A" "B" "C" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
         [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:message "BDF without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:message "BDF without hasQuantification1: DIN EN 13508-2 Table 7, BDF quantification (recommends it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Info ] ;
-    sh:targetClass sdco:BDF .
-
-sdco:BDGShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "BDG without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:BDG .
 
 sdco:ConditionReportCodeShape a sh:NodeShape ;
@@ -622,43 +622,43 @@ sdco:ConditionReportCodeShape a sh:NodeShape ;
     sh:targetClass m150:ConditionReport .
 
 sdco:DAAShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
+    sh:property [ sh:message "DAA without hasQuantification1: DIN EN 13508-2 Table 10, DAA quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:message "DAA without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
         [ sh:message "DAA without hasPositionFrom: DIN EN 13508-2 Table 10, DAA circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:message "DAA without hasQuantification1: DIN EN 13508-2 Table 10, DAA quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "DAA without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Info ] ;
     sh:targetClass sdco:DAA .
 
 sdco:DABShape a sh:NodeShape ;
-    sh:property [ sh:message "DAB without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "DAB without hasQuantification1: DIN EN 13508-2 Table 10, DAB quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "D" "E" ) ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAB without hasPositionFrom: DIN EN 13508-2 Table 10, DAB circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" "D" "E" ) ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+        [ sh:message "DAB without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:DAB .
 
 sdco:DACShape a sh:NodeShape ;
@@ -667,14 +667,14 @@ sdco:DACShape a sh:NodeShape ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAC without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "DAC without hasQuantification1: DIN EN 13508-2 Table 10, DAC quantification (recommends it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
@@ -682,11 +682,7 @@ sdco:DACShape a sh:NodeShape ;
     sh:targetClass sdco:DAC .
 
 sdco:DADShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "DAD without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "DAD without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
@@ -694,18 +690,22 @@ sdco:DADShape a sh:NodeShape ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ] ;
+            sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:sparql [ sh:message "DAD allows characterization 2 only with characterization 1 = B" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"B\") } BIND (m150:hasCharacterization2 AS ?path) }" ],
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"B\") } BIND (m150:hasCharacterization2 AS ?path) }" ],
         [ sh:message "DAD with characterization 1 = B requires characterization 2" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"B\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"B\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
     sh:targetClass sdco:DAD .
 
 sdco:DAEShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAE without hasPositionFrom: DIN EN 13508-2 Table 10, DAE circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
@@ -718,13 +718,13 @@ sdco:DAEShape a sh:NodeShape ;
     sh:targetClass sdco:DAE .
 
 sdco:DAFShape a sh:NodeShape ;
-    sh:property [ sh:message "DAF without hasPositionFrom: DIN EN 13508-2 Table 10, DAF circumferential location (recommends it)" ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "DAF without hasPositionFrom: DIN EN 13508-2 Table 10, DAF circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAF without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
@@ -734,7 +734,11 @@ sdco:DAFShape a sh:NodeShape ;
     sh:targetClass sdco:DAF .
 
 sdco:DAGShape a sh:NodeShape ;
-    sh:property [ sh:message "DAG without hasPositionFrom: DIN EN 13508-2 Table 10, DAG circumferential location (recommends it)" ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "DAG without hasPositionFrom: DIN EN 13508-2 Table 10, DAG circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
@@ -742,80 +746,76 @@ sdco:DAGShape a sh:NodeShape ;
         [ sh:message "DAG without hasQuantification1: DIN EN 13508-2 Table 10, DAG quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:DAG .
 
 sdco:DAHShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
+        [ sh:message "DAH without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
         [ sh:message "DAH without hasPositionFrom: DIN EN 13508-2 Table 10, DAH circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:message "DAH without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+        [ sh:in ( "A" "B" "C" "D" "E" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DAH .
 
 sdco:DAIQuantificationShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "DAI without hasQuantification1 when characterization 1 is Z: DIN EN 13508-2 Table 10, DAI quantification (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
     sh:targetClass sdco:DAI .
 
 sdco:DAIShape a sh:NodeShape ;
     sh:property [ sh:in ( "A" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:message "DAI without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAI without hasPositionFrom: DIN EN 13508-2 Table 10, DAI circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization2 ] ;
-    sh:sparql [ sh:message "DAI with characterization 1 = A requires characterization 2" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"A\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ],
-        [ sh:message "DAI allows characterization 2 only with characterization 1 = A" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"A\") } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
+        [ sh:message "DAI without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
+    sh:sparql [ sh:message "DAI allows characterization 2 only with characterization 1 = A" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization2 ?value . FILTER NOT EXISTS { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) = \"A\") } BIND (m150:hasCharacterization2 AS ?path) }" ],
+        [ sh:message "DAI with characterization 1 = A requires characterization 2" ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path ?value WHERE { $this m150:hasCharacterization1 ?value . FILTER (STR(?value) = \"A\") FILTER NOT EXISTS { $this m150:hasCharacterization2 ?c2 } BIND (m150:hasCharacterization2 AS ?path) }" ] ;
     sh:targetClass sdco:DAI .
 
 sdco:DAJClockShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "DAJ without hasPositionFrom when characterization 1 is B/C: DIN EN 13508-2 Table 10, DAJ circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
     sh:targetClass sdco:DAJ .
 
 sdco:DAJShape a sh:NodeShape ;
-    sh:property [ sh:message "DAJ without hasQuantification1: DIN EN 13508-2 Table 10, DAJ quantification (requirs it)" ;
+    sh:property [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:message "DAJ without hasQuantification1: DIN EN 13508-2 Table 10, DAJ quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAJ without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DAJ .
 
 sdco:DAKQuantificationShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "DAK without hasQuantification1 when characterization 1 is A/D/E/F/I/J/Z: DIN EN 13508-2 Table 10, DAK quantification (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\", \"D\", \"E\", \"F\", \"I\", \"J\", \"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\", \"D\", \"E\", \"F\", \"I\", \"J\", \"Z\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
     sh:targetClass sdco:DAK .
 
 sdco:DAKShape a sh:NodeShape ;
@@ -835,18 +835,18 @@ sdco:DAKShape a sh:NodeShape ;
     sh:targetClass sdco:DAK .
 
 sdco:DALShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
+    sh:property [ sh:message "DAL without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAL without hasQuantification1: DIN EN 13508-2 Table 10, DAL quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "DAL without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "DAL without hasPositionFrom: DIN EN 13508-2 Table 10, DAL circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
@@ -857,38 +857,38 @@ sdco:DALShape a sh:NodeShape ;
 sdco:DAMClockShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "DAM without hasPositionFrom when characterization 1 is A: DIN EN 13508-2 Table 10, DAM circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"A\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ] ;
     sh:targetClass sdco:DAM .
 
 sdco:DAMClockStartFinishShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "DAM without hasPositionFrom when characterization 1 is B/C: DIN EN 13508-2 Table 10, DAM circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ],
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionFrom ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionFrom AS ?path) }" ],
         [ sh:message "DAM without hasPositionTo when characterization 1 is B/C: DIN EN 13508-2 Table 10, DAM circumferential location (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionTo ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionTo AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"B\", \"C\")) FILTER NOT EXISTS { $this m150:hasPositionTo ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasPositionTo AS ?path) }" ] ;
     sh:targetClass sdco:DAM .
 
 sdco:DAMShape a sh:NodeShape ;
     sh:property [ sh:in ( "A" "B" "C" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "DAM without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DAM .
 
 sdco:DANShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "DAN without hasPositionFrom: DIN EN 13508-2 Table 10, DAN circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Info ] ;
     sh:targetClass sdco:DAN .
 
 sdco:DAOShape a sh:NodeShape ;
@@ -906,9 +906,7 @@ sdco:DAPShape a sh:NodeShape ;
     sh:targetClass sdco:DAP .
 
 sdco:DAQShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "DAQ without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "DAQ without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
@@ -916,6 +914,8 @@ sdco:DAQShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "Z" ) ;
             sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DAQ .
@@ -923,7 +923,7 @@ sdco:DAQShape a sh:NodeShape ;
 sdco:DARQuantificationShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ sh:message "DAR without hasQuantification1 when characterization 1 is G/H: DIN EN 13508-2 Table 10, DAR quantification (requirs it)" ;
-            sh:select "PREFIX m150: <https://l-jamora.github.io/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"G\", \"H\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
+            sh:select "PREFIX m150: <https://w3id.org/m150-onto#> SELECT $this ?path WHERE { $this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN (\"G\", \"H\")) FILTER NOT EXISTS { $this m150:hasQuantification1 ?v . FILTER (STR(?v) != \"00\") } BIND (m150:hasQuantification1 AS ?path) }" ] ;
     sh:targetClass sdco:DAR .
 
 sdco:DARShape a sh:NodeShape ;
@@ -938,89 +938,89 @@ sdco:DARShape a sh:NodeShape ;
     sh:targetClass sdco:DAR .
 
 sdco:DBAShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "C" ) ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" ) ;
             sh:path m150:hasCharacterization1 ],
+        [ sh:message "DBA without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
         [ sh:message "DBA without hasPositionFrom: DIN EN 13508-2 Table 11, DBA circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "DBA without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Info ] ;
     sh:targetClass sdco:DBA .
 
 sdco:DBBShape a sh:NodeShape ;
-    sh:property [ sh:message "DBB without hasQuantification1: DIN EN 13508-2 Table 11, DBB quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
-        [ sh:message "DBB without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "DBB without hasPositionFrom: DIN EN 13508-2 Table 11, DBB circumferential location (recommends it)" ;
+    sh:property [ sh:message "DBB without hasPositionFrom: DIN EN 13508-2 Table 11, DBB circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ] ;
-    sh:targetClass sdco:DBB .
-
-sdco:DBCShape a sh:NodeShape ;
-    sh:property [ sh:message "DBC without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:message "DBC without hasQuantification1: DIN EN 13508-2 Table 11, DBC quantification (requirs it)" ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "DBB without hasQuantification1: DIN EN 13508-2 Table 11, DBB quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:in ( "A" "B" "C" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
+        [ sh:message "DBB without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass sdco:DBB .
+
+sdco:DBCShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DBC without hasPositionFrom: DIN EN 13508-2 Table 11, DBC circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ] ;
+            sh:severity sh:Info ],
+        [ sh:message "DBC without hasQuantification1: DIN EN 13508-2 Table 11, DBC quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:message "DBC without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DBC .
 
 sdco:DBDShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "DBD without hasPositionFrom: DIN EN 13508-2 Table 11, DBD circumferential location (recommends it)" ;
+    sh:property [ sh:message "DBD without hasPositionFrom: DIN EN 13508-2 Table 11, DBD circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DBD .
 
 sdco:DBEShape a sh:NodeShape ;
-    sh:property [ sh:message "DBE without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:message "DBE without hasPositionFrom: DIN EN 13508-2 Table 11, DBE circumferential location (recommends it)" ;
-            sh:path m150:hasPositionFrom ;
-            sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:message "DBE without hasQuantification1: DIN EN 13508-2 Table 11, DBE quantification (requirs it)" ;
+    sh:property [ sh:message "DBE without hasQuantification1: DIN EN 13508-2 Table 11, DBE quantification (requirs it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ],
         [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
+        [ sh:message "DBE without hasPositionFrom: DIN EN 13508-2 Table 11, DBE circumferential location (recommends it)" ;
+            sh:path m150:hasPositionFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
+            sh:severity sh:Info ],
+        [ sh:message "DBE without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
         [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DBE .
@@ -1028,8 +1028,6 @@ sdco:DBEShape a sh:NodeShape ;
 sdco:DBFShape a sh:NodeShape ;
     sh:property [ sh:in ( "A" "B" "C" "D" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "DBF without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
@@ -1038,45 +1036,47 @@ sdco:DBFShape a sh:NodeShape ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ] ;
+            sh:severity sh:Info ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DBF .
 
 sdco:DBGShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ],
+            sh:path m150:hasCharacterization2 ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ] ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DBG .
 
 sdco:DBHShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" "Z" ) ;
+    sh:property [ sh:message "DBH without hasQuantification1: DIN EN 13508-2 Table 11, DBH quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
         [ sh:message "DBH without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "DBH without hasQuantification1: DIN EN 13508-2 Table 11, DBH quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ] ;
     sh:targetClass sdco:DBH .
 
 sdco:DCAShape a sh:NodeShape ;
-    sh:property [ sh:message "DCA without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "Z" ) ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "Z" ) ;
             sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "DCA without hasPositionFrom: DIN EN 13508-2 Table 12, DCA circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+        [ sh:message "DCA without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:DCA .
 
 sdco:DCBShape a sh:NodeShape ;
@@ -1084,10 +1084,10 @@ sdco:DCBShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:in ( "A" "B" "C" "D" "E" "F" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ],
         [ sh:message "DCB without hasPositionFrom: DIN EN 13508-2 Table 12, DCB circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
@@ -1096,21 +1096,21 @@ sdco:DCBShape a sh:NodeShape ;
     sh:targetClass sdco:DCB .
 
 sdco:DCGShape a sh:NodeShape ;
-    sh:property [ sh:message "DCG without hasPositionFrom: DIN EN 13508-2 Table 12, DCG circumferential location (recommends it)" ;
-            sh:path m150:hasPositionFrom ;
-            sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
-            sh:severity sh:Info ],
-        [ sh:message "DCG without hasQuantification1: DIN EN 13508-2 Table 12, DCG quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" "F" "X" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
         [ sh:message "DCG without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
+        [ sh:message "DCG without hasQuantification1: DIN EN 13508-2 Table 12, DCG quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
+        [ sh:message "DCG without hasPositionFrom: DIN EN 13508-2 Table 12, DCG circumferential location (recommends it)" ;
+            sh:path m150:hasPositionFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
+            sh:severity sh:Info ],
         [ sh:in ( "A" "B" "C" ) ;
             sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DCG .
@@ -1118,26 +1118,26 @@ sdco:DCGShape a sh:NodeShape ;
 sdco:DCHShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:message "DCH without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DCH .
 
 sdco:DCIShape a sh:NodeShape ;
-    sh:property [ sh:message "DCI without hasQuantification1: DIN EN 13508-2 Table 12, DCI quantification (requirs it)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" ) ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "DCI without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "DCI without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:in ( "A" "B" "C" "D" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "DCI without hasQuantification1: DIN EN 13508-2 Table 12, DCI quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
             sh:severity sh:Warning ] ;
     sh:targetClass sdco:DCI .
 
@@ -1146,21 +1146,21 @@ sdco:DCJShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" ) ;
-            sh:path m150:hasCharacterization1 ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ] ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" ) ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DCJ .
 
 sdco:DCKShape a sh:NodeShape ;
-    sh:property [ sh:message "DCK without characterization 1 (incomplete record)" ;
+    sh:property [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "DCK without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
         [ sh:in ( "A" "B" "C" "D" "E" "F" "G" "H" "I" "Z" ) ;
             sh:path m150:hasCharacterization1 ],
-        [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization2 ],
         [ sh:message "DCK without hasPositionFrom: DIN EN 13508-2 Table 12, DCK circumferential location (requirs it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
@@ -1180,25 +1180,25 @@ sdco:DCLShape a sh:NodeShape ;
     sh:targetClass sdco:DCL .
 
 sdco:DCMShape a sh:NodeShape ;
-    sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:message "DCM without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "DCM without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DCM .
 
 sdco:DCNShape a sh:NodeShape ;
-    sh:property [ sh:in ( "A" "B" ) ;
-            sh:path m150:hasCharacterization1 ],
-        [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:message "DCN without characterization 1 (incomplete record)" ;
+    sh:property [ sh:message "DCN without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" ) ;
+            sh:path m150:hasCharacterization1 ],
+        [ sh:maxCount 0 ;
+            sh:path m150:hasCharacterization2 ] ;
     sh:targetClass sdco:DCN .
 
 sdco:DCOShape a sh:NodeShape ;
@@ -1230,46 +1230,46 @@ sdco:DDAShape a sh:NodeShape ;
 
 sdco:DDBShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ],
+            sh:path m150:hasCharacterization2 ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ] ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DDB .
 
 sdco:DDCShape a sh:NodeShape ;
-    sh:property [ sh:message "DDC without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
+    sh:property [ sh:in ( "A" "B" "C" "D" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:in ( "A" "B" "Z" ) ;
             sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" "D" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+        [ sh:message "DDC without characterization 1 (incomplete record)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasCharacterization1 ;
+            sh:severity sh:Warning ] ;
     sh:targetClass sdco:DDC .
 
 sdco:DDDShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization1 ],
+            sh:path m150:hasCharacterization2 ],
         [ sh:maxCount 0 ;
-            sh:path m150:hasCharacterization2 ] ;
+            sh:path m150:hasCharacterization1 ] ;
     sh:targetClass sdco:DDD .
 
 sdco:DDEShape a sh:NodeShape ;
-    sh:property [ sh:message "DDE without characterization 1 (incomplete record)" ;
-            sh:minCount 1 ;
-            sh:path m150:hasCharacterization1 ;
-            sh:severity sh:Warning ],
-        [ sh:in ( "A" "B" "C" ) ;
-            sh:path m150:hasCharacterization2 ],
-        [ sh:in ( "A" "B" "C" "D" "E" ) ;
+    sh:property [ sh:in ( "A" "B" "C" "D" "E" ) ;
             sh:path m150:hasCharacterization1 ],
+        [ sh:message "DDE without hasQuantification1: DIN EN 13508-2 Table 13, DDE quantification (requirs it)" ;
+            sh:minCount 1 ;
+            sh:path m150:hasQuantification1 ;
+            sh:severity sh:Warning ],
         [ sh:message "DDE without hasPositionFrom: DIN EN 13508-2 Table 13, DDE circumferential location (recommends it)" ;
             sh:path m150:hasPositionFrom ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:not [ sh:hasValue "00" ] ] ;
             sh:severity sh:Info ],
-        [ sh:message "DDE without hasQuantification1: DIN EN 13508-2 Table 13, DDE quantification (requirs it)" ;
+        [ sh:in ( "A" "B" "C" ) ;
+            sh:path m150:hasCharacterization2 ],
+        [ sh:message "DDE without characterization 1 (incomplete record)" ;
             sh:minCount 1 ;
-            sh:path m150:hasQuantification1 ;
+            sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ] ;
     sh:targetClass sdco:DDE .
 
@@ -1280,12 +1280,12 @@ sdco:DDFShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path m150:hasCharacterization1 ;
             sh:severity sh:Warning ],
+        [ sh:in ( "A" "B" "C" "Z" ) ;
+            sh:path m150:hasCharacterization1 ],
         [ sh:message "DDF without hasQuantification1: DIN EN 13508-2 Table 13, DDF quantification (recommends it)" ;
             sh:minCount 1 ;
             sh:path m150:hasQuantification1 ;
-            sh:severity sh:Info ],
-        [ sh:in ( "A" "B" "C" "Z" ) ;
-            sh:path m150:hasCharacterization1 ] ;
+            sh:severity sh:Info ] ;
     sh:targetClass sdco:DDF .
 
 sdco:DDGShape a sh:NodeShape ;

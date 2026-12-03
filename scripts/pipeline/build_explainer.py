@@ -33,8 +33,8 @@ PLACEHOLDER = "__SDCO_DATA__"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 M150_REPO = REPO_ROOT.parent / "m150-onto"
 
-S = Namespace("https://l-jamora.github.io/sdco#")
-M = Namespace("https://l-jamora.github.io/m150-onto#")
+S = Namespace("https://w3id.org/sdco#")
+M = Namespace("https://w3id.org/m150-onto#")
 
 FAMILY_FIRST = {"B": "Pipe", "D": "Node"}
 FAMILY_SECOND = {"A": "Fabric", "B": "Operation", "C": "Inventory", "D": "Other"}
@@ -57,7 +57,7 @@ NODE_PROPS = [
 
 Q_CODE_CLASS = """
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?cls ?code WHERE {
   ?cls owl:equivalentClass ?restr .
   ?restr a owl:Restriction ; owl:onProperty m150:hasConditionCode ; owl:hasValue ?code .
@@ -323,9 +323,9 @@ def build_queries(merged: Graph, reports: list) -> list:
 
     # q1 -- fissures (pipe + node), via the taxonomy dimension shared by both codes
     q1_sparql = """
-PREFIX sdco: <https://l-jamora.github.io/sdco#>
+PREFIX sdco: <https://w3id.org/sdco#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls WHERE {
   ?report m150:hasConditionCode ?code .
   { ?report sdco:hasPipeFabricDamage ?cls } UNION { ?report sdco:hasNodeFabricDamage ?cls }
@@ -337,7 +337,7 @@ SELECT ?report ?code ?cls WHERE {
         row["asset"] = reports_by_id.get(row["report"], {}).get("assetId")
         row["class"] = row.pop("cls")
     q1_without_sparql = """
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code WHERE {
   ?report m150:hasConditionCode ?code .
   FILTER(?code IN ("BAB", "DAB"))
@@ -363,8 +363,8 @@ SELECT ?report ?code WHERE {
 
     # q2 -- orientation. Strongest example: no equivalent raw-code query exists at all.
     q2_sparql = """
-PREFIX sdco: <https://l-jamora.github.io/sdco#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX sdco: <https://w3id.org/sdco#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?orientation WHERE {
   ?report m150:hasConditionCode ?code ;
           sdco:hasDamageOrientation ?orientation .
@@ -394,9 +394,9 @@ SELECT ?report ?code ?orientation WHERE {
 
     # q3 -- structural defect vs operational defect vs inventory note vs other observation
     q3_sparql = """
-PREFIX sdco: <https://l-jamora.github.io/sdco#>
+PREFIX sdco: <https://w3id.org/sdco#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls ?bucket WHERE {
   ?report m150:hasConditionCode ?code .
   VALUES ?prop { sdco:hasPipeFabricDamage sdco:hasNodeFabricDamage sdco:hasPipeOperationDamage sdco:hasNodeOperationDamage sdco:hasPipeInventoryFeature sdco:hasNodeInventoryFeature sdco:hasPipeFeature sdco:hasNodeFeature sdco:hasDamageOrientation sdco:hasDamageCause sdco:hasTerminationReason sdco:hasConnectionDischargeDirection }
@@ -411,7 +411,7 @@ SELECT ?report ?code ?cls ?bucket WHERE {
         bucket_reports[row["bucket"]].add(row["report"])
     q3_results = [{"bucket": b, "reportCount": len(reps)} for b, reps in sorted(bucket_reports.items())]
     q3_without_sparql = """
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code WHERE {
   ?report m150:hasConditionCode ?code .
   FILTER(REGEX(?code, "^.A"))
@@ -438,8 +438,8 @@ SELECT ?report ?code WHERE {
 
     # q4 -- root intrusions
     q4_sparql = """
-PREFIX sdco: <https://l-jamora.github.io/sdco#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX sdco: <https://w3id.org/sdco#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code WHERE {
   ?report m150:hasConditionCode ?code ;
           sdco:hasPipeOperationDamage sdco:ComplexMassRoots .
@@ -450,7 +450,7 @@ SELECT ?report ?code WHERE {
         row["asset"] = reports_by_id.get(row["report"], {}).get("assetId")
         row["class"] = "ComplexMassRoots"
     q4_without_sparql = """
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report WHERE {
   ?report m150:hasConditionCode "BBA" ;
           m150:hasCharacterization1 "C" .
@@ -473,8 +473,8 @@ SELECT ?report WHERE {
 
     # q5 -- manhole infiltration
     q5_sparql = """
-PREFIX sdco: <https://l-jamora.github.io/sdco#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX sdco: <https://w3id.org/sdco#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls WHERE {
   ?report m150:hasConditionCode ?code ;
           sdco:hasNodeOperationDamage ?cls .
@@ -503,9 +503,9 @@ SELECT ?report ?code ?cls WHERE {
 
     # q6 -- not damage at all (inventory notes / other observations)
     q6_sparql = """
-PREFIX sdco: <https://l-jamora.github.io/sdco#>
+PREFIX sdco: <https://w3id.org/sdco#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls WHERE {
   ?report m150:hasConditionCode ?code .
   VALUES ?prop { sdco:hasPipeFabricDamage sdco:hasNodeFabricDamage sdco:hasPipeOperationDamage sdco:hasNodeOperationDamage sdco:hasPipeInventoryFeature sdco:hasNodeInventoryFeature sdco:hasPipeFeature sdco:hasNodeFeature sdco:hasDamageOrientation sdco:hasDamageCause sdco:hasTerminationReason sdco:hasConnectionDischargeDirection }
@@ -518,7 +518,7 @@ SELECT ?report ?code ?cls WHERE {
     distinct6 = sorted({r["report"] for r in rows6})
     q6_results = [{"report": rid, "code": reports_by_id[rid]["code"], "asset": reports_by_id[rid].get("assetId")} for rid in distinct6]
     q6_without_sparql = """
-PREFIX m150: <https://l-jamora.github.io/m150-onto#>
+PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code WHERE {
   ?report m150:hasConditionCode ?code .
   FILTER(?code IN ("DDB", "BDC"))

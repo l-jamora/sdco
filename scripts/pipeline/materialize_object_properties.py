@@ -45,7 +45,7 @@ from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DATA = REPO_ROOT.parent / "m150-onto" / "m150-onto-parsed.rdf"
-SDCO = Namespace("https://l-jamora.github.io/sdco#")
+SDCO = Namespace("https://w3id.org/sdco#")
 
 # NOTE: does *not* require `?ind a owl:NamedIndividual` -- owlready2's RDF/XML
 # export drops that explicit triple for individuals on round-trip, which made
@@ -298,7 +298,7 @@ def build_output_graph(triples, data: Path, output_iri: str, reasoner_used: str)
 
     output_node = URIRef(output_iri)
     out.add((output_node, RDF.type, OWL.Ontology))
-    out.add((output_node, OWL.imports, URIRef("https://l-jamora.github.io/sdco")))
+    out.add((output_node, OWL.imports, URIRef("https://w3id.org/sdco")))
     out.add((output_node, RDFS.label, Literal("SDCO materialized object-property triples (DERIVED)")))
     out.add(
         (
@@ -414,7 +414,7 @@ def main() -> int:
         warn_functional_property_conflicts(triples, source_graph)
 
         reasoner_used = f"{args.reasoner} (owlready2)" if args.reason else "forward-chaining classify_individuals()"
-        output_iri = f"https://l-jamora.github.io/sdco/materialized/{data.stem}"
+        output_iri = f"https://w3id.org/sdco/materialized/{data.stem}"
         out = build_output_graph(triples, data, output_iri, reasoner_used)
         out.serialize(destination=str(output), format=args.format)
 

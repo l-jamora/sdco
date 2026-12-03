@@ -1,10 +1,10 @@
-@prefix sev: <https://l-jamora.github.io/sdco/severity#> .
+@prefix sev: <https://w3id.org/sdco/severity#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix m150: <https://l-jamora.github.io/m150-onto#> .
+@prefix m150: <https://w3id.org/m150-onto#> .
 
-<https://l-jamora.github.io/sdco/severity> a owl:Ontology ;
+<https://w3id.org/sdco/severity> a owl:Ontology ;
     rdfs:label "SDCO severity layer"@en ;
     rdfs:comment "Preliminary condition classes (Zustandsklassen 0-4, 0 = worst) following the scheme of DWA-M 149-3 (2024). The vocabulary carries no thresholds; these live in separate rule sets."@en .
 

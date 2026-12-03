@@ -16,9 +16,9 @@ sys.path.insert(0, str(ROOT / "severity"))
 from materialize_object_properties import CONSTRUCT_QUERY, REPO_ROOT, classify_individuals, parse_any  # noqa: E402
 from rdflib import RDF, Literal, Namespace  # noqa: E402
 
-M = Namespace("https://l-jamora.github.io/m150-onto#")
-SDCO = Namespace("https://l-jamora.github.io/sdco#")
-SEV = Namespace("https://l-jamora.github.io/sdco/severity#")
+M = Namespace("https://w3id.org/m150-onto#")
+SDCO = Namespace("https://w3id.org/sdco#")
+SEV = Namespace("https://w3id.org/sdco/severity#")
 DATA = HERE / "sdco-synthetic-parsed.rdf"
 P = "PARSED_Condition_SYN_"
 C, N = "CBC", "NOCLASS"

@@ -11,7 +11,7 @@ from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
 import test_structure as ts
 from conftest import get_defined_classes
 
-SDCO = Namespace("https://l-jamora.github.io/sdco#")
+SDCO = Namespace("https://w3id.org/sdco#")
 
 
 def _copy(g):

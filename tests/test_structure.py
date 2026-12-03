@@ -9,9 +9,9 @@ Guards the two defects in docs/handover/plans/SDCO_Testing_Suite.md:
 
 from rdflib import DCTERMS, OWL, RDF, RDFS, Literal, Namespace, URIRef
 
-M150 = Namespace("https://l-jamora.github.io/m150-onto#")
+M150 = Namespace("https://w3id.org/m150-onto#")
 VANN = Namespace("http://purl.org/vocab/vann/")
-SDCO = Namespace("https://l-jamora.github.io/sdco#")
+SDCO = Namespace("https://w3id.org/sdco#")
 
 CATEGORY_ROOTS = [
     SDCO.PipeFabric,
@@ -256,7 +256,7 @@ def test_every_property_has_a_label(sdco_graph):
 
 
 def test_ontology_has_fair_metadata(sdco_graph):
-    onto = URIRef("https://l-jamora.github.io/sdco")
+    onto = URIRef("https://w3id.org/sdco")
     for p in ("title", "description", "creator", "license", "created", "modified",
               "issued", "publisher", "contributor", "source", "bibliographicCitation"):
         assert (onto, DCTERMS[p], None) in sdco_graph, f"owl:Ontology lacks dcterms:{p}"

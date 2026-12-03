@@ -28,8 +28,8 @@ from materialize_object_properties import (
 REPO = Path(__file__).resolve().parent.parent
 FIXTURE_PATH = REPO / "tests" / "fixtures" / "test_individuals.rdf"
 
-CONDITION_REPORT = URIRef("https://l-jamora.github.io/m150-onto#ConditionReport")
-SDCO_NS = "https://l-jamora.github.io/sdco#"
+CONDITION_REPORT = URIRef("https://w3id.org/m150-onto#ConditionReport")
+SDCO_NS = "https://w3id.org/sdco#"
 
 PLAIN_QUERY = """
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -130,7 +130,7 @@ def reasoner_world(sdco_graph: Graph):
     tmp_dir = Path(tempfile.mkdtemp(prefix="sdco_test_reasoner_"))
     try:
         data, expected = load_fixture_individuals()
-        fixture_ontology = URIRef("https://l-jamora.github.io/sdco/test_individuals")
+        fixture_ontology = URIRef("https://w3id.org/sdco/test_individuals")
         merged = Graph()
         for triple in sdco_graph:
             merged.add(triple)

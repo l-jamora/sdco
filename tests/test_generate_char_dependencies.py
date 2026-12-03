@@ -7,7 +7,7 @@ from rdflib import OWL, RDF, RDFS, Graph, Namespace
 
 from generate_char_dependencies import BEGIN_MARKER, build_block, strip_block
 
-S = Namespace("https://l-jamora.github.io/sdco#")
+S = Namespace("https://w3id.org/sdco#")
 
 
 def _fixture() -> Graph:
