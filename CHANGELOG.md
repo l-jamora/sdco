@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- The logo on the WIDOCO page is shown at a readable size (160 px wide instead of WIDOCO's malformed `width="50/"`); `build_docs.py` applies the fix on every rebuild (issue #23).
+
 ## [0.6.0] - 2026-12-02
 
 German labels, DIN letter fixes from a full audit of the code classes, and requirement checks for quantifications and clock positions in the SHACL shapes. As before, the severity layer ships only the `illustrative` rule set (invented thresholds, not DWA-M 149-3).

@@ -8,6 +8,7 @@ docs/logo.*, docs/design-specs/ are never touched. Re-runnable.
     python scripts/pipeline/build_docs.py [--jar ~/.local/share/widoco/widoco.jar]
 """
 import argparse
+import re
 import shutil
 import subprocess
 import tempfile
@@ -49,6 +50,9 @@ def main() -> None:
         html = page.read_text(encoding="utf-8")
         assert OLD_ABS in html and OLD_INTRO in html, "WIDOCO placeholder text changed; update build_docs.py"
         html = html.replace(OLD_ABS, ABSTRACT).replace(OLD_INTRO, INTRO)
+        # WIDOCO writes a malformed width="50/" on the foaf:logo img; the logo is 640x224, so 160px wide.
+        html, n_logo = re.subn(r'(<img src="[^"]*") width="50/">', r'\1 width="160" alt="SDCO logo">', html)
+        assert n_logo == 1, "WIDOCO logo tag changed; update build_docs.py"
         (out / "index.html").write_text(html, encoding="utf-8")
         for name in OWNED:
             dst = DOCS / name
