@@ -114,7 +114,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/sdco/test_individuals#0_InspectionReport1">
         <rdf:type rdf:resource="https://w3id.org/m150-onto#InspectionReport"/>
-        <m150-onto:inspects rdf:resource="https://w3id.org/m150-onto#PipeSection001"/>
+        <m150-onto:inspects rdf:resource="https://w3id.org/sdco/test_individuals#0_PipeSection001"/>
     </owl:NamedIndividual>
     
 
