@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- The logo on the WIDOCO page is shown at a readable size (160 px wide instead of WIDOCO's malformed `width="50/"`); `build_docs.py` applies the fix on every rebuild (issue #23).
+- The logo on the WIDOCO page is shown at a readable size (160 px high instead of WIDOCO's malformed `width="50/"`); `build_docs.py` applies the fix on every rebuild (issue #23).
 
 ## [0.6.0] - 2026-12-02
 
