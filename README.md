@@ -23,7 +23,7 @@ Run `make` for the full target list (use `PYTHON=.venv/bin/python` if the venv i
 
 ## Reproducing the paper
 
-The journal paper's pipeline is reproducible on an invented example (`examples/synthetic/`; no real network data). With [uv](https://docs.astral.sh/uv/) and the sibling `../m150-onto` checked out at tag `v0.9.0` (or from the release bundle `dist/sdco-<version>-bundle.zip`, which contains both repositories):
+The journal paper's pipeline is reproducible on an invented example (`examples/synthetic/`; no real network data). With [uv](https://docs.astral.sh/uv/) and the sibling `../m150-onto` checked out at tag `v0.9.1` (or from the release bundle `dist/sdco-<version>-bundle.zip`, which contains both repositories):
 
 ```bash
 make verify     # parse -> materialize -> validate -> severity -> map -> tests; PASS/FAIL per claim

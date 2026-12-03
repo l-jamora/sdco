@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-03
+
+Patch release. No change to the ontology axioms.
+
+### Changed
+
+- Requires m150-onto 0.9.1, which removes the five leftover example individuals (`Manhole001`-`003`, `PipeSection001`-`002`); the release bundle and `make verify` are pinned to v0.9.1.
+
+### Fixed
+
+- The test fixture `tests/fixtures/test_individuals.rdf` referenced `m150-onto#PipeSection001` (one of the removed individuals); it now points to its own `test_individuals#0_PipeSection001`.
+
 ## [0.7.0] - 2026-12-03
 
 Persistent identifiers: the ontology moves from GitHub Pages IRIs to w3id.org, so that IRIs stay stable independent of the hosting (motivated by the FOOPS! checks on persistent identifiers, version IRI, URI resolution and findability; issues #21 and #24). The class and property names are unchanged, only the namespace changes.
