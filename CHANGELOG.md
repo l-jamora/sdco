@@ -9,7 +9,7 @@ Persistent identifiers: the ontology moves from GitHub Pages IRIs to w3id.org, s
 ### Breaking
 
 - The SDCO ontology IRI is now `https://w3id.org/sdco` and its namespace `https://w3id.org/sdco#` (was `https://l-jamora.github.io/sdco#`); the version IRI is `https://w3id.org/sdco/0.7.0` (`owl:priorVersion` points to the 0.6.0 version IRI on the old host).
-- The imported M150-Onto moves the same way: `owl:imports <https://w3id.org/m150-onto>`, namespace `https://w3id.org/m150-onto#`. This requires m150-onto 0.9.0; the Makefile pin for the release bundle is unchanged until that tag is released.
+- The imported M150-Onto moves the same way: `owl:imports <https://w3id.org/m150-onto>`, namespace `https://w3id.org/m150-onto#`. This requires m150-onto 0.9.0; the release bundle and `make verify` now use the tag v0.9.0.
 - What users must change: prefixes and queries that use `https://l-jamora.github.io/sdco#` or `.../m150-onto#`; `owl:imports` statements; catalog entries (`catalog-v001.xml` now maps `https://w3id.org/m150-onto` to `../m150-onto/m150-onto.rdf`); and regenerate parsed and materialized data (parse again with m150-onto 0.9.0, then `make materialize`), because individuals and derived triples carry the old IRIs.
 - The severity vocabulary namespace is now `https://w3id.org/sdco/severity#`.
 
