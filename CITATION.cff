@@ -7,7 +7,7 @@ authors:
     given-names: Luis
     affiliation: RWTH Aachen University
     orcid: "https://orcid.org/0009-0007-7722-7798"
-version: 0.7.3
+version: 0.8.0
 date-released: 2026-12-05
 doi: 10.5281/zenodo.24705833
 license: MIT

@@ -12,10 +12,10 @@
 @base <https://w3id.org/sdco#> .
 
 <https://w3id.org/sdco> rdf:type owl:Ontology ;
-                                   owl:versionIRI <https://w3id.org/sdco/0.7.3> ;
+                                   owl:versionIRI <https://w3id.org/sdco/0.8.0> ;
                                    owl:imports <https://w3id.org/m150-onto> ;
                                    rdfs:label "Sewer Damage Classification Ontology" ;
-                                   owl:versionInfo "0.7.3" ;
+                                   owl:versionInfo "0.8.0" ;
                                    rdfs:comment "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                                    dcterms:title "Sewer Damage Classification Ontology (SDCO)"@en ;
                                    dcterms:description "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
@@ -25,7 +25,7 @@
                                    dcterms:modified "2026-12-05"^^xsd:date ;
                                    vann:preferredNamespacePrefix "sdco" ;
                                    vann:preferredNamespaceUri "https://w3id.org/sdco#" ;
-                                   owl:priorVersion <https://w3id.org/sdco/0.7.2> ;
+                                   owl:priorVersion <https://w3id.org/sdco/0.7.3> ;
                                    dcterms:issued "2026-09-16"^^xsd:date ;
                                    dcterms:publisher "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en ;
                                    dcterms:contributor "Raquel Valles" , "Peter Gölzhäuser" , "Hendrik Morgenstern" , "Katharina Klemt-Albert" ;
