@@ -185,6 +185,22 @@ def test_no_duplicate_definitions(defined_classes):
     assert not dupes, f"two classes share the same defining (base, prop, val) signature: {dupes}"
 
 
+def test_no_two_observation_classes_share_a_din_characterization_value(sdco_graph):
+    # OOPS! scan of 0.7.2: OtherConnectionRepair and OtherRepairOfConnection both modelled BCB char1 (G).
+    # Grouped citations such as "char2 (C)/(D)/(E)" mark a parent filler, not a duplicate, and are skipped.
+    import re
+    tok = re.compile(r"\b([A-Z]{3}) char([12])? \(([A-Z0-9]+)\)(?!/)")
+    coded = set(sdco_graph.subjects(OWL.equivalentClass, None))
+    owner: dict = {}
+    for cls, text in sdco_graph.subject_objects(RDFS.isDefinedBy):
+        if cls in coded or not str(cls).startswith(str(SDCO)):
+            continue
+        for code, idx, val in tok.findall(str(text)):
+            owner.setdefault((code, idx or "1", val), set()).add(cls)
+    dupes = {k: sorted(map(str, v)) for k, v in owner.items() if len(v) > 1}
+    assert not dupes, f"DIN characterization values traced to more than one observation class: {dupes}"
+
+
 def test_codes_are_plain_literals(defined_classes):
     offenders = [
         rec["cls"] for rec in defined_classes

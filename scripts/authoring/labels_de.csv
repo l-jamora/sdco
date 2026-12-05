@@ -246,7 +246,6 @@ OtherObservation,Weiteres Zustandsmerkmal,,check
 OtherObstacle,Anderes Hindernis,"Table 11, DBE char1 (Z)",check
 OtherPipelineThroughManhole,Rohrdurchführung durch andere Abwasserleitung,"Table 12, DCL",check
 OtherPointRepair,Andere punktuelle Reparatur,"Table 12, DCB char1 (Z)",check
-OtherRepairOfConnection,Andere Reparatur des Anschlusses,"Table 6, BCB char1 (G)",sure
 OtherSettledDeposit,Andere Ablagerung,"Table 11, DBC char1 (Z)",sure
 OtherSpecialChamber,Anderes Bauwerk,"Table 6, BCD char1 (Z)",sure
 OtherSurfaceDamage,Anderer Oberflächenschaden,"Table 4, BAF char1 (Z)",check

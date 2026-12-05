@@ -163,7 +163,7 @@ IngressOfPeat,Ingress Of Peat,IngressOfSoil,,,
 IngressOfSand,Ingress Of Sand,IngressOfSoil,,,
 IngressOfSoil,Ingress Of Soil,OperationalDefect,,"Table 5, BBD; Table 11, DBD","Earth from outside has entered the pipe or chamber. Used for BBD (pipe, with char giving the soil type as subclasses) and DBD (manhole/chamber); DIN gives DBD no characterization codes, so the soil-type subclasses only ever classify pipe individuals."
 InjectedMortarRepair,Injected Mortar Repair,PointRepair,,"Table 6, BCB char1 (C)","Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); has no someValuesFrom wiring to hasPipeInventoryFeature, so this class is not currently reachable through materialization; DIN's node-side equivalent (DCB C, injection of sealing material) is instead mapped to InjectedSealingMaterialRepair."
-InjectedSealingMaterialRepair,Injected Sealing Material Repair,PointRepair,,"Table 6, BCB char1 (D); Table 12, DCB char (C)","A sealing material other than mortar was injected to repair the defect. Used for DCB char (C); on the pipe side this corresponds to BCB char1 (D), which has no someValuesFrom wiring, so only node individuals currently materialize into this class."
+InjectedSealingMaterialRepair,Injected Sealing Material Repair,PointRepair,,"Table 12, DCB char (C)","A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)."
 InspectionChamber,Inspection Chamber,NodeType,,,
 InspectionComplete,Inspection Complete,InspectionStatus,,"Table 7, BDC char2 (A)/(C); Table 13, DDC char2 (A)","Records that, taken with a previous partial inspection, the whole pipeline is now complete. Used for BDC char2 (C); SDCO also maps the distinct 'objective achieved' values (BDC char2 A, DDC char2 A) onto this same class, conflating two different DIN characterization meanings under one class name."
 InspectionIncomplete,Inspection Incomplete,InspectionStatus,,"Table 7, BDC char2 (D)","Records that, taken with a previous partial inspection, the whole pipeline is still not complete. Used only for BDC char2 (D); DIN defines no DDC char2 equivalent since manholes/chambers are not inspected in successive partial passes."
@@ -242,7 +242,7 @@ OtherBenching,Other Benching,Benching,,,
 OtherCause,Other Cause,Cause,General catch all for any other cause / obstructions described in several damage codes.,,
 OtherConnectingPipeline,Other Connecting Pipeline,ConnectingPipeline,,,
 OtherConnection,Other Connection,Connection,,,
-OtherConnectionRepair,Other Connection Repair,PointRepair,,"Table 6, BCB char1 (G); Table 12, DCB char (F)","Some other repair method (not localised lining) was applied to a connection. Used for DCB char (F); the pipe-side equivalent (BCB char1 G) has no someValuesFrom wiring, so only node individuals currently materialize into this class."
+OtherConnectionRepair,Other Connection Repair,PointRepair,,"Table 6, BCB char1 (G); Table 12, DCB char (F)","Some other repair method (not localised lining) was applied to a connection. Used for BCB char1 (G) on pipes and DCB char (F) on nodes."
 OtherCrossSection,Other Cross Section,CrossSection,,,
 OtherDefectiveConnection,Other Defective Connection,DefectiveConnection,,,
 OtherDefectiveCoverOrFrame,Other Defective Cover Or Frame,DefectiveCoverOrFrame,,,

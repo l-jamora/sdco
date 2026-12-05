@@ -568,7 +568,6 @@ Circumferntial Location: Should be recorded""" ;
                        owl:onProperty :hasPipeFabricDamage ;
                        owl:someValuesFrom :BreakOrCollapse
                      ] ;
-     rdfs:comment "Break/Collapse" ;
      rdfs:label "BAC (Break Or Collapse)"@en .
 
 
@@ -3196,9 +3195,9 @@ Circumferntial Location: Should be recorded""" ;
        rdfs:subClassOf :BCB ,
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasPipeInventoryFeature ;
-                         owl:someValuesFrom :OtherRepairOfConnection
+                         owl:someValuesFrom :OtherConnectionRepair
                        ] ;
-       rdfs:label "BCB char1=G (Other Repair Of Connection)"@en .
+       rdfs:label "BCB char1=G (Other Connection Repair)"@en .
 
 
 ###  https://w3id.org/sdco#BCB_Z
@@ -10095,7 +10094,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#InjectedSealingMaterialRepair
 :InjectedSealingMaterialRepair rdf:type owl:Class ;
                                rdfs:subClassOf :PointRepair ;
-                               rdfs:comment "A sealing material other than mortar was injected to repair the defect. Used for DCB char (C); on the pipe side this corresponds to BCB char1 (D), which has no someValuesFrom wiring, so only node individuals currently materialize into this class." ;
+                               rdfs:comment "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)." ;
                                rdfs:label "Injected Sealing Material Repair"@en .
 
 
@@ -10649,7 +10648,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#OtherConnectionRepair
 :OtherConnectionRepair rdf:type owl:Class ;
                        rdfs:subClassOf :PointRepair ;
-                       rdfs:comment "Some other repair method (not localised lining) was applied to a connection. Used for DCB char (F); the pipe-side equivalent (BCB char1 G) has no someValuesFrom wiring, so only node individuals currently materialize into this class." ;
+                       rdfs:comment "Some other repair method (not localised lining) was applied to a connection. Used for BCB char1 (G) on pipes and DCB char (F) on nodes." ;
                        rdfs:label "Other Connection Repair"@en .
 
 
@@ -10733,12 +10732,6 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                   rdfs:subClassOf :PointRepair ;
                   rdfs:comment "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent (BCB char1 Z, OtherTrenchlessRepair) has no someValuesFrom wiring." ;
                   rdfs:label "Other Point Repair"@en .
-
-
-###  https://w3id.org/sdco#OtherRepairOfConnection
-:OtherRepairOfConnection rdf:type owl:Class ;
-                         rdfs:subClassOf :PointRepair ;
-                         rdfs:label "Other Repair Of Connection"@en .
 
 
 ###  https://w3id.org/sdco#OtherSettledDeposit
@@ -13330,7 +13323,7 @@ An example:
 :IngressOfSand rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBD char1 (A)" .
 :IngressOfSoil rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBD; Table 11, DBD" .
 :InjectedMortarRepair rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCB char1 (C)" .
-:InjectedSealingMaterialRepair rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCB char1 (D); Table 12, DCB char (C)" .
+:InjectedSealingMaterialRepair rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCB char (C)" .
 :InspectionChamber rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCD char1 (B); Table 6, BCE char1 (B)" .
 :InspectionComplete rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDC char2 (A)/(C); Table 13, DDC char2 (A)" .
 :InspectionCompleteWithPreviousPartialInspection rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDC char2 (C)" .
@@ -13422,7 +13415,6 @@ An example:
 :OtherObstacle rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBE; Table 11, DBE char (Z)" .
 :OtherPipelineThroughManhole rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCL" .
 :OtherPointRepair rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCB char (Z)" .
-:OtherRepairOfConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCB char1 (G)" .
 :OtherSettledDeposit rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBC char1 (Z); Table 11, DBC char1 (Z)" .
 :OtherSpecialChamber rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCD char1 (Z); Table 6, BCE char1 (Z)" .
 :OtherSurfaceDamage rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char1 (Z); Table 10, DAF char1 (Z)" .
@@ -13523,6 +13515,7 @@ An example:
 :BAB2_C skos:definition "Condition report with the main code BAB whose second characterization is C. It is linked to the class Complex (complex) through the property hasDamageOrientation."@en .
 :BAB2_D skos:definition "Condition report with the main code BAB whose second characterization is D. It is linked to the class Helical (helical) through the property hasDamageOrientation."@en .
 :BAB2_E skos:definition "Condition report with the main code BAB whose second characterization is E. It is linked to the class StarFissure (star fissure) through the property hasDamageOrientation."@en .
+:BAC skos:definition "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."@en .
 :BAC_A skos:definition "Condition report with the main code BAC whose first characterization is A. It is linked to the class Break (break) through the property hasPipeFabricDamage."@en .
 :BAC_B skos:definition "Condition report with the main code BAC whose first characterization is B. It is linked to the class MissingWallBreakOrCollapse (missing wall break or collapse) through the property hasPipeFabricDamage."@en .
 :BAC_C skos:definition "Condition report with the main code BAC whose first characterization is C. It is linked to the class CollapsedBreakOrCollapse (collapsed break or collapse) through the property hasPipeFabricDamage."@en .
@@ -13673,7 +13666,7 @@ An example:
 :BCB_D skos:definition "Condition report with the main code BCB whose first characterization is D. It is linked to the class OtherInjectedSealingMaterialRepair (other injected sealing material repair) through the property hasPipeInventoryFeature."@en .
 :BCB_E skos:definition "Condition report with the main code BCB whose first characterization is E. It is linked to the class HoleRepair (hole repair) through the property hasPipeInventoryFeature."@en .
 :BCB_F skos:definition "Condition report with the main code BCB whose first characterization is F. It is linked to the class LocalisedLiningOfConnectionRepair (localised lining of connection repair) through the property hasPipeInventoryFeature."@en .
-:BCB_G skos:definition "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherRepairOfConnection (other repair of connection) through the property hasPipeInventoryFeature."@en .
+:BCB_G skos:definition "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherConnectionRepair (other connection repair) through the property hasPipeInventoryFeature."@en .
 :BCB_Z skos:definition "Condition report with the main code BCB whose first characterization is Z. It is linked to the class OtherTrenchlessRepair (other trenchless repair) through the property hasPipeInventoryFeature."@en .
 :BCC skos:definition "Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature."@en .
 :BCC1_A skos:definition "Condition report with the main code BCC whose first characterization is A. It is linked to the class Left (left) through the property hasHorizontalCurvatureDirection."@en .
@@ -14105,7 +14098,6 @@ An example:
 :OtherInjectedSealingMaterialRepair skos:definition "Observation recorded by the code BCB_D."@en .
 :OtherLiningDefect skos:definition "Observation recorded by the codes BAK1_Z and DAK1_Z."@en .
 :OtherLocation skos:definition "Observation recorded by the codes BBH2_Z and DBH2_Z."@en .
-:OtherRepairOfConnection skos:definition "Observation recorded by the code BCB_G."@en .
 :OtherSettledDeposit skos:definition "Observation recorded by the codes BBC_Z and DBC_Z."@en .
 :OtherSpecialChamber skos:definition "Observation recorded by the codes BCD_Z and BCE_Z."@en .
 :OtherSurfaceDamage skos:definition "Observation recorded by the codes BAF1_Z and DAF1_Z."@en .
@@ -14914,7 +14906,6 @@ An example:
 :OtherObstacle rdfs:label "Anderes Hindernis"@de .
 :OtherPipelineThroughManhole rdfs:label "Rohrdurchführung durch andere Abwasserleitung"@de .
 :OtherPointRepair rdfs:label "Andere punktuelle Reparatur"@de .
-:OtherRepairOfConnection rdfs:label "Andere Reparatur des Anschlusses"@de .
 :OtherSettledDeposit rdfs:label "Andere Ablagerung"@de .
 :OtherSpecialChamber rdfs:label "Anderes Bauwerk"@de .
 :OtherSurfaceDamage rdfs:label "Anderer Oberflächenschaden"@de .
