@@ -7,7 +7,7 @@
 @base <https://w3id.org/sdco#> .
 
 <https://w3id.org/sdco> rdf:type owl:Ontology ;
-                         owl:versionIRI <https://w3id.org/sdco/0.7.1> ;
+                         owl:versionIRI <https://w3id.org/sdco/0.7.2> ;
                          owl:imports <https://w3id.org/m150-onto> ;
                          <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" ;
                          <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" ,
@@ -19,7 +19,7 @@
                          <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          <http://purl.org/dc/terms/issued> "2026-09-16"^^xsd:date ;
                          <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> ;
-                         <http://purl.org/dc/terms/modified> "2026-12-03"^^xsd:date ;
+                         <http://purl.org/dc/terms/modified> "2026-12-05"^^xsd:date ;
                          <http://purl.org/dc/terms/publisher> "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en ;
                          <http://purl.org/dc/terms/source> "DIN EN 13508-2" ;
                          <http://purl.org/dc/terms/title> "Sewer Damage Classification Ontology (SDCO)"@en ;
@@ -29,73 +29,13 @@
                          <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" ;
                          rdfs:comment "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          rdfs:label "Sewer Damage Classification Ontology" ;
-                         owl:priorVersion <https://w3id.org/sdco/0.7.0> ;
-                         owl:versionInfo "0.7.1" ;
+                         owl:priorVersion <https://w3id.org/sdco/0.7.1> ;
+                         owl:versionInfo "0.7.2" ;
                          <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 
 #################################################################
 #    Annotation properties
 #################################################################
-
-###  http://purl.org/dc/terms/bibliographicCitation
-<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/contributor
-<http://purl.org/dc/terms/contributor> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/created
-<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/creator
-<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/description
-<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/issued
-<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/license
-<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/modified
-<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/publisher
-<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/source
-<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/title
-<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/ontology/bibo/doi
-<http://purl.org/ontology/bibo/doi> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/ontology/bibo/status
-<http://purl.org/ontology/bibo/status> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/vocab/vann/preferredNamespacePrefix
-<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/vocab/vann/preferredNamespaceUri
-<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
-
 
 ###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty ;
@@ -104,18 +44,6 @@
 
 ###  http://www.w3.org/2004/02/skos/core#definition
 <http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
-
-
-###  http://xmlns.com/foaf/0.1/logo
-<http://xmlns.com/foaf/0.1/logo> rdf:type owl:AnnotationProperty .
-
-
-#################################################################
-#    Datatypes
-#################################################################
-
-###  http://www.w3.org/2001/XMLSchema#date
-xsd:date rdf:type rdfs:Datatype .
 
 
 #################################################################
@@ -434,28 +362,8 @@ xsd:date rdf:type rdfs:Datatype .
 
 
 #################################################################
-#    Data properties
-#################################################################
-
-###  https://w3id.org/m150-onto#hasCharacterization1
-<https://w3id.org/m150-onto#hasCharacterization1> rdf:type owl:DatatypeProperty .
-
-
-###  https://w3id.org/m150-onto#hasCharacterization2
-<https://w3id.org/m150-onto#hasCharacterization2> rdf:type owl:DatatypeProperty .
-
-
-###  https://w3id.org/m150-onto#hasConditionCode
-<https://w3id.org/m150-onto#hasConditionCode> rdf:type owl:DatatypeProperty .
-
-
-#################################################################
 #    Classes
 #################################################################
-
-###  https://w3id.org/m150-onto#ConditionReport
-<https://w3id.org/m150-onto#ConditionReport> rdf:type owl:Class .
-
 
 ###  https://w3id.org/sdco#AccesablePipeCoverMissing
 :AccesablePipeCoverMissing rdf:type owl:Class ;

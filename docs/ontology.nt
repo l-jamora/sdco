@@ -1,5 +1,5 @@
 <https://w3id.org/sdco> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.7.1> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.7.2> .
 <https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/m150-onto> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" .
@@ -11,7 +11,7 @@
 <https://w3id.org/sdco> <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/issued> "2026-09-16"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/modified> "2026-12-03"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sdco> <http://purl.org/dc/terms/modified> "2026-12-05"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/publisher> "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/source> "DIN EN 13508-2" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/title> "Sewer Damage Classification Ontology (SDCO)"@en .
@@ -21,8 +21,8 @@
 <https://w3id.org/sdco> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#comment> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#label> "Sewer Damage Classification Ontology" .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.7.0> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.7.1" .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.7.1> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.7.2" .
 <https://w3id.org/sdco> <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 # 
 # 
@@ -33,72 +33,12 @@
 # #################################################################
 # 
 # 
-# http://purl.org/dc/terms/bibliographicCitation
-<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/contributor
-<http://purl.org/dc/terms/contributor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/created
-<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/creator
-<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/description
-<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/issued
-<http://purl.org/dc/terms/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/license
-<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/modified
-<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/publisher
-<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/source
-<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/dc/terms/title
-<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/ontology/bibo/doi
-<http://purl.org/ontology/bibo/doi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/ontology/bibo/status
-<http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/vocab/vann/preferredNamespacePrefix
-<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://purl.org/vocab/vann/preferredNamespaceUri
-<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
 # http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> <http://www.w3.org/2000/01/rdf-schema#label> "is rule enabled"@en .
 # 
 # http://www.w3.org/2004/02/skos/core#definition
 <http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# http://xmlns.com/foaf/0.1/logo
-<http://xmlns.com/foaf/0.1/logo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
-# 
-# 
-# 
-# #################################################################
-# #
-# #    Datatypes
-# #
-# #################################################################
-# 
-# 
-# http://www.w3.org/2001/XMLSchema#date
-<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
 # 
 # 
 # 
@@ -136,7 +76,6 @@
 <https://w3id.org/sdco#hasDamage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
 <https://w3id.org/sdco#hasDamage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
 <https://w3id.org/sdco#hasDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/m150-onto#ConditionReport> .
-<https://w3id.org/m150-onto#ConditionReport> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#hasDamage> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/sdco#Defect> .
 <https://w3id.org/sdco#hasDamage> <http://www.w3.org/2000/01/rdf-schema#label> "has damage"@en .
 <https://w3id.org/sdco#hasDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat Schaden"@de .
@@ -398,30 +337,10 @@
 # 
 # #################################################################
 # #
-# #    Data properties
-# #
-# #################################################################
-# 
-# 
-# https://w3id.org/m150-onto#hasCharacterization1
-<https://w3id.org/m150-onto#hasCharacterization1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-# 
-# https://w3id.org/m150-onto#hasCharacterization2
-<https://w3id.org/m150-onto#hasCharacterization2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-# 
-# https://w3id.org/m150-onto#hasConditionCode
-<https://w3id.org/m150-onto#hasConditionCode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-# 
-# 
-# 
-# #################################################################
-# #
 # #    Classes
 # #
 # #################################################################
 # 
-# 
-# https://w3id.org/m150-onto#ConditionReport
 # 
 # https://w3id.org/sdco#AccesablePipeCoverMissing
 <https://w3id.org/sdco#AccesablePipeCoverMissing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
