@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-05
+
+Patch release. Fixes found by an OOPS! pitfall scan of 0.7.2 and the new test below, all checked against DIN EN 13508-2.
+
+### Removed
+
+- `OtherRepairOfConnection` (BCB char1 G) duplicated `OtherConnectionRepair` (DCB char F); the standard words both values identically. `BCB_G` now links to `OtherConnectionRepair` through `hasPipeInventoryFeature`. Data that used the removed IRI should use `OtherConnectionRepair`.
+
+### Fixed
+
+- `InjectedSealingMaterialRepair` was traced to BCB char1 D as well as DCB char C. BCB D is the narrower "other injected sealing material" (`OtherInjectedSealingMaterialRepair`), since BCB lists mortar separately; the class is now traced to DCB C only. Whether the hierarchy should state that DCB C covers BCB C and D is open in issue #26.
+- `BAC` carried a stray `rdfs:comment` ("Break/Collapse"); it now has a generated `skos:definition` like every other code class.
+- The comments of ten `PointRepair` subclasses claimed that the pipe-side BCB values had no `someValuesFrom` link and were not materialized; all BCB values have been linked for some time, so the false clauses are removed.
+
+### Added
+
+- Structural test: no two observation classes are traced to the same characterization value of the standard (grouped citations such as "(C)/(D)/(E)" are skipped).
+
 ## [0.7.2] - 2026-12-05
 
 Patch release. No change to the SDCO axioms.
