@@ -178,7 +178,7 @@ def build_reports(merged: Graph, m150_data: Graph, materialized_graph: Graph, in
         rec["inspectionDate"] = insp.get("date")
 
         rec["sdco"] = sorted(
-            ({"property": local_name(p), "class": local_name(o)} for p, o in materialized_graph.predicate_objects(report_uri)),
+            ({"property": local_name(p), "class": local_name(c)} for p, c in skolem_fillers(materialized_graph, report_uri)),
             key=lambda e: (e["property"], e["class"]),
         )
         reports.append(rec)
@@ -305,6 +305,11 @@ def build_assets(merged: Graph, m150_data: Graph, reports: list) -> list:
     return assets
 
 
+def skolem_fillers(g: Graph, subject):
+    """(property, filler class) pairs of a materialized subject: one hop through the Skolem node's rdf:type."""
+    return [(p, c) for p, n in g.predicate_objects(subject) if isinstance(n, URIRef) for c in g.objects(n, RDF.type)]
+
+
 def run_query(g: Graph, sparql: str, cols: list) -> list:
     rows = []
     for row in g.query(sparql):
@@ -328,7 +333,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls WHERE {
   ?report m150:hasConditionCode ?code .
-  { ?report sdco:hasPipeFabricDamage ?cls } UNION { ?report sdco:hasNodeFabricDamage ?cls }
+  { ?report sdco:hasPipeFabricDamage/a ?cls } UNION { ?report sdco:hasNodeFabricDamage/a ?cls }
   ?cls rdfs:subClassOf* sdco:Fissure .
 }
 """.strip()
@@ -367,7 +372,7 @@ PREFIX sdco: <https://w3id.org/sdco#>
 PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?orientation WHERE {
   ?report m150:hasConditionCode ?code ;
-          sdco:hasDamageOrientation ?orientation .
+          sdco:hasDamageOrientation/a ?orientation .
 }
 """.strip()
     rows2 = run_query(merged, q2_sparql, ["report", "code", "orientation"])
@@ -400,7 +405,7 @@ PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls ?bucket WHERE {
   ?report m150:hasConditionCode ?code .
   VALUES ?prop { sdco:hasPipeFabricDamage sdco:hasNodeFabricDamage sdco:hasPipeOperationDamage sdco:hasNodeOperationDamage sdco:hasPipeInventoryFeature sdco:hasNodeInventoryFeature sdco:hasPipeFeature sdco:hasNodeFeature sdco:hasDamageOrientation sdco:hasDamageCause sdco:hasTerminationReason sdco:hasConnectionDischargeDirection }
-  ?report ?prop ?cls .
+  ?report ?prop ?node . ?node a ?cls .
   VALUES ?bucket { sdco:StructuralDefect sdco:OperationalDefect sdco:Inventory sdco:OtherObservation }
   ?cls rdfs:subClassOf* ?bucket .
 }
@@ -442,7 +447,7 @@ PREFIX sdco: <https://w3id.org/sdco#>
 PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code WHERE {
   ?report m150:hasConditionCode ?code ;
-          sdco:hasPipeOperationDamage sdco:ComplexMassRoots .
+          sdco:hasPipeOperationDamage/a sdco:ComplexMassRoots .
 }
 """.strip()
     rows4 = run_query(merged, q4_sparql, ["report", "code"])
@@ -477,7 +482,7 @@ PREFIX sdco: <https://w3id.org/sdco#>
 PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls WHERE {
   ?report m150:hasConditionCode ?code ;
-          sdco:hasNodeOperationDamage ?cls .
+          sdco:hasNodeOperationDamage/a ?cls .
   FILTER(?cls IN (sdco:WallInfiltration, sdco:SweatingInfiltration))
 }
 """.strip()
@@ -509,7 +514,7 @@ PREFIX m150: <https://w3id.org/m150-onto#>
 SELECT ?report ?code ?cls WHERE {
   ?report m150:hasConditionCode ?code .
   VALUES ?prop { sdco:hasPipeFabricDamage sdco:hasNodeFabricDamage sdco:hasPipeOperationDamage sdco:hasNodeOperationDamage sdco:hasPipeInventoryFeature sdco:hasNodeInventoryFeature sdco:hasPipeFeature sdco:hasNodeFeature sdco:hasDamageOrientation sdco:hasDamageCause sdco:hasTerminationReason sdco:hasConnectionDischargeDirection }
-  ?report ?prop ?cls .
+  ?report ?prop ?node . ?node a ?cls .
   VALUES ?bucket { sdco:Inventory sdco:OtherObservation }
   ?cls rdfs:subClassOf* ?bucket .
 }
@@ -687,7 +692,7 @@ def build_m150(m150_root: Path, sdco_graph: Graph, m150_data: Graph, m150_tbox: 
     before = set(g.objects(featured_uri, RDF.type))
     classify_individuals(g)
     inferred = [t for t in g.objects(featured_uri, RDF.type) if t not in before and isinstance(t, URIRef)]
-    constructed = sorted((local_name(p), local_name(o)) for _, p, o in g.query(CONSTRUCT_QUERY) if _ == featured_uri)
+    constructed = sorted((local_name(p), local_name(c)) for p, c in skolem_fillers(g.query(CONSTRUCT_QUERY).graph, featured_uri))
     expected = sorted((e["property"], e["class"]) for e in feat_report["sdco"])
     assert constructed == expected, f"re-derived materialization {constructed} != materialized file {expected}"
 
@@ -1094,7 +1099,7 @@ def build_linked_graph(sdco_graph: Graph, m150_data: Graph, m150_tbox: Graph, ma
         return False
 
     fissure = next((r for r in sorted(by_asset[asset_id], key=lambda r: r["id"])
-                    if any(climbs_to_fissure(o) for p, o in materialized_graph.predicate_objects(by_name[r["id"]])
+                    if any(climbs_to_fissure(o) for p, o in skolem_fillers(materialized_graph, by_name[r["id"]])
                            if isinstance(o, URIRef) and str(p).startswith(str(S)))), None)
     assert fissure, "no fissure report in the chosen pipe section"
     first.pop(fissure["code"], None)
@@ -1185,7 +1190,7 @@ def build_linked_graph(sdco_graph: Graph, m150_data: Graph, m150_tbox: Graph, ma
             if isinstance(c, URIRef) and str(c).startswith(str(S)):
                 node(local_name(c), ":" + local_name(c), "sdco", "class", str(c))
                 edge(rid, local_name(c), "rdf:type")
-        for p, o in sorted(materialized_graph.predicate_objects(ru), key=lambda t: (str(t[0]), str(t[1]))):
+        for p, o in sorted(skolem_fillers(materialized_graph, ru), key=lambda t: (str(t[0]), str(t[1]))):
             if not str(p).startswith(str(S)):
                 continue
             cur = o

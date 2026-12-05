@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking change of the derived output format.** The materialization (`materialize_object_properties.py`, `CONSTRUCT_QUERY`) no longer emits class-valued triples such as `:Report :hasPipeFabricDamage :CrackFissure`, which punned the class as an individual and made the range axioms infer `:CrackFissure a :StructuralDefect`. Each finding now gives two triples: `:Report :hasPipeFabricDamage :Report_hasPipeFabricDamage_CrackFissure` and `:Report_hasPipeFabricDamage_CrackFissure a :CrackFissure` (Skolem IRI `<report>_<property>_<filler>`, deterministic, no blank nodes). Triple counts double (synthetic example 106 findings = 212 triples; DWA example 159 findings = 318 triples). Queries over the output read the filler through one more hop (`:hasPipeFabricDamage/a ?cls`); the competency queries, the severity map, the explainer and `check_synthetic.py` were adapted, answers are unchanged.
+
 ## [0.7.3] - 2026-12-05
 
 Patch release. Fixes found by an OOPS! pitfall scan of 0.7.2 and the new test below, all checked against DIN EN 13508-2.

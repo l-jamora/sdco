@@ -17,7 +17,7 @@ make serve [NAME=myrun]
 make list
 ```
 
-`make run` parses the XML with the m150-onto parser, materializes the SDCO object-property triples, validates the characterization values against the generated SHACL shapes, derives the preliminary condition classes (severity layer) and builds the interactive map. Results go to `output/<NAME>/` (`NAME` defaults to the file name without extension, unsafe characters replaced by `_`; file names with spaces work):
+`make run` parses the XML with the m150-onto parser, materializes the SDCO object-property triples (each finding as a link to a named node plus its `rdf:type`, so the count of triples is twice the number of findings), validates the characterization values against the generated SHACL shapes, derives the preliminary condition classes (severity layer) and builds the interactive map. Results go to `output/<NAME>/` (`NAME` defaults to the file name without extension, unsafe characters replaced by `_`; file names with spaces work):
 
 - `<NAME>-parsed.rdf`, `<NAME>_materialized.rdf`
 - `<NAME>_validation.txt` (violations of the SHACL shapes; `<NAME>_shapes.ttl` are the shapes used)

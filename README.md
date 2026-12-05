@@ -85,14 +85,14 @@ flowchart TD
     A(["parsed M150 file\nm150-onto-parsed.rdf"]):::io --> M
     B{{"SDCO.rdf\ndamage-code taxonomy"}}:::ontology --> M
     C{{"m150-onto.rdf\nbase ontology"}}:::ontology --> M
-    M{"make materialize\nclassify + CONSTRUCT\n(--reason: Pellet oracle)"}:::process --> D(["derived/m150-onto-parsed_materialized.rdf\nliteral damage-code triples"]):::io
+    M{"make materialize\nclassify + CONSTRUCT\n(--reason: Pellet oracle)"}:::process --> D(["derived/m150-onto-parsed_materialized.rdf\nSkolemized damage-code triples"]):::io
 
     classDef io fill:#2b6cb0,stroke:#1a365d,stroke-width:2px,color:#fff
     classDef ontology fill:#38a169,stroke:#22543d,stroke-width:2px,color:#fff
     classDef process fill:#805ad5,stroke:#44337a,stroke-width:2px,color:#fff
 ```
 
-The parsed file comes from the sibling [m150-onto](https://github.com/l-jamora/m150-onto) repo (`python -m ontoparser.parser --input <file.xml>`, which creates `PARSED_`-prefixed individuals and `owl:imports` the base ontology). `someValuesFrom` restrictions are existential, so reasoning alone never yields a literal, queryable triple for the filler; `scripts/pipeline/materialize_object_properties.py` closes that gap. It merges SDCO.rdf, the m150-onto base ontology (resolved via `catalog-v001.xml`) and the parsed file, realizes each individual's damage-code classes, and emits the filler triples.
+The parsed file comes from the sibling [m150-onto](https://github.com/l-jamora/m150-onto) repo (`python -m ontoparser.parser --input <file.xml>`, which creates `PARSED_`-prefixed individuals and `owl:imports` the base ontology). `someValuesFrom` restrictions are existential, so reasoning alone never yields a queryable individual for the filler; `scripts/pipeline/materialize_object_properties.py` closes that gap. It merges SDCO.rdf, the m150-onto base ontology (resolved via `catalog-v001.xml`) and the parsed file, realizes each individual's damage-code classes, and emits, per finding, a link to a deterministically named individual (`report_property_filler`) plus its `rdf:type` (the filler class), so classes are never used as property values (no punning).
 
 ```bash
 make materialize DATA=path/to/parsed.rdf

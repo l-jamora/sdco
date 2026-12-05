@@ -47,8 +47,8 @@ def main():
             parsed = HERE / f"{STEM}.rdf"  # parser unavailable: continue with the committed file
         mat = t / "materialized.rdf"
         r = run(*py, "scripts/pipeline/materialize_object_properties.py", str(parsed), "--output", str(mat))
-        claim("materialize: 106 triples, identical to the committed file",
-              r.returncode == 0 and "wrote 106 triples" in r.stdout and same_graph(mat, HERE / "sdco-synthetic-materialized.rdf"), r.stdout + r.stderr)
+        claim("materialize: 212 triples (106 findings), identical to the committed file",
+              r.returncode == 0 and "wrote 212 triples" in r.stdout and same_graph(mat, HERE / "sdco-synthetic-materialized.rdf"), r.stdout + r.stderr)
         shapes = t / "sdco_shapes.ttl"
         r = run(*py, "scripts/pipeline/generate_shapes.py", "--output", str(shapes), "--validate", str(parsed))
         claim("validate: 73 reports checked, 4 violations",

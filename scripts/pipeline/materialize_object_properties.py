@@ -1,19 +1,21 @@
-"""Materialize literal object-property triples from an SDCO source ontology's
+"""Materialize object-property findings (Skolemized individuals) from an SDCO source ontology's
 someValuesFrom restrictions.
 
 SDCO ontologies model damage codes via owl:equivalentClass (matching literal
 condition-report codes) plus rdfs:subClassOf restrictions using owl:someValuesFrom
 on object properties. someValuesFrom is an existential restriction: HermiT correctly
 classifies individuals into the right damage-code classes, but never invents a
-concrete filler individual, so no literal triple like ":ind :hasPipeFabricDamage
-:CrackFissure" is ever produced.
+concrete filler individual, so no queryable triple for the filler is ever produced.
 
 By default this script realizes each individual's named damage-code classes via a bounded
 SPARQL forward-chaining pass (classify_individuals: every damage code's owl:equivalentClass
 axiom is a plain hasValue restriction or a one-level intersection of one, so no DL reasoner
 is actually needed to classify them). It then runs a SPARQL CONSTRUCT query that walks from
 those named classes through the (already-asserted, untouched) someValuesFrom restrictions to
-emit literal triples -- keeping only the most-specific filler per (individual, property) pair.
+emit Skolemized triples -- per finding `:ind :hasPipeFabricDamage :ind_hasPipeFabricDamage_CrackFissure`
+plus `:ind_hasPipeFabricDamage_CrackFissure a :CrackFissure` (the existential's unnamed individual, given a
+deterministic name; the class is never used as an object, which would pun it) -- keeping only the
+most-specific filler per (individual, property) pair.
 Output goes to a separate derived file; the source ontology file is never modified (checked
 via hash before/after).
 
@@ -21,7 +23,7 @@ Pass --reason to use full DL realization (via owlready2) instead, kept only as a
 oracle to validate the fast path against. --reasoner picks the reasoner: pellet (default) or
 hermit. Pellet is the oracle for full datasets: on the m150-onto example (108 condition reports,
 m150-onto 0.7.0 parser, 2026-12-02) it realized in 207.5 s (231 s total) with output identical to
-the fast path (0.2 s classification, 23 s total, 159 triples). HermiT is for the small test
+the fast path (0.2 s classification, 23 s total, 159 findings, then emitted as class-valued triples). HermiT is for the small test
 fixtures only (tests/test_reasoning.py).
 
 Usage: python scripts/pipeline/materialize_object_properties.py [data.rdf]
@@ -47,6 +49,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DATA = REPO_ROOT.parent / "m150-onto" / "m150-onto-parsed.rdf"
 SDCO = Namespace("https://w3id.org/sdco#")
 
+# Skolemization: someValuesFrom says "there is SOME individual of class ?filler", so the
+# materialized triple is `?ind ?prop ?node . ?node a ?filler` with ?node a deterministic IRI
+# (not a blank node, so output is reproducible). Using the class itself as object
+# (`?ind ?prop ?filler`) would pun the class as an individual and make the property range
+# axiom infer `?filler a <range class>`.
+#
 # NOTE: does *not* require `?ind a owl:NamedIndividual` -- owlready2's RDF/XML
 # export drops that explicit triple for individuals on round-trip, which made
 # this query silently match nothing against the reasoner-exported graph. The
@@ -57,7 +65,7 @@ PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 
-CONSTRUCT { ?ind ?prop ?filler . }
+CONSTRUCT { ?ind ?prop ?node . ?node a ?filler . }
 WHERE {
   ?ind rdf:type/rdfs:subClassOf* ?restr .
   ?restr a owl:Restriction ; owl:onProperty ?prop ; owl:someValuesFrom ?filler .
@@ -68,6 +76,11 @@ WHERE {
     ?filler2 rdfs:subClassOf+ ?filler .
     FILTER (?filler2 != ?filler)
   }
+
+  # Skolem IRI for the unnamed individual; the filler is part of the name because one
+  # report can carry two fillers on the same property (e.g. BDC: hasTerminationReason).
+  # Props and fillers all live in sdco#, so the local name is whatever follows the '#'.
+  BIND (IRI(CONCAT(STR(?ind), "_", STRAFTER(STR(?prop), "#"), "_", STRAFTER(STR(?filler), "#"))) AS ?node)
 }
 """
 

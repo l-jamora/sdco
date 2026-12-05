@@ -200,10 +200,10 @@ def main():
         got = {local(t) for t in g.objects(r, RDF.type) if str(t).startswith(str(SDCO))}
         assert got == set(types.split()), (k, "types", got, types)
         want = {(p, f) for part in filter(None, fillers.split(";")) for p, fs in [part.split("=")] for f in fs.split(",")}
-        gotf = {(local(p), local(o)) for p, o in fill.predicate_objects(r)}
+        gotf = {(local(p), local(o)) for p, n in fill.predicate_objects(r) for o in fill.objects(n, RDF.type)}
         assert gotf == want, (k, "fillers", gotf, want)
     n_triples = sum(len(f.split(",")) for _, fl in EXPECTED.values() for f in fl.split(";") if f)
-    assert len(fill) == n_triples == 106, (len(fill), n_triples)
+    assert len(fill) == 2 * n_triples == 212, (len(fill), n_triples)  # 106 findings: link + type triple each
 
     # ---- make validate
     import importlib.util

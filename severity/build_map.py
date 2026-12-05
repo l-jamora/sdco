@@ -117,7 +117,7 @@ def build(data: Path, rules: str = "illustrative", out_dir: Path = HERE / "deriv
             "longText": lit(g, r, M.hasLongText),
             "sdcoClasses": sorted([{"name": local(t), "label": label(t)} for t in classes], key=lambda c: c["name"]),
             "fillers": sorted([{"property": label(p) if (p, RDFS.label, None) in g else local(p), "filler": label(o)}
-                               for p, o in fill.predicate_objects(r)], key=lambda f: (f["property"], f["filler"])),
+                               for p, n in fill.predicate_objects(r) for o in fill.objects(n, RDF.type)], key=lambda f: (f["property"], f["filler"])),
             "definedBy": defs, "coords": coords,
             "crackLength": float(cl) if cl is not None else None, "assessments": assessments(r),
         }

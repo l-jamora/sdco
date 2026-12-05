@@ -5,7 +5,7 @@
 | Claim | Checked by |
 |---|---|
 | `sdco-synthetic.xml` parses with OntoParser into exactly the shipped `sdco-synthetic-parsed.rdf` | `verify.py` step parse (isomorphism) |
-| Materialization yields 106 triples (62 pipe, 44 node) equal to the shipped `sdco-synthetic-materialized.rdf` | `verify.py` step materialize; per-report fillers and the 62/44 split in `check_synthetic.py` |
+| Materialization yields 106 findings (212 triples: 124 on pipe reports, 88 on node reports) equal to the shipped `sdco-synthetic-materialized.rdf` | `verify.py` step materialize; per-report fillers in `check_synthetic.py` |
 | Every report gets exactly the SDCO classes in EXPECTED.md (XYZ none) | `check_synthetic.py` (`EXPECTED`) |
 | `make validate` reports 73 reports checked and 4 violations (H03 1.0 BAD char 2 without char 1 B, XYZ, char 1 Q, BBG char 1) | `verify.py` step validate; the three offenders in `check_synthetic.py` (`VIOLATIONS`) |
 | The shipped `derived/sdco_shapes.ttl` is what the generator produces from `SDCO.rdf` | `verify.py` step shapes (isomorphism) |

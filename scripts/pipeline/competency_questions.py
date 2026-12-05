@@ -60,21 +60,21 @@ def data_cqs(tbox):
     via = "?cr m150:isChildOf ?i . ?i m150:inspects"
     return {
         "CQ5": ("Pipe sections with any fissure",
-                f"SELECT DISTINCT ?ps WHERE {{ ?d rdfs:subClassOf* :Fissure . ?cr ?p ?d . {DMG}\n  {via} ?ps . ?ps a m150:PipeSection . }}",
+                f"SELECT DISTINCT ?ps WHERE {{ ?cr ?p ?d . ?d rdf:type/rdfs:subClassOf* :Fissure . {DMG}\n  {via} ?ps . ?ps a m150:PipeSection . }}",
                 f'SELECT DISTINCT ?ps WHERE {{ ?cr m150:hasConditionCode "BAB" .\n  {via} ?ps . ?ps a m150:PipeSection . }}'),
         "CQ6": ("Pipe sections with a crack fissure",
-                f"SELECT DISTINCT ?ps WHERE {{ ?cr ?p :CrackFissure . ?p rdfs:subPropertyOf* :hasPipeDamage .\n  {via} ?ps . ?ps a m150:PipeSection . }}",
+                f"SELECT DISTINCT ?ps WHERE {{ ?cr ?p ?d . ?d a :CrackFissure . ?p rdfs:subPropertyOf* :hasPipeDamage .\n  {via} ?ps . ?ps a m150:PipeSection . }}",
                 f'SELECT DISTINCT ?ps WHERE {{ ?cr m150:hasConditionCode "BAB" ; m150:hasCharacterization1 "B" .\n  {via} ?ps . ?ps a m150:PipeSection . }}'),
         "CQ7": ("Nodes with a vertical crack fissure",
-                f"SELECT DISTINCT ?n WHERE {{ ?cr :hasNodeFabricDamage :CrackFissure ; :hasDamageOrientation :Vertical .\n  {via} ?n . ?n a m150:Node . }}",
+                f"SELECT DISTINCT ?n WHERE {{ ?cr :hasNodeFabricDamage/a :CrackFissure ; :hasDamageOrientation/a :Vertical .\n  {via} ?n . ?n a m150:Node . }}",
                 f'SELECT DISTINCT ?n WHERE {{ ?cr m150:hasConditionCode "DAB" ; m150:hasCharacterization1 "B" ; m150:hasCharacterization2 "A" .\n  {via} ?n . ?n a m150:Node . }}'),
         "CQ8": ("Condition reports with an operational defect",
-                f"SELECT DISTINCT ?cr WHERE {{ ?d rdfs:subClassOf* :OperationalDefect . ?cr ?p ?d . {DMG} }}",
+                f"SELECT DISTINCT ?cr WHERE {{ ?cr ?p ?d . ?d rdf:type/rdfs:subClassOf* :OperationalDefect . {DMG} }}",
                 f"SELECT DISTINCT ?cr WHERE {{ ?cr m150:hasConditionCode ?c . FILTER(?c IN ({oper})) }}"),
         "CQ9": ("Inspections with structural and operational defects",
                 f"""SELECT DISTINCT ?i WHERE {{ ?i a m150:InspectionReport .
-  FILTER EXISTS {{ ?d rdfs:subClassOf* :StructuralDefect . ?a ?p ?d ; m150:isChildOf ?i . {DMG} }}
-  FILTER EXISTS {{ ?d rdfs:subClassOf* :OperationalDefect . ?b ?p ?d ; m150:isChildOf ?i . {DMG} }} }}""",
+  FILTER EXISTS {{ ?a ?p ?d ; m150:isChildOf ?i . ?d rdf:type/rdfs:subClassOf* :StructuralDefect . {DMG} }}
+  FILTER EXISTS {{ ?b ?p ?d ; m150:isChildOf ?i . ?d rdf:type/rdfs:subClassOf* :OperationalDefect . {DMG} }} }}""",
                 f"""SELECT DISTINCT ?i WHERE {{ ?i a m150:InspectionReport .
   FILTER EXISTS {{ ?a m150:isChildOf ?i ; m150:hasConditionCode ?c . FILTER(?c IN ({struct})) }}
   FILTER EXISTS {{ ?b m150:isChildOf ?i ; m150:hasConditionCode ?c . FILTER(?c IN ({oper})) }} }}"""),
