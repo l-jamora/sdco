@@ -13850,7 +13850,7 @@
     "@id" : "https://w3id.org/sdco#hasPipeInventoryFeature"
   } ],
   "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#OtherRepairOfConnection"
+    "@id" : "https://w3id.org/sdco#OtherConnectionRepair"
   } ]
 }, {
   "@id" : "_:genid743",
@@ -15597,13 +15597,13 @@
     "@id" : "https://w3id.org/m150-onto"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/sdco/0.7.1"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/sdco/0.7.2"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/sdco/0.7.3"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "0.7.2"
+    "@value" : "0.7.3"
   } ],
   "http://xmlns.com/foaf/0.1/logo" : [ {
     "@id" : "https://l-jamora.github.io/sdco/logo.png"
@@ -16088,9 +16088,6 @@
 }, {
   "@id" : "https://w3id.org/sdco#BAC",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Break/Collapse"
-  } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, main code BAC"
   } ],
@@ -16108,6 +16105,10 @@
   } ],
   "http://www.w3.org/2002/07/owl#equivalentClass" : [ {
     "@id" : "_:genid55"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#definition" : [ {
+    "@language" : "en",
+    "@value" : "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BAC_A",
@@ -19891,7 +19892,7 @@
     "@value" : "BCB Charakterisierung 1=G (Andere Reparatur des Anschlusses)"
   }, {
     "@language" : "en",
-    "@value" : "BCB char1=G (Other Repair Of Connection)"
+    "@value" : "BCB char1=G (Other Connection Repair)"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#BCB"
@@ -19903,7 +19904,7 @@
   } ],
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
-    "@value" : "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherRepairOfConnection (other repair of connection) through the property hasPipeInventoryFeature."
+    "@value" : "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherConnectionRepair (other connection repair) through the property hasPipeInventoryFeature."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BCB_Z",
@@ -30814,7 +30815,7 @@
   "@id" : "https://w3id.org/sdco#HoleRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for DCB char (D); the corresponding pipe-side value (BCB char1 E) has no someValuesFrom wiring, so only node individuals currently materialize into this class."
+    "@value" : "A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for BCB char1 (E) on pipes and DCB char (D) on nodes."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (E); Table 12, DCB char (D)"
@@ -31168,7 +31169,7 @@
   "@id" : "https://w3id.org/sdco#InjectedMortarRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); has no someValuesFrom wiring to hasPipeInventoryFeature, so this class is not currently reachable through materialization; DIN's node-side equivalent (DCB C, injection of sealing material) is instead mapped to InjectedSealingMaterialRepair."
+    "@value" : "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (C)"
@@ -31187,10 +31188,10 @@
   "@id" : "https://w3id.org/sdco#InjectedSealingMaterialRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A sealing material other than mortar was injected to repair the defect. Used for DCB char (C); on the pipe side this corresponds to BCB char1 (D), which has no someValuesFrom wiring, so only node individuals currently materialize into this class."
+    "@value" : "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
-    "@value" : "DIN EN 13508-2, Table 6, BCB char1 (D); Table 12, DCB char (C)"
+    "@value" : "DIN EN 13508-2, Table 12, DCB char (C)"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -31707,7 +31708,7 @@
   "@id" : "https://w3id.org/sdco#LocalisedLiningOfConnectionRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A short localised lining (e.g. a 'top hat') was applied to repair a connection rather than the main wall. Used for DCB char (E); the pipe-side equivalent (BCB char1 F) has no someValuesFrom wiring, so only node individuals currently materialize into this class."
+    "@value" : "A short localised lining (e.g. a 'top hat') was applied to repair a connection rather than the main wall. Used for BCB char1 (F) on pipes and DCB char (E) on nodes."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (F); Table 12, DCB char (E)"
@@ -31726,7 +31727,7 @@
   "@id" : "https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B), which has no someValuesFrom wiring."
+    "@value" : "A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 12, DCB char (B)"
@@ -31745,7 +31746,7 @@
   "@id" : "https://w3id.org/sdco#LocalisedLiningOfPipeRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization."
+    "@value" : "A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (B)"
@@ -32805,7 +32806,7 @@
   "@id" : "https://w3id.org/sdco#OtherConnectionRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Some other repair method (not localised lining) was applied to a connection. Used for DCB char (F); the pipe-side equivalent (BCB char1 G) has no someValuesFrom wiring, so only node individuals currently materialize into this class."
+    "@value" : "Some other repair method (not localised lining) was applied to a connection. Used for BCB char1 (G) on pipes and DCB char (F) on nodes."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (G); Table 12, DCB char (F)"
@@ -33059,7 +33060,7 @@
   "@id" : "https://w3id.org/sdco#OtherPointRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent (BCB char1 Z, OtherTrenchlessRepair) has no someValuesFrom wiring."
+    "@value" : "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent is OtherTrenchlessRepair (BCB char1 Z)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 12, DCB char (Z)"
@@ -33073,26 +33074,6 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#PointRepair"
-  } ]
-}, {
-  "@id" : "https://w3id.org/sdco#OtherRepairOfConnection",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
-    "@value" : "DIN EN 13508-2, Table 6, BCB char1 (G)"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "de",
-    "@value" : "Andere Reparatur des Anschlusses"
-  }, {
-    "@language" : "en",
-    "@value" : "Other Repair Of Connection"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://w3id.org/sdco#PointRepair"
-  } ],
-  "http://www.w3.org/2004/02/skos/core#definition" : [ {
-    "@language" : "en",
-    "@value" : "Observation recorded by the code BCB_G."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#OtherSettledDeposit",
@@ -33158,7 +33139,7 @@
   "@id" : "https://w3id.org/sdco#OtherTrenchlessRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization."
+    "@value" : "Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (Z)"
@@ -33419,7 +33400,7 @@
   "@id" : "https://w3id.org/sdco#PipeReplacedRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); unlike its node counterpart (DCB char A to WallPartRepair), this class currently has no someValuesFrom restriction wiring it to hasPipeInventoryFeature, so BCB (A) individuals are not classified into it by materialization."
+    "@value" : "A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); its node counterpart is WallPartRepair (DCB char A)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (A)"
@@ -34459,7 +34440,7 @@
   "@id" : "https://w3id.org/sdco#WallPartRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is instead mapped to the separate PipeReplacedRepair class, which has no someValuesFrom wiring to hasPipeInventoryFeature, so BCB (A) individuals are not currently materialized into a specific repair-type class."
+    "@value" : "Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is mapped to the separate PipeReplacedRepair class."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 12, DCB char (A)"

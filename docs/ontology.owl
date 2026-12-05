@@ -14,7 +14,7 @@
      xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/sdco">
-        <owl:versionIRI rdf:resource="https://w3id.org/sdco/0.7.2"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/sdco/0.7.3"/>
         <owl:imports rdf:resource="https://w3id.org/m150-onto"/>
         <terms:bibliographicCitation>Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833</terms:bibliographicCitation>
         <terms:contributor>Hendrik Morgenstern</terms:contributor>
@@ -36,8 +36,8 @@
         <vann:preferredNamespaceUri>https://w3id.org/sdco#</vann:preferredNamespaceUri>
         <rdfs:comment xml:lang="en">An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning.</rdfs:comment>
         <rdfs:label>Sewer Damage Classification Ontology</rdfs:label>
-        <owl:priorVersion rdf:resource="https://w3id.org/sdco/0.7.1"/>
-        <owl:versionInfo>0.7.2</owl:versionInfo>
+        <owl:priorVersion rdf:resource="https://w3id.org/sdco/0.7.2"/>
+        <owl:versionInfo>0.7.3</owl:versionInfo>
         <foaf:logo rdf:resource="https://l-jamora.github.io/sdco/logo.png"/>
     </owl:Ontology>
     
@@ -1003,10 +1003,10 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BreakOrCollapse"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment>Break/Collapse</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAC</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">BAC (Break Or Collapse)</rdfs:label>
         <rdfs:label xml:lang="de">BAC (Bruch/Einsturz)</rdfs:label>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -5424,13 +5424,13 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/sdco#hasPipeInventoryFeature"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#OtherRepairOfConnection"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#OtherConnectionRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BCB, characterization 1 = G</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BCB Charakterisierung 1=G (Andere Reparatur des Anschlusses)</rdfs:label>
-        <rdfs:label xml:lang="en">BCB char1=G (Other Repair Of Connection)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherRepairOfConnection (other repair of connection) through the property hasPipeInventoryFeature.</skos:definition>
+        <rdfs:label xml:lang="en">BCB char1=G (Other Connection Repair)</rdfs:label>
+        <skos:definition xml:lang="en">Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherConnectionRepair (other connection repair) through the property hasPipeInventoryFeature.</skos:definition>
     </owl:Class>
     
 
@@ -17013,7 +17013,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#HoleRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for DCB char (D); the corresponding pipe-side value (BCB char1 E) has no someValuesFrom wiring, so only node individuals currently materialize into this class.</rdfs:comment>
+        <rdfs:comment>A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for BCB char1 (E) on pipes and DCB char (D) on nodes.</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (E); Table 12, DCB char (D)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Hole Repair</rdfs:label>
         <rdfs:label xml:lang="de">Lochreparatur</rdfs:label>
@@ -17247,7 +17247,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#InjectedMortarRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); has no someValuesFrom wiring to hasPipeInventoryFeature, so this class is not currently reachable through materialization; DIN&apos;s node-side equivalent (DCB C, injection of sealing material) is instead mapped to InjectedSealingMaterialRepair.</rdfs:comment>
+        <rdfs:comment>Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair.</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (C)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Injected Mortar Repair</rdfs:label>
         <rdfs:label xml:lang="de">Reparatur durch Mörtelinjizierung</rdfs:label>
@@ -17260,8 +17260,8 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#InjectedSealingMaterialRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>A sealing material other than mortar was injected to repair the defect. Used for DCB char (C); on the pipe side this corresponds to BCB char1 (D), which has no someValuesFrom wiring, so only node individuals currently materialize into this class.</rdfs:comment>
-        <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (D); Table 12, DCB char (C)</rdfs:isDefinedBy>
+        <rdfs:comment>A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair).</rdfs:comment>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCB char (C)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Injected Sealing Material Repair</rdfs:label>
         <rdfs:label xml:lang="de">Reparatur durch Injektion von Dichtmittel</rdfs:label>
     </owl:Class>
@@ -17611,7 +17611,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#LocalisedLiningOfConnectionRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>A short localised lining (e.g. a &apos;top hat&apos;) was applied to repair a connection rather than the main wall. Used for DCB char (E); the pipe-side equivalent (BCB char1 F) has no someValuesFrom wiring, so only node individuals currently materialize into this class.</rdfs:comment>
+        <rdfs:comment>A short localised lining (e.g. a &apos;top hat&apos;) was applied to repair a connection rather than the main wall. Used for BCB char1 (F) on pipes and DCB char (E) on nodes.</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (F); Table 12, DCB char (E)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Localised Lining Of Connection Repair</rdfs:label>
         <rdfs:label xml:lang="de">Reparatur durch örtliche Innenauskleidung des Anschlusses</rdfs:label>
@@ -17624,7 +17624,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B), which has no someValuesFrom wiring.</rdfs:comment>
+        <rdfs:comment>A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B).</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCB char (B)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Localised Lining Of Manhole Or Inspection Chamber Repair</rdfs:label>
         <rdfs:label xml:lang="de">Reparatur durch örtliche Innenauskleidung des Schachts</rdfs:label>
@@ -17637,7 +17637,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#LocalisedLiningOfPipeRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization.</rdfs:comment>
+        <rdfs:comment>A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B).</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (B)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Localised Lining Of Pipe Repair</rdfs:label>
         <rdfs:label xml:lang="de">Reparatur durch örtliche Innenauskleidung des Rohrs</rdfs:label>
@@ -18347,7 +18347,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#OtherConnectionRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>Some other repair method (not localised lining) was applied to a connection. Used for DCB char (F); the pipe-side equivalent (BCB char1 G) has no someValuesFrom wiring, so only node individuals currently materialize into this class.</rdfs:comment>
+        <rdfs:comment>Some other repair method (not localised lining) was applied to a connection. Used for BCB char1 (G) on pipes and DCB char (F) on nodes.</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (G); Table 12, DCB char (F)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">Andere Reparatur des Anschlusses</rdfs:label>
         <rdfs:label xml:lang="en">Other Connection Repair</rdfs:label>
@@ -18515,23 +18515,10 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#OtherPointRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent (BCB char1 Z, OtherTrenchlessRepair) has no someValuesFrom wiring.</rdfs:comment>
+        <rdfs:comment>Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent is OtherTrenchlessRepair (BCB char1 Z).</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCB char (Z)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">Andere punktuelle Reparatur</rdfs:label>
         <rdfs:label xml:lang="en">Other Point Repair</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/sdco#OtherRepairOfConnection -->
-
-
-    <owl:Class rdf:about="https://w3id.org/sdco#OtherRepairOfConnection">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (G)</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="de">Andere Reparatur des Anschlusses</rdfs:label>
-        <rdfs:label xml:lang="en">Other Repair Of Connection</rdfs:label>
-        <skos:definition xml:lang="en">Observation recorded by the code BCB_G.</skos:definition>
     </owl:Class>
     
 
@@ -18580,7 +18567,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#OtherTrenchlessRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization.</rdfs:comment>
+        <rdfs:comment>Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z).</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (Z)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">Anderes grabenloses Reparaturverfahren</rdfs:label>
         <rdfs:label xml:lang="en">Other Trenchless Repair</rdfs:label>
@@ -18758,7 +18745,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/sdco#PipeReplacedRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); unlike its node counterpart (DCB char A to WallPartRepair), this class currently has no someValuesFrom restriction wiring it to hasPipeInventoryFeature, so BCB (A) individuals are not classified into it by materialization.</rdfs:comment>
+        <rdfs:comment>A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); its node counterpart is WallPartRepair (DCB char A).</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCB char1 (A)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Pipe Replaced Repair</rdfs:label>
         <rdfs:label xml:lang="de">Reparatur durch Rohraustausch</rdfs:label>
@@ -19463,7 +19450,7 @@ An example:
 
     <owl:Class rdf:about="https://w3id.org/sdco#WallPartRepair">
         <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#PointRepair"/>
-        <rdfs:comment>Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, &apos;pipe replaced&apos;) is instead mapped to the separate PipeReplacedRepair class, which has no someValuesFrom wiring to hasPipeInventoryFeature, so BCB (A) individuals are not currently materialized into a specific repair-type class.</rdfs:comment>
+        <rdfs:comment>Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, &apos;pipe replaced&apos;) is mapped to the separate PipeReplacedRepair class.</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCB char (A)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">Reparatur durch Austausch eines Wandteils</rdfs:label>
         <rdfs:label xml:lang="en">Wall Part Repair</rdfs:label>

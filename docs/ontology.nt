@@ -1,5 +1,5 @@
 <https://w3id.org/sdco> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.7.2> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.7.3> .
 <https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/m150-onto> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" .
@@ -21,8 +21,8 @@
 <https://w3id.org/sdco> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#comment> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#label> "Sewer Damage Classification Ontology" .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.7.1> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.7.2" .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.7.2> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.7.3" .
 <https://w3id.org/sdco> <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 # 
 # 
@@ -698,10 +698,10 @@ _:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 _:genid56 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco#BreakOrCollapse> .
 _:genid56 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasPipeFabricDamage> .
 _:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/sdco#BAC> <http://www.w3.org/2000/01/rdf-schema#comment> "Break/Collapse" .
 <https://w3id.org/sdco#BAC> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code BAC" .
 <https://w3id.org/sdco#BAC> <http://www.w3.org/2000/01/rdf-schema#label> "BAC (Break Or Collapse)"@en .
 <https://w3id.org/sdco#BAC> <http://www.w3.org/2000/01/rdf-schema#label> "BAC (Bruch/Einsturz)"@de .
+<https://w3id.org/sdco#BAC> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."@en .
 # 
 # https://w3id.org/sdco#BAC_A
 <https://w3id.org/sdco#BAC_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -4144,13 +4144,13 @@ _:genid741 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/
 _:genid741 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 <https://w3id.org/sdco#BCB_G> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#BCB> .
 <https://w3id.org/sdco#BCB_G> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid742 .
-_:genid742 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco#OtherRepairOfConnection> .
+_:genid742 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco#OtherConnectionRepair> .
 _:genid742 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasPipeInventoryFeature> .
 _:genid742 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#BCB_G> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code BCB, characterization 1 = G" .
 <https://w3id.org/sdco#BCB_G> <http://www.w3.org/2000/01/rdf-schema#label> "BCB Charakterisierung 1=G (Andere Reparatur des Anschlusses)"@de .
-<https://w3id.org/sdco#BCB_G> <http://www.w3.org/2000/01/rdf-schema#label> "BCB char1=G (Other Repair Of Connection)"@en .
-<https://w3id.org/sdco#BCB_G> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherRepairOfConnection (other repair of connection) through the property hasPipeInventoryFeature."@en .
+<https://w3id.org/sdco#BCB_G> <http://www.w3.org/2000/01/rdf-schema#label> "BCB char1=G (Other Connection Repair)"@en .
+<https://w3id.org/sdco#BCB_G> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherConnectionRepair (other connection repair) through the property hasPipeInventoryFeature."@en .
 # 
 # https://w3id.org/sdco#BCB_Z
 <https://w3id.org/sdco#BCB_Z> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -12894,7 +12894,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#HoleRepair
 <https://w3id.org/sdco#HoleRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#HoleRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#HoleRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for DCB char (D); the corresponding pipe-side value (BCB char1 E) has no someValuesFrom wiring, so only node individuals currently materialize into this class." .
+<https://w3id.org/sdco#HoleRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for BCB char1 (E) on pipes and DCB char (D) on nodes." .
 <https://w3id.org/sdco#HoleRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (E); Table 12, DCB char (D)" .
 <https://w3id.org/sdco#HoleRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Hole Repair"@en .
 <https://w3id.org/sdco#HoleRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Lochreparatur"@de .
@@ -13038,7 +13038,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#InjectedMortarRepair
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); has no someValuesFrom wiring to hasPipeInventoryFeature, so this class is not currently reachable through materialization; DIN's node-side equivalent (DCB C, injection of sealing material) is instead mapped to InjectedSealingMaterialRepair." .
+<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair." .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (C)" .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Injected Mortar Repair"@en .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Mörtelinjizierung"@de .
@@ -13046,8 +13046,8 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#InjectedSealingMaterialRepair
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A sealing material other than mortar was injected to repair the defect. Used for DCB char (C); on the pipe side this corresponds to BCB char1 (D), which has no someValuesFrom wiring, so only node individuals currently materialize into this class." .
-<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (D); Table 12, DCB char (C)" .
+<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)." .
+<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCB char (C)" .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Injected Sealing Material Repair"@en .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Injektion von Dichtmittel"@de .
 # 
@@ -13262,7 +13262,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#LocalisedLiningOfConnectionRepair
 <https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A short localised lining (e.g. a 'top hat') was applied to repair a connection rather than the main wall. Used for DCB char (E); the pipe-side equivalent (BCB char1 F) has no someValuesFrom wiring, so only node individuals currently materialize into this class." .
+<https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A short localised lining (e.g. a 'top hat') was applied to repair a connection rather than the main wall. Used for BCB char1 (F) on pipes and DCB char (E) on nodes." .
 <https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (F); Table 12, DCB char (E)" .
 <https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Localised Lining Of Connection Repair"@en .
 <https://w3id.org/sdco#LocalisedLiningOfConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch örtliche Innenauskleidung des Anschlusses"@de .
@@ -13270,7 +13270,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair
 <https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B), which has no someValuesFrom wiring." .
+<https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B)." .
 <https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCB char (B)" .
 <https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Localised Lining Of Manhole Or Inspection Chamber Repair"@en .
 <https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch örtliche Innenauskleidung des Schachts"@de .
@@ -13278,7 +13278,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#LocalisedLiningOfPipeRepair
 <https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization." .
+<https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B)." .
 <https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (B)" .
 <https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Localised Lining Of Pipe Repair"@en .
 <https://w3id.org/sdco#LocalisedLiningOfPipeRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch örtliche Innenauskleidung des Rohrs"@de .
@@ -13713,7 +13713,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#OtherConnectionRepair
 <https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Some other repair method (not localised lining) was applied to a connection. Used for DCB char (F); the pipe-side equivalent (BCB char1 G) has no someValuesFrom wiring, so only node individuals currently materialize into this class." .
+<https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Some other repair method (not localised lining) was applied to a connection. Used for BCB char1 (G) on pipes and DCB char (F) on nodes." .
 <https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (G); Table 12, DCB char (F)" .
 <https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Andere Reparatur des Anschlusses"@de .
 <https://w3id.org/sdco#OtherConnectionRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Other Connection Repair"@en .
@@ -13816,18 +13816,10 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#OtherPointRepair
 <https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent (BCB char1 Z, OtherTrenchlessRepair) has no someValuesFrom wiring." .
+<https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent is OtherTrenchlessRepair (BCB char1 Z)." .
 <https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCB char (Z)" .
 <https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Andere punktuelle Reparatur"@de .
 <https://w3id.org/sdco#OtherPointRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Other Point Repair"@en .
-# 
-# https://w3id.org/sdco#OtherRepairOfConnection
-<https://w3id.org/sdco#OtherRepairOfConnection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/sdco#OtherRepairOfConnection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#OtherRepairOfConnection> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (G)" .
-<https://w3id.org/sdco#OtherRepairOfConnection> <http://www.w3.org/2000/01/rdf-schema#label> "Andere Reparatur des Anschlusses"@de .
-<https://w3id.org/sdco#OtherRepairOfConnection> <http://www.w3.org/2000/01/rdf-schema#label> "Other Repair Of Connection"@en .
-<https://w3id.org/sdco#OtherRepairOfConnection> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code BCB_G."@en .
 # 
 # https://w3id.org/sdco#OtherSettledDeposit
 <https://w3id.org/sdco#OtherSettledDeposit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13856,7 +13848,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#OtherTrenchlessRepair
 <https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization." .
+<https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z)." .
 <https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (Z)" .
 <https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Anderes grabenloses Reparaturverfahren"@de .
 <https://w3id.org/sdco#OtherTrenchlessRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Other Trenchless Repair"@en .
@@ -13964,7 +13956,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#PipeReplacedRepair
 <https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); unlike its node counterpart (DCB char A to WallPartRepair), this class currently has no someValuesFrom restriction wiring it to hasPipeInventoryFeature, so BCB (A) individuals are not classified into it by materialization." .
+<https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); its node counterpart is WallPartRepair (DCB char A)." .
 <https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (A)" .
 <https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Pipe Replaced Repair"@en .
 <https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Rohraustausch"@de .
@@ -14394,7 +14386,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # https://w3id.org/sdco#WallPartRepair
 <https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is instead mapped to the separate PipeReplacedRepair class, which has no someValuesFrom wiring to hasPipeInventoryFeature, so BCB (A) individuals are not currently materialized into a specific repair-type class." .
+<https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is mapped to the separate PipeReplacedRepair class." .
 <https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCB char (A)" .
 <https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Austausch eines Wandteils"@de .
 <https://w3id.org/sdco#WallPartRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Wall Part Repair"@en .
