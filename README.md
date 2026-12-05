@@ -41,7 +41,7 @@ To run the whole chain on your own DWA M 150 XML file, use the release bundle: `
 - `derived/` — generated output only (materialized triples). Never hand-edit; regenerate with `make materialize`.
 - `docs/` — the GitHub Pages site: WIDOCO documentation (`index.html`, `ontology.{ttl,owl,nt,jsonld}`, `webvowl/`; `make docs`), the logo, and the design docs (`docs/design-specs/`). The standard itself is not included. `docs/explainer/` holds the source of the interactive explainer, which is currently not published.
 - `scripts/pipeline/` — materialization, SHACL shapes and validation, the severity/map chain, and the docs and explainer builds; `scripts/authoring/` — generators that edit `SDCO.rdf` and their CSV inputs (see `scripts/README.md`).
-- `severity/` — severity layer (illustrative rules); `examples/synthetic/` — invented example for `make verify`.
+- `severity/` — severity layer (illustrative rules); `examples/synthetic/` — invented example for `make verify`; `examples/dwa/`, `examples/burgstr/`, `examples/wuerselen/` — local folders for the DWA-M 150 example and real municipal data, git-ignored (copyrighted or private, never distributed).
 - `tests/` — pytest suite: structural checks, classification, SHACL shapes, mutation (sensitiveness) tests and the script self-checks (Tier 1), plus HermiT reasoning tests (Tier 2, `make test-reasoner`).
 
 ## Modeling approach

@@ -17,6 +17,9 @@ severity/fixtures/
 severity/derived/
 severity/Makefile
 severity/__pycache__/
+# Materialized output of real or copyrighted data (e.g. the DWA-M 150 example) stays local (Luis, 2026-12-05);
+# the per-dataset folders examples/dwa, examples/burgstr and examples/wuerselen carry their own ignore rules
+derived/*_materialized.*
 # release bundles
 dist/
 docs/DIN13506-2_Analysis.xlsx

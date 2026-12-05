@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `derived/m150-onto-parsed_materialized.rdf` is no longer tracked: it was derived from the copyrighted DWA-M 150 example dataset. `derived/*_materialized.*` is now git-ignored; `make materialize` still writes it locally. Earlier releases still contain the file.
+- New local, git-ignored folders `examples/dwa/`, `examples/burgstr/` and `examples/wuerselen/` for the DWA-M 150 example and real municipal data, each with its own `.gitignore`; only that file is tracked.
+
 ## [0.8.0] - 2026-12-05
 
 Minor release with a breaking change of the derived output format. No change to the SDCO axioms.

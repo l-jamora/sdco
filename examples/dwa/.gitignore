@@ -1,0 +1,4 @@
+# Copyrighted or private data: nothing in this folder is tracked except this file.
+# Never remove these rules; see examples/README.md.
+*
+!.gitignore
