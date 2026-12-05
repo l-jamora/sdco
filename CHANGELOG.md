@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-05
+
+Patch release. No change to the SDCO axioms.
+
+### Changed
+
+- Requires m150-onto 0.10.0, which aligns its agents with FOAF and its components and geometry with GeoSPARQL 1.1 (declared, not imported, so SDCO's import closure, reasoning and counts are unchanged); the release bundle and `make verify` are pinned to v0.10.0.
+
 ## [0.7.1] - 2026-12-03
 
 Patch release. No change to the ontology axioms.
