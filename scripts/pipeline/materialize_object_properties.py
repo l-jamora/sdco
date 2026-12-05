@@ -22,8 +22,8 @@ via hash before/after).
 Pass --reason to use full DL realization (via owlready2) instead, kept only as a correctness
 oracle to validate the fast path against. --reasoner picks the reasoner: pellet (default) or
 hermit. Pellet is the oracle for full datasets: on the m150-onto example (108 condition reports,
-m150-onto 0.7.0 parser, 2026-12-02) it realized in 207.5 s (231 s total) with output identical to
-the fast path (0.2 s classification, 23 s total, 159 findings, then emitted as class-valued triples). HermiT is for the small test
+parsed file of 2026-12-03, re-timed 2026-12-05) it realized in 82 s (105 s total) with output
+identical to the fast path (0.2 s classification, 23 s total, 159 findings = 318 triples). HermiT is for the small test
 fixtures only (tests/test_reasoning.py).
 
 Usage: python scripts/pipeline/materialize_object_properties.py [data.rdf]
