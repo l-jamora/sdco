@@ -9973,7 +9973,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#HoleRepair
 :HoleRepair rdf:type owl:Class ;
             rdfs:subClassOf :PointRepair ;
-            rdfs:comment "A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for DCB char (D); the corresponding pipe-side value (BCB char1 E) has no someValuesFrom wiring, so only node individuals currently materialize into this class." ;
+            rdfs:comment "A hole was repaired directly (e.g. patched) rather than by lining, injection or replacement. Used for BCB char1 (E) on pipes and DCB char (D) on nodes." ;
             rdfs:label "Hole Repair"@en .
 
 
@@ -10087,7 +10087,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#InjectedMortarRepair
 :InjectedMortarRepair rdf:type owl:Class ;
                       rdfs:subClassOf :PointRepair ;
-                      rdfs:comment "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); has no someValuesFrom wiring to hasPipeInventoryFeature, so this class is not currently reachable through materialization; DIN's node-side equivalent (DCB C, injection of sealing material) is instead mapped to InjectedSealingMaterialRepair." ;
+                      rdfs:comment "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair." ;
                       rdfs:label "Injected Mortar Repair"@en .
 
 
@@ -10279,21 +10279,21 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#LocalisedLiningOfConnectionRepair
 :LocalisedLiningOfConnectionRepair rdf:type owl:Class ;
                                    rdfs:subClassOf :PointRepair ;
-                                   rdfs:comment "A short localised lining (e.g. a 'top hat') was applied to repair a connection rather than the main wall. Used for DCB char (E); the pipe-side equivalent (BCB char1 F) has no someValuesFrom wiring, so only node individuals currently materialize into this class." ;
+                                   rdfs:comment "A short localised lining (e.g. a 'top hat') was applied to repair a connection rather than the main wall. Used for BCB char1 (F) on pipes and DCB char (E) on nodes." ;
                                    rdfs:label "Localised Lining Of Connection Repair"@en .
 
 
 ###  https://w3id.org/sdco#LocalisedLiningOfManholeOrInspectionChamberRepair
 :LocalisedLiningOfManholeOrInspectionChamberRepair rdf:type owl:Class ;
                                                    rdfs:subClassOf :PointRepair ;
-                                                   rdfs:comment "A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B), which has no someValuesFrom wiring." ;
+                                                   rdfs:comment "A short section of lining was applied inside the manhole or inspection chamber as the repair method. Used for DCB char (B); its pipe-side equivalent is LocalisedLiningOfPipeRepair (BCB char1 B)." ;
                                                    rdfs:label "Localised Lining Of Manhole Or Inspection Chamber Repair"@en .
 
 
 ###  https://w3id.org/sdco#LocalisedLiningOfPipeRepair
 :LocalisedLiningOfPipeRepair rdf:type owl:Class ;
                              rdfs:subClassOf :PointRepair ;
-                             rdfs:comment "A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization." ;
+                             rdfs:comment "A short section of pipe lining was applied as the repair method; DIN notes this combination should also be coded with BAK (Lining). Corresponds to BCB char1 (B)." ;
                              rdfs:label "Localised Lining Of Pipe Repair"@en .
 
 
@@ -10730,7 +10730,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#OtherPointRepair
 :OtherPointRepair rdf:type owl:Class ;
                   rdfs:subClassOf :PointRepair ;
-                  rdfs:comment "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent (BCB char1 Z, OtherTrenchlessRepair) has no someValuesFrom wiring." ;
+                  rdfs:comment "Some other repair method was used, with further detail in the remarks. Used for DCB char (Z); the pipe-side equivalent is OtherTrenchlessRepair (BCB char1 Z)." ;
                   rdfs:label "Other Point Repair"@en .
 
 
@@ -10755,7 +10755,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#OtherTrenchlessRepair
 :OtherTrenchlessRepair rdf:type owl:Class ;
                        rdfs:subClassOf :PointRepair ;
-                       rdfs:comment "Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z); has no someValuesFrom wiring to hasPipeInventoryFeature, so it is not currently reachable through materialization." ;
+                       rdfs:comment "Some other trenchless repair method was used, with further detail in the remarks. Corresponds to BCB char1 (Z)." ;
                        rdfs:label "Other Trenchless Repair"@en .
 
 
@@ -10846,7 +10846,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 ###  https://w3id.org/sdco#PipeReplacedRepair
 :PipeReplacedRepair rdf:type owl:Class ;
                     rdfs:subClassOf :PointRepair ;
-                    rdfs:comment "A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); unlike its node counterpart (DCB char A to WallPartRepair), this class currently has no someValuesFrom restriction wiring it to hasPipeInventoryFeature, so BCB (A) individuals are not classified into it by materialization." ;
+                    rdfs:comment "A section of pipe was replaced during the repair. Corresponds to BCB char1 (A); its node counterpart is WallPartRepair (DCB char A)." ;
                     rdfs:label "Pipe Replaced Repair"@en .
 
 
@@ -11212,7 +11212,7 @@ An example:
 ###  https://w3id.org/sdco#WallPartRepair
 :WallPartRepair rdf:type owl:Class ;
                 rdfs:subClassOf :PointRepair ;
-                rdfs:comment "Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is instead mapped to the separate PipeReplacedRepair class, which has no someValuesFrom wiring to hasPipeInventoryFeature, so BCB (A) individuals are not currently materialized into a specific repair-type class." ;
+                rdfs:comment "Part of the manhole or inspection chamber wall was replaced during the repair. Used for DCB char (A); the pipe-side code (BCB char1 A, 'pipe replaced') is mapped to the separate PipeReplacedRepair class." ;
                 rdfs:label "Wall Part Repair"@en .
 
 
