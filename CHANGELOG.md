@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-08
+
+Patch release: author and contributor metadata (requested by LOV before listing). No change to classes, properties or axioms; the derived output is unchanged.
+
+### Changed
+
+- `dcterms:creator` and `dcterms:contributor` of the ontology header carry ORCIDs, in the same "Name (ORCID URL)" form as M150-Onto: creator Luis Jamora, sole contributor Raquel Valles Gómez. Peter Gölzhäuser, Hendrik Morgenstern and Katharina Klemt-Albert are no longer listed as contributors. `sdco-dot.ttl` gives the creator's ORCID too.
+- WIDOCO documentation in `docs/` rebuilt for 0.9.1.
+- `make release-bundle` packs M150-Onto v0.10.1 by default.
+
 ## [0.9.0] - 2026-12-08
 
 Minor release: optional DOT alignment module, pinned DIN edition, scope and editorial notes. No change to the logical axioms of SDCO.rdf; the derived output is unchanged.

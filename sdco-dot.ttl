@@ -10,7 +10,7 @@
     owl:imports <https://w3id.org/sdco> , <https://w3id.org/dot> ;
     dcterms:title "SDCO-DOT alignment"@en ;
     dcterms:description "Optional alignment module that places the damage classes of SDCO below the Damage Topology Ontology (DOT 0.8)."@en ;
-    dcterms:creator "Luis Jamora" ;
+    dcterms:creator "Luis Jamora (https://orcid.org/0009-0007-7722-7798)" ;
     dcterms:license <https://opensource.org/licenses/MIT> ;
     dcterms:created "2026-12-08"^^xsd:date ;
     dcterms:references <https://w3id.org/dot/0.8> ;

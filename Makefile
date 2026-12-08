@@ -5,7 +5,7 @@ DATA ?= ../m150-onto/m150-onto-parsed.rdf
 
 .DEFAULT_GOAL := help
 M150_DIR ?= ../m150-onto
-M150_TAG ?= v0.10.0
+M150_TAG ?= v0.10.1
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
 # Severity/map output: next to the data for the public examples, else severity/derived (gitignored).
 OUT ?= $(if $(findstring examples/,$(DATA)),$(dir $(DATA)),severity/derived)
@@ -28,7 +28,7 @@ help:
 	@echo "make parse XML=in.xml OUT=out.rdf             parse a DWA M 150 XML file with ../m150-onto's OntoParser"
 	@echo "make serve [DIR=examples/synthetic]           serve a directory on http://127.0.0.1:8000 (OSM tiles need http)"
 	@echo "make verify                                   reproduce all claims about the synthetic example (PASS/FAIL)"
-	@echo "make release-bundle [M150_TAG=v0.10.0]         dist/sdco-<version>-bundle.zip (run after the release commit)"
+	@echo "make release-bundle [M150_TAG=v0.10.1]         dist/sdco-<version>-bundle.zip (run after the release commit)"
 	@echo "make regen                        regenerate char dependencies, labels, isDefinedBy and definitions blocks in SDCO.rdf"
 
 materialize:
