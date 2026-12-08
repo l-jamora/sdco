@@ -1,13 +1,10 @@
 <https://w3id.org/sdco> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.9.0> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.9.1> .
 <https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/m150-onto> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Katharina Klemt-Albert" .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Peter Gölzhäuser" .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Raquel Valles" .
+<https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/created> "2026-05-21"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/creator> "Luis Jamora" .
+<https://w3id.org/sdco> <http://purl.org/dc/terms/creator> "Luis Jamora (https://orcid.org/0009-0007-7722-7798)" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/issued> "2026-09-16"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> .
@@ -21,8 +18,8 @@
 <https://w3id.org/sdco> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#comment> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#label> "Sewer Damage Classification Ontology" .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.8.0> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.9.0" .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.9.0> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.9.1" .
 <https://w3id.org/sdco> <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 # 
 # 

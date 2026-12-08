@@ -15539,20 +15539,14 @@
     "@value" : "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833"
   } ],
   "http://purl.org/dc/terms/contributor" : [ {
-    "@value" : "Hendrik Morgenstern"
-  }, {
-    "@value" : "Katharina Klemt-Albert"
-  }, {
-    "@value" : "Peter Gölzhäuser"
-  }, {
-    "@value" : "Raquel Valles"
+    "@value" : "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)"
   } ],
   "http://purl.org/dc/terms/created" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
     "@value" : "2026-05-21"
   } ],
   "http://purl.org/dc/terms/creator" : [ {
-    "@value" : "Luis Jamora"
+    "@value" : "Luis Jamora (https://orcid.org/0009-0007-7722-7798)"
   } ],
   "http://purl.org/dc/terms/description" : [ {
     "@language" : "en",
@@ -15603,13 +15597,13 @@
     "@id" : "https://w3id.org/m150-onto"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/sdco/0.8.0"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/sdco/0.9.0"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/sdco/0.9.1"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "0.9.0"
+    "@value" : "0.9.1"
   } ],
   "http://xmlns.com/foaf/0.1/logo" : [ {
     "@id" : "https://l-jamora.github.io/sdco/logo.png"

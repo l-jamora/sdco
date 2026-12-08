@@ -7,15 +7,12 @@
 @base <https://w3id.org/sdco#> .
 
 <https://w3id.org/sdco> rdf:type owl:Ontology ;
-                         owl:versionIRI <https://w3id.org/sdco/0.9.0> ;
+                         owl:versionIRI <https://w3id.org/sdco/0.9.1> ;
                          owl:imports <https://w3id.org/m150-onto> ;
                          <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" ;
-                         <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" ,
-                                                                "Katharina Klemt-Albert" ,
-                                                                "Peter Gölzhäuser" ,
-                                                                "Raquel Valles" ;
+                         <http://purl.org/dc/terms/contributor> "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)" ;
                          <http://purl.org/dc/terms/created> "2026-05-21"^^xsd:date ;
-                         <http://purl.org/dc/terms/creator> "Luis Jamora" ;
+                         <http://purl.org/dc/terms/creator> "Luis Jamora (https://orcid.org/0009-0007-7722-7798)" ;
                          <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          <http://purl.org/dc/terms/issued> "2026-09-16"^^xsd:date ;
                          <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> ;
@@ -29,8 +26,8 @@
                          <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" ;
                          rdfs:comment "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          rdfs:label "Sewer Damage Classification Ontology" ;
-                         owl:priorVersion <https://w3id.org/sdco/0.8.0> ;
-                         owl:versionInfo "0.9.0" ;
+                         owl:priorVersion <https://w3id.org/sdco/0.9.0> ;
+                         owl:versionInfo "0.9.1" ;
                          <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 
 #################################################################
