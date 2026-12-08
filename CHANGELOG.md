@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-08
+
+Minor release: optional DOT alignment module, pinned DIN edition, scope and editorial notes. No change to the logical axioms of SDCO.rdf; the derived output is unchanged.
+
 ### Added
 
 - `sdco-dot.ttl`: optional alignment module to DOT 0.8 (`sdco:Defect` ⊑ `dot:ClassifiedDamage`, `sdco:StructuralDefect` ⊑ `dot:StructuralDamage`, `sdco:OperationalDefect` ⊑ `dot:Defect`), subclass axioms only; `SDCO.rdf` does not import it. Checked by `tests/test_dot_alignment.py`.
