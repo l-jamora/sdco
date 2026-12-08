@@ -43,7 +43,7 @@ OLD_REFS = "Add your references here. It is recommended to have them as a list."
 HEADER_FIXES = [
     ('<a href="https://w3id.org/sdco#">https://w3id.org/sdco#</a>',
      '<a href="https://w3id.org/sdco">https://w3id.org/sdco</a>'),
-    ('<a href="DIN EN 13508-2">DIN EN 13508-2</a>', 'DIN EN 13508-2'),
+    ('<a href="DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)">DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)</a>', 'DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)'),
     ('<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>', ''),
     ('href="http://dx.doi.org/', 'href="https://doi.org/'),
 ]

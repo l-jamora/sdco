@@ -1,5 +1,5 @@
 <https://w3id.org/sdco> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.8.0> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.9.0> .
 <https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/m150-onto> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Hendrik Morgenstern" .
@@ -11,9 +11,9 @@
 <https://w3id.org/sdco> <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/issued> "2026-09-16"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/modified> "2026-12-05"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sdco> <http://purl.org/dc/terms/modified> "2026-12-08"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/publisher> "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/source> "DIN EN 13508-2" .
+<https://w3id.org/sdco> <http://purl.org/dc/terms/source> "DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/title> "Sewer Damage Classification Ontology (SDCO)"@en .
 <https://w3id.org/sdco> <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.24705833" .
 <https://w3id.org/sdco> <http://purl.org/ontology/bibo/status> "stable" .
@@ -21,8 +21,8 @@
 <https://w3id.org/sdco> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#comment> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#label> "Sewer Damage Classification Ontology" .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.7.3> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.8.0" .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.8.0> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.9.0" .
 <https://w3id.org/sdco> <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 # 
 # 
@@ -39,6 +39,12 @@
 # 
 # http://www.w3.org/2004/02/skos/core#definition
 <http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#editorialNote
+<http://www.w3.org/2004/02/skos/core#editorialNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#scopeNote
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
 # 
 # 
@@ -184,7 +190,7 @@
 <https://w3id.org/sdco#hasNodeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/sdco#NodeFabric> .
 <https://w3id.org/sdco#hasNodeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/sdco#StructuralDefect> .
 <https://w3id.org/sdco#hasNodeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#label> "has node fabric damage"@en .
-<https://w3id.org/sdco#hasNodeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat Strukturschaden am Knoten"@de .
+<https://w3id.org/sdco#hasNodeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat baulichen Schaden am Knoten"@de .
 <https://w3id.org/sdco#hasNodeFabricDamage> <http://www.w3.org/2004/02/skos/core#definition> "Property linking a node fabric to a structural defect. Subproperty of has node damage."@en .
 # 
 # https://w3id.org/sdco#hasNodeFeature
@@ -216,7 +222,7 @@
 <https://w3id.org/sdco#hasNodeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/sdco#NodeOperation> .
 <https://w3id.org/sdco#hasNodeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/sdco#OperationalDefect> .
 <https://w3id.org/sdco#hasNodeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#label> "has node operation damage"@en .
-<https://w3id.org/sdco#hasNodeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat Betriebsschaden am Knoten"@de .
+<https://w3id.org/sdco#hasNodeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat betrieblichen Schaden am Knoten"@de .
 <https://w3id.org/sdco#hasNodeOperationDamage> <http://www.w3.org/2004/02/skos/core#definition> "Property linking a node operation to an operational defect. Subproperty of has node damage."@en .
 # 
 # https://w3id.org/sdco#hasNodeType
@@ -258,7 +264,7 @@
 <https://w3id.org/sdco#hasPipeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/sdco#PipeFabric> .
 <https://w3id.org/sdco#hasPipeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/sdco#StructuralDefect> .
 <https://w3id.org/sdco#hasPipeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#label> "has pipe fabric damage"@en .
-<https://w3id.org/sdco#hasPipeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat Strukturschaden am Rohr"@de .
+<https://w3id.org/sdco#hasPipeFabricDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat baulichen Schaden am Rohr"@de .
 <https://w3id.org/sdco#hasPipeFabricDamage> <http://www.w3.org/2004/02/skos/core#definition> "Property linking a pipe fabric to a structural defect. Subproperty of has pipe damage."@en .
 # 
 # https://w3id.org/sdco#hasPipeFeature
@@ -290,7 +296,7 @@
 <https://w3id.org/sdco#hasPipeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/sdco#PipeOperation> .
 <https://w3id.org/sdco#hasPipeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/sdco#OperationalDefect> .
 <https://w3id.org/sdco#hasPipeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#label> "has pipe operation damage"@en .
-<https://w3id.org/sdco#hasPipeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat Betriebsschaden am Rohr"@de .
+<https://w3id.org/sdco#hasPipeOperationDamage> <http://www.w3.org/2000/01/rdf-schema#label> "hat betrieblichen Schaden am Rohr"@de .
 <https://w3id.org/sdco#hasPipeOperationDamage> <http://www.w3.org/2004/02/skos/core#definition> "Property linking a pipe operation to an operational defect. Subproperty of has pipe damage."@en .
 # 
 # https://w3id.org/sdco#hasStartNodeType
@@ -312,6 +318,7 @@
 <https://w3id.org/sdco#hasTerminationReason> <http://www.w3.org/2000/01/rdf-schema#label> "has termination reason"@en .
 <https://w3id.org/sdco#hasTerminationReason> <http://www.w3.org/2000/01/rdf-schema#label> "hat Abbruchgrund"@de .
 <https://w3id.org/sdco#hasTerminationReason> <http://www.w3.org/2004/02/skos/core#definition> "Property linking a condition report to a cause."@en .
+<https://w3id.org/sdco#hasTerminationReason> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #18): the property carries both characterization 1 (reason) and characterization 2 (completeness status) of BDC, so it cannot be functional and its range Cause fits the status values poorly."@en .
 # 
 # https://w3id.org/sdco#hasVerticalCurvatureDirection
 <https://w3id.org/sdco#hasVerticalCurvatureDirection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -790,6 +797,7 @@ _:genid73 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/sdco#BAD> <http://www.w3.org/2000/01/rdf-schema#label> "BAD (Defective Brickwork Or Masonry)"@en .
 <https://w3id.org/sdco#BAD> <http://www.w3.org/2000/01/rdf-schema#label> "BAD (Defektes Mauerwerk)"@de .
 <https://w3id.org/sdco#BAD> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAD of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveBrickworkOrMasonry (defective brickwork or masonry) through the property hasPipeFabricDamage."@en .
+<https://w3id.org/sdco#BAD> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#BAD1_A
 <https://w3id.org/sdco#BAD1_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1758,6 +1766,7 @@ _:genid265 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/sdco#BAJ> <http://www.w3.org/2000/01/rdf-schema#label> "BAJ (Displaced Joint)"@en .
 <https://w3id.org/sdco#BAJ> <http://www.w3.org/2000/01/rdf-schema#label> "BAJ (Verschobene Verbindung)"@de .
 <https://w3id.org/sdco#BAJ> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAJ of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasPipeFabricDamage."@en .
+<https://w3id.org/sdco#BAJ> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#BAJ_A
 <https://w3id.org/sdco#BAJ_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1846,6 +1855,7 @@ _:genid282 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/sdco#BAK> <http://www.w3.org/2000/01/rdf-schema#label> "BAK (Feststellung der Innenauskleidung)"@de .
 <https://w3id.org/sdco#BAK> <http://www.w3.org/2000/01/rdf-schema#label> "BAK (Lining)"@en .
 <https://w3id.org/sdco#BAK> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAK of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Lining (lining) through the property hasPipeFabricDamage."@en .
+<https://w3id.org/sdco#BAK> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#BAK1_A
 <https://w3id.org/sdco#BAK1_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -2318,6 +2328,7 @@ _:genid379 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/sdco#BAL> <http://www.w3.org/2000/01/rdf-schema#label> "BAL (Defective Repair)"@en .
 <https://w3id.org/sdco#BAL> <http://www.w3.org/2000/01/rdf-schema#label> "BAL (Schadhafte Reparatur)"@de .
 <https://w3id.org/sdco#BAL> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAL of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveRepair (defective repair) through the property hasPipeFabricDamage."@en .
+<https://w3id.org/sdco#BAL> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#BAL1_A
 <https://w3id.org/sdco#BAL1_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -4302,9 +4313,10 @@ _:genid771 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco
 _:genid771 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasPipeInventoryFeature> .
 _:genid771 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#BCD> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code BCD" .
-<https://w3id.org/sdco#BCD> <http://www.w3.org/2000/01/rdf-schema#label> "BCD (Knotentyp)"@de .
+<https://w3id.org/sdco#BCD> <http://www.w3.org/2000/01/rdf-schema#label> "BCD (Art des Knotens)"@de .
 <https://w3id.org/sdco#BCD> <http://www.w3.org/2000/01/rdf-schema#label> "BCD (Node Type)"@en .
 <https://w3id.org/sdco#BCD> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCD of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en .
+<https://w3id.org/sdco#BCD> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en .
 # 
 # https://w3id.org/sdco#BCD_A
 <https://w3id.org/sdco#BCD_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -4470,7 +4482,7 @@ _:genid806 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco
 _:genid806 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasStartNodeType> .
 _:genid806 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#BCD_X> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code BCD, characterization 1 = X" .
-<https://w3id.org/sdco#BCD_X> <http://www.w3.org/2000/01/rdf-schema#label> "BCD Charakterisierung 1=X (Örtlich definierter Knotentyp)"@de .
+<https://w3id.org/sdco#BCD_X> <http://www.w3.org/2000/01/rdf-schema#label> "BCD Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"@de .
 <https://w3id.org/sdco#BCD_X> <http://www.w3.org/2000/01/rdf-schema#label> "BCD char1=X (Special Node Type)"@en .
 <https://w3id.org/sdco#BCD_X> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCD whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType."@en .
 # 
@@ -4510,9 +4522,10 @@ _:genid813 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco
 _:genid813 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasPipeInventoryFeature> .
 _:genid813 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#BCE> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code BCE" .
-<https://w3id.org/sdco#BCE> <http://www.w3.org/2000/01/rdf-schema#label> "BCE (Knotentyp)"@de .
+<https://w3id.org/sdco#BCE> <http://www.w3.org/2000/01/rdf-schema#label> "BCE (Art des Knotens)"@de .
 <https://w3id.org/sdco#BCE> <http://www.w3.org/2000/01/rdf-schema#label> "BCE (Node Type)"@en .
 <https://w3id.org/sdco#BCE> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCE of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en .
+<https://w3id.org/sdco#BCE> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en .
 # 
 # https://w3id.org/sdco#BCE_A
 <https://w3id.org/sdco#BCE_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -4678,7 +4691,7 @@ _:genid848 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdco
 _:genid848 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasFinishNodeType> .
 _:genid848 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#BCE_X> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code BCE, characterization 1 = X" .
-<https://w3id.org/sdco#BCE_X> <http://www.w3.org/2000/01/rdf-schema#label> "BCE Charakterisierung 1=X (Örtlich definierter Knotentyp)"@de .
+<https://w3id.org/sdco#BCE_X> <http://www.w3.org/2000/01/rdf-schema#label> "BCE Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"@de .
 <https://w3id.org/sdco#BCE_X> <http://www.w3.org/2000/01/rdf-schema#label> "BCE char1=X (Special Node Type)"@en .
 <https://w3id.org/sdco#BCE_X> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCE whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType."@en .
 # 
@@ -5983,7 +5996,7 @@ _:genid1032 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#ContinuationFlowControl> <http://www.w3.org/2000/01/rdf-schema#comment> "Records that the flow-control device controls the continuing (foul-water) flow rather than an overflow. Used for DCK char2 (A)." .
 <https://w3id.org/sdco#ContinuationFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char2 (A)" .
 <https://w3id.org/sdco#ContinuationFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Continuation Flow Control"@en .
-<https://w3id.org/sdco#ContinuationFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Weiterleitende Durchflussregulierung"@de .
+<https://w3id.org/sdco#ContinuationFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung"@de .
 # 
 # https://w3id.org/sdco#CorrectConnection
 <https://w3id.org/sdco#CorrectConnection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -7384,6 +7397,7 @@ _:genid1287 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#DAJ> <http://www.w3.org/2000/01/rdf-schema#label> "DAJ (Displaced Joint)"@en .
 <https://w3id.org/sdco#DAJ> <http://www.w3.org/2000/01/rdf-schema#label> "DAJ (Verschobene Verbindung)"@de .
 <https://w3id.org/sdco#DAJ> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAJ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasNodeFabricDamage."@en .
+<https://w3id.org/sdco#DAJ> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#DAJ_A
 <https://w3id.org/sdco#DAJ_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -7472,6 +7486,7 @@ _:genid1304 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#DAK> <http://www.w3.org/2000/01/rdf-schema#label> "DAK (Feststellung der Innenauskleidung)"@de .
 <https://w3id.org/sdco#DAK> <http://www.w3.org/2000/01/rdf-schema#label> "DAK (Lining)"@en .
 <https://w3id.org/sdco#DAK> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAK of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Lining (lining) through the property hasNodeFabricDamage."@en .
+<https://w3id.org/sdco#DAK> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#DAK1_A
 <https://w3id.org/sdco#DAK1_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -7944,6 +7959,7 @@ _:genid1401 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#DAL> <http://www.w3.org/2000/01/rdf-schema#label> "DAL (Defective Repair)"@en .
 <https://w3id.org/sdco#DAL> <http://www.w3.org/2000/01/rdf-schema#label> "DAL (Schadhafte Reparatur)"@de .
 <https://w3id.org/sdco#DAL> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAL of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveRepair (defective repair) through the property hasNodeFabricDamage."@en .
+<https://w3id.org/sdco#DAL> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#DAL_A
 <https://w3id.org/sdco#DAL_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -8592,6 +8608,7 @@ _:genid1528 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#DAR> <http://www.w3.org/2000/01/rdf-schema#label> "DAR (Defective Cover Or Frame)"@en .
 <https://w3id.org/sdco#DAR> <http://www.w3.org/2000/01/rdf-schema#label> "DAR (Schäden an Abdeckung oder Rahmen)"@de .
 <https://w3id.org/sdco#DAR> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAR of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveCoverOrFrame (defective cover or frame) through the property hasNodeFabricDamage."@en .
+<https://w3id.org/sdco#DAR> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
 # 
 # https://w3id.org/sdco#DAR_A
 <https://w3id.org/sdco#DAR_A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -10422,7 +10439,7 @@ _:genid1895 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#ha
 _:genid1895 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCG1_X> <http://www.w3.org/2000/01/rdf-schema#comment> "If prefixed with X, then local section defined by the employing authority." .
 <https://w3id.org/sdco#DCG1_X> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCG, characterization 1 = X" .
-<https://w3id.org/sdco#DCG1_X> <http://www.w3.org/2000/01/rdf-schema#label> "DCG Charakterisierung 1=X (Örtlich definierte Anschlussleitung)"@de .
+<https://w3id.org/sdco#DCG1_X> <http://www.w3.org/2000/01/rdf-schema#label> "DCG Charakterisierung 1=X (Vom Auftraggeber definierte Anschlussleitung)"@de .
 <https://w3id.org/sdco#DCG1_X> <http://www.w3.org/2000/01/rdf-schema#label> "DCG char1=X (Locally Defined Connecting Pipeline)"@en .
 # 
 # https://w3id.org/sdco#DCG1_Z
@@ -11013,7 +11030,7 @@ _:genid2013 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2013 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2013 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK" .
-<https://w3id.org/sdco#DCK> <http://www.w3.org/2000/01/rdf-schema#label> "DCK (Durchflussregulierung (Bauwerk))"@de .
+<https://w3id.org/sdco#DCK> <http://www.w3.org/2000/01/rdf-schema#label> "DCK (Abflussregulierung)"@de .
 <https://w3id.org/sdco#DCK> <http://www.w3.org/2000/01/rdf-schema#label> "DCK (Flow Control)"@en .
 <https://w3id.org/sdco#DCK> <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCK of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class FlowControl (flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11037,7 +11054,7 @@ _:genid2018 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2018 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2018 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_A> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = A" .
-<https://w3id.org/sdco#DCK1_A> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=A (Durchflussregulierung durch Wehr)"@de .
+<https://w3id.org/sdco#DCK1_A> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=A (Abflussregulierung durch Wehr)"@de .
 <https://w3id.org/sdco#DCK1_A> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=A (Weir Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_A> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is A. It is linked to the class WeirFlowControl (weir flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11061,7 +11078,7 @@ _:genid2023 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2023 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2023 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_B> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = B" .
-<https://w3id.org/sdco#DCK1_B> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=B (Durchflussregulierung durch Heber)"@de .
+<https://w3id.org/sdco#DCK1_B> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=B (Abflussregulierung durch Heber)"@de .
 <https://w3id.org/sdco#DCK1_B> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=B (Syphon Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_B> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is B. It is linked to the class SyphonFlowControl (syphon flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11085,7 +11102,7 @@ _:genid2028 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2028 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2028 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_C> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = C" .
-<https://w3id.org/sdco#DCK1_C> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=C (Durchflussregulierung durch Öffnungsklappe)"@de .
+<https://w3id.org/sdco#DCK1_C> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=C (Abflussregulierung durch Öffnungsklappe)"@de .
 <https://w3id.org/sdco#DCK1_C> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=C (Orifice Plate Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_C> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is C. It is linked to the class OrificePlateFlowControl (orifice plate flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11109,7 +11126,7 @@ _:genid2033 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2033 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2033 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_D> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = D" .
-<https://w3id.org/sdco#DCK1_D> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=D (Durchflussregulierung durch Wirbeldrossel)"@de .
+<https://w3id.org/sdco#DCK1_D> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=D (Abflussregulierung durch Wirbeldrossel)"@de .
 <https://w3id.org/sdco#DCK1_D> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=D (Vortex Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_D> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is D. It is linked to the class VortexFlowControl (vortex flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11133,7 +11150,7 @@ _:genid2038 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2038 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2038 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_E> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = E" .
-<https://w3id.org/sdco#DCK1_E> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=E (Durchflussregulierung durch Absperrschieber)"@de .
+<https://w3id.org/sdco#DCK1_E> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=E (Abflussregulierung durch Absperrschieber)"@de .
 <https://w3id.org/sdco#DCK1_E> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=E (Gate Valve Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_E> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is E. It is linked to the class GateValveFlowControl (gate valve flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11157,7 +11174,7 @@ _:genid2043 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2043 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2043 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_F> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = F" .
-<https://w3id.org/sdco#DCK1_F> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=F (Durchflussregulierung durch abflussabhängigen Absperrschieber)"@de .
+<https://w3id.org/sdco#DCK1_F> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=F (Abflussregulierung durch abflussabhängigen Absperrschieber)"@de .
 <https://w3id.org/sdco#DCK1_F> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=F (Float Operated Gate Valve Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_F> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is F. It is linked to the class FloatOperatedGateValveFlowControl (float operated gate valve flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11181,7 +11198,7 @@ _:genid2048 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2048 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2048 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_G> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = G" .
-<https://w3id.org/sdco#DCK1_G> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=G (Durchflussregulierung durch Messgerinne)"@de .
+<https://w3id.org/sdco#DCK1_G> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=G (Abflussregulierung durch Messgerinne)"@de .
 <https://w3id.org/sdco#DCK1_G> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=G (Venturi Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_G> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is G. It is linked to the class VenturiFlowControl (venturi flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11205,7 +11222,7 @@ _:genid2053 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2053 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2053 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_H> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = H" .
-<https://w3id.org/sdco#DCK1_H> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=H (Durchflussregulierung durch Rückschlagklappe)"@de .
+<https://w3id.org/sdco#DCK1_H> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=H (Abflussregulierung durch Rückschlagklappe)"@de .
 <https://w3id.org/sdco#DCK1_H> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=H (Flap Valve Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_H> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is H. It is linked to the class FlapValveFlowControl (flap valve flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11229,7 +11246,7 @@ _:genid2058 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2058 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2058 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_I> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = I" .
-<https://w3id.org/sdco#DCK1_I> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=I (Durchflussregulierung durch Rechen/Sieb)"@de .
+<https://w3id.org/sdco#DCK1_I> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=I (Abflussregulierung durch Rechen/Sieb)"@de .
 <https://w3id.org/sdco#DCK1_I> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=I (Screens Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_I> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is I. It is linked to the class ScreensFlowControl (screens flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11253,7 +11270,7 @@ _:genid2063 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2063 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2063 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK1_Z> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 1 = Z" .
-<https://w3id.org/sdco#DCK1_Z> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=Z (Andere Durchflussregulierung)"@de .
+<https://w3id.org/sdco#DCK1_Z> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 1=Z (Andere Abflussregulierung)"@de .
 <https://w3id.org/sdco#DCK1_Z> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char1=Z (Other Flow Control)"@en .
 <https://w3id.org/sdco#DCK1_Z> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose first characterization is Z. It is linked to the class OtherFlowControl (other flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11278,7 +11295,7 @@ _:genid2068 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#ha
 _:genid2068 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCK2_A> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/sdco#DCK2_B> .
 <https://w3id.org/sdco#DCK2_A> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCK, characterization 2 = A" .
-<https://w3id.org/sdco#DCK2_A> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 2=A (Weiterleitende Durchflussregulierung)"@de .
+<https://w3id.org/sdco#DCK2_A> <http://www.w3.org/2000/01/rdf-schema#label> "DCK Charakterisierung 2=A (Durchflussregulierung)"@de .
 <https://w3id.org/sdco#DCK2_A> <http://www.w3.org/2000/01/rdf-schema#label> "DCK char2=A (Continuation Flow Control)"@en .
 <https://w3id.org/sdco#DCK2_A> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCK whose second characterization is A. It is linked to the class ContinuationFlowControl (continuation flow control) through the property hasNodeInventoryFeature."@en .
 # 
@@ -11680,7 +11697,7 @@ _:genid2146 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://w3id.org/sdc
 _:genid2146 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/sdco#hasNodeInventoryFeature> .
 _:genid2146 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/sdco#DCO_X> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, main code DCO, characterization 1 = X" .
-<https://w3id.org/sdco#DCO_X> <http://www.w3.org/2000/01/rdf-schema#label> "DCO Charakterisierung 1=X (Örtlich definierter Querschnitt)"@de .
+<https://w3id.org/sdco#DCO_X> <http://www.w3.org/2000/01/rdf-schema#label> "DCO Charakterisierung 1=X (Vom Auftraggeber definierter Querschnitt)"@de .
 <https://w3id.org/sdco#DCO_X> <http://www.w3.org/2000/01/rdf-schema#label> "DCO char1=X (Locally Defined Cross Section)"@en .
 <https://w3id.org/sdco#DCO_X> <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCO whose first characterization is X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en .
 # 
@@ -12718,7 +12735,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (H)" .
-<https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Rückschlagklappe"@de .
+<https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Rückschlagklappe"@de .
 <https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Flap Valve Flow Control"@en .
 <https://w3id.org/sdco#FlapValveFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_H."@en .
 # 
@@ -12726,7 +12743,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (F)" .
-<https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch abflussabhängigen Absperrschieber"@de .
+<https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch abflussabhängigen Absperrschieber"@de .
 <https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Float Operated Gate Valve Flow Control"@en .
 <https://w3id.org/sdco#FloatOperatedGateValveFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_F."@en .
 # 
@@ -12735,7 +12752,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#FlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#Inventory> .
 <https://w3id.org/sdco#FlowControl> <http://www.w3.org/2000/01/rdf-schema#comment> "Used to describe DCK: Flow Control"@en .
 <https://w3id.org/sdco#FlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK" .
-<https://w3id.org/sdco#FlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung (Bauwerk)"@de .
+<https://w3id.org/sdco#FlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung"@de .
 <https://w3id.org/sdco#FlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Flow Control"@en .
 # 
 # https://w3id.org/sdco#FlowFromIncomingPipe
@@ -12790,7 +12807,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (E)" .
-<https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Absperrschieber"@de .
+<https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Absperrschieber"@de .
 <https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Gate Valve Flow Control"@en .
 <https://w3id.org/sdco#GateValveFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_E."@en .
 # 
@@ -13042,6 +13059,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (C)" .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Injected Mortar Repair"@en .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Mörtelinjizierung"@de .
+<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en .
 # 
 # https://w3id.org/sdco#InjectedSealingMaterialRepair
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13050,6 +13068,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCB char (C)" .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Injected Sealing Material Repair"@en .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Injektion von Dichtmittel"@de .
+<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en .
 # 
 # https://w3id.org/sdco#InspectionChamber
 <https://w3id.org/sdco#InspectionChamber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13288,7 +13307,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#LocallyDefinedConnectingPipeline> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#ConnectingPipeline> .
 <https://w3id.org/sdco#LocallyDefinedConnectingPipeline> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCG char1 (X)" .
 <https://w3id.org/sdco#LocallyDefinedConnectingPipeline> <http://www.w3.org/2000/01/rdf-schema#label> "Locally Defined Connecting Pipeline"@en .
-<https://w3id.org/sdco#LocallyDefinedConnectingPipeline> <http://www.w3.org/2000/01/rdf-schema#label> "Örtlich definierte Anschlussleitung"@de .
+<https://w3id.org/sdco#LocallyDefinedConnectingPipeline> <http://www.w3.org/2000/01/rdf-schema#label> "Vom Auftraggeber definierte Anschlussleitung"@de .
 <https://w3id.org/sdco#LocallyDefinedConnectingPipeline> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCG1_X."@en .
 # 
 # https://w3id.org/sdco#LocallyDefinedCrossSection
@@ -13296,7 +13315,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#LocallyDefinedCrossSection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#CrossSection> .
 <https://w3id.org/sdco#LocallyDefinedCrossSection> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCO char1 (X)" .
 <https://w3id.org/sdco#LocallyDefinedCrossSection> <http://www.w3.org/2000/01/rdf-schema#label> "Locally Defined Cross Section"@en .
-<https://w3id.org/sdco#LocallyDefinedCrossSection> <http://www.w3.org/2000/01/rdf-schema#label> "Örtlich definierter Querschnitt"@de .
+<https://w3id.org/sdco#LocallyDefinedCrossSection> <http://www.w3.org/2000/01/rdf-schema#label> "Vom Auftraggeber definierter Querschnitt"@de .
 <https://w3id.org/sdco#LocallyDefinedCrossSection> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCO_X."@en .
 # 
 # https://w3id.org/sdco#Location
@@ -13560,6 +13579,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#NodeFabric> <http://www.w3.org/2000/01/rdf-schema#label> "Node Fabric"@en .
 <https://w3id.org/sdco#NodeFabric> <http://www.w3.org/2000/01/rdf-schema#label> "Struktur von Schächten und Inspektionsöffnungen"@de .
 <https://w3id.org/sdco#NodeFabric> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes DAA, DAB, DAC, DAD, DAE, DAF and 12 more, e.g. DAA for a deformation."@en .
+<https://w3id.org/sdco#NodeFabric> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the node fabric (main codes DA...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en .
 # 
 # https://w3id.org/sdco#NodeInventory
 <https://w3id.org/sdco#NodeInventory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13567,6 +13587,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#NodeInventory> <http://www.w3.org/2000/01/rdf-schema#label> "Bestandsaufnahme von Schächten und Inspektionsöffnungen"@de .
 <https://w3id.org/sdco#NodeInventory> <http://www.w3.org/2000/01/rdf-schema#label> "Node Inventory"@en .
 <https://w3id.org/sdco#NodeInventory> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes DCA, DCB, DCG, DCH, DCI, DCJ and 5 more, e.g. DCA for a node connection."@en .
+<https://w3id.org/sdco#NodeInventory> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the node inventory (main codes DC...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en .
 # 
 # https://w3id.org/sdco#NodeOperation
 <https://w3id.org/sdco#NodeOperation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13574,6 +13595,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#NodeOperation> <http://www.w3.org/2000/01/rdf-schema#label> "Betrieb von Schächten und Inspektionsöffnungen"@de .
 <https://w3id.org/sdco#NodeOperation> <http://www.w3.org/2000/01/rdf-schema#label> "Node Operation"@en .
 <https://w3id.org/sdco#NodeOperation> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes DBA, DBB, DBC, DBD, DBE, DBF and 2 more, e.g. DBA for roots."@en .
+<https://w3id.org/sdco#NodeOperation> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the node operation (main codes DB...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en .
 # 
 # https://w3id.org/sdco#NodeOther
 <https://w3id.org/sdco#NodeOther> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13581,13 +13603,14 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#NodeOther> <http://www.w3.org/2000/01/rdf-schema#label> "Node Other"@en .
 <https://w3id.org/sdco#NodeOther> <http://www.w3.org/2000/01/rdf-schema#label> "Weitere Kodes für Schächte und Inspektionsöffnungen"@de .
 <https://w3id.org/sdco#NodeOther> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes DDA, DDB, DDC, DDD, DDE, DDF and 1 more, e.g. DDA for a general photograph."@en .
+<https://w3id.org/sdco#NodeOther> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the node other (main codes DD...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en .
 # 
 # https://w3id.org/sdco#NodeType
 <https://w3id.org/sdco#NodeType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#NodeType> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#Inventory> .
 <https://w3id.org/sdco#NodeType> <http://www.w3.org/2000/01/rdf-schema#comment> "The type of node; manhole, inspection chamber, rodding eye, lamp hole, outfall, major connection without a chamber, or an employing-authority-defined type; at the start or finish of the pipeline inspection. Used for BCD (start node) and BCE (finish node), which share the same characterization values as this class's subclasses." .
 <https://w3id.org/sdco#NodeType> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCD/BCE" .
-<https://w3id.org/sdco#NodeType> <http://www.w3.org/2000/01/rdf-schema#label> "Knotentyp"@de .
+<https://w3id.org/sdco#NodeType> <http://www.w3.org/2000/01/rdf-schema#label> "Art des Knotens"@de .
 <https://w3id.org/sdco#NodeType> <http://www.w3.org/2000/01/rdf-schema#label> "Node Type"@en .
 # 
 # https://w3id.org/sdco#NotEvident
@@ -13659,7 +13682,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#OrificePlateFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#OrificePlateFlowControl> <http://www.w3.org/2000/01/rdf-schema#comment> "A plate with a fixed opening used to restrict or regulate flow. Used for DCK char1 (C)." .
 <https://w3id.org/sdco#OrificePlateFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (C)" .
-<https://w3id.org/sdco#OrificePlateFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Öffnungsklappe"@de .
+<https://w3id.org/sdco#OrificePlateFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Öffnungsklappe"@de .
 <https://w3id.org/sdco#OrificePlateFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Orifice Plate Flow Control"@en .
 # 
 # https://w3id.org/sdco#OtherAtmosphereWithin
@@ -13762,7 +13785,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (Z)" .
-<https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Andere Durchflussregulierung"@de .
+<https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Andere Abflussregulierung"@de .
 <https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Other Flow Control"@en .
 <https://w3id.org/sdco#OtherFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_Z."@en .
 # 
@@ -13773,6 +13796,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Other Injected Sealing Material Repair"@en .
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Injizierung mit anderem Dichtmittel"@de .
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code BCB_D."@en .
+<https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en .
 # 
 # https://w3id.org/sdco#OtherLiningDefect
 <https://w3id.org/sdco#OtherLiningDefect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13931,6 +13955,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#PipeFabric> <http://www.w3.org/2000/01/rdf-schema#label> "Pipe Fabric"@en .
 <https://w3id.org/sdco#PipeFabric> <http://www.w3.org/2000/01/rdf-schema#label> "Struktur der Rohrleitung"@de .
 <https://w3id.org/sdco#PipeFabric> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes BAA, BAB, BAC, BAD, BAE, BAF and 10 more, e.g. BAA for a deformation."@en .
+<https://w3id.org/sdco#PipeFabric> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the pipe fabric (main codes BA...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en .
 # 
 # https://w3id.org/sdco#PipeInventory
 <https://w3id.org/sdco#PipeInventory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13938,6 +13963,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#PipeInventory> <http://www.w3.org/2000/01/rdf-schema#label> "Bestandsaufnahme der Rohrleitung"@de .
 <https://w3id.org/sdco#PipeInventory> <http://www.w3.org/2000/01/rdf-schema#label> "Pipe Inventory"@en .
 <https://w3id.org/sdco#PipeInventory> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes BCA, BCB, BCC, BCD and BCE, e.g. BCA for a connection."@en .
+<https://w3id.org/sdco#PipeInventory> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the pipe inventory (main codes BC...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en .
 # 
 # https://w3id.org/sdco#PipeOperation
 <https://w3id.org/sdco#PipeOperation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13945,6 +13971,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#PipeOperation> <http://www.w3.org/2000/01/rdf-schema#label> "Betrieb der Rohrleitung"@de .
 <https://w3id.org/sdco#PipeOperation> <http://www.w3.org/2000/01/rdf-schema#label> "Pipe Operation"@en .
 <https://w3id.org/sdco#PipeOperation> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes BBA, BBB, BBC, BBD, BBE, BBF and 2 more, e.g. BBA for roots."@en .
+<https://w3id.org/sdco#PipeOperation> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the pipe operation (main codes BB...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en .
 # 
 # https://w3id.org/sdco#PipeOther
 <https://w3id.org/sdco#PipeOther> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13952,6 +13979,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#PipeOther> <http://www.w3.org/2000/01/rdf-schema#label> "Pipe Other"@en .
 <https://w3id.org/sdco#PipeOther> <http://www.w3.org/2000/01/rdf-schema#label> "Weitere Kodes der Rohrleitung"@de .
 <https://w3id.org/sdco#PipeOther> <http://www.w3.org/2004/02/skos/core#definition> "Category of SDCO grouping the main codes BDA, BDB, BDC, BDD, BDE, BDF and 1 more, e.g. BDA for a general photograph."@en .
+<https://w3id.org/sdco#PipeOther> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: named after the pipe other (main codes BD...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en .
 # 
 # https://w3id.org/sdco#PipeReplacedRepair
 <https://w3id.org/sdco#PipeReplacedRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -14062,6 +14090,8 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#Reference> <http://www.w3.org/2000/01/rdf-schema#comment> "The `Reference` superclass maps damage codes to their respective SDCO classes.\n\nAn example:\n- An individual `Condition[PipeID]_[Station]_[ConditionCode] hasConditionCode \"DAB\" AND hasCharacterization1 \"B\" AND hasCharacterization2 \"A\"` --> In other words, an individual condition report has the condition DAB (which is a Fissure, according to the DIN EN 13508-2 standard), and is classified into both DAB1_B (char1 \"B\", a Crack Fissure) and DAB2_A (char2 \"A\", a Vertical orientation) — two separate sibling subclasses of DAB, not one combined class.\n\n- This superclass recognizes the data properties given and maps them correctly through rdfs:subClassOf to their respective classes. --> `hasNodeFabricDamage CrackFissure AND hasDamageOrientation Vertical`. This is done through reasoning and through the materialization process detailed in the README.md."@en .
 <https://w3id.org/sdco#Reference> <http://www.w3.org/2000/01/rdf-schema#label> "Bezug"@de .
 <https://w3id.org/sdco#Reference> <http://www.w3.org/2000/01/rdf-schema#label> "Reference"@en .
+<https://w3id.org/sdco#Reference> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."@en .
+<https://w3id.org/sdco#Reference> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."@en .
 # 
 # https://w3id.org/sdco#ReinforcementProjectingFromSurface
 <https://w3id.org/sdco#ReinforcementProjectingFromSurface> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -14131,7 +14161,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (I)" .
-<https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Rechen/Sieb"@de .
+<https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Rechen/Sieb"@de .
 <https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Screens Flow Control"@en .
 <https://w3id.org/sdco#ScreensFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_I."@en .
 # 
@@ -14205,7 +14235,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#SpecialNodeType> <http://www.w3.org/2000/01/rdf-schema#comment> "A node type defined locally by the employing authority, coded with an X-prefixed value rather than one of the standard's own letters. Used for BCD (X) and BCE (X)." .
 <https://w3id.org/sdco#SpecialNodeType> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCD/BCE (X)" .
 <https://w3id.org/sdco#SpecialNodeType> <http://www.w3.org/2000/01/rdf-schema#label> "Special Node Type"@en .
-<https://w3id.org/sdco#SpecialNodeType> <http://www.w3.org/2000/01/rdf-schema#label> "Örtlich definierter Knotentyp"@de .
+<https://w3id.org/sdco#SpecialNodeType> <http://www.w3.org/2000/01/rdf-schema#label> "Vom Auftraggeber definierter Knotentyp"@de .
 # 
 # https://w3id.org/sdco#StarFissure
 <https://w3id.org/sdco#StarFissure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -14228,8 +14258,8 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#StructuralDefect> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#Defect> .
 <https://w3id.org/sdco#StructuralDefect> <http://www.w3.org/2000/01/rdf-schema#comment> "Groups the standard's fabric-condition codes (BA.. for pipes, DA.. for nodes); deformation, fissures, breaks, defective brickwork, surface damage, linings, repairs and similar; describing damage to the physical structure of the pipe or chamber. SDCO uses StructuralDefect as the parent of these classes, referenced via hasPipeFabricDamage/hasNodeFabricDamage." .
 <https://w3id.org/sdco#StructuralDefect> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, 8.2 heading; 11.2 heading" .
+<https://w3id.org/sdco#StructuralDefect> <http://www.w3.org/2000/01/rdf-schema#label> "Baulicher Schaden"@de .
 <https://w3id.org/sdco#StructuralDefect> <http://www.w3.org/2000/01/rdf-schema#label> "Structural Defect"@en .
-<https://w3id.org/sdco#StructuralDefect> <http://www.w3.org/2000/01/rdf-schema#label> "Struktureller Schaden"@de .
 # 
 # https://w3id.org/sdco#Surface
 <https://w3id.org/sdco#Surface> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -14259,7 +14289,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (B)" .
-<https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Heber"@de .
+<https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Heber"@de .
 <https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Syphon Flow Control"@en .
 <https://w3id.org/sdco#SyphonFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_B."@en .
 # 
@@ -14324,7 +14354,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#VenturiFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#VenturiFlowControl> <http://www.w3.org/2000/01/rdf-schema#comment> "A measuring flume (e.g. a venturi) used to gauge flow rather than to physically control it. Used for DCK char1 (G)." .
 <https://w3id.org/sdco#VenturiFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (G)" .
-<https://w3id.org/sdco#VenturiFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Messgerinne"@de .
+<https://w3id.org/sdco#VenturiFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Messgerinne"@de .
 <https://w3id.org/sdco#VenturiFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Venturi Flow Control"@en .
 # 
 # https://w3id.org/sdco#Vermin
@@ -14372,7 +14402,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#VortexFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#VortexFlowControl> <http://www.w3.org/2000/01/rdf-schema#comment> "A vortex-type flow control device, which limits flow rate using a swirling flow pattern rather than a moving mechanical part. Used for DCK char1 (D)." .
 <https://w3id.org/sdco#VortexFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (D)" .
-<https://w3id.org/sdco#VortexFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Wirbeldrossel"@de .
+<https://w3id.org/sdco#VortexFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Wirbeldrossel"@de .
 <https://w3id.org/sdco#VortexFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Vortex Flow Control"@en .
 # 
 # https://w3id.org/sdco#WallInfiltration
@@ -14419,7 +14449,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#FlowControl> .
 <https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCK char1 (A)" .
-<https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Durchflussregulierung durch Wehr"@de .
+<https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Abflussregulierung durch Wehr"@de .
 <https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/2000/01/rdf-schema#label> "Weir Flow Control"@en .
 <https://w3id.org/sdco#WeirFlowControl> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCK1_A."@en .
 # 

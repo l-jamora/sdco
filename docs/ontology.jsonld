@@ -15527,6 +15527,12 @@
   "@id" : "http://www.w3.org/2004/02/skos/core#definition",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#editorialNote",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#scopeNote",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "https://w3id.org/sdco",
   "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
   "http://purl.org/dc/terms/bibliographicCitation" : [ {
@@ -15561,14 +15567,14 @@
   } ],
   "http://purl.org/dc/terms/modified" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
-    "@value" : "2026-12-05"
+    "@value" : "2026-12-08"
   } ],
   "http://purl.org/dc/terms/publisher" : [ {
     "@language" : "en",
     "@value" : "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"
   } ],
   "http://purl.org/dc/terms/source" : [ {
-    "@value" : "DIN EN 13508-2"
+    "@value" : "DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)"
   } ],
   "http://purl.org/dc/terms/title" : [ {
     "@language" : "en",
@@ -15597,13 +15603,13 @@
     "@id" : "https://w3id.org/m150-onto"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/sdco/0.7.3"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/sdco/0.8.0"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/sdco/0.9.0"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "0.8.0"
+    "@value" : "0.9.0"
   } ],
   "http://xmlns.com/foaf/0.1/logo" : [ {
     "@id" : "https://l-jamora.github.io/sdco/logo.png"
@@ -16209,6 +16215,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code BAD of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveBrickworkOrMasonry (defective brickwork or masonry) through the property hasPipeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BAD1_A",
@@ -17277,6 +17287,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code BAJ of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasPipeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BAJ_A",
@@ -17377,6 +17391,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code BAK of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Lining (lining) through the property hasPipeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BAK1_A",
@@ -17877,6 +17895,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code BAL of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveRepair (defective repair) through the property hasPipeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BAL1_A",
@@ -20070,7 +20092,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "BCD (Knotentyp)"
+    "@value" : "BCD (Art des Knotens)"
   }, {
     "@language" : "en",
     "@value" : "BCD (Node Type)"
@@ -20086,6 +20108,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code BCD of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BCD_A",
@@ -20245,7 +20271,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "BCD Charakterisierung 1=X (Örtlich definierter Knotentyp)"
+    "@value" : "BCD Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"
   }, {
     "@language" : "en",
     "@value" : "BCD char1=X (Special Node Type)"
@@ -20295,7 +20321,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "BCE (Knotentyp)"
+    "@value" : "BCE (Art des Knotens)"
   }, {
     "@language" : "en",
     "@value" : "BCE (Node Type)"
@@ -20311,6 +20337,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code BCE of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#BCE_A",
@@ -20470,7 +20500,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "BCE Charakterisierung 1=X (Örtlich definierter Knotentyp)"
+    "@value" : "BCE Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"
   }, {
     "@language" : "en",
     "@value" : "BCE char1=X (Special Node Type)"
@@ -22401,7 +22431,7 @@
     "@value" : "Continuation Flow Control"
   }, {
     "@language" : "de",
-    "@value" : "Weiterleitende Durchflussregulierung"
+    "@value" : "Durchflussregulierung"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#FlowControl"
@@ -24104,6 +24134,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code DAJ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasNodeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#DAJ_A",
@@ -24204,6 +24238,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code DAK of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Lining (lining) through the property hasNodeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#DAK1_A",
@@ -24704,6 +24742,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code DAL of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveRepair (defective repair) through the property hasNodeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#DAL_A",
@@ -25429,6 +25471,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Condition report recorded with the main code DAR of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveCoverOrFrame (defective cover or frame) through the property hasNodeFabricDamage."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#DAR_A",
@@ -27416,7 +27462,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCG Charakterisierung 1=X (Örtlich definierte Anschlussleitung)"
+    "@value" : "DCG Charakterisierung 1=X (Vom Auftraggeber definierte Anschlussleitung)"
   }, {
     "@language" : "en",
     "@value" : "DCG char1=X (Locally Defined Connecting Pipeline)"
@@ -28062,7 +28108,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK (Durchflussregulierung (Bauwerk))"
+    "@value" : "DCK (Abflussregulierung)"
   }, {
     "@language" : "en",
     "@value" : "DCK (Flow Control)"
@@ -28087,7 +28133,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=A (Durchflussregulierung durch Wehr)"
+    "@value" : "DCK Charakterisierung 1=A (Abflussregulierung durch Wehr)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=A (Weir Flow Control)"
@@ -28112,7 +28158,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=B (Durchflussregulierung durch Heber)"
+    "@value" : "DCK Charakterisierung 1=B (Abflussregulierung durch Heber)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=B (Syphon Flow Control)"
@@ -28137,7 +28183,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=C (Durchflussregulierung durch Öffnungsklappe)"
+    "@value" : "DCK Charakterisierung 1=C (Abflussregulierung durch Öffnungsklappe)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=C (Orifice Plate Flow Control)"
@@ -28162,7 +28208,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=D (Durchflussregulierung durch Wirbeldrossel)"
+    "@value" : "DCK Charakterisierung 1=D (Abflussregulierung durch Wirbeldrossel)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=D (Vortex Flow Control)"
@@ -28187,7 +28233,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=E (Durchflussregulierung durch Absperrschieber)"
+    "@value" : "DCK Charakterisierung 1=E (Abflussregulierung durch Absperrschieber)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=E (Gate Valve Flow Control)"
@@ -28212,7 +28258,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=F (Durchflussregulierung durch abflussabhängigen Absperrschieber)"
+    "@value" : "DCK Charakterisierung 1=F (Abflussregulierung durch abflussabhängigen Absperrschieber)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=F (Float Operated Gate Valve Flow Control)"
@@ -28237,7 +28283,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=G (Durchflussregulierung durch Messgerinne)"
+    "@value" : "DCK Charakterisierung 1=G (Abflussregulierung durch Messgerinne)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=G (Venturi Flow Control)"
@@ -28262,7 +28308,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=H (Durchflussregulierung durch Rückschlagklappe)"
+    "@value" : "DCK Charakterisierung 1=H (Abflussregulierung durch Rückschlagklappe)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=H (Flap Valve Flow Control)"
@@ -28287,7 +28333,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=I (Durchflussregulierung durch Rechen/Sieb)"
+    "@value" : "DCK Charakterisierung 1=I (Abflussregulierung durch Rechen/Sieb)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=I (Screens Flow Control)"
@@ -28312,7 +28358,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 1=Z (Andere Durchflussregulierung)"
+    "@value" : "DCK Charakterisierung 1=Z (Andere Abflussregulierung)"
   }, {
     "@language" : "en",
     "@value" : "DCK char1=Z (Other Flow Control)"
@@ -28337,7 +28383,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCK Charakterisierung 2=A (Weiterleitende Durchflussregulierung)"
+    "@value" : "DCK Charakterisierung 2=A (Durchflussregulierung)"
   }, {
     "@language" : "en",
     "@value" : "DCK char2=A (Continuation Flow Control)"
@@ -28796,7 +28842,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "DCO Charakterisierung 1=X (Örtlich definierter Querschnitt)"
+    "@value" : "DCO Charakterisierung 1=X (Vom Auftraggeber definierter Querschnitt)"
   }, {
     "@language" : "en",
     "@value" : "DCO char1=X (Locally Defined Cross Section)"
@@ -30388,7 +30434,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Rückschlagklappe"
+    "@value" : "Abflussregulierung durch Rückschlagklappe"
   }, {
     "@language" : "en",
     "@value" : "Flap Valve Flow Control"
@@ -30408,7 +30454,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch abflussabhängigen Absperrschieber"
+    "@value" : "Abflussregulierung durch abflussabhängigen Absperrschieber"
   }, {
     "@language" : "en",
     "@value" : "Float Operated Gate Valve Flow Control"
@@ -30432,7 +30478,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung (Bauwerk)"
+    "@value" : "Abflussregulierung"
   }, {
     "@language" : "en",
     "@value" : "Flow Control"
@@ -30562,7 +30608,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Absperrschieber"
+    "@value" : "Abflussregulierung durch Absperrschieber"
   }, {
     "@language" : "en",
     "@value" : "Gate Valve Flow Control"
@@ -31183,6 +31229,10 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#PointRepair"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#InjectedSealingMaterialRepair",
@@ -31202,6 +31252,10 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#PointRepair"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#InspectionChamber",
@@ -31772,7 +31826,7 @@
     "@value" : "Locally Defined Connecting Pipeline"
   }, {
     "@language" : "de",
-    "@value" : "Örtlich definierte Anschlussleitung"
+    "@value" : "Vom Auftraggeber definierte Anschlussleitung"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#ConnectingPipeline"
@@ -31792,7 +31846,7 @@
     "@value" : "Locally Defined Cross Section"
   }, {
     "@language" : "de",
-    "@value" : "Örtlich definierter Querschnitt"
+    "@value" : "Vom Auftraggeber definierter Querschnitt"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#CrossSection"
@@ -32441,6 +32495,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes DAA, DAB, DAC, DAD, DAE, DAF and 12 more, e.g. DAA for a deformation."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the node fabric (main codes DA...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#NodeInventory",
@@ -32458,6 +32516,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes DCA, DCB, DCG, DCH, DCI, DCJ and 5 more, e.g. DCA for a node connection."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the node inventory (main codes DC...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#NodeOperation",
@@ -32475,6 +32537,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes DBA, DBB, DBC, DBD, DBE, DBF and 2 more, e.g. DBA for roots."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the node operation (main codes DB...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#NodeOther",
@@ -32492,6 +32558,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes DDA, DDB, DDC, DDD, DDE, DDF and 1 more, e.g. DDA for a general photograph."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the node other (main codes DD...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#NodeType",
@@ -32504,7 +32574,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Knotentyp"
+    "@value" : "Art des Knotens"
   }, {
     "@language" : "en",
     "@value" : "Node Type"
@@ -32675,7 +32745,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Öffnungsklappe"
+    "@value" : "Abflussregulierung durch Öffnungsklappe"
   }, {
     "@language" : "en",
     "@value" : "Orifice Plate Flow Control"
@@ -32929,7 +32999,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Andere Durchflussregulierung"
+    "@value" : "Andere Abflussregulierung"
   }, {
     "@language" : "en",
     "@value" : "Other Flow Control"
@@ -32960,6 +33030,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Observation recorded by the code BCB_D."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#OtherLiningDefect",
@@ -33344,6 +33418,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes BAA, BAB, BAC, BAD, BAE, BAF and 10 more, e.g. BAA for a deformation."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the pipe fabric (main codes BA...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#PipeInventory",
@@ -33361,6 +33439,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes BCA, BCB, BCC, BCD and BCE, e.g. BCA for a connection."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the pipe inventory (main codes BC...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#PipeOperation",
@@ -33378,6 +33460,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes BBA, BBB, BBC, BBD, BBE, BBF and 2 more, e.g. BBA for roots."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the pipe operation (main codes BB...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#PipeOther",
@@ -33395,6 +33481,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Category of SDCO grouping the main codes BDA, BDB, BDC, BDD, BDE, BDF and 1 more, e.g. BDA for a general photograph."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: named after the pipe other (main codes BD...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#PipeReplacedRepair",
@@ -33660,6 +33750,14 @@
   }, {
     "@language" : "en",
     "@value" : "Reference"
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
+    "@language" : "en",
+    "@value" : "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#ReinforcementProjectingFromSurface",
@@ -33825,7 +33923,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Rechen/Sieb"
+    "@value" : "Abflussregulierung durch Rechen/Sieb"
   }, {
     "@language" : "en",
     "@value" : "Screens Flow Control"
@@ -34005,7 +34103,7 @@
     "@value" : "Special Node Type"
   }, {
     "@language" : "de",
-    "@value" : "Örtlich definierter Knotentyp"
+    "@value" : "Vom Auftraggeber definierter Knotentyp"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#NodeType"
@@ -34059,11 +34157,11 @@
     "@value" : "DIN EN 13508-2, 8.2 heading; 11.2 heading"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "de",
+    "@value" : "Baulicher Schaden"
+  }, {
     "@language" : "en",
     "@value" : "Structural Defect"
-  }, {
-    "@language" : "de",
-    "@value" : "Struktureller Schaden"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#Defect"
@@ -34133,7 +34231,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Heber"
+    "@value" : "Abflussregulierung durch Heber"
   }, {
     "@language" : "en",
     "@value" : "Syphon Flow Control"
@@ -34291,7 +34389,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Messgerinne"
+    "@value" : "Abflussregulierung durch Messgerinne"
   }, {
     "@language" : "en",
     "@value" : "Venturi Flow Control"
@@ -34408,7 +34506,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Wirbeldrossel"
+    "@value" : "Abflussregulierung durch Wirbeldrossel"
   }, {
     "@language" : "en",
     "@value" : "Vortex Flow Control"
@@ -34521,7 +34619,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "de",
-    "@value" : "Durchflussregulierung durch Wehr"
+    "@value" : "Abflussregulierung durch Wehr"
   }, {
     "@language" : "en",
     "@value" : "Weir Flow Control"
@@ -34980,7 +35078,7 @@
     "@value" : "has node fabric damage"
   }, {
     "@language" : "de",
-    "@value" : "hat Strukturschaden am Knoten"
+    "@value" : "hat baulichen Schaden am Knoten"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://w3id.org/sdco#StructuralDefect"
@@ -35046,7 +35144,7 @@
     "@value" : "has node operation damage"
   }, {
     "@language" : "de",
-    "@value" : "hat Betriebsschaden am Knoten"
+    "@value" : "hat betrieblichen Schaden am Knoten"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://w3id.org/sdco#OperationalDefect"
@@ -35129,7 +35227,7 @@
     "@value" : "has pipe fabric damage"
   }, {
     "@language" : "de",
-    "@value" : "hat Strukturschaden am Rohr"
+    "@value" : "hat baulichen Schaden am Rohr"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://w3id.org/sdco#StructuralDefect"
@@ -35195,7 +35293,7 @@
     "@value" : "has pipe operation damage"
   }, {
     "@language" : "de",
-    "@value" : "hat Betriebsschaden am Rohr"
+    "@value" : "hat betrieblichen Schaden am Rohr"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://w3id.org/sdco#OperationalDefect"
@@ -35242,6 +35340,10 @@
   "http://www.w3.org/2004/02/skos/core#definition" : [ {
     "@language" : "en",
     "@value" : "Property linking a condition report to a cause."
+  } ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
+    "@language" : "en",
+    "@value" : "Open issue (GitHub #18): the property carries both characterization 1 (reason) and characterization 2 (completeness status) of BDC, so it cannot be functional and its range Cause fits the status values poorly."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#hasVerticalCurvatureDirection",
