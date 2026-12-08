@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24705833.svg)](https://doi.org/10.5281/zenodo.24705833)
 
-An OWL ontology formalizing **DIN EN 13508-2**, the European coding system for visual inspection of drains/sewers (damage, characterization, inventory/observation codes — ~80 codes total). The standard itself is copyrighted and not included; SDCO's annotations describe the codes in own words and trace each class to the standard via `rdfs:isDefinedBy`.
+An OWL ontology formalizing **DIN EN 13508-2** (edition 2011-08, EN 13508-2:2003+A1:2011), the European coding system for visual inspection of drains/sewers (damage, characterization, inventory/observation codes — ~80 codes total). The standard itself is copyrighted and not included; SDCO's annotations describe the codes in own words and trace each class to the standard via `rdfs:isDefinedBy`.
 
 SDCO complements [m150-onto](https://github.com/l-jamora/m150-onto), a sibling ontology modeling the DWA M150 data-exchange format (pipe sections, nodes, inspection/condition reports as OWL individuals). Where m150-onto stores condition-report data as literal codes (`hasConditionCode "BAB"`), SDCO gives those codes semantic meaning as a damage-code class taxonomy (`:BAB` ⊑ `Fissure`, etc.) via `owl:imports`, resolved locally through `catalog-v001.xml`.
 
@@ -105,6 +105,10 @@ By default it forward-chains the `equivalentClass` patterns directly (seconds). 
 The interactive explainer (a bilingual walkthrough with real examples, queries and a code browser) is not published on the site for now and will return. Its source stays in the repository: `make explainer` (`scripts/pipeline/build_explainer.py`) builds `docs/explainer/index.html` from `docs/explainer/template.html`, `SDCO.rdf` and the m150 example dataset; the generated files are git-ignored. Serve it over localhost (`cd docs/explainer && python -m http.server 8000`), not via `file://`.
 
 See `CLAUDE.md` for full agent-facing context, including current namespace state, working notes, and script details.
+
+## Optional alignment with DOT
+
+`sdco-dot.ttl` is a separate module (`https://w3id.org/sdco/dot`) that places three SDCO classes below the Damage Topology Ontology ([DOT 0.8](https://w3id.org/dot/0.8)): `sdco:Defect` ⊑ `dot:ClassifiedDamage`, `sdco:StructuralDefect` ⊑ `dot:StructuralDamage`, `sdco:OperationalDefect` ⊑ `dot:Defect`. Only `rdfs:subClassOf` is used: SDCO classifies condition reports and their materialized findings by code, DOT describes damages on components, so equivalence would claim more than the codes say. Beware the name clash: `sdco:Defect` (structural or operational) is not `dot:Defect` (non-structural only). The module is optional; `SDCO.rdf` does not import it. The properties `hasDamage`, DOT's topology classes and `sdco:Cause` vs `dot:Causation` are deliberately not aligned (see the module's `rdfs:comment`).
 
 ## Citation
 

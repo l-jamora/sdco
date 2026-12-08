@@ -29,7 +29,7 @@
                                    dcterms:issued "2026-09-16"^^xsd:date ;
                                    dcterms:publisher "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en ;
                                    dcterms:contributor "Raquel Valles" , "Peter Gölzhäuser" , "Hendrik Morgenstern" , "Katharina Klemt-Albert" ;
-                                   dcterms:source "DIN EN 13508-2" ;
+                                   dcterms:source "DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)" ;
                                    dcterms:bibliographicCitation "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" ;
                                    bibo:doi "10.5281/zenodo.24705833" ;
                                    bibo:status "stable" ;
@@ -261,7 +261,8 @@
                                owl:AsymmetricProperty ,
                                owl:IrreflexiveProperty ;
                       rdfs:domain <https://w3id.org/m150-onto#ConditionReport> ;
-                      rdfs:range :Cause .
+                      rdfs:range :Cause ;
+                      skos:editorialNote "Open issue (GitHub #18): the property carries both characterization 1 (reason) and characterization 2 (completeness status) of BDC, so it cannot be functional and its range Cause fits the status values poorly."@en .
 
 
 ###  https://w3id.org/sdco#hasVerticalCurvatureDirection
@@ -627,6 +628,7 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAD
 :BAD rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAD"
@@ -1361,6 +1363,7 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAJ
 :BAJ rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAJ"
@@ -1429,6 +1432,7 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAK
 :BAK rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAK"
@@ -1785,6 +1789,7 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAL
 :BAL rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAL"
@@ -3308,6 +3313,7 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BCD
 :BCD rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BCD"
@@ -3466,6 +3472,7 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BCE
 :BCE rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BCE"
@@ -5722,6 +5729,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAJ
 :DAJ rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAJ"
@@ -5790,6 +5798,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAK
 :DAK rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAK"
@@ -6146,6 +6155,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAL
 :DAL rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAL"
@@ -6644,6 +6654,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAR
 :DAR rdf:type owl:Class ;
+     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAR"
@@ -10086,6 +10097,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#InjectedMortarRepair
 :InjectedMortarRepair rdf:type owl:Class ;
+                      skos:editorialNote "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en ;
                       rdfs:subClassOf :PointRepair ;
                       rdfs:comment "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair." ;
                       rdfs:label "Injected Mortar Repair"@en .
@@ -10093,6 +10105,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#InjectedSealingMaterialRepair
 :InjectedSealingMaterialRepair rdf:type owl:Class ;
+                               skos:editorialNote "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en ;
                                rdfs:subClassOf :PointRepair ;
                                rdfs:comment "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)." ;
                                rdfs:label "Injected Sealing Material Repair"@en .
@@ -10516,24 +10529,28 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#NodeFabric
 :NodeFabric rdf:type owl:Class ;
+            skos:scopeNote "Naming convention: named after the node fabric (main codes DA...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en ;
             rdfs:subClassOf :Reference ;
             rdfs:label "Node Fabric"@en .
 
 
 ###  https://w3id.org/sdco#NodeInventory
 :NodeInventory rdf:type owl:Class ;
+               skos:scopeNote "Naming convention: named after the node inventory (main codes DC...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en ;
                rdfs:subClassOf :Reference ;
                rdfs:label "Node Inventory"@en .
 
 
 ###  https://w3id.org/sdco#NodeOperation
 :NodeOperation rdf:type owl:Class ;
+               skos:scopeNote "Naming convention: named after the node operation (main codes DB...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en ;
                rdfs:subClassOf :Reference ;
                rdfs:label "Node Operation"@en .
 
 
 ###  https://w3id.org/sdco#NodeOther
 :NodeOther rdf:type owl:Class ;
+           skos:scopeNote "Naming convention: named after the node other (main codes DD...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not nodes."@en ;
            rdfs:subClassOf :Reference ;
            rdfs:label "Node Other"@en .
 
@@ -10690,6 +10707,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#OtherInjectedSealingMaterialRepair
 :OtherInjectedSealingMaterialRepair rdf:type owl:Class ;
+                                    skos:editorialNote "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en ;
                                     rdfs:subClassOf :PointRepair ;
                                     rdfs:label "Other Injected Sealing Material Repair"@en .
 
@@ -10821,24 +10839,28 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#PipeFabric
 :PipeFabric rdf:type owl:Class ;
+            skos:scopeNote "Naming convention: named after the pipe fabric (main codes BA...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en ;
             rdfs:subClassOf :Reference ;
             rdfs:label "Pipe Fabric"@en .
 
 
 ###  https://w3id.org/sdco#PipeInventory
 :PipeInventory rdf:type owl:Class ;
+               skos:scopeNote "Naming convention: named after the pipe inventory (main codes BC...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en ;
                rdfs:subClassOf :Reference ;
                rdfs:label "Pipe Inventory"@en .
 
 
 ###  https://w3id.org/sdco#PipeOperation
 :PipeOperation rdf:type owl:Class ;
+               skos:scopeNote "Naming convention: named after the pipe operation (main codes BB...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en ;
                rdfs:subClassOf :Reference ;
                rdfs:label "Pipe Operation"@en .
 
 
 ###  https://w3id.org/sdco#PipeOther
 :PipeOther rdf:type owl:Class ;
+           skos:scopeNote "Naming convention: named after the pipe other (main codes BD...) code group of DIN EN 13508-2. Its instances are condition reports whose main code belongs to this group, not pipes."@en ;
            rdfs:subClassOf :Reference ;
            rdfs:label "Pipe Other"@en .
 
@@ -10932,6 +10954,8 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#Reference
 :Reference rdf:type owl:Class ;
+           skos:editorialNote "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."@en ;
+           skos:scopeNote "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."@en ;
            rdfs:comment """The `Reference` superclass maps damage codes to their respective SDCO classes.
 
 An example:

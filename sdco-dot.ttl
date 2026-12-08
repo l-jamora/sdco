@@ -1,0 +1,25 @@
+@prefix : <https://w3id.org/sdco/dot#> .
+@prefix sdco: <https://w3id.org/sdco#> .
+@prefix dot: <https://w3id.org/dot#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/sdco/dot> a owl:Ontology ;
+    owl:imports <https://w3id.org/sdco> , <https://w3id.org/dot> ;
+    dcterms:title "SDCO-DOT alignment"@en ;
+    dcterms:description "Optional alignment module that places the damage classes of SDCO below the Damage Topology Ontology (DOT 0.8)."@en ;
+    dcterms:creator "Luis Jamora" ;
+    dcterms:license <https://opensource.org/licenses/MIT> ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:references <https://w3id.org/dot/0.8> ;
+    rdfs:comment """Subclass axioms only (no equivalence, no sameAs, no SKOS mappings). The instances of sdco:Defect, sdco:StructuralDefect and sdco:OperationalDefect are the Skolemized finding nodes produced by the materialization (one damage individual per finding), which matches DOT's view of a damage as an individual. SDCO.rdf does not import this module.
+
+Name clash: sdco:Defect (structural or operational) is NOT dot:Defect (non-structural damage only). sdco:OperationalDefect is the class mapped to dot:Defect.
+
+Deliberately not aligned: sdco:hasDamage vs dot:hasDamage (the domain of the SDCO property is the condition report, that of DOT is the affected component); dot:DamageElement and dot:DamageArea (a coded observation does not state its extent in DOT's sense); sdco:Cause vs dot:Causation (sdco:Cause also holds termination reasons and inspection status)."""@en .
+
+sdco:Defect rdfs:subClassOf dot:ClassifiedDamage .
+sdco:StructuralDefect rdfs:subClassOf dot:StructuralDamage .
+sdco:OperationalDefect rdfs:subClassOf dot:Defect .

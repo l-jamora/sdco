@@ -2,8 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- `sdco-dot.ttl`: optional alignment module to DOT 0.8 (`sdco:Defect` ⊑ `dot:ClassifiedDamage`, `sdco:StructuralDefect` ⊑ `dot:StructuralDamage`, `sdco:OperationalDefect` ⊑ `dot:Defect`), subclass axioms only; `SDCO.rdf` does not import it. Checked by `tests/test_dot_alignment.py`.
+- `skos:scopeNote` on `Reference` and the eight category classes (`PipeFabric` ... `NodeOther`): their instances are condition reports, not pipes or nodes. No class was renamed.
+- `skos:editorialNote` marking known gaps of the open issues #16 (quantification 1 depends on characterization 1: BAK, BAL, BAJ, BAD, DAK, DAL, DAJ, DAR), #17 (BCD, BCE), #18 (`hasTerminationReason`), #25 (`Reference`) and #26 (the three injection repair classes).
+
 ### Changed
 
+- `dcterms:source` of the ontology header now pins the edition: `DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)`. README names the edition.
 - `derived/m150-onto-parsed_materialized.rdf` is no longer tracked: it was derived from the copyrighted DWA-M 150 example dataset. `derived/*_materialized.*` is now git-ignored; `make materialize` still writes it locally. Earlier releases still contain the file.
 - New local, git-ignored folders `examples/dwa/`, `examples/burgstr/` and `examples/wuerselen/` for the DWA-M 150 example and real municipal data, each with its own `.gitignore`; only that file is tracked.
 
