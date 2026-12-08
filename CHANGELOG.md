@@ -12,6 +12,12 @@ Minor release: optional DOT alignment module, pinned DIN edition, scope and edit
 - `skos:scopeNote` on `Reference` and the eight category classes (`PipeFabric` ... `NodeOther`): their instances are condition reports, not pipes or nodes. No class was renamed.
 - `skos:editorialNote` marking known gaps of the open issues #16 (quantification 1 depends on characterization 1: BAK, BAL, BAJ, BAD, DAK, DAL, DAJ, DAR), #17 (BCD, BCE), #18 (`hasTerminationReason`), #25 (`Reference`) and #26 (the three injection repair classes).
 
+### Fixed
+
+- German labels checked against the German edition DIN EN 13508-2:2011-08. The DCK classes were labeled "Durchflussregulierung durch ..."; the standard names the main code "Abflussregulierung" and uses "Durchflussregulierung" only for characterization 2 (A). Now `FlowControl` = "Abflussregulierung", its char1 classes "Abflussregulierung durch ...", `ContinuationFlowControl` = "Durchflussregulierung". Values defined by the employing authority (X) are labeled "Vom Auftraggeber definierte/r ..." as in the standard, `NodeType` "Art des Knotens".
+- `StructuralDefect` is labeled "Baulicher Schaden" (was "Struktureller Schaden"), matching "bauliche/betriebliche Probleme" in the standard and the usual DWA wording; the four fabric/operation damage properties follow ("hat baulichen/betrieblichen Schaden am Rohr/Knoten").
+- 32 labels of `labels_de.csv` moved from `check` to `sure` after the comparison (found verbatim, or composed from the code heading and "andere (Z)"); 45 remain `check`, all SDCO's own terms (properties and groupings).
+
 ### Changed
 
 - `dcterms:source` of the ontology header now pins the edition: `DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)`. README names the edition.

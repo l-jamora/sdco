@@ -14358,23 +14358,23 @@ An example:
 :BCC1_B rdfs:label "BCC Charakterisierung 1=B (Krümmung nach rechts)"@de .
 :BCC2_A rdfs:label "BCC Charakterisierung 2=A (Krümmung nach oben)"@de .
 :BCC2_B rdfs:label "BCC Charakterisierung 2=B (Krümmung nach unten)"@de .
-:BCD rdfs:label "BCD (Knotentyp)"@de .
+:BCD rdfs:label "BCD (Art des Knotens)"@de .
 :BCD_A rdfs:label "BCD Charakterisierung 1=A (Schacht)"@de .
 :BCD_B rdfs:label "BCD Charakterisierung 1=B (Inspektionsöffnung)"@de .
 :BCD_C rdfs:label "BCD Charakterisierung 1=C (Reinigungsöffnung)"@de .
 :BCD_D rdfs:label "BCD Charakterisierung 1=D (Lampenschacht)"@de .
 :BCD_E rdfs:label "BCD Charakterisierung 1=E (Auslauf)"@de .
 :BCD_F rdfs:label "BCD Charakterisierung 1=F (Kanalverbindung ohne Schacht oder Inspektionsöffnung)"@de .
-:BCD_X rdfs:label "BCD Charakterisierung 1=X (Örtlich definierter Knotentyp)"@de .
+:BCD_X rdfs:label "BCD Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"@de .
 :BCD_Z rdfs:label "BCD Charakterisierung 1=Z (Anderes Bauwerk)"@de .
-:BCE rdfs:label "BCE (Knotentyp)"@de .
+:BCE rdfs:label "BCE (Art des Knotens)"@de .
 :BCE_A rdfs:label "BCE Charakterisierung 1=A (Schacht)"@de .
 :BCE_B rdfs:label "BCE Charakterisierung 1=B (Inspektionsöffnung)"@de .
 :BCE_C rdfs:label "BCE Charakterisierung 1=C (Reinigungsöffnung)"@de .
 :BCE_D rdfs:label "BCE Charakterisierung 1=D (Lampenschacht)"@de .
 :BCE_E rdfs:label "BCE Charakterisierung 1=E (Auslauf)"@de .
 :BCE_F rdfs:label "BCE Charakterisierung 1=F (Kanalverbindung ohne Schacht oder Inspektionsöffnung)"@de .
-:BCE_X rdfs:label "BCE Charakterisierung 1=X (Örtlich definierter Knotentyp)"@de .
+:BCE_X rdfs:label "BCE Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"@de .
 :BCE_Z rdfs:label "BCE Charakterisierung 1=Z (Anderes Bauwerk)"@de .
 :BDA rdfs:label "BDA (Allgemeines Foto)"@de .
 :BDB rdfs:label "BDB (Allgemeine Anmerkung)"@de .
@@ -14461,7 +14461,7 @@ An example:
 :ConnectionDischargeFromNode rdfs:label "Anschluss mit Ableitung aus dem Schacht"@de .
 :ConnectionDischargeIntoNode rdfs:label "Anschluss mit Ableitung in den Schacht"@de .
 :ConnectionNotEvident rdfs:label "Unbekannter Anschluss"@de .
-:ContinuationFlowControl rdfs:label "Weiterleitende Durchflussregulierung"@de .
+:ContinuationFlowControl rdfs:label "Durchflussregulierung"@de .
 :CorrectConnection rdfs:label "Kein erkennbarer Fehlanschluss"@de .
 :CorrodedLadderHandrail rdfs:label "Korrodierter Handlauf der Steigleiter"@de .
 :CorrodedLadderRunner rdfs:label "Korrodierte Leitersprossen"@de .
@@ -14664,7 +14664,7 @@ An example:
 :DCG1_D rdfs:label "DCG Charakterisierung 1=D (U-förmige Anschlussleitung)"@de .
 :DCG1_E rdfs:label "DCG Charakterisierung 1=E (Bogenförmige Anschlussleitung)"@de .
 :DCG1_F rdfs:label "DCG Charakterisierung 1=F (Ovale Anschlussleitung)"@de .
-:DCG1_X rdfs:label "DCG Charakterisierung 1=X (Örtlich definierte Anschlussleitung)"@de .
+:DCG1_X rdfs:label "DCG Charakterisierung 1=X (Vom Auftraggeber definierte Anschlussleitung)"@de .
 :DCG1_Z rdfs:label "DCG Charakterisierung 1=Z (Andere Anschlussleitung)"@de .
 :DCG2_A rdfs:label "DCG Charakterisierung 2=A (Anschluss mit Ableitung in den Schacht)"@de .
 :DCG2_B rdfs:label "DCG Charakterisierung 2=B (Anschluss mit Ableitung aus dem Schacht)"@de .
@@ -14690,18 +14690,18 @@ An example:
 :DCJ_F rdfs:label "DCJ Charakterisierung 1=F (Fehlender Sicherheitsbalken)"@de .
 :DCJ_G rdfs:label "DCJ Charakterisierung 1=G (Schadhafter Sicherheitsbalken)"@de .
 :DCJ_H rdfs:label "DCJ Charakterisierung 1=H (Mit Ablagerungen belegter Sicherheitsbalken)"@de .
-:DCK rdfs:label "DCK (Durchflussregulierung (Bauwerk))"@de .
-:DCK1_A rdfs:label "DCK Charakterisierung 1=A (Durchflussregulierung durch Wehr)"@de .
-:DCK1_B rdfs:label "DCK Charakterisierung 1=B (Durchflussregulierung durch Heber)"@de .
-:DCK1_C rdfs:label "DCK Charakterisierung 1=C (Durchflussregulierung durch Öffnungsklappe)"@de .
-:DCK1_D rdfs:label "DCK Charakterisierung 1=D (Durchflussregulierung durch Wirbeldrossel)"@de .
-:DCK1_E rdfs:label "DCK Charakterisierung 1=E (Durchflussregulierung durch Absperrschieber)"@de .
-:DCK1_F rdfs:label "DCK Charakterisierung 1=F (Durchflussregulierung durch abflussabhängigen Absperrschieber)"@de .
-:DCK1_G rdfs:label "DCK Charakterisierung 1=G (Durchflussregulierung durch Messgerinne)"@de .
-:DCK1_H rdfs:label "DCK Charakterisierung 1=H (Durchflussregulierung durch Rückschlagklappe)"@de .
-:DCK1_I rdfs:label "DCK Charakterisierung 1=I (Durchflussregulierung durch Rechen/Sieb)"@de .
-:DCK1_Z rdfs:label "DCK Charakterisierung 1=Z (Andere Durchflussregulierung)"@de .
-:DCK2_A rdfs:label "DCK Charakterisierung 2=A (Weiterleitende Durchflussregulierung)"@de .
+:DCK rdfs:label "DCK (Abflussregulierung)"@de .
+:DCK1_A rdfs:label "DCK Charakterisierung 1=A (Abflussregulierung durch Wehr)"@de .
+:DCK1_B rdfs:label "DCK Charakterisierung 1=B (Abflussregulierung durch Heber)"@de .
+:DCK1_C rdfs:label "DCK Charakterisierung 1=C (Abflussregulierung durch Öffnungsklappe)"@de .
+:DCK1_D rdfs:label "DCK Charakterisierung 1=D (Abflussregulierung durch Wirbeldrossel)"@de .
+:DCK1_E rdfs:label "DCK Charakterisierung 1=E (Abflussregulierung durch Absperrschieber)"@de .
+:DCK1_F rdfs:label "DCK Charakterisierung 1=F (Abflussregulierung durch abflussabhängigen Absperrschieber)"@de .
+:DCK1_G rdfs:label "DCK Charakterisierung 1=G (Abflussregulierung durch Messgerinne)"@de .
+:DCK1_H rdfs:label "DCK Charakterisierung 1=H (Abflussregulierung durch Rückschlagklappe)"@de .
+:DCK1_I rdfs:label "DCK Charakterisierung 1=I (Abflussregulierung durch Rechen/Sieb)"@de .
+:DCK1_Z rdfs:label "DCK Charakterisierung 1=Z (Andere Abflussregulierung)"@de .
+:DCK2_A rdfs:label "DCK Charakterisierung 2=A (Durchflussregulierung)"@de .
 :DCK2_B rdfs:label "DCK Charakterisierung 2=B (Abschlagsregulierung)"@de .
 :DCL rdfs:label "DCL (Rohrdurchführung durch andere Abwasserleitung)"@de .
 :DCL1_A rdfs:label "DCL Charakterisierung 1=A (Keine Öffnungsmöglichkeit an der Rohrdurchführung)"@de .
@@ -14719,7 +14719,7 @@ An example:
 :DCO rdfs:label "DCO (Querschnitt)"@de .
 :DCO_A rdfs:label "DCO Charakterisierung 1=A (Kreisförmiger Querschnitt)"@de .
 :DCO_B rdfs:label "DCO Charakterisierung 1=B (Rechteckiger Querschnitt)"@de .
-:DCO_X rdfs:label "DCO Charakterisierung 1=X (Örtlich definierter Querschnitt)"@de .
+:DCO_X rdfs:label "DCO Charakterisierung 1=X (Vom Auftraggeber definierter Querschnitt)"@de .
 :DCO_Z rdfs:label "DCO Charakterisierung 1=Z (Anderer Querschnitt)"@de .
 :DDA rdfs:label "DDA (Allgemeines Foto)"@de .
 :DDB rdfs:label "DDB (Allgemeine Anmerkung)"@de .
@@ -14791,16 +14791,16 @@ An example:
 :ExternalPipesOrCablesBuiltThroughStructureObstacle rdfs:label "Hindernis durch fremde Leitungen oder Kabel im Bauwerk"@de .
 :FineSettledDeposit rdfs:label "Feine Ablagerung"@de .
 :Fissure rdfs:label "Rissbildung"@de .
-:FlapValveFlowControl rdfs:label "Durchflussregulierung durch Rückschlagklappe"@de .
-:FloatOperatedGateValveFlowControl rdfs:label "Durchflussregulierung durch abflussabhängigen Absperrschieber"@de .
-:FlowControl rdfs:label "Durchflussregulierung (Bauwerk)"@de .
+:FlapValveFlowControl rdfs:label "Abflussregulierung durch Rückschlagklappe"@de .
+:FloatOperatedGateValveFlowControl rdfs:label "Abflussregulierung durch abflussabhängigen Absperrschieber"@de .
+:FlowControl rdfs:label "Abflussregulierung"@de .
 :FlowFromIncomingPipe rdfs:label "Zufluss aus einem Anschluss"@de .
 :FlowingInfiltration rdfs:label "Fließende Infiltration"@de .
 :FoulingAttachedDeposit rdfs:label "Anhaftende Fäulnis"@de .
 :FractureFissure rdfs:label "Klaffender Riss"@de .
 :FreeDropConnection rdfs:label "Anschluss mit freiem Zulauf ins Gerinne"@de .
 :GapConnection rdfs:label "Anschluss mit Spalt zum Rohr"@de .
-:GateValveFlowControl rdfs:label "Durchflussregulierung durch Absperrschieber"@de .
+:GateValveFlowControl rdfs:label "Abflussregulierung durch Absperrschieber"@de .
 :GeneralDeformation rdfs:label "Allgemeine Verformung"@de .
 :GeneralPhotograph rdfs:label "Allgemeines Foto"@de .
 :GeneralRemark rdfs:label "Allgemeine Anmerkung"@de .
@@ -14862,8 +14862,8 @@ An example:
 :LocalisedLiningOfConnectionRepair rdfs:label "Reparatur durch örtliche Innenauskleidung des Anschlusses"@de .
 :LocalisedLiningOfManholeOrInspectionChamberRepair rdfs:label "Reparatur durch örtliche Innenauskleidung des Schachts"@de .
 :LocalisedLiningOfPipeRepair rdfs:label "Reparatur durch örtliche Innenauskleidung des Rohrs"@de .
-:LocallyDefinedConnectingPipeline rdfs:label "Örtlich definierte Anschlussleitung"@de .
-:LocallyDefinedCrossSection rdfs:label "Örtlich definierter Querschnitt"@de .
+:LocallyDefinedConnectingPipeline rdfs:label "Vom Auftraggeber definierte Anschlussleitung"@de .
+:LocallyDefinedCrossSection rdfs:label "Vom Auftraggeber definierter Querschnitt"@de .
 :Location rdfs:label "Lage"@de .
 :Longitudinal rdfs:label "Verlauf in Längsrichtung"@de .
 :LooseFrame rdfs:label "Lockerer Rahmen"@de .
@@ -14900,7 +14900,7 @@ An example:
 :NodeInventory rdfs:label "Bestandsaufnahme von Schächten und Inspektionsöffnungen"@de .
 :NodeOperation rdfs:label "Betrieb von Schächten und Inspektionsöffnungen"@de .
 :NodeOther rdfs:label "Weitere Kodes für Schächte und Inspektionsöffnungen"@de .
-:NodeType rdfs:label "Knotentyp"@de .
+:NodeType rdfs:label "Art des Knotens"@de .
 :NotEvident rdfs:label "Schadensursache nicht feststellbar"@de .
 :NothingVisible rdfs:label "Nichts sichtbar"@de .
 :Observation rdfs:label "Zustandsmerkmal"@de .
@@ -14909,7 +14909,7 @@ An example:
 :OpenConnection rdfs:label "Offener Anschluss"@de .
 :OperationalDefect rdfs:label "Betrieblicher Schaden"@de .
 :Orientation rdfs:label "Verlauf"@de .
-:OrificePlateFlowControl rdfs:label "Durchflussregulierung durch Öffnungsklappe"@de .
+:OrificePlateFlowControl rdfs:label "Abflussregulierung durch Öffnungsklappe"@de .
 :OtherAtmosphereWithin rdfs:label "Andere Atmosphäre"@de .
 :OtherAttachedDeposit rdfs:label "Andere anhaftende Stoffe"@de .
 :OtherBenching rdfs:label "Anderer Auftritt"@de .
@@ -14922,7 +14922,7 @@ An example:
 :OtherDefectiveCoverOrFrame rdfs:label "Andere Schäden an Abdeckung oder Rahmen"@de .
 :OtherDefectiveRepair rdfs:label "Andere schadhafte Reparatur"@de .
 :OtherDefectiveStepOrLadder rdfs:label "Andere schadhafte Steighilfe"@de .
-:OtherFlowControl rdfs:label "Andere Durchflussregulierung"@de .
+:OtherFlowControl rdfs:label "Andere Abflussregulierung"@de .
 :OtherInjectedSealingMaterialRepair rdfs:label "Reparatur durch Injizierung mit anderem Dichtmittel"@de .
 :OtherLiningDefect rdfs:label "Anderer Auskleidungsschaden"@de .
 :OtherLocation rdfs:label "Andere Lage"@de .
@@ -14969,7 +14969,7 @@ An example:
 :RoddingEye rdfs:label "Reinigungsöffnung"@de .
 :Roots rdfs:label "Wurzeln"@de .
 :SafetyChainBar rdfs:label "Sicherheitsketten/-balken"@de .
-:ScreensFlowControl rdfs:label "Durchflussregulierung durch Rechen/Sieb"@de .
+:ScreensFlowControl rdfs:label "Abflussregulierung durch Rechen/Sieb"@de .
 :SeamCoveringSeparation rdfs:label "Ablösung der Abdeckung der Verbindungsnaht"@de .
 :SettledDeposit rdfs:label "Ablagerungen"@de .
 :SewerCurvature rdfs:label "Krümmung der Leitung"@de .
@@ -14978,14 +14978,14 @@ An example:
 :SoftLiningMaterial rdfs:label "Weicher Auskleidungswerkstoff"@de .
 :SoilVisibleThroughDefect rdfs:label "Sichtbarer Boden"@de .
 :Spalling rdfs:label "Abplatzung"@de .
-:SpecialNodeType rdfs:label "Örtlich definierter Knotentyp"@de .
+:SpecialNodeType rdfs:label "Vom Auftraggeber definierter Knotentyp"@de .
 :StarFissure rdfs:label "Sternförmige Rissbildung"@de .
 :Steam rdfs:label "Dämpfe"@de .
-:StructuralDefect rdfs:label "Struktureller Schaden"@de .
+:StructuralDefect rdfs:label "Baulicher Schaden"@de .
 :Surface rdfs:label "Oberflächenschaden"@de .
 :SurfaceCrackFissure rdfs:label "Oberflächenriss"@de .
 :SweatingInfiltration rdfs:label "Schwitzende Infiltration"@de .
-:SyphonFlowControl rdfs:label "Durchflussregulierung durch Heber"@de .
+:SyphonFlowControl rdfs:label "Abflussregulierung durch Heber"@de .
 :TapRoot rdfs:label "Pfahlwurzel"@de .
 :TurbidWastewater rdfs:label "Trübes Abwasser"@de .
 :UShapeConnectingPipeline rdfs:label "U-förmige Anschlussleitung"@de .
@@ -14993,19 +14993,19 @@ An example:
 :UnknownWastewater rdfs:label "Unbekanntes Abwasser"@de .
 :Up rdfs:label "Krümmung nach oben"@de .
 :VentilationPipeConnection rdfs:label "Anschluss mit Belüftungsrohr"@de .
-:VenturiFlowControl rdfs:label "Durchflussregulierung durch Messgerinne"@de .
+:VenturiFlowControl rdfs:label "Abflussregulierung durch Messgerinne"@de .
 :Vermin rdfs:label "Ungeziefer"@de .
 :Vertical rdfs:label "Vertikaler Verlauf"@de .
 :VisibleAggregate rdfs:label "Sichtbare Zuschlagstoffe"@de .
 :VisibleReinforcement rdfs:label "Sichtbare Bewehrung"@de .
 :VoidVisibleThroughDefect rdfs:label "Sichtbarer Hohlraum"@de .
-:VortexFlowControl rdfs:label "Durchflussregulierung durch Wirbeldrossel"@de .
+:VortexFlowControl rdfs:label "Abflussregulierung durch Wirbeldrossel"@de .
 :WallInfiltration rdfs:label "Infiltration durch die Schachtwand"@de .
 :WallPartRepair rdfs:label "Reparatur durch Austausch eines Wandteils"@de .
 :Wastewater rdfs:label "Abwasser"@de .
 :WaterLevel rdfs:label "Wasserspiegel"@de .
 :WedgedInJointObstacle rdfs:label "Hindernis durch in der Verbindung eingekeilten Gegenstand"@de .
-:WeirFlowControl rdfs:label "Durchflussregulierung durch Wehr"@de .
+:WeirFlowControl rdfs:label "Abflussregulierung durch Wehr"@de .
 :WeldFailure rdfs:label "Schadhafte Schweißnaht"@de .
 :WidensChannel rdfs:label "Erweitertes Gerinne"@de .
 :WorkingBenching rdfs:label "Nicht schadhafter Auftritt"@de .
@@ -15028,17 +15028,17 @@ An example:
 :hasLocalizedRepair rdfs:label "hat punktuelle Reparatur"@de .
 :hasLocation rdfs:label "hat Lage"@de .
 :hasNodeDamage rdfs:label "hat Knotenschaden"@de .
-:hasNodeFabricDamage rdfs:label "hat Strukturschaden am Knoten"@de .
+:hasNodeFabricDamage rdfs:label "hat baulichen Schaden am Knoten"@de .
 :hasNodeFeature rdfs:label "hat Knotenmerkmal"@de .
 :hasNodeInventoryFeature rdfs:label "hat Knotenbestandsmerkmal"@de .
-:hasNodeOperationDamage rdfs:label "hat Betriebsschaden am Knoten"@de .
+:hasNodeOperationDamage rdfs:label "hat betrieblichen Schaden am Knoten"@de .
 :hasNodeType rdfs:label "hat Knotentyp"@de .
 :hasObstructionReason rdfs:label "hat Hindernisgrund"@de .
 :hasPipeDamage rdfs:label "hat Rohrschaden"@de .
-:hasPipeFabricDamage rdfs:label "hat Strukturschaden am Rohr"@de .
+:hasPipeFabricDamage rdfs:label "hat baulichen Schaden am Rohr"@de .
 :hasPipeFeature rdfs:label "hat Rohrmerkmal"@de .
 :hasPipeInventoryFeature rdfs:label "hat Rohrbestandsmerkmal"@de .
-:hasPipeOperationDamage rdfs:label "hat Betriebsschaden am Rohr"@de .
+:hasPipeOperationDamage rdfs:label "hat betrieblichen Schaden am Rohr"@de .
 :hasStartNodeType rdfs:label "hat Anfangsknotentyp"@de .
 :hasTerminationReason rdfs:label "hat Abbruchgrund"@de .
 :hasVerticalCurvatureDirection rdfs:label "hat vertikale Krümmungsrichtung"@de .
