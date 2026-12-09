@@ -10097,17 +10097,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#InjectedMortarRepair
 :InjectedMortarRepair rdf:type owl:Class ;
-                      skos:editorialNote "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en ;
-                      rdfs:subClassOf :PointRepair ;
-                      rdfs:comment "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair." ;
+                      rdfs:subClassOf :InjectedSealingMaterialRepair ;
+                      rdfs:comment "Mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (C). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar." ;
                       rdfs:label "Injected Mortar Repair"@en .
 
 
 ###  https://w3id.org/sdco#InjectedSealingMaterialRepair
 :InjectedSealingMaterialRepair rdf:type owl:Class ;
-                               skos:editorialNote "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en ;
                                rdfs:subClassOf :PointRepair ;
-                               rdfs:comment "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)." ;
+                               rdfs:comment "A sealing material was injected to repair the defect. General class for the node injection DCB char (C), which does not distinguish mortar from other sealing materials. Its pipe-specific subclasses are InjectedMortarRepair (BCB char1 C) and OtherInjectedSealingMaterialRepair (BCB char1 D)." ;
                                rdfs:label "Injected Sealing Material Repair"@en .
 
 
@@ -10707,9 +10705,9 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#OtherInjectedSealingMaterialRepair
 :OtherInjectedSealingMaterialRepair rdf:type owl:Class ;
-                                    skos:editorialNote "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en ;
-                                    rdfs:subClassOf :PointRepair ;
-                                    rdfs:label "Other Injected Sealing Material Repair"@en .
+                                    rdfs:subClassOf :InjectedSealingMaterialRepair ;
+                                    rdfs:label "Other Injected Sealing Material Repair"@en ;
+                                    rdfs:comment "Another sealing material than mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (D). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar." .
 
 
 ###  https://w3id.org/sdco#OtherLiningDefect
@@ -14119,7 +14117,6 @@ An example:
 :OtherDefectiveRepair skos:definition "Observation recorded by the codes BAL1_Z and DAL_Z."@en .
 :OtherDefectiveStepOrLadder skos:definition "Observation recorded by the code DAQ_Z."@en .
 :OtherFlowControl skos:definition "Observation recorded by the code DCK1_Z."@en .
-:OtherInjectedSealingMaterialRepair skos:definition "Observation recorded by the code BCB_D."@en .
 :OtherLiningDefect skos:definition "Observation recorded by the codes BAK1_Z and DAK1_Z."@en .
 :OtherLocation skos:definition "Observation recorded by the codes BBH2_Z and DBH2_Z."@en .
 :OtherSettledDeposit skos:definition "Observation recorded by the codes BBC_Z and DBC_Z."@en .

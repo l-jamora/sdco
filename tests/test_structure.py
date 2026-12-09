@@ -421,3 +421,9 @@ def test_code_letters_match_din(sdco_graph):
         }
         expected = expected if isinstance(expected, set) else {expected}
         assert fillers == expected, f"{cls}: {fillers}, DIN says {expected}"
+
+
+def test_injection_repairs_are_subclasses_of_the_node_injection_repair(sdco_graph):
+    # Issue #26: DCB C (injection of sealing material) is the general class; BCB C and BCB D are its pipe-specific subclasses.
+    for sub in (SDCO.InjectedMortarRepair, SDCO.OtherInjectedSealingMaterialRepair):
+        assert (sub, RDFS.subClassOf, SDCO.InjectedSealingMaterialRepair) in sdco_graph
