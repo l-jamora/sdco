@@ -10952,8 +10952,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#Reference
 :Reference rdf:type owl:Class ;
-           skos:editorialNote "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."@en ;
-           skos:scopeNote "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."@en ;
+           skos:scopeNote "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their code. Unrelated to m150-onto:Reference, which represents the DWA-M 150 code lists whose codes are individuals; given the disjointness axioms of M150-Onto, the two classes are disjoint and must not be linked."@en ;
            rdfs:comment """The `Reference` superclass maps damage codes to their respective SDCO classes.
 
 An example:
