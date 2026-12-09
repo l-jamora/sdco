@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-09
+
+Patch release: injection repair hierarchy (#26) and scope note on `Reference` (#25). The derived output is unchanged (the synthetic materialization is identical).
+
+### Fixed
+
+- Issue #26: `InjectedMortarRepair` (BCB char1 C) and `OtherInjectedSealingMaterialRepair` (BCB char1 D) are now subclasses of `InjectedSealingMaterialRepair` (DCB char C), which covers both. Their direct `PointRepair` parent is dropped as redundant (still a subclass through `InjectedSealingMaterialRepair`). The comments of the three classes state the hierarchy, `OtherInjectedSealingMaterialRepair` gets one, and the open-issue editorial notes are removed. Checked by `tests/test_structure.py::test_injection_repairs_are_subclasses_of_the_node_injection_repair`.
+
+### Changed
+
+- Issue #25: `sdco:Reference` keeps its IRI and labels and is deliberately not linked to `m150-onto:Reference`. A subclass or equivalence axiom makes 505 classes unsatisfiable (HermiT), because M150-Onto declares `Reference` and `Report` disjoint and the SDCO code classes are condition reports. The scope note on `Reference` now says so, and its open-issue editorial note is removed.
+- WIDOCO documentation in `docs/` rebuilt for 0.9.2.
+
 ## [0.9.1] - 2026-12-08
 
 Patch release: author and contributor metadata (requested by LOV before listing). No change to classes, properties or axioms; the derived output is unchanged.
