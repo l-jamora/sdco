@@ -15561,7 +15561,7 @@
   } ],
   "http://purl.org/dc/terms/modified" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#date",
-    "@value" : "2026-12-08"
+    "@value" : "2026-12-09"
   } ],
   "http://purl.org/dc/terms/publisher" : [ {
     "@language" : "en",
@@ -15597,13 +15597,13 @@
     "@id" : "https://w3id.org/m150-onto"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/sdco/0.9.0"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/sdco/0.9.1"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/sdco/0.9.2"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "0.9.1"
+    "@value" : "0.9.2"
   } ],
   "http://xmlns.com/foaf/0.1/logo" : [ {
     "@id" : "https://l-jamora.github.io/sdco/logo.png"
@@ -31209,7 +31209,7 @@
   "@id" : "https://w3id.org/sdco#InjectedMortarRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair."
+    "@value" : "Mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (C). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (C)"
@@ -31222,17 +31222,13 @@
     "@value" : "Reparatur durch Mörtelinjizierung"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://w3id.org/sdco#PointRepair"
-  } ],
-  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
-    "@language" : "en",
-    "@value" : "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."
+    "@id" : "https://w3id.org/sdco#InjectedSealingMaterialRepair"
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#InjectedSealingMaterialRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)."
+    "@value" : "A sealing material was injected to repair the defect. General class for the node injection DCB char (C), which does not distinguish mortar from other sealing materials. Its pipe-specific subclasses are InjectedMortarRepair (BCB char1 C) and OtherInjectedSealingMaterialRepair (BCB char1 D)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 12, DCB char (C)"
@@ -31246,10 +31242,6 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://w3id.org/sdco#PointRepair"
-  } ],
-  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
-    "@language" : "en",
-    "@value" : "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#InspectionChamber",
@@ -33008,6 +33000,9 @@
 }, {
   "@id" : "https://w3id.org/sdco#OtherInjectedSealingMaterialRepair",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@value" : "Another sealing material than mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (D). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar."
+  } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@value" : "DIN EN 13508-2, Table 6, BCB char1 (D)"
   } ],
@@ -33019,15 +33014,7 @@
     "@value" : "Reparatur durch Injizierung mit anderem Dichtmittel"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://w3id.org/sdco#PointRepair"
-  } ],
-  "http://www.w3.org/2004/02/skos/core#definition" : [ {
-    "@language" : "en",
-    "@value" : "Observation recorded by the code BCB_D."
-  } ],
-  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
-    "@language" : "en",
-    "@value" : "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."
+    "@id" : "https://w3id.org/sdco#InjectedSealingMaterialRepair"
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#OtherLiningDefect",
@@ -33745,13 +33732,9 @@
     "@language" : "en",
     "@value" : "Reference"
   } ],
-  "http://www.w3.org/2004/02/skos/core#editorialNote" : [ {
-    "@language" : "en",
-    "@value" : "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."
-  } ],
   "http://www.w3.org/2004/02/skos/core#scopeNote" : [ {
     "@language" : "en",
-    "@value" : "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."
+    "@value" : "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their code. Unrelated to m150-onto:Reference, which represents the DWA-M 150 code lists whose codes are individuals; given the disjointness axioms of M150-Onto, the two classes are disjoint and must not be linked."
   } ]
 }, {
   "@id" : "https://w3id.org/sdco#ReinforcementProjectingFromSurface",

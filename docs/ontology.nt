@@ -1,5 +1,5 @@
 <https://w3id.org/sdco> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.9.1> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/sdco/0.9.2> .
 <https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/m150-onto> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/contributor> "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)" .
@@ -8,7 +8,7 @@
 <https://w3id.org/sdco> <http://purl.org/dc/terms/description> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/issued> "2026-09-16"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/license> <https://opensource.org/licenses/MIT> .
-<https://w3id.org/sdco> <http://purl.org/dc/terms/modified> "2026-12-08"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sdco> <http://purl.org/dc/terms/modified> "2026-12-09"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/publisher> "Institute of Construction Management, Digital Engineering and Robotics in Construction (ICoM), RWTH Aachen University"@en .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/source> "DIN EN 13508-2:2011-08 (EN 13508-2:2003+A1:2011)" .
 <https://w3id.org/sdco> <http://purl.org/dc/terms/title> "Sewer Damage Classification Ontology (SDCO)"@en .
@@ -18,8 +18,8 @@
 <https://w3id.org/sdco> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#comment> "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en .
 <https://w3id.org/sdco> <http://www.w3.org/2000/01/rdf-schema#label> "Sewer Damage Classification Ontology" .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.9.0> .
-<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.9.1" .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/sdco/0.9.1> .
+<https://w3id.org/sdco> <http://www.w3.org/2002/07/owl#versionInfo> "0.9.2" .
 <https://w3id.org/sdco> <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 # 
 # 
@@ -13051,21 +13051,19 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # 
 # https://w3id.org/sdco#InjectedMortarRepair
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair." .
+<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#InjectedSealingMaterialRepair> .
+<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (C). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar." .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (C)" .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Injected Mortar Repair"@en .
 <https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Mörtelinjizierung"@de .
-<https://w3id.org/sdco#InjectedMortarRepair> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en .
 # 
 # https://w3id.org/sdco#InjectedSealingMaterialRepair
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
-<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)." .
+<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "A sealing material was injected to repair the defect. General class for the node injection DCB char (C), which does not distinguish mortar from other sealing materials. Its pipe-specific subclasses are InjectedMortarRepair (BCB char1 C) and OtherInjectedSealingMaterialRepair (BCB char1 D)." .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 12, DCB char (C)" .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Injected Sealing Material Repair"@en .
 <https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Injektion von Dichtmittel"@de .
-<https://w3id.org/sdco#InjectedSealingMaterialRepair> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en .
 # 
 # https://w3id.org/sdco#InspectionChamber
 <https://w3id.org/sdco#InspectionChamber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -13788,12 +13786,11 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 # 
 # https://w3id.org/sdco#OtherInjectedSealingMaterialRepair
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#PointRepair> .
+<https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/sdco#InjectedSealingMaterialRepair> .
+<https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#comment> "Another sealing material than mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (D). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar." .
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> "DIN EN 13508-2, Table 6, BCB char1 (D)" .
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Other Injected Sealing Material Repair"@en .
 <https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2000/01/rdf-schema#label> "Reparatur durch Injizierung mit anderem Dichtmittel"@de .
-<https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code BCB_D."@en .
-<https://w3id.org/sdco#OtherInjectedSealingMaterialRepair> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en .
 # 
 # https://w3id.org/sdco#OtherLiningDefect
 <https://w3id.org/sdco#OtherLiningDefect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -14087,8 +14084,7 @@ _:genid2286 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org
 <https://w3id.org/sdco#Reference> <http://www.w3.org/2000/01/rdf-schema#comment> "The `Reference` superclass maps damage codes to their respective SDCO classes.\n\nAn example:\n- An individual `Condition[PipeID]_[Station]_[ConditionCode] hasConditionCode \"DAB\" AND hasCharacterization1 \"B\" AND hasCharacterization2 \"A\"` --> In other words, an individual condition report has the condition DAB (which is a Fissure, according to the DIN EN 13508-2 standard), and is classified into both DAB1_B (char1 \"B\", a Crack Fissure) and DAB2_A (char2 \"A\", a Vertical orientation) — two separate sibling subclasses of DAB, not one combined class.\n\n- This superclass recognizes the data properties given and maps them correctly through rdfs:subClassOf to their respective classes. --> `hasNodeFabricDamage CrackFissure AND hasDamageOrientation Vertical`. This is done through reasoning and through the materialization process detailed in the README.md."@en .
 <https://w3id.org/sdco#Reference> <http://www.w3.org/2000/01/rdf-schema#label> "Bezug"@de .
 <https://w3id.org/sdco#Reference> <http://www.w3.org/2000/01/rdf-schema#label> "Reference"@en .
-<https://w3id.org/sdco#Reference> <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."@en .
-<https://w3id.org/sdco#Reference> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."@en .
+<https://w3id.org/sdco#Reference> <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their code. Unrelated to m150-onto:Reference, which represents the DWA-M 150 code lists whose codes are individuals; given the disjointness axioms of M150-Onto, the two classes are disjoint and must not be linked."@en .
 # 
 # https://w3id.org/sdco#ReinforcementProjectingFromSurface
 <https://w3id.org/sdco#ReinforcementProjectingFromSurface> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .

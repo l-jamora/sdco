@@ -2,14 +2,14 @@
 @prefix dc: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix : <> .
-<https://w3id.org/sdco/0.9.1> a prov:Entity;
+<https://w3id.org/sdco/0.9.2> a prov:Entity;
 	 dc:title "Sewer Damage Classification Ontology (SDCO)";
 	 prov:wasAttributedTo :agent0;
 	 prov:wasAttributedTo :agent1;
 	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
 	 prov:specializationOf <https://w3id.org/sdco#>;
-	 prov:wasRevisionOf <https://w3id.org/sdco/0.9.0>;
-	 prov:wasGeneratedAt "2026-12-08";
+	 prov:wasRevisionOf <https://w3id.org/sdco/0.9.1>;
+	 prov:wasGeneratedAt "2026-12-09";
 .
 :agent0 a prov:Agent; foaf:name "Luis Jamora (https://orcid.org/0009-0007-7722-7798)".
 :agent1 a prov:Agent; foaf:name "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)".
