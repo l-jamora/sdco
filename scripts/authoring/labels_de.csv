@@ -77,7 +77,9 @@ CrackInRepairMaterial,Riss im Reparaturwerkstoff,"Table 10, DAL char1 (G)",sure
 CrackOrSplitOrWeldFailure,"Riss, Spalt oder Schweißnahtschaden","Table 10, DAK char1 (I)",sure
 CrackWidth,Rissbreite,"Table 4, BAB quantification",sure
 CrossSection,Querschnitt,"Table 12, DCO",sure
+CrossSectionLength,Länge des Querschnitts,"Table 12, DCO quantification",check
 CrossSectionReduction,Querschnittsminderung,"Table 4, BAI quantification",sure
+CrossSectionWidth,Breite des Querschnitts,"Table 12, DCO quantification",sure
 DamagedConnection,Beschädigter Anschluss,"Table 10, DAH char1 (D)",sure
 Defect,Schaden,8.2/8.3 headings,check
 DefectiveBenching,Schadhafter Auftritt,"Table 12, DCH char1 (A)",sure
@@ -315,8 +317,6 @@ Roots,Wurzeln,"Table 11, DBA",sure
 SafetyChainBar,Sicherheitsketten/-balken,"Table 12, DCJ",sure
 ScreensFlowControl,Abflussregulierung durch Rechen/Sieb,"Table 12, DCK char1 (I)",sure
 SeamCoveringSeparation,Ablösung der Abdeckung der Verbindungsnaht,"Table 10, DAK char1 (H)",sure
-SectionLength,Länge des Querschnitts,"Table 12, DCO quantification",check
-SectionWidth,Breite des Querschnitts,"Table 12, DCO quantification",sure
 SettledDeposit,Ablagerungen,"Table 11, DBC",sure
 SewerCurvature,Krümmung der Leitung,"Table 6, BCC",sure
 Silt,Verschlammung,"Table 13, DDG char1 (B)",sure

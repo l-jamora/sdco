@@ -12794,11 +12794,11 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
     rdfs:subClassOf :Quantification ;
     :recordedInField <https://w3id.org/m150-onto#hasQuantification2> ;
     skos:scopeNote "The standard states no unit for this value, so SDCO assigns none."@en .
-:SectionLength rdf:type owl:Class ;
+:CrossSectionLength rdf:type owl:Class ;
     rdfs:subClassOf :Quantification ;
     rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
     :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
-:SectionWidth rdf:type owl:Class ;
+:CrossSectionWidth rdf:type owl:Class ;
     rdfs:subClassOf :Quantification ;
     rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
     :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
@@ -12884,8 +12884,8 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :BCC rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DeviationAngle ] .
 :DCI rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ChannelWidth ] .
 :DCI rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ChannelHeight ] .
-:DCO rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :SectionLength ] .
-:DCO rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :SectionWidth ] .
+:DCO rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionLength ] .
+:DCO rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionWidth ] .
 :BDD rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeWaterLevel ] .
 :BDE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeWaterLevel ] .
 :DDE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeWaterLevel ] .
@@ -12906,7 +12906,9 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :ConnectionWidth rdfs:label "Connection Width"@en .
 :CoverLevelDifference rdfs:label "Cover Level Difference"@en .
 :CrackWidth rdfs:label "Crack Width"@en .
+:CrossSectionLength rdfs:label "Cross Section Length"@en .
 :CrossSectionReduction rdfs:label "Cross Section Reduction"@en .
+:CrossSectionWidth rdfs:label "Cross Section Width"@en .
 :DefectiveStepCount rdfs:label "Defective Step Count"@en .
 :DepositDepth rdfs:label "Deposit Depth"@en .
 :DepositThickness rdfs:label "Deposit Thickness"@en .
@@ -12925,8 +12927,6 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :RelativeDepositDepth rdfs:label "Relative Deposit Depth"@en .
 :RelativeIntrusionLength rdfs:label "Relative Intrusion Length"@en .
 :RelativeWaterLevel rdfs:label "Relative Water Level"@en .
-:SectionLength rdfs:label "Section Length"@en .
-:SectionWidth rdfs:label "Section Width"@en .
 :hasConnectionDischargeDirection rdfs:label "has connection discharge direction"@en .
 :hasCurvatureDirection rdfs:label "has curvature direction"@en .
 :hasDamage rdfs:label "has damage"@en .
@@ -13267,7 +13267,9 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :CrackOrSplitOrWeldFailure rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (I); Table 10, DAK char1 (I)" .
 :CrackWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAB quantification; Table 10, DAB quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification" .
 :CrossSection rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO" .
+:CrossSectionLength rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" .
 :CrossSectionReduction rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI quantification; Table 10, DAI quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification; Table 5, BBA quantification; Table 5, BBB quantification; Table 5, BBD quantification; Table 5, BBE quantification" .
+:CrossSectionWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" .
 :DAA rdfs:isDefinedBy "DIN EN 13508-2, main code DAA" .
 :DAA_A rdfs:isDefinedBy "DIN EN 13508-2, main code DAA, characterization 1 = A" .
 :DAA_B rdfs:isDefinedBy "DIN EN 13508-2, main code DAA, characterization 1 = B" .
@@ -13770,8 +13772,6 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :SafetyChainBar rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ" .
 :ScreensFlowControl rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCK char1 (I)" .
 :SeamCoveringSeparation rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (H); Table 10, DAK char1 (H)" .
-:SectionLength rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" .
-:SectionWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" .
 :SettledDeposit rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBC; Table 11, DBC" .
 :SewerCurvature rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCC" .
 :Silt rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDG char (B); Table 13, DDG char (B)" .
@@ -14076,7 +14076,9 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :CoverLevelDifference skos:definition "Quantity of a condition report: the cover level difference, unit millimetre, recorded in hasQuantification1. Recorded for the codes DAR_G and DAR_H."@en .
 :CrackInRepairMaterial skos:definition "Observation recorded by the codes BAL1_G and DAL_G."@en .
 :CrackWidth skos:definition "Quantity of a condition report: the crack width, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAB, BAK1_I, BAL1_G, DAB, DAK1_I and DAL_G."@en .
+:CrossSectionLength skos:definition "Quantity of a condition report: the cross section length, unit millimetre, recorded in hasQuantification1. Recorded for the code DCO."@en .
 :CrossSectionReduction skos:definition "Quantity of a condition report: the cross section reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAI1_Z, BAK1_A, BAK1_D, BAK1_E, BAK1_Z, BAL1_C and 14 more."@en .
+:CrossSectionWidth skos:definition "Quantity of a condition report: the cross section width, unit millimetre, recorded in hasQuantification2. Recorded for the code DCO."@en .
 :DAA skos:definition "Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification."@en .
 :DAA_A skos:definition "Condition report with the main code DAA whose first characterization is A. It is linked to the class GeneralDeformation (general deformation) through the property hasNodeFabricDamage."@en .
 :DAA_B skos:definition "Condition report with the main code DAA whose first characterization is B. It is linked to the class LocalisedDeformation (localised deformation) through the property hasNodeFabricDamage."@en .
@@ -14312,7 +14314,7 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :DCN skos:definition "Condition report recorded with the main code DCN of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class SiltPit (silt pit) through the property hasNodeInventoryFeature."@en .
 :DCN_A skos:definition "Condition report with the main code DCN whose first characterization is A. It is linked to the class WorkingSiltPit (working silt pit) through the property hasNodeInventoryFeature."@en .
 :DCN_B skos:definition "Condition report with the main code DCN whose first characterization is B. It is linked to the class DefectiveSiltPit (defective silt pit) through the property hasNodeInventoryFeature."@en .
-:DCO skos:definition "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature, the class SectionLength (section length) through the property hasQuantification and the class SectionWidth (section width) through the property hasQuantification."@en .
+:DCO skos:definition "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature, the class CrossSectionLength (cross section length) through the property hasQuantification and the class CrossSectionWidth (cross section width) through the property hasQuantification."@en .
 :DCO_A skos:definition "Condition report with the main code DCO whose first characterization is A. It is linked to the class CircularCrossSection (circular cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_B skos:definition "Condition report with the main code DCO whose first characterization is B. It is linked to the class RectangularCrossSection (rectangular cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_X skos:definition "Condition report with the main code DCO whose first characterization starts with X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en .
@@ -14463,8 +14465,6 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :Right skos:definition "Observation recorded by the code BCC1_B."@en .
 :RockingCover skos:definition "Observation recorded by the code DAR_B."@en .
 :ScreensFlowControl skos:definition "Observation recorded by the code DCK1_I."@en .
-:SectionLength skos:definition "Quantity of a condition report: the section length, unit millimetre, recorded in hasQuantification1. Recorded for the code DCO."@en .
-:SectionWidth skos:definition "Quantity of a condition report: the section width, unit millimetre, recorded in hasQuantification2. Recorded for the code DCO."@en .
 :SoftLiningMaterial skos:definition "Observation recorded by the codes BAK1_L and DAK1_L."@en .
 :StarFissure skos:definition "Observation recorded by the codes BAB2_E and DAB2_E."@en .
 :SyphonFlowControl skos:definition "Observation recorded by the code DCK1_B."@en .
@@ -14812,7 +14812,9 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :CrackOrSplitOrWeldFailure rdfs:label "Riss, Spalt oder Schweißnahtschaden"@de .
 :CrackWidth rdfs:label "Rissbreite"@de .
 :CrossSection rdfs:label "Querschnitt"@de .
+:CrossSectionLength rdfs:label "Länge des Querschnitts"@de .
 :CrossSectionReduction rdfs:label "Querschnittsminderung"@de .
+:CrossSectionWidth rdfs:label "Breite des Querschnitts"@de .
 :DAA rdfs:label "DAA (Verformung)"@de .
 :DAA_A rdfs:label "DAA Charakterisierung 1=A (Allgemeine Verformung)"@de .
 :DAA_B rdfs:label "DAA Charakterisierung 1=B (Punktuelle Verformung)"@de .
@@ -15327,8 +15329,6 @@ unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
 :SafetyChainBar rdfs:label "Sicherheitsketten/-balken"@de .
 :ScreensFlowControl rdfs:label "Abflussregulierung durch Rechen/Sieb"@de .
 :SeamCoveringSeparation rdfs:label "Ablösung der Abdeckung der Verbindungsnaht"@de .
-:SectionLength rdfs:label "Länge des Querschnitts"@de .
-:SectionWidth rdfs:label "Breite des Querschnitts"@de .
 :SettledDeposit rdfs:label "Ablagerungen"@de .
 :SewerCurvature rdfs:label "Krümmung der Leitung"@de .
 :Silt rdfs:label "Verschlammung"@de .
