@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `Observation`, `Quantification` and `Reference` are declared disjoint (`owl:AllDisjointClasses`), so that a class with a quantity on a damage property, or with damage on `hasQuantification`, is unsatisfiable.
+
 ### Fixed
 
 - Tests: `test_mutation_is_detected` failed at random when it picked one of the pattern-defined classes (`BCD_X`, `BCE_X`, `DCG1_X`, `DCO_X`); the two mutations now use the classes of the original defects (`BAI1_Z`, `BCA1_A`).

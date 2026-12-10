@@ -12651,6 +12651,14 @@ An example:
                 :PipeOther
               )
 ] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Observation
+                :Quantification
+                :Reference
+              )
+] .
 ###  ---- BEGIN GENERATED CHAR DEPENDENCIES (scripts/generate_char_dependencies.py -- do not hand-edit) ----
 :BAD2_A rdfs:subClassOf :BAD1_B .
 :BAD2_B rdfs:subClassOf :BAD1_B .

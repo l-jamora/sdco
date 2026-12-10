@@ -397,6 +397,10 @@ def test_observation_subclasses_are_pairwise_disjoint(sdco_graph):
     ordered = sorted(subs)
     bad = [(a, b) for i, a in enumerate(ordered) for b in ordered[i + 1:] if not disjoint(a, b)]
     assert not bad, f"Observation subclasses not disjoint: {bad}"
+    # The three roots too, so that a quantity on a damage property (or damage on hasQuantification) is unsatisfiable.
+    assert disjoint(SDCO.Observation, SDCO.Quantification)
+    assert disjoint(SDCO.Observation, SDCO.Reference)
+    assert disjoint(SDCO.Quantification, SDCO.Reference)
     assert (SDCO.StructuralDefect, OWL.disjointWith, SDCO.OperationalDefect) in sdco_graph or (
         SDCO.OperationalDefect, OWL.disjointWith, SDCO.StructuralDefect) in sdco_graph
 
