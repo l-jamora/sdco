@@ -17,6 +17,9 @@ emit Skolemized triples -- per finding `:ind :hasPipeFabricDamage :ind_hasPipeFa
 plus `:ind_hasPipeFabricDamage_CrackFissure a :CrackFissure` (the existential's unnamed individual, given a
 deterministic name; the class is never used as an object, which would pun it) -- keeping only the
 most-specific filler per (individual, property) pair.
+A second query (QUANTIFICATION_QUERY) turns the bare values m150-onto:hasQuantification1/2 into
+Quantification nodes (class, unit, lower and upper value) where the code class defines one; the finding
+query skips hasQuantification, so the finding counts do not change.
 Output goes to a separate derived file; the source ontology file is never modified (checked
 via hash before/after).
 
@@ -71,8 +74,12 @@ PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 
 CONSTRUCT { ?ind ?prop ?node . ?node a ?filler . }
 WHERE {
-  ?ind rdf:type/rdfs:subClassOf* ?restr .
-  ?restr a owl:Restriction ; owl:onProperty ?prop ; owl:someValuesFrom ?filler .
+  # Quantities are QUANTIFICATION_QUERY's, not findings. Subselect: filters them before the slow NOT EXISTS below.
+  { SELECT * WHERE {
+      ?ind rdf:type/rdfs:subClassOf* ?restr .
+      ?restr a owl:Restriction ; owl:onProperty ?prop ; owl:someValuesFrom ?filler .
+      FILTER (?prop != <https://w3id.org/sdco#hasQuantification>)
+  } }
 
   FILTER NOT EXISTS {
     ?ind rdf:type/rdfs:subClassOf* ?restr2 .
@@ -85,6 +92,43 @@ WHERE {
   # report can carry two fillers on the same property (e.g. BDC: hasTerminationReason).
   # Props and fillers all live in sdco#, so the local name is whatever follows the '#'.
   BIND (IRI(CONCAT(STR(?ind), "_", STRAFTER(STR(?prop), "#"), "_", STRAFTER(STR(?filler), "#"))) AS ?node)
+}
+"""
+
+# Quantities (issue #16): a code class says `hasQuantification some CrackWidth`; the quantity class says in
+# which M150 field it is recorded (recordedInField) and its unit. A node is created only if the report has
+# a value in that field. Lower value = that value. Upper value = quantification 2 for a class recorded in
+# field 1 when quantification 2 is present and no class recorded in field 2 applies to the report (then it
+# is the upper limit of a range); otherwise equal to the lower value. Node IRI as for findings.
+QUANTIFICATION_QUERY = """
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX sdco: <https://w3id.org/sdco#>
+PREFIX m150: <https://w3id.org/m150-onto#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+CONSTRUCT { ?ind sdco:hasQuantification ?node . ?node a ?q ; qudt:hasUnit ?unit ;
+            sdco:hasLowerValue ?lower ; sdco:hasUpperValue ?upper . }
+WHERE {
+  ?ind rdf:type/rdfs:subClassOf* ?restr .
+  ?restr a owl:Restriction ; owl:onProperty sdco:hasQuantification ; owl:someValuesFrom ?q .
+  ?q sdco:recordedInField ?field .
+  ?ind ?field ?v .
+  OPTIONAL { ?q rdfs:subClassOf [ owl:onProperty qudt:hasUnit ; owl:hasValue ?unit ] }
+  OPTIONAL {
+    ?ind m150:hasQuantification2 ?v2 .
+    FILTER (?field = m150:hasQuantification1)
+    FILTER NOT EXISTS {
+      ?ind rdf:type/rdfs:subClassOf* ?r2 .
+      ?r2 a owl:Restriction ; owl:onProperty sdco:hasQuantification ; owl:someValuesFrom ?q2 .
+      ?q2 sdco:recordedInField m150:hasQuantification2 .
+    }
+  }
+  BIND (xsd:decimal(STR(?v)) AS ?lower)
+  BIND (COALESCE(xsd:decimal(STR(?v2)), ?lower) AS ?upper)
+  BIND (IRI(CONCAT(STR(?ind), "_hasQuantification_", STRAFTER(STR(?q), "#"))) AS ?node)
 }
 """
 
@@ -366,6 +410,7 @@ def build_output_graph(triples, data: Path, output_iri: str, reasoner_used: str)
     out = Graph()
     out.bind("", SDCO)
     out.bind("owl", OWL)
+    out.bind("qudt", Namespace("http://qudt.org/schema/qudt/"))
 
     output_node = URIRef(output_iri)
     out.add((output_node, RDF.type, OWL.Ontology))
@@ -484,14 +529,20 @@ def main() -> int:
         triples = sorted(result, key=lambda t: (str(t[0]), str(t[1]), str(t[2])))
         print(f"[phase] construct: {time.perf_counter() - t0:.1f}s")
 
+        t0 = time.perf_counter()
+        q_triples = sorted(work_graph.query(QUANTIFICATION_QUERY), key=lambda t: (str(t[0]), str(t[1]), str(t[2])))
+        print(f"[phase] quantifications: {time.perf_counter() - t0:.1f}s")
+
         warn_functional_property_conflicts(triples, source_graph)
 
         reasoner_used = f"{args.reasoner} (owlready2)" if args.reason else "forward-chaining classify_individuals()"
         output_iri = f"https://w3id.org/sdco/materialized/{data.stem}"
-        out = build_output_graph(triples, data, output_iri, reasoner_used)
+        out = build_output_graph(triples + q_triples, data, output_iri, reasoner_used)
         out.serialize(destination=str(output), format=args.format)
 
-        print(f"[done] wrote {len(triples)} triples to {output}")
+        print(f"[done] {len(triples) // 2} findings = {len(triples)} triples")  # two triples per finding
+        print(f"[done] {len(set(out.subjects(SDCO.hasLowerValue, None)))} quantifications = {len(q_triples)} triples")
+        print(f"[done] wrote {len(triples) + len(q_triples)} triples to {output}")
     finally:
         if not args.keep_tmp:
             shutil.rmtree(tmp_dir, ignore_errors=True)

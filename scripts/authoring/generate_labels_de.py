@@ -49,7 +49,7 @@ def compose_de(g: Graph, cls: URIRef, base: dict[str, str]) -> str:
     def fillers(g_, c):
         out = [base[local_name(g_.value(r, OWL.someValuesFrom))]
                for r in g_.objects(c, RDFS.subClassOf)
-               if g_.value(r, OWL.someValuesFrom) is not None]
+               if g_.value(r, OWL.someValuesFrom) is not None and g_.value(r, OWL.onProperty) != URIRef(SDCO_NS + "hasQuantification")]
         return "; ".join(out) if out else None
 
     if list(g.objects(cls, OWL.equivalentClass)):

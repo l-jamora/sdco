@@ -120,6 +120,20 @@ def _pointers(g: Graph, cls) -> list[str]:
     )
 
 
+SDCO_NS_Q = URIRef(SDCO_NS + "Quantification")
+
+
+def compose_quantity(g: Graph, cls: URIRef, codes: list[str]) -> str:
+    """'Quantity of a condition report: the crack width, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAB, ...'"""
+    unit = next((g.value(r, OWL.hasValue) for r in g.objects(cls, RDFS.subClassOf)
+                 if (r, RDF.type, OWL.Restriction) in g and g.value(r, OWL.onProperty) is not None
+                 and str(g.value(r, OWL.onProperty)).endswith("hasUnit")), None)
+    field = str(g.value(cls, URIRef(SDCO_NS + "recordedInField"))).rsplit("#", 1)[-1]
+    text = f"Quantity of a condition report: the {_lc(_label(g, cls))}, " + (
+        f"unit {_lc(_label(g, unit))}" if unit is not None else "with no unit stated by the standard") + f", recorded in {field}."
+    return text + (f" Recorded for the {'code' if len(codes) == 1 else 'codes'} {_capped(codes)}." if codes else "")
+
+
 def compose_class(g: Graph, cls: URIRef) -> str:
     code = code_of(g, cls)
     if code is not None:  # main code class
@@ -150,6 +164,8 @@ def compose_class(g: Graph, cls: URIRef) -> str:
 
     pointers = _pointers(g, cls)
     parents = _parents(g, cls)
+    if (cls, RDFS.subClassOf, SDCO_NS_Q) in g:  # quantity class: what it measures, unit, codes
+        return compose_quantity(g, cls, pointers)
     subs = sorted((s for s in g.subjects(RDFS.subClassOf, cls) if isinstance(s, URIRef)), key=local_name)
     if pointers:  # observation class
         noun = "code" if len(pointers) == 1 else "codes"

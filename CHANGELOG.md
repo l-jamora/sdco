@@ -2,9 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- Issue #16: SDCO states what a condition report's quantification measures and in which unit. New class `Quantification` with 29 subclasses (`CrackWidth`, `CrossSectionReduction`, ..., `GasConcentration`), each with its unit (`qudt:hasUnit value unit:MilliM`, `PERCENT`, `DEG`, `NUM` or `PPM`; none for `ChannelWidth` and `ChannelHeight`, the standard states none) and the M150-Onto field it is recorded in (`recordedInField`). New properties `hasQuantification` (report to quantity), `hasLowerValue` and `hasUpperValue`; QUDT terms are referenced, not imported. The code classes carry `hasQuantification some <quantity>`, on the main code or on each characterization 1 class where the meaning depends on it (78 code-quantity pairs on 72 classes). Source: `scripts/authoring/quantifications.csv` and `generate_quantifications.py` (a block in `SDCO.rdf`, run by `make regen`). Labels, definitions, `isDefinedBy` and German labels (terms checked against the German edition of the standard) for the new terms come from the existing generators. The eight open-issue editorial notes (BAD, BAJ, BAK, BAL, DAJ, DAK, DAL, DAR) are removed.
+- Materialization: a second query creates one node per quantity where the report has a value (`<report>_hasQuantification_<class>`, with type, unit, lower and upper value). Quantification 2 is the upper limit of a range unless the code has a quantity of its own in field 2 (BCA, DCG, DCI, DCO, BDF, DDF). The finding query skips `hasQuantification`: the finding counts are unchanged (DWA example 167 findings = 334 triples, plus 61 quantifications = 305 triples; synthetic example 106 findings = 212 triples, plus 11 quantifications = 55 triples). Works with `--reason`.
+- SHACL shapes: plausibility checks for quantification values, derived from the axioms: warnings for a negative value, a percentage outside 0-100, a count that is not a whole number and a lower limit above the upper (also on the upper limit of a range and on field-2 quantities); info for a value where SDCO defines no quantity for the code and characterization 1 (not for BCD, BCE, DCA, whose values are references, and not for a missing or `YY` characterization 1). 208 shapes instead of 94. The DWA example still gives 1 violation, 0 warnings, 8 infos.
+- Tests: `tests/test_quantifications.py` (5 Tier 1 and 1 reasoner test; 61 + 7 in total), with the code table written by hand from the design.
+
 ### Fixed
 
 - Issue #17: authority-defined characterization 1 values (X-prefixed, e.g. `XP` on BCD/BCE, `XA` on DCG/DCO) are now classified and accepted by the generated SHACL shapes. `BCD_X`, `BCE_X`, `DCG1_X` and `DCO_X` were defined by `hasCharacterization1 value "X"`; they now use `someValuesFrom` over an `xsd:string` pattern `X.*` (matches every X-prefixed value), each with a scope note that the meaning is defined by the employing authority. The "open issue" editorial notes on `BCD` and `BCE` are removed. On the M150 example the SHACL result goes from 9 violations to 1 (a real error, BDC with `Y`) plus 8 infos; the materialization gains 8 `SpecialNodeType` findings (334 instead of 318 triples).
+- BDF and DDF with only quantification 2 (ppm) were reported as missing a quantification; either quantification is now enough (`quantification_any` in `code_requirements.csv`).
 
 ### Changed
 

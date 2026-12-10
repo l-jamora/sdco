@@ -121,7 +121,7 @@ def meaning_of(g: Graph, cls: URIRef):
     for restr in g.objects(cls, RDFS.subClassOf):
         if (restr, RDF.type, OWL.Restriction) in g:
             filler = g.value(restr, OWL.someValuesFrom)
-            if filler is not None:
+            if filler is not None and g.value(restr, OWL.onProperty) != S.hasQuantification:  # a quantity is no meaning of the code
                 fillers.append(str(label_en(g, filler) or humanize(local_name(filler))))
     return "; ".join(fillers) if fillers else None
 
@@ -971,7 +971,8 @@ def build_explorer(sdco_graph: Graph, m150_tbox: Graph, codes: list, edges: dict
     def filler_info(cls: URIRef):
         """First someValuesFrom filler of the class's own restrictions: label, and chain Observation -> filler."""
         for r in sdco_graph.objects(cls, RDFS.subClassOf):
-            if (r, RDF.type, OWL.Restriction) in sdco_graph and (r, OWL.someValuesFrom, None) in sdco_graph:
+            if (r, RDF.type, OWL.Restriction) in sdco_graph and (r, OWL.someValuesFrom, None) in sdco_graph \
+                    and sdco_graph.value(r, OWL.onProperty) != S.hasQuantification:
                 f = sdco_graph.value(r, OWL.someValuesFrom)
                 ch = shortest_chain(edges, f, obs_root) or [f]
                 lab = label_en(sdco_graph, f)

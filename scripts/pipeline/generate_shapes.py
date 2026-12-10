@@ -27,6 +27,14 @@ Rows without char1 letters become sh:minCount 1 on the code's NodeShape; rows th
 characterization 1 letters get their own NodeShape (:<CODE><Field>Shape) with an sh:sparql constraint.
 A clock value "00" (M150's placeholder for no position) counts as missing.
 
+Plausibility of quantification values (issue #16), derived from the axioms `CODE-class subClassOf hasQuantification some
+<quantity>` and the unit and recordedInField of the quantity class: per such class a NodeShape (:<class>QuantityShape) with
+sh:Warning constraints for a negative value, a percentage outside 0-100, a count that is not a whole number, and (where
+quantification 2 is the upper limit of a range, i.e. the code has no quantity of its own in field 2) a lower limit above the
+upper; the checks of field 1 also run on field 2 then. A value on a code or characterization 1 for which SDCO defines no
+quantity gets an sh:Info (:<CODE>QuantityInfoShape), except BCD, BCE, DCA (their value is a reference) and an unknown or
+YY characterization 1. The requirement row field `quantification_any` (BDF, DDF) accepts quantification 1 or 2.
+
 Literals are emitted plain (as in SDCO's hasValue restrictions). parse_any() normalizes
 xsd:string data literals to plain on load, so validation sees matching RDF terms.
 
@@ -90,6 +98,32 @@ SELECT ?base ?prop ?pat WHERE {
 """
 NOT_OBSERVABLE = Literal("YY")
 
+QUANTITY_AXIOMS = """
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdco: <https://w3id.org/sdco#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?cls ?field ?unit WHERE {
+  ?cls rdfs:subClassOf [ owl:onProperty sdco:hasQuantification ; owl:someValuesFrom ?q ] .
+  ?q sdco:recordedInField ?field .
+  OPTIONAL { ?q rdfs:subClassOf [ owl:onProperty qudt:hasUnit ; owl:hasValue ?unit ] }
+}
+"""
+
+CHAR1_CLASSES = """
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX m150: <https://w3id.org/m150-onto#>
+SELECT ?cls ?base ?val WHERE {
+  ?cls owl:equivalentClass/owl:intersectionOf ?list .
+  ?list rdf:rest*/rdf:first ?base .
+  ?list rdf:rest*/rdf:first ?restr .
+  ?restr a owl:Restriction ; owl:onProperty m150:hasCharacterization1 ; owl:hasValue ?val .
+  FILTER (?base != ?restr)
+}
+"""
+REFERENCE_CODES = {"BCD", "BCE", "DCA"}  # their quantification identifies a node or pipeline, it is not a measurement
+
 
 # {char1}/{rule} placeholders; STR() makes xsd:string and plain literals compare equal.
 DEPENDENCY_PREFIXES = "PREFIX m150: <https://w3id.org/m150-onto#> "
@@ -118,7 +152,7 @@ def add_dependency_constraints(sh: Graph, codes: dict) -> None:
                 sh.add((c, SH.select, Literal(query % row["char1"])))
 
 
-REQUIREMENT_PATHS = {"quantification": ("hasQuantification1",), "clock": ("hasPositionFrom",),
+REQUIREMENT_PATHS = {"quantification": ("hasQuantification1",), "quantification_any": ("hasQuantification1", "hasQuantification2"), "clock": ("hasPositionFrom",),
                      "clock_start_finish": ("hasPositionFrom", "hasPositionTo")}
 REQUIREMENT_LEVELS = {"required": SH.Warning, "recommended": SH.Info}
 NO_CLOCK = "00"  # M150 files fill HZ/KZ006/007 with 00 when no position is given; DIN Table 3 uses 01-12
@@ -141,7 +175,9 @@ def add_requirement_constraints(sh: Graph, codes: dict, allowed: dict) -> None:
                 sh.add((shape, RDF.type, SH.NodeShape))
                 sh.add((shape, SH.targetClass, cls))
                 sh.add((shape, SH.severity, severity))
-            for prop in REQUIREMENT_PATHS[row["field"]]:
+            any_of = row["field"] == "quantification_any"  # one of the paths is enough
+            assert not (any_of and letters), f"{code}: quantification_any is only for rows without char1"
+            for prop in (" or ".join(REQUIREMENT_PATHS[row["field"]]),) if any_of else REQUIREMENT_PATHS[row["field"]]:
                 msg = Literal(f"{code} without {prop}{when}: DIN EN 13508-2 {row['din_clause']} ({verb} it)")
                 if letters:
                     c = BNode()
@@ -151,7 +187,13 @@ def add_requirement_constraints(sh: Graph, codes: dict, allowed: dict) -> None:
                 else:
                     ps = BNode()
                     sh.add((SDCO[f"{code}Shape"], SH.property, ps))
-                    sh.add((ps, SH.path, M150[prop]))
+                    if any_of:
+                        alt, head = BNode(), BNode()
+                        Collection(sh, head, [M150[p] for p in REQUIREMENT_PATHS[row["field"]]])
+                        sh.add((ps, SH.path, alt))
+                        sh.add((alt, SH.alternativePath, head))
+                    else:
+                        sh.add((ps, SH.path, M150[prop]))
                     if prop.startswith("hasPosition"):
                         q, n = BNode(), BNode()
                         sh.add((ps, SH.qualifiedValueShape, q))
@@ -162,6 +204,63 @@ def add_requirement_constraints(sh: Graph, codes: dict, allowed: dict) -> None:
                         sh.add((ps, SH.minCount, Literal(1)))
                     sh.add((ps, SH.severity, severity))
                     sh.add((ps, SH.message, msg))
+
+
+VALUE_SELECT = DEPENDENCY_PREFIXES + "SELECT $this ?path ?value WHERE { $this m150:hasQuantification%d ?value . FILTER (%s) BIND (m150:hasQuantification%d AS ?path) }"
+RANGE_SELECT = DEPENDENCY_PREFIXES + ("SELECT $this ?path ?value WHERE { $this m150:hasQuantification1 ?low ; m150:hasQuantification2 ?value . "
+                                      "FILTER (?low > ?value) BIND (m150:hasQuantification2 AS ?path) }")
+NO_QUANTITY_SELECT = DEPENDENCY_PREFIXES + ("SELECT $this ?path ?value WHERE { %s{ $this m150:hasQuantification1 ?value BIND (m150:hasQuantification1 AS ?path) } "
+                                            "UNION { $this m150:hasQuantification2 ?value BIND (m150:hasQuantification2 AS ?path) } }")
+
+
+def add_quantity_constraints(sh: Graph, sdco: Graph, codes: dict, own_values: dict) -> None:
+    """Plausibility checks for quantification values, derived from the quantity axioms in SDCO (see module doc)."""
+    fields_of = {}  # code class (main or characterization 1) -> {field: unit local name or None}
+    for cls, field, unit in sdco.query(QUANTITY_AXIOMS):
+        fields_of.setdefault(cls, {})[int(str(field)[-1])] = str(unit).rsplit("/", 1)[-1] if unit else None
+    char1 = {cls: (base, str(val)) for cls, base, val in sdco.query(CHAR1_CLASSES)}
+
+    def constrain(shape, msg, select):  # severity sits on the shape: pySHACL ignores it on the constraint
+        c = BNode()
+        sh.add((shape, SH.sparql, c))
+        sh.add((c, SH.message, Literal(msg)))
+        sh.add((c, SH.select, Literal(select)))
+
+    for cls in sorted(fields_of, key=str):
+        name, fields = str(cls).rsplit("#", 1)[-1], fields_of[cls]
+        shape = SDCO[f"{name}QuantityShape"]
+        sh.add((shape, RDF.type, SH.NodeShape))
+        sh.add((shape, SH.targetClass, cls))
+        sh.add((shape, SH.severity, SH.Warning))
+        is_range = 1 in fields and 2 not in fields  # quantification 2 is then the upper limit
+        for n in (1, 2):
+            if n not in fields and not (n == 2 and is_range):
+                continue
+            unit = fields[n] if n in fields else fields[1]
+            what = f"{name} quantification {n}" + (" (upper limit)" if n not in fields else "")
+            if unit == "PERCENT":
+                constrain(shape, f"{what} is a percentage outside 0-100", VALUE_SELECT % (n, "?value < 0 || ?value > 100", n))
+            else:
+                constrain(shape, f"{what} is negative", VALUE_SELECT % (n, "?value < 0", n))
+            if unit == "NUM":
+                constrain(shape, f"{what} is a count but not a whole number", VALUE_SELECT % (n, "?value != FLOOR(?value)", n))
+        if is_range:
+            constrain(shape, f"{name}: quantification 1 is above quantification 2 (the upper limit)", RANGE_SELECT)
+
+    for cls, code in sorted(codes.items(), key=lambda kv: str(kv[0])):
+        if str(code) in REFERENCE_CODES or cls in fields_of:
+            continue
+        letters = {val for c, (base, val) in char1.items() if base == cls and c in fields_of}
+        others = {str(v) for v in own_values[cls]} - letters - {"YY"}  # YY or unknown: the meaning cannot be known
+        if letters and not others:
+            continue
+        shape = SDCO[f"{code}QuantityInfoShape"]
+        sh.add((shape, RDF.type, SH.NodeShape))
+        sh.add((shape, SH.targetClass, cls))
+        sh.add((shape, SH.severity, SH.Info))
+        cond = f"$this m150:hasCharacterization1 ?c1 . FILTER (STR(?c1) IN ({', '.join(chr(34) + v + chr(34) for v in sorted(others))})) " if letters else ""
+        when = f" with characterization 1 = {'/'.join(sorted(others))}" if letters else ""
+        constrain(shape, f"{code}{when} has a quantification value but SDCO defines none for it", NO_QUANTITY_SELECT % cond)
 
 
 def build_shapes(sdco: Graph) -> Graph:
@@ -231,6 +330,7 @@ def build_shapes(sdco: Graph) -> Graph:
 
     add_dependency_constraints(sh, codes)
     add_requirement_constraints(sh, codes, allowed)
+    add_quantity_constraints(sh, sdco, codes, own_values)
 
     shape = SDCO.ConditionReportCodeShape
     ps = BNode()

@@ -4,7 +4,7 @@ Expected results are written by hand from the code tables in SDCO.rdf (see the
 fixture header), not produced by generate_shapes.py.
 """
 
-from rdflib import RDF, SH, Graph, Literal, URIRef
+from rdflib import RDF, SH, BNode, Graph, Literal, URIRef
 from rdflib.namespace import XSD
 
 from generate_shapes import M150, build_shapes, validate
@@ -22,7 +22,7 @@ def test_shapes_flag_exactly_the_invalid_reports(sdco_graph):
         "fixture must contain xsd:string literals"
 
     shapes = build_shapes(sdco_graph)
-    assert len(list(shapes.subjects(RDF.type, SH.NodeShape))) == 94  # 80 main codes + ConditionReport + 13 char1-conditional DIN requirement shapes
+    assert len(list(shapes.subjects(RDF.type, SH.NodeShape))) == 208  # 94 (80 main codes + ConditionReport + 13 char1-conditional DIN requirement shapes) + 72 quantity shapes (31 main codes + 41 char1 classes) + 42 quantity Info shapes
     conforms, results, _ = validate(sdco_graph, shapes, parse_any(FIXTURE))
 
     got = {}
@@ -107,7 +107,11 @@ ex:bdb a m150:ConditionReport ; m150:hasConditionCode "BDB" .
 def test_din_quantification_and_clock_requirements(sdco_graph):
     data = Graph().parse(data=REQ_DATA, format="turtle")
     conforms, results, _ = validate(sdco_graph, build_shapes(sdco_graph), data)
-    got = {(str(results.value(r, SH.focusNode)).removeprefix(EX), str(results.value(r, SH.resultPath)).rsplit("#", 1)[-1],
+    def path(r):  # BDF/DDF: either quantification is enough, so the path is an sh:alternativePath (blank node)
+        p = results.value(r, SH.resultPath)
+        return "either quantification" if isinstance(p, BNode) else str(p).rsplit("#", 1)[-1]
+
+    got = {(str(results.value(r, SH.focusNode)).removeprefix(EX), path(r),
             str(results.value(r, SH.resultSeverity)).rsplit("#", 1)[-1]) for r in results.subjects(RDF.type, SH.ValidationResult)}
     assert conforms  # warnings and infos only
     assert got == {
@@ -117,7 +121,7 @@ def test_din_quantification_and_clock_requirements(sdco_graph):
         ("bam_b", "hasPositionTo", "Warning"),
         ("bai_other", "hasQuantification1", "Warning"),
         ("dar_g", "hasQuantification1", "Warning"),
-        ("bdf", "hasQuantification1", "Info"),
+        ("bdf", "either quantification", "Info"),
     }, got
 
 
@@ -129,7 +133,7 @@ def test_code_requirements_csv_is_well_formed(sdco_graph):
         rows = list(csv.DictReader(f))
     for r in rows:
         assert r["code"] in codes, r
-        assert r["field"] in ("quantification", "clock", "clock_start_finish") and r["level"] in ("required", "recommended"), r
+        assert r["field"] in ("quantification", "quantification_any", "clock", "clock_start_finish") and r["level"] in ("required", "recommended"), r
         assert r["din_clause"].startswith(("Table 4,", "Table 5,", "Table 6,", "Table 7,", "Table 1")), r
     assert len({(r["code"], r["field"], r["char1"]) for r in rows}) == len(rows), "duplicate row"
 

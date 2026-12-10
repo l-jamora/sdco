@@ -3,6 +3,7 @@ AccesablePipeCoverMissing,Öffnungsmöglichkeit mit fehlender Abdeckung,"Table 1
 AccessablePipeCoverInPlace,Öffnungsmöglichkeit mit Abdeckung am Platz,"Table 12, DCL char1 (B)",sure
 AggregateProjectingFromSurface,Einragende Zuschlagstoffe,"Table 10, DAF char1 (D)",sure
 Angular,Verlauf im Winkel,"Table 10, DAJ char1 (C)",sure
+AnimalCount,Anzahl der Tiere,"Table 5, BBH quantification",sure
 AnotherObjectObstacle,Hindernis durch anderen Gegenstand,"Table 11, DBE char1 (C)",sure
 ArchShapedConnectingPipeline,Bogenförmige Anschlussleitung,"Table 12, DCG char1 (E)",sure
 AtmosphereWithin,Atmosphäre in der Leitung,"Table 7, BDF",sure
@@ -17,16 +18,20 @@ BlisteredOrInternalBulgeLining,Auskleidung mit Blasen oder Beulen nach innen,"Ta
 Blistering,Blasenbildung,"Table 4, BAF char1 (K)",sure
 BlockedConnection,Verstopfter Anschluss,"Table 10, DAH char1 (E)",sure
 Break,Bruch,"Table 10, DAC char1 (A)",sure
+BreakLength,Länge des Bruchs oder Einsturzes,"Table 4, BAC quantification",sure
 BreakOrCollapse,Bruch/Einsturz,"Table 10, DAC",sure
 BrickOrMasonryObstacle,Hindernis aus Ziegeln oder Mauerwerk,"Table 11, DBE char1 (A)",sure
 BrokenCover,Gebrochene Abdeckung,"Table 10, DAR char1 (A)",sure
 BrokenFrame,Gebrochener Rahmen,"Table 10, DAR char1 (D)",sure
 BrokenPlasticEncapsulationOfStep,Gebrochene Kunststoffverkleidung des Steigeisens,"Table 10, DAQ char1 (E)",sure
 BuiltIntoStructureObstacle,Hindernis durch in das Bauwerk eingebauten Gegenstand,"Table 11, DBE char1 (H)",sure
+BulgeDepth,Beulentiefe,"Table 4, BAK quantification",sure
 CameraUnderwater,Kamera unter Wasser,"Table 13, DDG char1 (A)",sure
 Cause,Ursache,,check
 Channel,Gerinne,"Table 12, DCI",sure
+ChannelHeight,Gerinnehöhe,"Table 12, DCI quantification",sure
 ChannelInBenching,Gerinne im Auftritt,"Table 12, DCA char2 (A)",sure
+ChannelWidth,Gerinnebreite,"Table 12, DCI quantification",sure
 Chemical,"Chemische Ursache, allgemein","Table 10, DAF char2 (B)",sure
 ChemicalLowerPart,Chemische Ursache im unteren Teil,"Table 4, BAF char2 (D)",sure
 ChemicalUpperPart,Chemische Ursache im oberen Teil,"Table 4, BAF char2 (C)",sure
@@ -53,7 +58,9 @@ ConnectionClosed,Verschlossener Anschluss,"Table 12, DCG char2 (C)",sure
 ConnectionDischargeBenching,Anschluss mit Ableitung über den Auftritt,"Table 12, DCA char2 (B)",sure
 ConnectionDischargeFromNode,Anschluss mit Ableitung aus dem Schacht,"Table 12, DCG char2 (B)",sure
 ConnectionDischargeIntoNode,Anschluss mit Ableitung in den Schacht,"Table 12, DCG char2 (A)",sure
+ConnectionHeight,Höhe des Anschlussrohrs,"Table 6, BCA quantification",sure
 ConnectionNotEvident,Unbekannter Anschluss,"Table 6, BCA char1 (G)",sure
+ConnectionWidth,Breite des Anschlussrohrs,"Table 6, BCA quantification",sure
 ContinuationFlowControl,Durchflussregulierung,"Table 12, DCK char2 (A)",sure
 CorrectConnection,Kein erkennbarer Fehlanschluss,"Table 7, BDE char2 (C)",sure
 CorrodedLadderHandrail,Korrodierter Handlauf der Steigleiter,"Table 10, DAQ char1 (F)",sure
@@ -64,10 +71,13 @@ CorrodedStep,Korrodiertes Steigeisen,"Table 10, DAQ char1 (C)",sure
 CorrosionProductsOnSurface,Korrosionserscheinungen an der Oberfläche,"Table 10, DAF char1 (J)",sure
 CoverAboveSurfaceLevel,Abdeckung oberhalb der Geländeoberfläche,"Table 10, DAR char1 (H)",sure
 CoverBelowSurfaceLevel,Abdeckung unterhalb der Geländeoberfläche,"Table 10, DAR char1 (G)",sure
+CoverLevelDifference,Höhenunterschied der Abdeckung zur Geländeoberfläche,"Table 10, DAR quantification",sure
 CrackFissure,Riss,"Table 10, DAB char1 (B)",sure
 CrackInRepairMaterial,Riss im Reparaturwerkstoff,"Table 10, DAL char1 (G)",sure
 CrackOrSplitOrWeldFailure,"Riss, Spalt oder Schweißnahtschaden","Table 10, DAK char1 (I)",sure
+CrackWidth,Rissbreite,"Table 4, BAB quantification",sure
 CrossSection,Querschnitt,"Table 12, DCO",sure
+CrossSectionReduction,Querschnittsminderung,"Table 4, BAI quantification",sure
 DamagedConnection,Beschädigter Anschluss,"Table 10, DAH char1 (D)",sure
 Defect,Schaden,8.2/8.3 headings,check
 DefectiveBenching,Schadhafter Auftritt,"Table 12, DCH char1 (A)",sure
@@ -82,15 +92,22 @@ DefectiveRepair,Schadhafte Reparatur,"Table 10, DAL",sure
 DefectiveSafetyBar,Schadhafter Sicherheitsbalken,"Table 12, DCJ char1 (G)",sure
 DefectiveSafetyChain,Schadhafte Sicherheitskette,"Table 12, DCJ char1 (C)",sure
 DefectiveSiltPit,Schadhafter Schlammfang,"Table 12, DCN char1 (B)",sure
+DefectiveStepCount,Anzahl schadhafter Steighilfen,"Table 10, DAQ quantification",sure
 DefectiveStepOrLadder,Schadhafte Steighilfen,"Table 10, DAQ",sure
 DefectiveToeHole,Schadhafter Steigkasten,"Table 10, DAQ char1 (K)",sure
 Deformation,Verformung,"Table 10, DAA",sure
+DepositDepth,Ablagerungshöhe,"Table 11, DBC quantification",sure
+DepositThickness,Stärke der anhaftenden Stoffe,"Table 11, DBB quantification",sure
 DetachedLining,Abgelöste Innenauskleidung,"Table 10, DAK char1 (A)",sure
+DeviationAngle,Winkel der Richtungsänderung,"Table 6, BCC quantification",sure
+DimensionReduction,Abmessungsminderung,"Table 4, BAA quantification",sure
 DiscoloredLining,Verfärbte Innenauskleidung,"Table 10, DAK char1 (B)",sure
 DiscountinuedWastewaterCode,Abwasserkode nicht fortgeführt,"Table 13, DDE char1 (B)",sure
 DisplacedBrickworkOrMasonry,Verschobenes Mauerwerk,"Table 10, DAD char1 (A)",sure
 DisplacedJoint,Verschobene Verbindung,"Table 10, DAJ",sure
 DisplacedSealingRing,Verschobener Dichtring,"Table 10, DAI char2 (A)",sure
+DisplacementAngle,Winkel der Verschiebung,"Table 4, BAJ quantification",sure
+DisplacementLength,Länge der Verschiebung,"Table 4, BAJ quantification",sure
 Down,Krümmung nach unten,"Table 6, BCC char2 (B)",sure
 DrilledPlainConnection,Gebohrter einfacher Anschluss,"Table 6, BCA char1 (D)",sure
 DrilledSaddleConnection,Gebohrter Sattelanschluss,"Table 6, BCA char1 (B)",sure
@@ -116,6 +133,8 @@ FoulingAttachedDeposit,Anhaftende Fäulnis,"Table 11, DBB char1 (C)",sure
 FractureFissure,Klaffender Riss,"Table 10, DAB char1 (C)",sure
 FreeDropConnection,Anschluss mit freiem Zulauf ins Gerinne,"Table 12, DCA char1 (B)",sure
 GapConnection,Anschluss mit Spalt zum Rohr,"Table 4, BAH char1 (B)",sure
+GasConcentration,Gaskonzentration,"Table 7, BDF quantification",sure
+GasPercentage,Prozentanteil des Gases,"Table 7, BDF quantification",sure
 GateValveFlowControl,Abflussregulierung durch Absperrschieber,"Table 12, DCK char1 (E)",sure
 GeneralDeformation,Allgemeine Verformung,"Table 10, DAA char1 (A)",sure
 GeneralPhotograph,Allgemeines Foto,"Table 13, DDA",sure
@@ -129,6 +148,7 @@ HighPointChannel,Gerinne mit Hochpunkt,"Table 12, DCI char2 (C)",sure
 HighWaterLevel,Hoher Wasserstand,"Table 13, DDC char1 (C)",sure
 HoleInLining,Loch in der Auskleidung,"Table 10, DAK char1 (J)",sure
 HoleInRepairMaterial,Loch im Reparaturwerkstoff,"Table 10, DAL char1 (F)",sure
+HoleLength,Lochlänge,"Table 4, BAK quantification",sure
 HoleRepair,Lochreparatur,"Table 12, DCB char1 (D)",sure
 Horizontal,Horizontaler Verlauf,"Table 10, DAB char2 (B)",sure
 HydrogenSulfide,Schwefelwasserstoff,"Table 13, DDF char1 (B)",sure
@@ -166,8 +186,10 @@ IntrudingSealingMaterial,Einragendes Dichtungsmaterial,"Table 10, DAI",sure
 IntrudingSealingRing,Einragender Dichtring,"Table 10, DAI char1 (A)",sure
 IntrudingSealingRingAboveCentreline,Einragender Dichtring oberhalb der Mittellinie,"Table 4, BAI char2 (B)",sure
 IntrudingSealingRingBelowCentreline,Einragender Dichtring unterhalb der Mittellinie,"Table 4, BAI char2 (C)",sure
+IntrusionLength,Länge des einragenden Anschlusses,"Table 10, DAG quantification",sure
 Inventory,Bestandsaufnahme,8.4/11.4 headings,sure
 InvertConnectionInfiltration,Infiltration am Anschluss im Sohlbereich,"Table 11, DBF char2 (B)",sure
+InvertDropDepth,Maß der Sohlabsackung,"Table 4, BAD quantification",sure
 Junction,Abzweig,"Table 6, BCA char1 (A)",sure
 LampHole,Lampenschacht,"Table 6, BCD char1 (D)",sure
 LayerBrickworkOrMasonryVisible,Weitere Mauerwerksschicht sichtbar,"Table 10, DAD char2 (A)",sure
@@ -198,6 +220,7 @@ MissingFrame,Fehlender Rahmen,"Table 10, DAR char1 (F)",sure
 MissingGritTrap,Fehlender Schmutzfänger,"Table 12, DCM char1 (B)",sure
 MissingLadderSupport,Fehlende Absturzsicherung der Leiter,"Table 10, DAQ char1 (H)",sure
 MissingMortar,Fehlender Mörtel,"Table 4, BAE",sure
+MissingMortarDepth,Tiefe des fehlenden Mörtels,"Table 4, BAE quantification",sure
 MissingRepairMaterial,Fehlender Reparaturwerkstoff,"Table 10, DAL char1 (D)",sure
 MissingSafetyBar,Fehlender Sicherheitsbalken,"Table 12, DCJ char1 (F)",sure
 MissingSafetyChain,Fehlende Sicherheitskette,"Table 12, DCJ char1 (B)",sure
@@ -221,6 +244,7 @@ NotEvident,Schadensursache nicht feststellbar,"Table 10, DAF char2 (E)",sure
 NothingVisible,Nichts sichtbar,"Table 10, DAD char2 (B)",sure
 Observation,Zustandsmerkmal,8.1.1/11.1.1,check
 Obstacle,Andere Hindernisse,"Table 11, DBE",sure
+ObstacleDimension,Abmessung des Hindernisses,"Table 11, DBE quantification",sure
 Obstruction,Hindernis,"Table 13, DDC char1 (B)",sure
 OpenConnection,Offener Anschluss,"Table 6, BCA char2 (A)",sure
 OperationalDefect,Betrieblicher Schaden,8.3 heading,check
@@ -270,6 +294,7 @@ PorousPipe,Poröses Rohr,"Table 4, BAN",sure
 PorousWall,Poröse Wand,"Table 10, DAN",sure
 PreviousPartialInspection,Frühere Teilinspektion,"Table 7, BDC char2 (C)/(D)/(E)",sure
 ProtrudingThroughWallObstacle,Hindernis durch einragenden Gegenstand,"Table 11, DBE char1 (D)",sure
+Quantification,Quantifizierung,,check
 Radial,Radialer Verlauf,"Table 4, BAJ char1 (B)",sure
 RampChannelBenching,Absturz mit Schussgerinne im Auftritt,"Table 12, DCA char2 (C)",sure
 RampConnection,Anschluss mit Absturz und Schussgerinne,"Table 12, DCA char1 (E)",sure
@@ -278,6 +303,9 @@ RectangularConnectingPipeline,Rechteckige Anschlussleitung,"Table 12, DCG char1 
 RectangularCrossSection,Rechteckiger Querschnitt,"Table 12, DCO char1 (B)",sure
 Reference,Bezug,,check
 ReinforcementProjectingFromSurface,Einragende Bewehrung,"Table 10, DAF char1 (G)",sure
+RelativeDepositDepth,Relative Ablagerungshöhe,"Table 5, BBC quantification",sure
+RelativeIntrusionLength,Relative Länge des einragenden Anschlusses,"Table 4, BAG quantification",sure
+RelativeWaterLevel,Relativer Wasserstand,"Table 7, BDD quantification",sure
 RepairMaterialSeparated,Abgelöster Reparaturwerkstoff,"Table 10, DAL char1 (C)",sure
 ResinMissingFromLaminate,Fehlendes Harz im Laminat,"Table 10, DAK char1 (M)",sure
 Right,Krümmung nach rechts,"Table 6, BCC char1 (B)",sure
@@ -287,6 +315,8 @@ Roots,Wurzeln,"Table 11, DBA",sure
 SafetyChainBar,Sicherheitsketten/-balken,"Table 12, DCJ",sure
 ScreensFlowControl,Abflussregulierung durch Rechen/Sieb,"Table 12, DCK char1 (I)",sure
 SeamCoveringSeparation,Ablösung der Abdeckung der Verbindungsnaht,"Table 10, DAK char1 (H)",sure
+SectionLength,Länge des Querschnitts,"Table 12, DCO quantification",check
+SectionWidth,Breite des Querschnitts,"Table 12, DCO quantification",sure
 SettledDeposit,Ablagerungen,"Table 11, DBC",sure
 SewerCurvature,Krümmung der Leitung,"Table 6, BCC",sure
 Silt,Verschlammung,"Table 13, DDG char1 (B)",sure
@@ -343,6 +373,7 @@ hasHorizontalCurvatureDirection,hat horizontale Krümmungsrichtung,,check
 hasInventoryFeature,hat Bestandsmerkmal,,check
 hasLocalizedRepair,hat punktuelle Reparatur,,check
 hasLocation,hat Lage,,check
+hasLowerValue,hat unteren Wert,,check
 hasNodeDamage,hat Knotenschaden,,check
 hasNodeFabricDamage,hat baulichen Schaden am Knoten,,check
 hasNodeFeature,hat Knotenmerkmal,,check
@@ -355,7 +386,10 @@ hasPipeFabricDamage,hat baulichen Schaden am Rohr,,check
 hasPipeFeature,hat Rohrmerkmal,,check
 hasPipeInventoryFeature,hat Rohrbestandsmerkmal,,check
 hasPipeOperationDamage,hat betrieblichen Schaden am Rohr,,check
+hasQuantification,hat Quantifizierung,,check
 hasStartNodeType,hat Anfangsknotentyp,,check
 hasTerminationReason,hat Abbruchgrund,,check
+hasUpperValue,hat oberen Wert,,check
 hasVerticalCurvatureDirection,hat vertikale Krümmungsrichtung,,check
 hasWater,hat Wasser,,check
+recordedInField,erfasst im Feld,,check

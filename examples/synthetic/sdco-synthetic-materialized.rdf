@@ -2,199 +2,191 @@
 <rdf:RDF
    xmlns="https://w3id.org/sdco#"
    xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:qudt="http://qudt.org/schema/qudt/"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
 >
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasDamageOrientation_Vertical">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Vertical"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasPipeFabricDamage_FractureFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_7_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_7_DAF_hasNodeFabricDamage_VisibleAggregate"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_16_0_BCB">
-    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_16_0_BCB_hasPipeInventoryFeature_LocalisedLiningOfPipeRepair"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_10_0_BAN_hasPipeFabricDamage_PorousPipe">
-    <rdf:type rdf:resource="https://w3id.org/sdco#PorousPipe"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_13_0_BBG">
-    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_13_0_BBG_hasPipeOperationDamage_Exfiltration"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_4_0_BBG">
-    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_4_0_BBG_hasPipeOperationDamage_Exfiltration"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_5_0_BAH_hasPipeFabricDamage_IncorrectPositionConnection">
-    <rdf:type rdf:resource="https://w3id.org/sdco#IncorrectPositionConnection"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasPipeFabricDamage_CrackFissure">
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasPipeFabricDamage_CrackFissure">
     <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_0_DBA">
-    <hasNodeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_0_DBA_hasNodeOperationDamage_TapRoot"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasDamageOrientation_Circumferential">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Circumferential"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_5_DAR_hasNodeFabricDamage_MissingCover">
-    <rdf:type rdf:resource="https://w3id.org/sdco#MissingCover"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasDamageOrientation_Radial"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasPipeFabricDamage_DisplacedJoint"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG">
-    <hasConnectionDischargeDirection rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasConnectionDischargeDirection_ConnectionDischargeIntoNode"/>
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasNodeInventoryFeature_RectangularConnectingPipeline"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH">
-    <hasLocation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasLocation_InConnection"/>
-    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasPipeOperationDamage_RatVermin"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI">
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_DefectiveChannel"/>
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_WidensChannel"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_WidensChannel">
-    <rdf:type rdf:resource="https://w3id.org/sdco#WidensChannel"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF_hasNodeFabricDamage_Spalling">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Spalling"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF_hasNodeFabricDamage_CorrodedReinforcement"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC">
-    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasPipeFeature_InspectionTermination"/>
-    <hasTerminationReason rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_AuthorityInstruction"/>
-    <hasTerminationReason rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_Obstruction"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_14_0_BBF">
-    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_14_0_BBF_hasPipeOperationDamage_DrippingInfiltration"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD">
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_DisplacedBrickworkOrMasonry"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_NothingVisible"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_4_DBC">
-    <hasNodeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_4_DBC_hasNodeOperationDamage_CoarseSettledDeposit"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_10_0_BAN">
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_10_0_BAN_hasPipeFabricDamage_PorousPipe"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_18_0_BBC_hasPipeOperationDamage_FineSettledDeposit">
-    <rdf:type rdf:resource="https://w3id.org/sdco#FineSettledDeposit"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasConnectionDischargeDirection_ConnectionDischargeIntoNode">
-    <rdf:type rdf:resource="https://w3id.org/sdco#ConnectionDischargeIntoNode"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasDamageOrientation_Vertical"/>
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasNodeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasPipeFabricDamage_FractureFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF_hasNodeFabricDamage_AggregateProjectingFromSurface">
-    <rdf:type rdf:resource="https://w3id.org/sdco#AggregateProjectingFromSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/sdco/materialized/sdco-synthetic-parsed">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <owl:imports rdf:resource="https://w3id.org/sdco"/>
-    <rdfs:label>SDCO materialized object-property triples (DERIVED)</rdfs:label>
-    <rdfs:comment>Auto-generated by scripts/pipeline/materialize_object_properties.py via forward-chaining classify_individuals() + SPARQL CONSTRUCT. DO NOT HAND-EDIT -- regenerate with: make materialize DATA=sdco-synthetic-parsed.rdf. Source: SDCO.rdf + sdco-synthetic-parsed.rdf.</rdfs:comment>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF_hasNodeFabricDamage_IncreasedRoughness">
+    <rdf:type rdf:resource="https://w3id.org/sdco#IncreasedRoughness"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB">
     <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasDamageOrientation_Complex"/>
     <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasPipeFabricDamage_FractureFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasQuantification_CrackWidth"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasVerticalCurvatureDirection_Down">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Down"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</hasUpperValue>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB">
     <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB_hasDamageOrientation_Longitudinal"/>
     <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB_hasPipeFabricDamage_SurfaceCrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF">
-    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasDamageCause_ChemicalUpperPart"/>
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasNodeFabricDamage_Blistering"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF_hasNodeFabricDamage_Spalling">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Spalling"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</hasUpperValue>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasNodeFabricDamage_Blistering">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Blistering"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</hasUpperValue>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_3_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_3_DAF_hasNodeFabricDamage_Spalling"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</hasUpperValue>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF">
-    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasDamageCause_Mechanical"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasPipeFabricDamage_VisibleAggregate"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</hasUpperValue>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_5_0_BAH">
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_5_0_BAH_hasPipeFabricDamage_IncorrectPositionConnection"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_OpenConnection">
+    <rdf:type rdf:resource="https://w3id.org/sdco#OpenConnection"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasPipeFabricDamage_VisibleAggregate">
-    <rdf:type rdf:resource="https://w3id.org/sdco#VisibleAggregate"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</hasUpperValue>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_6_DAF_hasNodeFabricDamage_MissingWallSurface">
-    <rdf:type rdf:resource="https://w3id.org/sdco#MissingWallSurface"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB">
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB_hasPipeFabricDamage_FractureFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB_hasQuantification_CrackWidth"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB_hasPipeFabricDamage_FractureFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF">
+    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasDamageCause_Mechanical"/>
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasNodeFabricDamage_Blistering"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasNodeFabricDamage_Blistering">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Blistering"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasPipeFabricDamage_DetachedLining">
+    <rdf:type rdf:resource="https://w3id.org/sdco#DetachedLining"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasLocation_InConnection">
-    <rdf:type rdf:resource="https://w3id.org/sdco#InConnection"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_DefectiveChannel">
+    <rdf:type rdf:resource="https://w3id.org/sdco#DefectiveChannel"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasDamageOrientation_Circumferential"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasPipeFabricDamage_DetachedLining"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_AuthorityInstruction">
+    <rdf:type rdf:resource="https://w3id.org/sdco#AuthorityInstruction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF_hasNodeFabricDamage_MissingAggregate">
+    <rdf:type rdf:resource="https://w3id.org/sdco#MissingAggregate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_13_0_BBG_hasPipeOperationDamage_Exfiltration">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Exfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_24_0_BAC_hasPipeFabricDamage_MissingWallBreakOrCollapse">
+    <rdf:type rdf:resource="https://w3id.org/sdco#MissingWallBreakOrCollapse"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasDamageCause_ChemicalUpperPart">
+    <rdf:type rdf:resource="https://w3id.org/sdco#ChemicalUpperPart"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasConnectionDischargeDirection_ConnectionDischargeIntoNode">
+    <rdf:type rdf:resource="https://w3id.org/sdco#ConnectionDischargeIntoNode"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_9_DAC">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_9_DAC_hasNodeFabricDamage_Break"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasQuantification_CrackWidth"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_2_DDC">
     <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_2_DDC_hasNodeFeature_InspectionTermination"/>
     <hasTerminationReason rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_2_DDC_hasTerminationReason_UnableToLiftCover"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_NothingVisible">
+    <rdf:type rdf:resource="https://w3id.org/sdco#NothingVisible"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_6_DDD">
+    <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_6_DDD_hasNodeFeature_WaterLevel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasPipeFabricDamage_FractureFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasDamageOrientation_Circumferential"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasQuantification_CrackWidth"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasQuantification_CrackWidth"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</hasUpperValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_8_DAN">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_8_DAN_hasNodeFabricDamage_PorousWall"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF_hasNodeFabricDamage_CorrodedReinforcement">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CorrodedReinforcement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_6_DAF_hasNodeFabricDamage_MissingWallSurface">
+    <rdf:type rdf:resource="https://w3id.org/sdco#MissingWallSurface"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_9_DAF">
     <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_9_DAF_hasNodeFabricDamage_OtherSurfaceDamage"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_13_0_BBG_hasPipeOperationDamage_Exfiltration">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Exfiltration"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasPipeFabricDamage_VisibleAggregate">
+    <rdf:type rdf:resource="https://w3id.org/sdco#VisibleAggregate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_16_0_BCB">
+    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_16_0_BCB_hasPipeInventoryFeature_LocalisedLiningOfPipeRepair"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_5_0_BAH_hasPipeFabricDamage_IncorrectPositionConnection">
+    <rdf:type rdf:resource="https://w3id.org/sdco#IncorrectPositionConnection"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB">
     <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB_hasDamageOrientation_StarFissure"/>
     <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB_hasPipeFabricDamage_SurfaceCrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_9_DAF_hasNodeFabricDamage_OtherSurfaceDamage">
-    <rdf:type rdf:resource="https://w3id.org/sdco#OtherSurfaceDamage"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</hasUpperValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA">
+    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_Junction"/>
+    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_OpenConnection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_0_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_0_DAF_hasNodeFabricDamage_VisibleReinforcement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</hasUpperValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasDamageCause_Mechanical">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Mechanical"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasNodeFabricDamage_Blistering">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Blistering"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_0_DDB">
     <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_0_DDB_hasNodeFeature_GeneralRemark"/>
@@ -202,26 +194,167 @@
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasPipeFabricDamage_DisplacedJoint">
     <rdf:type rdf:resource="https://w3id.org/sdco#DisplacedJoint"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasDamageCause_Mechanical">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Mechanical"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasPipeFabricDamage_CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_DisplacedBrickworkOrMasonry">
-    <rdf:type rdf:resource="https://w3id.org/sdco#DisplacedBrickworkOrMasonry"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_0_DDB_hasNodeFeature_GeneralRemark">
+    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF_hasNodeFabricDamage_ReinforcementProjectingFromSurface"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasDamageOrientation_Vertical">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Vertical"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</hasUpperValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_10_0_BAN">
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_10_0_BAN_hasPipeFabricDamage_PorousPipe"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_2_0_BAB">
     <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_2_0_BAB_hasPipeFabricDamage_Fissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC">
-    <hasHorizontalCurvatureDirection rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasHorizontalCurvatureDirection_Left"/>
-    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasPipeInventoryFeature_SewerCurvature"/>
-    <hasVerticalCurvatureDirection rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasVerticalCurvatureDirection_Down"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF">
+    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasDamageCause_Chemical"/>
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasNodeFabricDamage_Blistering"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasPipeFabricDamage_FractureFissure"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasQuantification_CrackWidth"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_5_0_BAH">
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_5_0_BAH_hasPipeFabricDamage_IncorrectPositionConnection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_Junction">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Junction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasWater_TurbidWastewater">
+    <rdf:type rdf:resource="https://w3id.org/sdco#TurbidWastewater"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/sdco/materialized/sdco-synthetic-parsed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="https://w3id.org/sdco"/>
+    <rdfs:label>SDCO materialized object-property triples (DERIVED)</rdfs:label>
+    <rdfs:comment>Auto-generated by scripts/pipeline/materialize_object_properties.py via forward-chaining classify_individuals() + SPARQL CONSTRUCT. DO NOT HAND-EDIT -- regenerate with: make materialize DATA=sdco-synthetic-parsed.rdf. Source: SDCO.rdf + sdco-synthetic-parsed.rdf.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasNodeFabricDamage_Blistering">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Blistering"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasPipeFabricDamage_FractureFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasQuantification_CrackWidth"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF_hasNodeFabricDamage_ReinforcementProjectingFromSurface">
+    <rdf:type rdf:resource="https://w3id.org/sdco#ReinforcementProjectingFromSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_DisplacedBrickworkOrMasonry">
+    <rdf:type rdf:resource="https://w3id.org/sdco#DisplacedBrickworkOrMasonry"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasPipeFabricDamage_FractureFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasDamageOrientation_Helical"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasQuantification_CrackWidth"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasQuantification_CrackWidth">
+    <qudt:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+    <hasLowerValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</hasLowerValue>
+    <hasUpperValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</hasUpperValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_7_DAF_hasNodeFabricDamage_VisibleAggregate">
+    <rdf:type rdf:resource="https://w3id.org/sdco#VisibleAggregate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasDamageOrientation_Radial">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Radial"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasVerticalCurvatureDirection_Down">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Down"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB_hasDamageOrientation_StarFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#StarFissure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasDamageCause_Mechanical">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Mechanical"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_9_DAF_hasNodeFabricDamage_OtherSurfaceDamage">
+    <rdf:type rdf:resource="https://w3id.org/sdco#OtherSurfaceDamage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_0_0_BDB_hasPipeFeature_GeneralRemark">
+    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasHorizontalCurvatureDirection_Left">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Left"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB_hasPipeFabricDamage_SurfaceCrackFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#SurfaceCrackFissure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_0_DAF_hasNodeFabricDamage_VisibleReinforcement">
+    <rdf:type rdf:resource="https://w3id.org/sdco#VisibleReinforcement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF_hasNodeFabricDamage_AggregateProjectingFromSurface">
+    <rdf:type rdf:resource="https://w3id.org/sdco#AggregateProjectingFromSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_5_DAR">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_5_DAR_hasNodeFabricDamage_MissingCover"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_3_DAF_hasNodeFabricDamage_Spalling">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Spalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD">
+    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasPipeFeature_WaterLevel"/>
+    <hasWater rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasWater_TurbidWastewater"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA">
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_BenchingConnection"/>
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_ConnectionDischargeBenching"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_24_0_BAC">
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_24_0_BAC_hasPipeFabricDamage_MissingWallBreakOrCollapse"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF_hasNodeFabricDamage_MissingAggregate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasQuantification_CrackWidth"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC">
+    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasPipeFeature_InspectionTermination"/>
+    <hasTerminationReason rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_AuthorityInstruction"/>
+    <hasTerminationReason rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_Obstruction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_8_DCN_hasNodeInventoryFeature_WorkingSiltPit">
+    <rdf:type rdf:resource="https://w3id.org/sdco#WorkingSiltPit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_13_0_BBG">
+    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_13_0_BBG_hasPipeOperationDamage_Exfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_0_DDB">
+    <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_0_DDB_hasNodeFeature_GeneralRemark"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_6_DDD_hasNodeFeature_WaterLevel">
+    <rdf:type rdf:resource="https://w3id.org/sdco#WaterLevel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD">
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_DisplacedBrickworkOrMasonry"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_NothingVisible"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasPipeFabricDamage_FractureFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_16_0_BCB_hasPipeInventoryFeature_LocalisedLiningOfPipeRepair">
     <rdf:type rdf:resource="https://w3id.org/sdco#LocalisedLiningOfPipeRepair"/>
@@ -229,150 +362,80 @@
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_2_DDC_hasNodeFeature_InspectionTermination">
     <rdf:type rdf:resource="https://w3id.org/sdco#InspectionTermination"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF">
-    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasDamageCause_Mechanical"/>
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasNodeFabricDamage_Blistering"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasPipeFabricDamage_FractureFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasQuantification_CrackWidth"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_2_0_BAD">
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_2_0_BAD_hasPipeFabricDamage_NothingVisible"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_6_DDD">
-    <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_6_DDD_hasNodeFeature_WaterLevel"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_2_0_BAD_hasPipeFabricDamage_NothingVisible">
-    <rdf:type rdf:resource="https://w3id.org/sdco#NothingVisible"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_6_DDD_hasNodeFeature_WaterLevel">
-    <rdf:type rdf:resource="https://w3id.org/sdco#WaterLevel"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF">
-    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasDamageCause_Chemical"/>
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasNodeFabricDamage_Blistering"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasNodeFabricDamage_CrackFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_0_DAF_hasNodeFabricDamage_VisibleReinforcement">
-    <rdf:type rdf:resource="https://w3id.org/sdco#VisibleReinforcement"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_5_DAR">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_5_DAR_hasNodeFabricDamage_MissingCover"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD">
-    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasPipeFeature_WaterLevel"/>
-    <hasWater rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasWater_TurbidWastewater"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasPipeFabricDamage_FractureFissure">
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB_hasPipeFabricDamage_FractureFissure">
     <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA">
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_BenchingConnection"/>
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_ConnectionDischargeBenching"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_0_DCH_hasNodeInventoryFeature_WorkingBenching">
-    <rdf:type rdf:resource="https://w3id.org/sdco#WorkingBenching"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_0_0_BDB">
-    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_0_0_BDB_hasPipeFeature_GeneralRemark"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasPipeInventoryFeature_SewerCurvature">
-    <rdf:type rdf:resource="https://w3id.org/sdco#SewerCurvature"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasPipeFabricDamage_CrackFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_6_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_6_DAF_hasNodeFabricDamage_MissingWallSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_2_0_BAB_hasPipeFabricDamage_Fissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Fissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasDamageOrientation_Helical"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_Obstruction">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Obstruction"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasDamageCause_Mechanical">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Mechanical"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_0_DDA_hasNodeFeature_GeneralPhotograph">
-    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralPhotograph"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasNodeFabricDamage_Blistering">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Blistering"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA">
-    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_Junction"/>
-    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_OpenConnection"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasDamageOrientation_Vertical"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasPipeFabricDamage_Deformation"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_DefectiveChannel">
-    <rdf:type rdf:resource="https://w3id.org/sdco#DefectiveChannel"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasPipeFabricDamage_DetachedLining">
-    <rdf:type rdf:resource="https://w3id.org/sdco#DetachedLining"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF_hasNodeFabricDamage_CorrodedReinforcement">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CorrodedReinforcement"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_0_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_0_DAF_hasNodeFabricDamage_VisibleReinforcement"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_2_DAQ_hasNodeFabricDamage_MissingStep">
-    <rdf:type rdf:resource="https://w3id.org/sdco#MissingStep"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasDamageOrientation_Circumferential">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Circumferential"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_0_DDB_hasNodeFeature_GeneralRemark">
-    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF_hasNodeFabricDamage_MissingWallSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF_hasNodeOperationDamage_SweatingInfiltration">
-    <rdf:type rdf:resource="https://w3id.org/sdco#SweatingInfiltration"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasPipeFabricDamage_CrackFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasPipeFabricDamage_CrackFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasDamageOrientation_Longitudinal"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasPipeFabricDamage_CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_0_0_BDB">
-    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_0_0_BDB_hasPipeFeature_GeneralRemark"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasPipeFabricDamage_CrackFissure">
     <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasPipeFabricDamage_CrackFissure">
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI">
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_DefectiveChannel"/>
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_WidensChannel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasPipeFabricDamage_CrackFissure">
     <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_0_0_BDB_hasPipeFeature_GeneralRemark">
-    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasPipeFabricDamage_CrackFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_8_DAN_hasNodeFabricDamage_PorousWall">
-    <rdf:type rdf:resource="https://w3id.org/sdco#PorousWall"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_10_0_BAN_hasPipeFabricDamage_PorousPipe">
+    <rdf:type rdf:resource="https://w3id.org/sdco#PorousPipe"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasPipeInventoryFeature_SewerCurvature">
+    <rdf:type rdf:resource="https://w3id.org/sdco#SewerCurvature"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_BenchingConnection">
+    <rdf:type rdf:resource="https://w3id.org/sdco#BenchingConnection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF">
+    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasDamageCause_ChemicalUpperPart"/>
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasNodeFabricDamage_Blistering"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_4_DBC">
+    <hasNodeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_4_DBC_hasNodeOperationDamage_CoarseSettledDeposit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC">
+    <hasHorizontalCurvatureDirection rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasHorizontalCurvatureDirection_Left"/>
+    <hasPipeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasPipeInventoryFeature_SewerCurvature"/>
+    <hasVerticalCurvatureDirection rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasVerticalCurvatureDirection_Down"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_2_DAQ_hasNodeFabricDamage_MissingStep">
+    <rdf:type rdf:resource="https://w3id.org/sdco#MissingStep"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF_hasNodeOperationDamage_InvertConnectionInfiltration">
+    <rdf:type rdf:resource="https://w3id.org/sdco#InvertConnectionInfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasNodeInventoryFeature_RectangularConnectingPipeline">
+    <rdf:type rdf:resource="https://w3id.org/sdco#RectangularConnectingPipeline"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasDamageOrientation_Circumferential"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasPipeFabricDamage_DetachedLining"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF">
     <hasNodeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF_hasNodeOperationDamage_InvertConnectionInfiltration"/>
     <hasNodeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF_hasNodeOperationDamage_SweatingInfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG">
+    <hasConnectionDischargeDirection rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasConnectionDischargeDirection_ConnectionDischargeIntoNode"/>
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasNodeInventoryFeature_RectangularConnectingPipeline"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_4_DCI_hasNodeInventoryFeature_WidensChannel">
+    <rdf:type rdf:resource="https://w3id.org/sdco#WidensChannel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_0_DDA_hasNodeFeature_GeneralPhotograph">
+    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralPhotograph"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasPipeFeature_WaterLevel">
+    <rdf:type rdf:resource="https://w3id.org/sdco#WaterLevel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasPipeFabricDamage_CrackFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_9_DAC_hasNodeFabricDamage_Break">
     <rdf:type rdf:resource="https://w3id.org/sdco#Break"/>
@@ -380,203 +443,218 @@
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_0_0_BDB_hasPipeFeature_GeneralRemark">
     <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB">
-    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasDamageOrientation_Circumferential"/>
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasDamageOrientation_Vertical"/>
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasNodeFabricDamage_CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF_hasNodeFabricDamage_MissingWallSurface">
-    <rdf:type rdf:resource="https://w3id.org/sdco#MissingWallSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_AuthorityInstruction">
-    <rdf:type rdf:resource="https://w3id.org/sdco#AuthorityInstruction"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_4_DBC_hasNodeOperationDamage_CoarseSettledDeposit">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CoarseSettledDeposit"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_0_DCH_hasNodeInventoryFeature_WorkingBenching">
+    <rdf:type rdf:resource="https://w3id.org/sdco#WorkingBenching"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_4_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface">
     <rdf:type rdf:resource="https://w3id.org/sdco#CorrosionProductsOnSurface"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB_hasDamageOrientation_StarFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#StarFissure"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasDamageOrientation_Helical">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Helical"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF_hasNodeFabricDamage_ReinforcementProjectingFromSurface">
-    <rdf:type rdf:resource="https://w3id.org/sdco#ReinforcementProjectingFromSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_5_DAF_hasDamageCause_ChemicalUpperPart">
-    <rdf:type rdf:resource="https://w3id.org/sdco#ChemicalUpperPart"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_8_DAN">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_8_DAN_hasNodeFabricDamage_PorousWall"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_6_DCG_hasNodeInventoryFeature_RectangularConnectingPipeline">
-    <rdf:type rdf:resource="https://w3id.org/sdco#RectangularConnectingPipeline"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_4_0_BBG_hasPipeOperationDamage_Exfiltration">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Exfiltration"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF_hasNodeOperationDamage_InvertConnectionInfiltration">
-    <rdf:type rdf:resource="https://w3id.org/sdco#InvertConnectionInfiltration"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_2_DDC_hasTerminationReason_UnableToLiftCover">
-    <rdf:type rdf:resource="https://w3id.org/sdco#UnableToLiftCover"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_8_DCN">
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_8_DCN_hasNodeInventoryFeature_WorkingSiltPit"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasPipeFabricDamage_CrackFissure">
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasNodeFabricDamage_CrackFissure">
     <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_3_DAF_hasNodeFabricDamage_Spalling">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Spalling"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasPipeFabricDamage_Deformation">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Deformation"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_9_DAC">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_9_DAC_hasNodeFabricDamage_Break"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasDamageCause_Chemical">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Chemical"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_BenchingConnection">
-    <rdf:type rdf:resource="https://w3id.org/sdco#BenchingConnection"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_1_0_BAD_hasPipeFabricDamage_NothingVisible">
-    <rdf:type rdf:resource="https://w3id.org/sdco#NothingVisible"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_0_DCH">
-    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_0_DCH_hasNodeInventoryFeature_WorkingBenching"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB_hasPipeFabricDamage_SurfaceCrackFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#SurfaceCrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_ConnectionDischargeBenching">
-    <rdf:type rdf:resource="https://w3id.org/sdco#ConnectionDischargeBenching"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF_hasNodeFabricDamage_MissingAggregate"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_Junction">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Junction"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_15_0_BBA">
-    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_15_0_BBA_hasPipeOperationDamage_IndependentFineRoots"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasDamageOrientation_Complex">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Complex"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_3_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_5_DAF_hasNodeFabricDamage_MissingAggregate">
-    <rdf:type rdf:resource="https://w3id.org/sdco#MissingAggregate"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF_hasNodeFabricDamage_Spalling"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_4_0_BAB_hasPipeFabricDamage_SurfaceCrackFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#SurfaceCrackFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasPipeFeature_InspectionTermination">
-    <rdf:type rdf:resource="https://w3id.org/sdco#InspectionTermination"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_0_DDB_hasNodeFeature_GeneralRemark">
-    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_2_5_BCA_hasPipeInventoryFeature_OpenConnection">
-    <rdf:type rdf:resource="https://w3id.org/sdco#OpenConnection"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_0_DDA">
     <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_0_DDA_hasNodeFeature_GeneralPhotograph"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_7_DAF_hasNodeFabricDamage_VisibleAggregate">
-    <rdf:type rdf:resource="https://w3id.org/sdco#VisibleAggregate"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_18_0_BBC">
-    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_18_0_BBC_hasPipeOperationDamage_FineSettledDeposit"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_15_0_BCC_hasHorizontalCurvatureDirection_Left">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Left"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_0_DBA_hasNodeOperationDamage_TapRoot">
-    <rdf:type rdf:resource="https://w3id.org/sdco#TapRoot"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_15_0_BBA_hasPipeOperationDamage_IndependentFineRoots">
-    <rdf:type rdf:resource="https://w3id.org/sdco#IndependentFineRoots"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface">
-    <rdf:type rdf:resource="https://w3id.org/sdco#CorrosionProductsOnSurface"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB">
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_20_0_BAB_hasPipeFabricDamage_FractureFissure"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_18_0_BAB_hasDamageOrientation_Helical">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Helical"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_15_0_BBA">
+    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_15_0_BBA_hasPipeOperationDamage_IndependentFineRoots"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_14_0_BBF_hasPipeOperationDamage_DrippingInfiltration">
     <rdf:type rdf:resource="https://w3id.org/sdco#DrippingInfiltration"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_24_0_BAC_hasPipeFabricDamage_MissingWallBreakOrCollapse">
-    <rdf:type rdf:resource="https://w3id.org/sdco#MissingWallBreakOrCollapse"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasDamageOrientation_Longitudinal"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasPipeFabricDamage_CrackFissure"/>
+    <hasQuantification rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasQuantification_CrackWidth"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasWater_TurbidWastewater">
-    <rdf:type rdf:resource="https://w3id.org/sdco#TurbidWastewater"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasPipeFabricDamage_Deformation">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Deformation"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasPipeFabricDamage_FractureFissure">
-    <rdf:type rdf:resource="https://w3id.org/sdco#FractureFissure"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF_hasNodeFabricDamage_AggregateProjectingFromSurface"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasDamageOrientation_Radial">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Radial"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasPipeFabricDamage_CrackFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_2_DAQ">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_2_DAQ_hasNodeFabricDamage_MissingStep"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_16_0_BAB_hasDamageOrientation_Complex">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Complex"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasDamageOrientation_Longitudinal">
-    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_4_0_BBG_hasPipeOperationDamage_Exfiltration">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Exfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasLocation_InConnection">
+    <rdf:type rdf:resource="https://w3id.org/sdco#InConnection"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasPipeOperationDamage_RatVermin">
     <rdf:type rdf:resource="https://w3id.org/sdco#RatVermin"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF_hasNodeFabricDamage_IncreasedRoughness"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_5_DAR_hasNodeFabricDamage_MissingCover">
+    <rdf:type rdf:resource="https://w3id.org/sdco#MissingCover"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_6_0_BAB_hasPipeFabricDamage_CrackFissure">
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_2_0_BAD_hasPipeFabricDamage_NothingVisible">
+    <rdf:type rdf:resource="https://w3id.org/sdco#NothingVisible"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CorrosionProductsOnSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_15_0_BBA_hasPipeOperationDamage_IndependentFineRoots">
+    <rdf:type rdf:resource="https://w3id.org/sdco#IndependentFineRoots"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_18_0_BBC">
+    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_18_0_BBC_hasPipeOperationDamage_FineSettledDeposit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF_hasNodeFabricDamage_MissingWallSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_6_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_6_DAF_hasNodeFabricDamage_MissingWallSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_9_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_0_0_BDB">
+    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_0_0_BDB_hasPipeFeature_GeneralRemark"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_8_DAN_hasNodeFabricDamage_PorousWall">
+    <rdf:type rdf:resource="https://w3id.org/sdco#PorousWall"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_3_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_3_DAF_hasNodeFabricDamage_Spalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_3_2_DDC_hasTerminationReason_UnableToLiftCover">
+    <rdf:type rdf:resource="https://w3id.org/sdco#UnableToLiftCover"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_12_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_8_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_3_3_DAF_hasNodeFabricDamage_ReinforcementProjectingFromSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasDamageOrientation_Radial"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_7_0_BAJ_hasPipeFabricDamage_DisplacedJoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_0_DDB_hasNodeFeature_GeneralRemark">
+    <rdf:type rdf:resource="https://w3id.org/sdco#GeneralRemark"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_8_DCN">
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_8_DCN_hasNodeInventoryFeature_WorkingSiltPit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_2_DAF_hasNodeFabricDamage_Blistering">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Blistering"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA">
+    <hasDamageOrientation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasDamageOrientation_Vertical"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_22_0_BAA_hasPipeFabricDamage_Deformation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_7_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_7_DAF_hasNodeFabricDamage_VisibleAggregate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_2_0_BAD">
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_2_0_BAD_hasPipeFabricDamage_NothingVisible"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_2_1_DAF_hasNodeFabricDamage_MissingWallSurface">
+    <rdf:type rdf:resource="https://w3id.org/sdco#MissingWallSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_4_DBC_hasNodeOperationDamage_CoarseSettledDeposit">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CoarseSettledDeposit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF">
+    <hasDamageCause rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasDamageCause_Mechanical"/>
+    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_3_0_BAF_hasPipeFabricDamage_VisibleAggregate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH">
+    <hasLocation rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasLocation_InConnection"/>
+    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_12_0_BBH_hasPipeOperationDamage_RatVermin"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_0_DCH">
+    <hasNodeInventoryFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_0_DCH_hasNodeInventoryFeature_WorkingBenching"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasPipeFeature_InspectionTermination">
+    <rdf:type rdf:resource="https://w3id.org/sdco#InspectionTermination"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_1_8_DAF_hasDamageCause_Chemical">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Chemical"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasPipeFabricDamage_CrackFissure">
     <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_19_0_BDD_hasPipeFeature_WaterLevel">
-    <rdf:type rdf:resource="https://w3id.org/sdco#WaterLevel"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_0_0_BDB">
+    <hasPipeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_0_0_BDB_hasPipeFeature_GeneralRemark"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF_hasNodeFabricDamage_IncreasedRoughness">
-    <rdf:type rdf:resource="https://w3id.org/sdco#IncreasedRoughness"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_2_0_BAB_hasPipeFabricDamage_Fissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Fissure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_0_DDB">
-    <hasNodeFeature rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_0_0_DDB_hasNodeFeature_GeneralRemark"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_2_8_DCN_hasNodeInventoryFeature_WorkingSiltPit">
-    <rdf:type rdf:resource="https://w3id.org/sdco#WorkingSiltPit"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_24_0_BAC">
-    <hasPipeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_24_0_BAC_hasPipeFabricDamage_MissingWallBreakOrCollapse"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_8_DBF_hasNodeOperationDamage_SweatingInfiltration">
+    <rdf:type rdf:resource="https://w3id.org/sdco#SweatingInfiltration"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_0_6_DAB_hasDamageOrientation_Vertical">
     <rdf:type rdf:resource="https://w3id.org/sdco#Vertical"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF">
-    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_2_DAF_hasNodeFabricDamage_AggregateProjectingFromSurface"/>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_14_0_BAB_hasDamageOrientation_Circumferential">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Circumferential"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_11_0_BAB_hasPipeFabricDamage_SurfaceCrackFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#SurfaceCrackFissure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H02_5_5_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_8_0_BAB_hasPipeFabricDamage_CrackFissure">
+    <rdf:type rdf:resource="https://w3id.org/sdco#CrackFissure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_18_0_BBC_hasPipeOperationDamage_FineSettledDeposit">
+    <rdf:type rdf:resource="https://w3id.org/sdco#FineSettledDeposit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_9_DAF_hasNodeFabricDamage_Spalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N02_2_1_DAF_hasNodeFabricDamage_CorrosionProductsOnSurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H01_12_0_BAB_hasDamageOrientation_Longitudinal">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Longitudinal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_1_2_DCA_hasNodeInventoryFeature_ConnectionDischargeBenching">
+    <rdf:type rdf:resource="https://w3id.org/sdco#ConnectionDischargeBenching"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_2_DAQ">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N03_1_2_DAQ_hasNodeFabricDamage_MissingStep"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_0_5_DAF_hasNodeFabricDamage_IncreasedRoughness"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF">
+    <hasNodeFabricDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N01_1_8_DAF_hasNodeFabricDamage_CorrodedReinforcement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_14_0_BBF">
+    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_14_0_BBF_hasPipeOperationDamage_DrippingInfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_0_DBA">
+    <hasNodeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_0_DBA_hasNodeOperationDamage_TapRoot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_9_0_BAK_hasDamageOrientation_Circumferential">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Circumferential"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_4_0_BBG">
+    <hasPipeOperationDamage rdf:resource="https://w3id.org/m150-onto#PARSED_Condition_SYN_H04_4_0_BBG_hasPipeOperationDamage_Exfiltration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_N04_0_0_DBA_hasNodeOperationDamage_TapRoot">
+    <rdf:type rdf:resource="https://w3id.org/sdco#TapRoot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/m150-onto#PARSED_Condition_SYN_H03_17_0_BDC_hasTerminationReason_Obstruction">
+    <rdf:type rdf:resource="https://w3id.org/sdco#Obstruction"/>
   </rdf:Description>
 </rdf:RDF>

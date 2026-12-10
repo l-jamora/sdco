@@ -57,6 +57,7 @@ test-reasoner:
 
 regen:
 	$(PYTHON) scripts/authoring/generate_char_dependencies.py
+	$(PYTHON) scripts/authoring/generate_quantifications.py
 	$(PYTHON) scripts/authoring/generate_labels.py
 	$(PYTHON) scripts/authoring/generate_isdefinedby.py
 	$(PYTHON) scripts/authoring/generate_definitions.py

@@ -628,7 +628,6 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAD
 :BAD rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAD"
@@ -1363,7 +1362,6 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAJ
 :BAJ rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAJ"
@@ -1432,7 +1430,6 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAK
 :BAK rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAK"
@@ -1789,7 +1786,6 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BAL
 :BAL rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BAL"
@@ -5735,7 +5731,6 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAJ
 :DAJ rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAJ"
@@ -5804,7 +5799,6 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAK
 :DAK rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAK"
@@ -6161,7 +6155,6 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAL
 :DAL rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAL"
@@ -6660,7 +6653,6 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
 
 ###  https://w3id.org/sdco#DAR
 :DAR rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "DAR"
@@ -12674,7 +12666,267 @@ An example:
 ###  ---- END GENERATED CHAR DEPENDENCIES ----
 
 
+###  ---- BEGIN GENERATED QUANTIFICATIONS (scripts/authoring/generate_quantifications.py -- do not hand-edit) ----
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+qudt:hasUnit rdf:type owl:ObjectProperty .
+unit:MilliM rdf:type owl:NamedIndividual ; rdfs:label "millimetre"@en .
+unit:PERCENT rdf:type owl:NamedIndividual ; rdfs:label "percent"@en .
+unit:DEG rdf:type owl:NamedIndividual ; rdfs:label "degree"@en .
+unit:NUM rdf:type owl:NamedIndividual ; rdfs:label "number (count)"@en .
+unit:PPM rdf:type owl:NamedIndividual ; rdfs:label "parts per million"@en .
+
+:recordedInField rdf:type owl:AnnotationProperty ;
+    rdfs:comment "On a quantity class: the M150-Onto property (hasQuantification1 or hasQuantification2) that holds its value."@en .
+
+:hasLowerValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Quantification ;
+    rdfs:range xsd:decimal .
+
+:hasUpperValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Quantification ;
+    rdfs:range xsd:decimal ;
+    skos:scopeNote "Equal to the lower value for a single value."@en .
+
+:hasQuantification rdf:type owl:ObjectProperty ;
+    rdfs:domain <https://w3id.org/m150-onto#ConditionReport> ;
+    rdfs:range :Quantification ;
+    skos:scopeNote "Not the bare decimal of M150-Onto: m150-onto:hasQuantification1 and hasQuantification2 only hold the recorded number. This property states what that number measures and, where the standard gives one, its unit."@en .
+
+:Quantification rdf:type owl:Class ;
+    rdfs:comment "A quantity of a condition report, such as a crack width: what is measured, in which unit, with a lower and an upper value."@en ;
+    skos:scopeNote "Not the bare decimal of M150-Onto: m150-onto:hasQuantification1 and hasQuantification2 only hold the recorded number. This class states what that number measures and, where the standard gives one, its unit."@en .
+
+:CrackWidth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:CrossSectionReduction rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PERCENT ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:DimensionReduction rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PERCENT ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:BreakLength rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:InvertDropDepth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:MissingMortarDepth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:RelativeIntrusionLength rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PERCENT ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:IntrusionLength rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:DisplacementLength rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:DisplacementAngle rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:DEG ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:BulgeDepth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:HoleLength rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:DefectiveStepCount rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:NUM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:CoverLevelDifference rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:RelativeDepositDepth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PERCENT ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:DepositDepth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:DepositThickness rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:ObstacleDimension rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:AnimalCount rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:NUM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:ConnectionHeight rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:ConnectionWidth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
+:DeviationAngle rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:DEG ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:ChannelWidth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> ;
+    skos:scopeNote "The standard states no unit for this value, so SDCO assigns none."@en .
+:ChannelHeight rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification2> ;
+    skos:scopeNote "The standard states no unit for this value, so SDCO assigns none."@en .
+:SectionLength rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:SectionWidth rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:MilliM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
+:RelativeWaterLevel rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PERCENT ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:GasPercentage rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PERCENT ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+:GasConcentration rdf:type owl:Class ;
+    rdfs:subClassOf :Quantification ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:hasValue unit:PPM ] ;
+    :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
+
+:BAB rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrackWidth ] .
+:DAB rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrackWidth ] .
+:BAK1_I rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrackWidth ] .
+:DAK1_I rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrackWidth ] .
+:BAL1_G rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrackWidth ] .
+:DAL_G rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrackWidth ] .
+:BAI1_Z rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAI1_Z rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAK1_A rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAK1_D rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAK1_E rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAK1_Z rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAK1_A rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAK1_D rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAK1_E rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAK1_Z rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAL1_C rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAL1_E rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAL1_Z rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAL_C rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAL_E rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:DAL_Z rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BBA rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BBB rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BBD rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BBE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CrossSectionReduction ] .
+:BAA rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DimensionReduction ] .
+:DAA rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DimensionReduction ] .
+:BAC rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :BreakLength ] .
+:DAC rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :BreakLength ] .
+:BAD1_C rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :InvertDropDepth ] .
+:BAE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :MissingMortarDepth ] .
+:DAE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :MissingMortarDepth ] .
+:BAG rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeIntrusionLength ] .
+:DAG rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :IntrusionLength ] .
+:BAJ_A rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DisplacementLength ] .
+:BAJ_B rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DisplacementLength ] .
+:DAJ_A rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DisplacementLength ] .
+:DAJ_B rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DisplacementLength ] .
+:DAJ_C rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DisplacementLength ] .
+:BAJ_C rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DisplacementAngle ] .
+:BAK1_F rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :BulgeDepth ] .
+:DAK1_F rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :BulgeDepth ] .
+:BAK1_J rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:DAK1_J rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:BAL1_A rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:BAL1_B rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:BAL1_D rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:BAL1_F rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:DAL_A rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:DAL_B rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:DAL_D rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:DAL_F rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :HoleLength ] .
+:DAQ rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DefectiveStepCount ] .
+:DAR_G rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CoverLevelDifference ] .
+:DAR_H rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :CoverLevelDifference ] .
+:BBC rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeDepositDepth ] .
+:DBC rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DepositDepth ] .
+:DBB rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DepositThickness ] .
+:DBE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ObstacleDimension ] .
+:BBH rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :AnimalCount ] .
+:DBH rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :AnimalCount ] .
+:BCA rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ConnectionHeight ] .
+:DCG rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ConnectionHeight ] .
+:BCA rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ConnectionWidth ] .
+:DCG rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ConnectionWidth ] .
+:BCC rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :DeviationAngle ] .
+:DCI rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ChannelWidth ] .
+:DCI rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :ChannelHeight ] .
+:DCO rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :SectionLength ] .
+:DCO rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :SectionWidth ] .
+:BDD rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeWaterLevel ] .
+:BDE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeWaterLevel ] .
+:DDE rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :RelativeWaterLevel ] .
+:BDF rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :GasPercentage ] .
+:DDF rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :GasPercentage ] .
+:BDF rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :GasConcentration ] .
+:DDF rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty :hasQuantification ; owl:someValuesFrom :GasConcentration ] .
+###  ---- END GENERATED QUANTIFICATIONS ----
+
+
 ###  ---- BEGIN GENERATED LABELS (scripts/generate_labels.py -- do not hand-edit) ----
+:AnimalCount rdfs:label "Animal Count"@en .
+:BreakLength rdfs:label "Break Length"@en .
+:BulgeDepth rdfs:label "Bulge Depth"@en .
+:ChannelHeight rdfs:label "Channel Height"@en .
+:ChannelWidth rdfs:label "Channel Width"@en .
+:ConnectionHeight rdfs:label "Connection Height"@en .
+:ConnectionWidth rdfs:label "Connection Width"@en .
+:CoverLevelDifference rdfs:label "Cover Level Difference"@en .
+:CrackWidth rdfs:label "Crack Width"@en .
+:CrossSectionReduction rdfs:label "Cross Section Reduction"@en .
+:DefectiveStepCount rdfs:label "Defective Step Count"@en .
+:DepositDepth rdfs:label "Deposit Depth"@en .
+:DepositThickness rdfs:label "Deposit Thickness"@en .
+:DeviationAngle rdfs:label "Deviation Angle"@en .
+:DimensionReduction rdfs:label "Dimension Reduction"@en .
+:DisplacementAngle rdfs:label "Displacement Angle"@en .
+:DisplacementLength rdfs:label "Displacement Length"@en .
+:GasConcentration rdfs:label "Gas Concentration"@en .
+:GasPercentage rdfs:label "Gas Percentage"@en .
+:HoleLength rdfs:label "Hole Length"@en .
+:IntrusionLength rdfs:label "Intrusion Length"@en .
+:InvertDropDepth rdfs:label "Invert Drop Depth"@en .
+:MissingMortarDepth rdfs:label "Missing Mortar Depth"@en .
+:ObstacleDimension rdfs:label "Obstacle Dimension"@en .
+:Quantification rdfs:label "Quantification"@en .
+:RelativeDepositDepth rdfs:label "Relative Deposit Depth"@en .
+:RelativeIntrusionLength rdfs:label "Relative Intrusion Length"@en .
+:RelativeWaterLevel rdfs:label "Relative Water Level"@en .
+:SectionLength rdfs:label "Section Length"@en .
+:SectionWidth rdfs:label "Section Width"@en .
 :hasConnectionDischargeDirection rdfs:label "has connection discharge direction"@en .
 :hasCurvatureDirection rdfs:label "has curvature direction"@en .
 :hasDamage rdfs:label "has damage"@en .
@@ -12686,6 +12938,7 @@ An example:
 :hasInventoryFeature rdfs:label "has inventory feature"@en .
 :hasLocalizedRepair rdfs:label "has localized repair"@en .
 :hasLocation rdfs:label "has location"@en .
+:hasLowerValue rdfs:label "has lower value"@en .
 :hasNodeDamage rdfs:label "has node damage"@en .
 :hasNodeFabricDamage rdfs:label "has node fabric damage"@en .
 :hasNodeFeature rdfs:label "has node feature"@en .
@@ -12698,11 +12951,15 @@ An example:
 :hasPipeFeature rdfs:label "has pipe feature"@en .
 :hasPipeInventoryFeature rdfs:label "has pipe inventory feature"@en .
 :hasPipeOperationDamage rdfs:label "has pipe operation damage"@en .
+:hasQuantification rdfs:label "has quantification"@en .
 :hasStartNodeType rdfs:label "has start node type"@en .
 :hasTerminationReason rdfs:label "has termination reason"@en .
+<http://qudt.org/schema/qudt/hasUnit> rdfs:label "has unit"@en .
+:hasUpperValue rdfs:label "has upper value"@en .
 :hasVerticalCurvatureDirection rdfs:label "has vertical curvature direction"@en .
 :hasWater rdfs:label "has water"@en .
 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdfs:label "is rule enabled"@en .
+:recordedInField rdfs:label "recorded in field"@en .
 ###  ---- END GENERATED LABELS ----
 
 
@@ -12711,6 +12968,7 @@ An example:
 :AccessablePipeCoverInPlace rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCL char1 (B)" .
 :AggregateProjectingFromSurface rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char1 (D); Table 10, DAF char1 (D)" .
 :Angular rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ char1 (C); Table 10, DAJ char1 (C)" .
+:AnimalCount rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBH quantification; Table 11, DBH quantification" .
 :AnotherObjectObstacle rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBE char1 (C); Table 11, DBE char1 (C)" .
 :ArchShapedConnectingPipeline rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char1 (E)" .
 :AtmosphereWithin rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF; Table 13, DDF" .
@@ -12952,15 +13210,19 @@ An example:
 :Blistering rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char1 (K); Table 10, DAF char1 (K)" .
 :BlockedConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAH char1 (E); Table 10, DAH char1 (E)" .
 :Break rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAC char1 (A); Table 10, DAC char1 (A)" .
+:BreakLength rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAC quantification; Table 10, DAC quantification" .
 :BreakOrCollapse rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAC; Table 10, DAC" .
 :BrickOrMasonryObstacle rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBE char1 (A); Table 11, DBE char1 (A)" .
 :BrokenCover rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR char1 (A)" .
 :BrokenFrame rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR char1 (D)" .
 :BrokenPlasticEncapsulationOfStep rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ char (E)" .
 :BuiltIntoStructureObstacle rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBE char1 (H); Table 11, DBE char1 (H)" .
+:BulgeDepth rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK quantification; Table 10, DAK quantification" .
 :CameraUnderwater rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDG char (A); Table 13, DDG char (A)" .
 :Channel rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI" .
+:ChannelHeight rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI quantification" .
 :ChannelInBenching rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char2 (A); Figure 6" .
+:ChannelWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI quantification" .
 :Chemical rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char2 (B); Table 10, DAF char2 (B)" .
 :ChemicalLowerPart rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char2 (D); Table 10, DAF char2 (D)" .
 :ChemicalUpperPart rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char2 (C); Table 10, DAF char2 (C)" .
@@ -12986,7 +13248,9 @@ An example:
 :ConnectionDischargeBenching rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char2 (B); Figure 6" .
 :ConnectionDischargeFromNode rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char2 (B)" .
 :ConnectionDischargeIntoNode rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char2 (A)" .
+:ConnectionHeight rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCA quantification; Table 12, DCG quantification" .
 :ConnectionNotEvident rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char1 (G)" .
+:ConnectionWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCA quantification; Table 12, DCG quantification" .
 :ContinuationFlowControl rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCK char2 (A)" .
 :CorrectConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char2 (C); Table 13, DDE char2 (C)" .
 :CorrodedLadderHandrail rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ char1 (F)" .
@@ -12997,10 +13261,13 @@ An example:
 :CorrosionProductsOnSurface rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char1 (J); Table 10, DAF char1 (J)" .
 :CoverAboveSurfaceLevel rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR char1 (H)" .
 :CoverBelowSurfaceLevel rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR char1 (G)" .
+:CoverLevelDifference rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR quantification" .
 :CrackFissure rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAB char1 (B); Table 10, DAB char1 (B)" .
 :CrackInRepairMaterial rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAL char1 (G); Table 10, DAL char1 (G)" .
 :CrackOrSplitOrWeldFailure rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (I); Table 10, DAK char1 (I)" .
+:CrackWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAB quantification; Table 10, DAB quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification" .
 :CrossSection rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO" .
+:CrossSectionReduction rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI quantification; Table 10, DAI quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification; Table 5, BBA quantification; Table 5, BBB quantification; Table 5, BBD quantification; Table 5, BBE quantification" .
 :DAA rdfs:isDefinedBy "DIN EN 13508-2, main code DAA" .
 :DAA_A rdfs:isDefinedBy "DIN EN 13508-2, main code DAA, characterization 1 = A" .
 :DAA_B rdfs:isDefinedBy "DIN EN 13508-2, main code DAA, characterization 1 = B" .
@@ -13292,15 +13559,22 @@ An example:
 :DefectiveSafetyBar rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (G)" .
 :DefectiveSafetyChain rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (C)" .
 :DefectiveSiltPit rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCN char1 (B)" .
+:DefectiveStepCount rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ quantification" .
 :DefectiveStepOrLadder rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ" .
 :DefectiveToeHole rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ char1 (K)" .
 :Deformation rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAA; Table 10, DAA" .
+:DepositDepth rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBC quantification" .
+:DepositThickness rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBB quantification" .
 :DetachedLining rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (A); Table 10, DAK char1 (A)" .
+:DeviationAngle rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCC quantification" .
+:DimensionReduction rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAA quantification; Table 10, DAA quantification" .
 :DiscoloredLining rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (B); Table 10, DAK char1 (B)" .
 :DiscountinuedWastewaterCode rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD (B); BDE char1 (B); DDE char1 (B)" .
 :DisplacedBrickworkOrMasonry rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD char1 (A); Table 10, DAD char1 (A)" .
 :DisplacedJoint rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ; Table 10, DAJ" .
 :DisplacedSealingRing rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char2 (A); Table 10, DAI char2 (A)" .
+:DisplacementAngle rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ quantification" .
+:DisplacementLength rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ quantification; Table 10, DAJ quantification" .
 :Down rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCC char2 (B)" .
 :DrilledPlainConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char1 (D)" .
 :DrilledSaddleConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char1 (B)" .
@@ -13326,6 +13600,8 @@ An example:
 :FractureFissure rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAB char1 (C); Table 10, DAB char1 (C)" .
 :FreeDropConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char1 (B)" .
 :GapConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAH char (B); Table 10, DAH char (B)" .
+:GasConcentration rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF quantification; Table 13, DDF quantification" .
+:GasPercentage rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF quantification; Table 13, DDF quantification" .
 :GateValveFlowControl rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCK char1 (E)" .
 :GeneralDeformation rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAA char1 (A)" .
 :GeneralPhotograph rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDA; Table 13, DDA" .
@@ -13339,6 +13615,7 @@ An example:
 :HighWaterLevel rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDC char1 (B); Table 13, DDC char1 (C)" .
 :HoleInLining rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (J); Table 10, DAK char1 (J)" .
 :HoleInRepairMaterial rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAL char1 (F); Table 10, DAL char1 (F)" .
+:HoleLength rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification" .
 :HoleRepair rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCB char1 (E); Table 12, DCB char (D)" .
 :Horizontal rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAA char1 (B); Table 10, DAB char2 (B); Table 10, DAJ char1 (B); Table 10, DAK char2 (B); Table 10, DAM char1 (B)" .
 :HydrogenSulfide rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF char (B); Table 13, DDF char (B)" .
@@ -13376,8 +13653,10 @@ An example:
 :IntrudingSealingRing rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char1 (A); Table 10, DAI char1 (A)" .
 :IntrudingSealingRingAboveCentreline rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char2 (B)" .
 :IntrudingSealingRingBelowCentreline rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char2 (C)" .
+:IntrusionLength rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAG quantification" .
 :Inventory rdfs:isDefinedBy "DIN EN 13508-2, 8.4/11.4 headings" .
 :InvertConnectionInfiltration rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBF char2 (B)" .
+:InvertDropDepth rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD quantification" .
 :Junction rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char1 (A)" .
 :LampHole rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCD/BCE (D)" .
 :LayerBrickworkOrMasonryVisible rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD char2 (A); Table 10, DAD char2 (A)" .
@@ -13407,6 +13686,7 @@ An example:
 :MissingGritTrap rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCM char1 (B)" .
 :MissingLadderSupport rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ char1 (H)" .
 :MissingMortar rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAE; Table 10, DAE" .
+:MissingMortarDepth rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAE quantification; Table 10, DAE quantification" .
 :MissingRepairMaterial rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAL char1 (D); Table 10, DAL char1 (D)" .
 :MissingSafetyBar rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (F)" .
 :MissingSafetyChain rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ char1 (B)" .
@@ -13426,6 +13706,7 @@ An example:
 :NothingVisible rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD char2 (B); Table 10, DAD char2 (B)" .
 :Observation rdfs:isDefinedBy "DIN EN 13508-2, 8.1.1/11.1.1" .
 :Obstacle rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBE" .
+:ObstacleDimension rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBE quantification" .
 :Obstruction rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDC char1 (A); Table 13, DDC char1 (B)" .
 :OpenConnection rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char2 (A)" .
 :OperationalDefect rdfs:isDefinedBy "DIN EN 13508-2, 8.3 heading; 11.3 heading" .
@@ -13477,6 +13758,9 @@ An example:
 :RectangularConnectingPipeline rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCG char1 (B)" .
 :RectangularCrossSection rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO char1 (B)" .
 :ReinforcementProjectingFromSurface rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAF char1 (G); Table 10, DAF char1 (G)" .
+:RelativeDepositDepth rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBC quantification" .
+:RelativeIntrusionLength rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAG quantification" .
+:RelativeWaterLevel rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD quantification; Table 7, BDE quantification; Table 13, DDE quantification" .
 :RepairMaterialSeparated rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAL char1 (C); Table 10, DAL char (C)" .
 :ResinMissingFromLaminate rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (M); Table 10, DAK char1 (M)" .
 :Right rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCC char1 (B)" .
@@ -13486,6 +13770,8 @@ An example:
 :SafetyChainBar rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCJ" .
 :ScreensFlowControl rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCK char1 (I)" .
 :SeamCoveringSeparation rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK char1 (H); Table 10, DAK char1 (H)" .
+:SectionLength rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" .
+:SectionWidth rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" .
 :SettledDeposit rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBC; Table 11, DBC" .
 :SewerCurvature rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCC" .
 :Silt rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDG char (B); Table 13, DDG char (B)" .
@@ -13538,8 +13824,9 @@ An example:
 :AccesablePipeCoverMissing skos:definition "Observation recorded by the code DCL1_C."@en .
 :AccessablePipeCoverInPlace skos:definition "Observation recorded by the code DCL1_B."@en .
 :AggregateProjectingFromSurface skos:definition "Observation recorded by the codes BAF1_D and DAF1_D."@en .
+:AnimalCount skos:definition "Quantity of a condition report: the animal count, unit number (count), recorded in hasQuantification1. Recorded for the codes BBH and DBH."@en .
 :AnotherObjectObstacle skos:definition "Observation recorded by the codes BBE_C and DBE_C."@en .
-:BAA skos:definition "Condition report recorded with the main code BAA of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Deformation (deformation) through the property hasPipeFabricDamage."@en .
+:BAA skos:definition "Condition report recorded with the main code BAA of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Deformation (deformation) through the property hasPipeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification."@en .
 :BAA_A skos:definition "Condition report with the main code BAA whose first characterization is A. It is linked to the class Vertical (vertical) through the property hasDamageOrientation."@en .
 :BAA_B skos:definition "Condition report with the main code BAA whose first characterization is B. It is linked to the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
 :BAB1_A skos:definition "Condition report with the main code BAB whose first characterization is A. It is linked to the class SurfaceCrackFissure (surface crack fissure) through the property hasPipeFabricDamage."@en .
@@ -13550,18 +13837,18 @@ An example:
 :BAB2_C skos:definition "Condition report with the main code BAB whose second characterization is C. It is linked to the class Complex (complex) through the property hasDamageOrientation."@en .
 :BAB2_D skos:definition "Condition report with the main code BAB whose second characterization is D. It is linked to the class Helical (helical) through the property hasDamageOrientation."@en .
 :BAB2_E skos:definition "Condition report with the main code BAB whose second characterization is E. It is linked to the class StarFissure (star fissure) through the property hasDamageOrientation."@en .
-:BAC skos:definition "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."@en .
+:BAC skos:definition "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakLength (break length) through the property hasQuantification and the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."@en .
 :BAC_A skos:definition "Condition report with the main code BAC whose first characterization is A. It is linked to the class Break (break) through the property hasPipeFabricDamage."@en .
 :BAC_B skos:definition "Condition report with the main code BAC whose first characterization is B. It is linked to the class MissingWallBreakOrCollapse (missing wall break or collapse) through the property hasPipeFabricDamage."@en .
 :BAC_C skos:definition "Condition report with the main code BAC whose first characterization is C. It is linked to the class CollapsedBreakOrCollapse (collapsed break or collapse) through the property hasPipeFabricDamage."@en .
 :BAD skos:definition "Condition report recorded with the main code BAD of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveBrickworkOrMasonry (defective brickwork or masonry) through the property hasPipeFabricDamage."@en .
 :BAD1_A skos:definition "Condition report with the main code BAD whose first characterization is A. It is linked to the class DisplacedBrickworkOrMasonry (displaced brickwork or masonry) through the property hasPipeFabricDamage."@en .
 :BAD1_B skos:definition "Condition report with the main code BAD whose first characterization is B. It is linked to the class MissingBrickworkOrMasonry (missing brickwork or masonry) through the property hasPipeFabricDamage."@en .
-:BAD1_C skos:definition "Condition report with the main code BAD whose first characterization is C. It is linked to the class DroppedInvertBrickworkOrMasonry (dropped invert brickwork or masonry) through the property hasPipeFabricDamage."@en .
+:BAD1_C skos:definition "Condition report with the main code BAD whose first characterization is C. It is linked to the class DroppedInvertBrickworkOrMasonry (dropped invert brickwork or masonry) through the property hasPipeFabricDamage and the class InvertDropDepth (invert drop depth) through the property hasQuantification."@en .
 :BAD1_D skos:definition "Condition report with the main code BAD whose first characterization is D. It is linked to the class CollapsedBrickworkOrMasonry (collapsed brickwork or masonry) through the property hasPipeFabricDamage."@en .
 :BAD2_A skos:definition "Condition report with the main code BAD whose second characterization is A. It is linked to the class LayerBrickworkOrMasonryVisible (layer brickwork or masonry visible) through the property hasPipeFabricDamage."@en .
 :BAD2_B skos:definition "Condition report with the main code BAD whose second characterization is B. It is linked to the class NothingVisible (nothing visible) through the property hasPipeFabricDamage."@en .
-:BAE skos:definition "Condition report recorded with the main code BAE of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class MissingMortar (missing mortar) through the property hasPipeFabricDamage."@en .
+:BAE skos:definition "Condition report recorded with the main code BAE of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class MissingMortar (missing mortar) through the property hasPipeFabricDamage and the class MissingMortarDepth (missing mortar depth) through the property hasQuantification."@en .
 :BAF skos:definition "Condition report recorded with the main code BAF of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Surface (surface) through the property hasPipeFabricDamage."@en .
 :BAF1_A skos:definition "Condition report with the main code BAF whose first characterization is A. It is linked to the class IncreasedRoughness (increased roughness) through the property hasPipeFabricDamage."@en .
 :BAF1_B skos:definition "Condition report with the main code BAF whose first characterization is B. It is linked to the class Spalling (spalling) through the property hasPipeFabricDamage."@en .
@@ -13581,7 +13868,7 @@ An example:
 :BAF2_D skos:definition "Condition report with the main code BAF whose second characterization is D. It is linked to the class ChemicalLowerPart (chemical lower part) through the property hasDamageCause."@en .
 :BAF2_E skos:definition "Condition report with the main code BAF whose second characterization is E. It is linked to the class NotEvident (not evident) through the property hasDamageCause."@en .
 :BAF2_Z skos:definition "Condition report with the main code BAF whose second characterization is Z. It is linked to the class OtherCause (other cause) through the property hasDamageCause."@en .
-:BAG skos:definition "Condition report recorded with the main code BAG of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasPipeFabricDamage."@en .
+:BAG skos:definition "Condition report recorded with the main code BAG of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasPipeFabricDamage and the class RelativeIntrusionLength (relative intrusion length) through the property hasQuantification."@en .
 :BAH skos:definition "Condition report recorded with the main code BAH of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveConnection (defective connection) through the property hasPipeFabricDamage."@en .
 :BAH_A skos:definition "Condition report with the main code BAH whose first characterization is A. It is linked to the class IncorrectPositionConnection (incorrect position connection) through the property hasPipeFabricDamage."@en .
 :BAH_B skos:definition "Condition report with the main code BAH whose first characterization is B. It is linked to the class GapConnection (gap connection) through the property hasPipeFabricDamage."@en .
@@ -13591,44 +13878,44 @@ An example:
 :BAH_Z skos:definition "Condition report with the main code BAH whose first characterization is Z. It is linked to the class OtherDefectiveConnection (other defective connection) through the property hasPipeFabricDamage."@en .
 :BAI skos:definition "Condition report recorded with the main code BAI of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingSealingMaterial (intruding sealing material) through the property hasPipeFabricDamage."@en .
 :BAI1_A skos:definition "Condition report with the main code BAI whose first characterization is A. It is linked to the class IntrudingSealingRing (intruding sealing ring) through the property hasPipeFabricDamage."@en .
-:BAI1_Z skos:definition "Condition report with the main code BAI whose first characterization is Z. It is linked to the class IntrudingOtherSealant (intruding other sealant) through the property hasPipeFabricDamage."@en .
+:BAI1_Z skos:definition "Condition report with the main code BAI whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IntrudingOtherSealant (intruding other sealant) through the property hasPipeFabricDamage."@en .
 :BAI2_A skos:definition "Condition report with the main code BAI whose second characterization is A. It is linked to the class DisplacedSealingRing (displaced sealing ring) through the property hasPipeFabricDamage."@en .
 :BAI2_B skos:definition "Condition report with the main code BAI whose second characterization is B. It is linked to the class IntrudingSealingRingAboveCentreline (intruding sealing ring above centreline) through the property hasPipeFabricDamage."@en .
 :BAI2_C skos:definition "Condition report with the main code BAI whose second characterization is C. It is linked to the class IntrudingSealingRingBelowCentreline (intruding sealing ring below centreline) through the property hasPipeFabricDamage."@en .
 :BAI2_D skos:definition "Condition report with the main code BAI whose second characterization is D. It is linked to the class IntrudingBrokenSealingRing (intruding broken sealing ring) through the property hasPipeFabricDamage."@en .
 :BAJ skos:definition "Condition report recorded with the main code BAJ of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasPipeFabricDamage."@en .
-:BAJ_A skos:definition "Condition report with the main code BAJ whose first characterization is A. It is linked to the class Longitudinal (longitudinal) through the property hasDamageOrientation."@en .
-:BAJ_B skos:definition "Condition report with the main code BAJ whose first characterization is B. It is linked to the class Radial (radial) through the property hasDamageOrientation."@en .
-:BAJ_C skos:definition "Condition report with the main code BAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation."@en .
+:BAJ_A skos:definition "Condition report with the main code BAJ whose first characterization is A. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Longitudinal (longitudinal) through the property hasDamageOrientation."@en .
+:BAJ_B skos:definition "Condition report with the main code BAJ whose first characterization is B. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Radial (radial) through the property hasDamageOrientation."@en .
+:BAJ_C skos:definition "Condition report with the main code BAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation and the class DisplacementAngle (displacement angle) through the property hasQuantification."@en .
 :BAK skos:definition "Condition report recorded with the main code BAK of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Lining (lining) through the property hasPipeFabricDamage."@en .
-:BAK1_A skos:definition "Condition report with the main code BAK whose first characterization is A. It is linked to the class DetachedLining (detached lining) through the property hasPipeFabricDamage."@en .
+:BAK1_A skos:definition "Condition report with the main code BAK whose first characterization is A. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class DetachedLining (detached lining) through the property hasPipeFabricDamage."@en .
 :BAK1_B skos:definition "Condition report with the main code BAK whose first characterization is B. It is linked to the class DiscoloredLining (discolored lining) through the property hasPipeFabricDamage."@en .
 :BAK1_C skos:definition "Condition report with the main code BAK whose first characterization is C. It is linked to the class DefectiveEndOfLining (defective end of lining) through the property hasPipeFabricDamage."@en .
-:BAK1_D skos:definition "Condition report with the main code BAK whose first characterization is D. It is linked to the class WrinkledLining (wrinkled lining) through the property hasPipeFabricDamage."@en .
-:BAK1_E skos:definition "Condition report with the main code BAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasPipeFabricDamage."@en .
-:BAK1_F skos:definition "Condition report with the main code BAK whose first characterization is F. It is linked to the class ExternalBulgeLining (external bulge lining) through the property hasPipeFabricDamage."@en .
+:BAK1_D skos:definition "Condition report with the main code BAK whose first characterization is D. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class WrinkledLining (wrinkled lining) through the property hasPipeFabricDamage."@en .
+:BAK1_E skos:definition "Condition report with the main code BAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasPipeFabricDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification."@en .
+:BAK1_F skos:definition "Condition report with the main code BAK whose first characterization is F. It is linked to the class BulgeDepth (bulge depth) through the property hasQuantification and the class ExternalBulgeLining (external bulge lining) through the property hasPipeFabricDamage."@en .
 :BAK1_G skos:definition "Condition report with the main code BAK whose first characterization is G. It is linked to the class InternalFilmOrCoatingSeparation (internal film or coating separation) through the property hasPipeFabricDamage."@en .
 :BAK1_H skos:definition "Condition report with the main code BAK whose first characterization is H. It is linked to the class SeamCoveringSeparation (seam covering separation) through the property hasPipeFabricDamage."@en .
-:BAK1_I skos:definition "Condition report with the main code BAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasPipeFabricDamage."@en .
-:BAK1_J skos:definition "Condition report with the main code BAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasPipeFabricDamage."@en .
+:BAK1_I skos:definition "Condition report with the main code BAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasPipeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
+:BAK1_J skos:definition "Condition report with the main code BAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasPipeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
 :BAK1_K skos:definition "Condition report with the main code BAK whose first characterization is K. It is linked to the class LiningConnectionDefect (lining connection defect) through the property hasPipeFabricDamage."@en .
 :BAK1_L skos:definition "Condition report with the main code BAK whose first characterization is L. It is linked to the class SoftLiningMaterial (soft lining material) through the property hasPipeFabricDamage."@en .
 :BAK1_M skos:definition "Condition report with the main code BAK whose first characterization is M. It is linked to the class ResinMissingFromLaminate (resin missing from laminate) through the property hasPipeFabricDamage."@en .
 :BAK1_N skos:definition "Condition report with the main code BAK whose first characterization is N. It is linked to the class EndOfLiningNotSealed (end of lining not sealed) through the property hasPipeFabricDamage."@en .
-:BAK1_Z skos:definition "Condition report with the main code BAK whose first characterization is Z. It is linked to the class OtherLiningDefect (other lining defect) through the property hasPipeFabricDamage."@en .
+:BAK1_Z skos:definition "Condition report with the main code BAK whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherLiningDefect (other lining defect) through the property hasPipeFabricDamage."@en .
 :BAK2_A skos:definition "Condition report with the main code BAK whose second characterization is A. It is linked to the class Longitudinal (longitudinal) through the property hasDamageOrientation."@en .
 :BAK2_B skos:definition "Condition report with the main code BAK whose second characterization is B. It is linked to the class Circumferential (circumferential) through the property hasDamageOrientation."@en .
 :BAK2_C skos:definition "Condition report with the main code BAK whose second characterization is C. It is linked to the class Complex (complex) through the property hasDamageOrientation."@en .
 :BAK2_D skos:definition "Condition report with the main code BAK whose second characterization is D. It is linked to the class Helical (helical) through the property hasDamageOrientation."@en .
 :BAL skos:definition "Condition report recorded with the main code BAL of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveRepair (defective repair) through the property hasPipeFabricDamage."@en .
-:BAL1_A skos:definition "Condition report with the main code BAL whose first characterization is A. It is linked to the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasPipeFabricDamage."@en .
-:BAL1_B skos:definition "Condition report with the main code BAL whose first characterization is B. It is linked to the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasPipeFabricDamage."@en .
-:BAL1_C skos:definition "Condition report with the main code BAL whose first characterization is C. It is linked to the class RepairMaterialSeparated (repair material separated) through the property hasPipeFabricDamage."@en .
-:BAL1_D skos:definition "Condition report with the main code BAL whose first characterization is D. It is linked to the class MissingRepairMaterial (missing repair material) through the property hasPipeFabricDamage."@en .
-:BAL1_E skos:definition "Condition report with the main code BAL whose first characterization is E. It is linked to the class ExcessRepairMaterial (excess repair material) through the property hasPipeFabricDamage."@en .
-:BAL1_F skos:definition "Condition report with the main code BAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasPipeFabricDamage."@en .
-:BAL1_G skos:definition "Condition report with the main code BAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasPipeFabricDamage."@en .
-:BAL1_Z skos:definition "Condition report with the main code BAL whose first characterization is Z. It is linked to the class OtherDefectiveRepair (other defective repair) through the property hasPipeFabricDamage."@en .
+:BAL1_A skos:definition "Condition report with the main code BAL whose first characterization is A. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasPipeFabricDamage."@en .
+:BAL1_B skos:definition "Condition report with the main code BAL whose first characterization is B. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasPipeFabricDamage."@en .
+:BAL1_C skos:definition "Condition report with the main code BAL whose first characterization is C. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class RepairMaterialSeparated (repair material separated) through the property hasPipeFabricDamage."@en .
+:BAL1_D skos:definition "Condition report with the main code BAL whose first characterization is D. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingRepairMaterial (missing repair material) through the property hasPipeFabricDamage."@en .
+:BAL1_E skos:definition "Condition report with the main code BAL whose first characterization is E. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class ExcessRepairMaterial (excess repair material) through the property hasPipeFabricDamage."@en .
+:BAL1_F skos:definition "Condition report with the main code BAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasPipeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
+:BAL1_G skos:definition "Condition report with the main code BAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasPipeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
+:BAL1_Z skos:definition "Condition report with the main code BAL whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherDefectiveRepair (other defective repair) through the property hasPipeFabricDamage."@en .
 :BAL2_A skos:definition "Condition report with the main code BAL whose second characterization is A. It is linked to the class Longitudinal (longitudinal) through the property hasDamageOrientation."@en .
 :BAL2_B skos:definition "Condition report with the main code BAL whose second characterization is B. It is linked to the class Circumferential (circumferential) through the property hasDamageOrientation."@en .
 :BAL2_C skos:definition "Condition report with the main code BAL whose second characterization is C. It is linked to the class Complex (complex) through the property hasDamageOrientation."@en .
@@ -13640,27 +13927,27 @@ An example:
 :BAN skos:definition "Condition report recorded with the main code BAN of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class PorousPipe (porous pipe) through the property hasPipeFabricDamage."@en .
 :BAO skos:definition "Condition report recorded with the main code BAO of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class SoilVisibleThroughDefect (soil visible through defect) through the property hasPipeFabricDamage."@en .
 :BAP skos:definition "Condition report recorded with the main code BAP of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class VoidVisibleThroughDefect (void visible through defect) through the property hasPipeFabricDamage."@en .
-:BBA skos:definition "Condition report recorded with the main code BBA of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Roots (roots) through the property hasPipeOperationDamage."@en .
+:BBA skos:definition "Condition report recorded with the main code BBA of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class Roots (roots) through the property hasPipeOperationDamage."@en .
 :BBA_A skos:definition "Condition report with the main code BBA whose first characterization is A. It is linked to the class TapRoot (tap root) through the property hasPipeOperationDamage."@en .
 :BBA_B skos:definition "Condition report with the main code BBA whose first characterization is B. It is linked to the class IndependentFineRoots (independent fine roots) through the property hasPipeOperationDamage."@en .
 :BBA_C skos:definition "Condition report with the main code BBA whose first characterization is C. It is linked to the class ComplexMassRoots (complex mass roots) through the property hasPipeOperationDamage."@en .
-:BBB skos:definition "Condition report recorded with the main code BBB of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AttachedDeposits (attached deposits) through the property hasPipeOperationDamage."@en .
+:BBB skos:definition "Condition report recorded with the main code BBB of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AttachedDeposits (attached deposits) through the property hasPipeOperationDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification."@en .
 :BBB_A skos:definition "Condition report with the main code BBB whose first characterization is A. It is linked to the class EncrustationAttachedDeposit (encrustation attached deposit) through the property hasPipeOperationDamage."@en .
 :BBB_B skos:definition "Condition report with the main code BBB whose first characterization is B. It is linked to the class GreaseAttachedDeposit (grease attached deposit) through the property hasPipeOperationDamage."@en .
 :BBB_C skos:definition "Condition report with the main code BBB whose first characterization is C. It is linked to the class FoulingAttachedDeposit (fouling attached deposit) through the property hasPipeOperationDamage."@en .
 :BBB_Z skos:definition "Condition report with the main code BBB whose first characterization is Z. It is linked to the class OtherAttachedDeposit (other attached deposit) through the property hasPipeOperationDamage."@en .
-:BBC skos:definition "Condition report recorded with the main code BBC of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class SettledDeposit (settled deposit) through the property hasPipeOperationDamage."@en .
+:BBC skos:definition "Condition report recorded with the main code BBC of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class RelativeDepositDepth (relative deposit depth) through the property hasQuantification and the class SettledDeposit (settled deposit) through the property hasPipeOperationDamage."@en .
 :BBC_A skos:definition "Condition report with the main code BBC whose first characterization is A. It is linked to the class FineSettledDeposit (fine settled deposit) through the property hasPipeOperationDamage."@en .
 :BBC_B skos:definition "Condition report with the main code BBC whose first characterization is B. It is linked to the class CoarseSettledDeposit (coarse settled deposit) through the property hasPipeOperationDamage."@en .
 :BBC_C skos:definition "Condition report with the main code BBC whose first characterization is C. It is linked to the class HardOrCompactedSettledDeposit (hard or compacted settled deposit) through the property hasPipeOperationDamage."@en .
 :BBC_Z skos:definition "Condition report with the main code BBC whose first characterization is Z. It is linked to the class OtherSettledDeposit (other settled deposit) through the property hasPipeOperationDamage."@en .
-:BBD skos:definition "Condition report recorded with the main code BBD of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class IngressOfSoil (ingress of soil) through the property hasPipeOperationDamage."@en .
+:BBD skos:definition "Condition report recorded with the main code BBD of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IngressOfSoil (ingress of soil) through the property hasPipeOperationDamage."@en .
 :BBD_A skos:definition "Condition report with the main code BBD whose first characterization is A. It is linked to the class IngressOfSand (ingress of sand) through the property hasPipeOperationDamage."@en .
 :BBD_B skos:definition "Condition report with the main code BBD whose first characterization is B. It is linked to the class IngressOfPeat (ingress of peat) through the property hasPipeOperationDamage."@en .
 :BBD_C skos:definition "Condition report with the main code BBD whose first characterization is C. It is linked to the class IngressOfFineMaterial (ingress of fine material) through the property hasPipeOperationDamage."@en .
 :BBD_D skos:definition "Condition report with the main code BBD whose first characterization is D. It is linked to the class IngressOfGravel (ingress of gravel) through the property hasPipeOperationDamage."@en .
 :BBD_Z skos:definition "Condition report with the main code BBD whose first characterization is Z. It is linked to the class IngressOfOtherSoil (ingress of other soil) through the property hasPipeOperationDamage."@en .
-:BBE skos:definition "Condition report recorded with the main code BBE of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Obstacle (obstacle) through the property hasPipeOperationDamage."@en .
+:BBE skos:definition "Condition report recorded with the main code BBE of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class Obstacle (obstacle) through the property hasPipeOperationDamage."@en .
 :BBE_A skos:definition "Condition report with the main code BBE whose first characterization is A. It is linked to the class BrickOrMasonryObstacle (brick or masonry obstacle) through the property hasPipeOperationDamage."@en .
 :BBE_B skos:definition "Condition report with the main code BBE whose first characterization is B. It is linked to the class PiecesOfPipeObstacle (pieces of pipe obstacle) through the property hasPipeOperationDamage."@en .
 :BBE_C skos:definition "Condition report with the main code BBE whose first characterization is C. It is linked to the class AnotherObjectObstacle (another object obstacle) through the property hasPipeOperationDamage."@en .
@@ -13676,7 +13963,7 @@ An example:
 :BBF_C skos:definition "Condition report with the main code BBF whose first characterization is C. It is linked to the class FlowingInfiltration (flowing infiltration) through the property hasPipeOperationDamage."@en .
 :BBF_D skos:definition "Condition report with the main code BBF whose first characterization is D. It is linked to the class GushingInfiltration (gushing infiltration) through the property hasPipeOperationDamage."@en .
 :BBG skos:definition "Condition report recorded with the main code BBG of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Exfiltration (exfiltration) through the property hasPipeOperationDamage."@en .
-:BBH skos:definition "Condition report recorded with the main code BBH of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Vermin (vermin) through the property hasPipeOperationDamage."@en .
+:BBH skos:definition "Condition report recorded with the main code BBH of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AnimalCount (animal count) through the property hasQuantification and the class Vermin (vermin) through the property hasPipeOperationDamage."@en .
 :BBH1_A skos:definition "Condition report with the main code BBH whose first characterization is A. It is linked to the class RatVermin (rat vermin) through the property hasPipeOperationDamage."@en .
 :BBH1_B skos:definition "Condition report with the main code BBH whose first characterization is B. It is linked to the class CockroachVermin (cockroach vermin) through the property hasPipeOperationDamage."@en .
 :BBH1_Z skos:definition "Condition report with the main code BBH whose first characterization is Z. It is linked to the class OtherVermin (other vermin) through the property hasPipeOperationDamage."@en .
@@ -13684,7 +13971,7 @@ An example:
 :BBH2_B skos:definition "Condition report with the main code BBH whose second characterization is B. It is linked to the class InConnection (in connection) through the property hasLocation."@en .
 :BBH2_C skos:definition "Condition report with the main code BBH whose second characterization is C. It is linked to the class InOpenJoint (in open joint) through the property hasLocation."@en .
 :BBH2_Z skos:definition "Condition report with the main code BBH whose second characterization is Z. It is linked to the class OtherLocation (other location) through the property hasLocation."@en .
-:BCA skos:definition "Condition report recorded with the main code BCA of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class Connection (connection) through the property hasPipeInventoryFeature."@en .
+:BCA skos:definition "Condition report recorded with the main code BCA of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class Connection (connection) through the property hasPipeInventoryFeature, the class ConnectionHeight (connection height) through the property hasQuantification and the class ConnectionWidth (connection width) through the property hasQuantification."@en .
 :BCA1_A skos:definition "Condition report with the main code BCA whose first characterization is A. It is linked to the class Junction (junction) through the property hasPipeInventoryFeature."@en .
 :BCA1_B skos:definition "Condition report with the main code BCA whose first characterization is B. It is linked to the class DrilledSaddleConnection (drilled saddle connection) through the property hasPipeInventoryFeature."@en .
 :BCA1_C skos:definition "Condition report with the main code BCA whose first characterization is C. It is linked to the class ChiselledSaddleConnection (chiselled saddle connection) through the property hasPipeInventoryFeature."@en .
@@ -13703,7 +13990,7 @@ An example:
 :BCB_F skos:definition "Condition report with the main code BCB whose first characterization is F. It is linked to the class LocalisedLiningOfConnectionRepair (localised lining of connection repair) through the property hasPipeInventoryFeature."@en .
 :BCB_G skos:definition "Condition report with the main code BCB whose first characterization is G. It is linked to the class OtherConnectionRepair (other connection repair) through the property hasPipeInventoryFeature."@en .
 :BCB_Z skos:definition "Condition report with the main code BCB whose first characterization is Z. It is linked to the class OtherTrenchlessRepair (other trenchless repair) through the property hasPipeInventoryFeature."@en .
-:BCC skos:definition "Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature."@en .
+:BCC skos:definition "Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class DeviationAngle (deviation angle) through the property hasQuantification and the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature."@en .
 :BCC1_A skos:definition "Condition report with the main code BCC whose first characterization is A. It is linked to the class Left (left) through the property hasHorizontalCurvatureDirection."@en .
 :BCC1_B skos:definition "Condition report with the main code BCC whose first characterization is B. It is linked to the class Right (right) through the property hasHorizontalCurvatureDirection."@en .
 :BCC2_A skos:definition "Condition report with the main code BCC whose second characterization is A. It is linked to the class Up (up) through the property hasVerticalCurvatureDirection."@en .
@@ -13744,7 +14031,7 @@ An example:
 :BDE2_A skos:definition "Condition report with the main code BDE whose second characterization is A. It is linked to the class WronglyConnectedIncomingWastewaterPipe (wrongly connected incoming wastewater pipe) through the property hasPipeFeature."@en .
 :BDE2_B skos:definition "Condition report with the main code BDE whose second characterization is B. It is linked to the class WronglyConnectedIncomingSurfaceWaterPipe (wrongly connected incoming surface water pipe) through the property hasPipeFeature."@en .
 :BDE2_C skos:definition "Condition report with the main code BDE whose second characterization is C. It is linked to the class CorrectConnection (correct connection) through the property hasPipeFeature."@en .
-:BDF skos:definition "Condition report recorded with the main code BDF of DIN EN 13508-2. It belongs to the category pipe other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasPipeFeature."@en .
+:BDF skos:definition "Condition report recorded with the main code BDF of DIN EN 13508-2. It belongs to the category pipe other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasPipeFeature, the class GasConcentration (gas concentration) through the property hasQuantification and the class GasPercentage (gas percentage) through the property hasQuantification."@en .
 :BDF_A skos:definition "Condition report with the main code BDF whose first characterization is A. It is linked to the class OxygenDeficiency (oxygen deficiency) through the property hasPipeFeature."@en .
 :BDF_B skos:definition "Condition report with the main code BDF whose first characterization is B. It is linked to the class HydrogenSulfide (hydrogen sulfide) through the property hasPipeFeature."@en .
 :BDF_C skos:definition "Condition report with the main code BDF whose first characterization is C. It is linked to the class Methane (methane) through the property hasPipeFeature."@en .
@@ -13756,10 +14043,14 @@ An example:
 :BDG_Z skos:definition "Condition report with the main code BDG whose first characterization is Z. It is linked to the class OtherCause (other cause) through the property hasObstructionReason."@en .
 :BentStep skos:definition "Observation recorded by the code DAQ_D."@en .
 :BlockedConnection skos:definition "Observation recorded by the codes BAH_E and DAH_E."@en .
+:BreakLength skos:definition "Quantity of a condition report: the break length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAC and DAC."@en .
 :BrickOrMasonryObstacle skos:definition "Observation recorded by the codes BBE_A and DBE_A."@en .
 :BrokenCover skos:definition "Observation recorded by the code DAR_A."@en .
 :BrokenFrame skos:definition "Observation recorded by the code DAR_D."@en .
 :BuiltIntoStructureObstacle skos:definition "Observation recorded by the codes BBE_H and DBE_H."@en .
+:BulgeDepth skos:definition "Quantity of a condition report: the bulge depth, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAK1_F and DAK1_F."@en .
+:ChannelHeight skos:definition "Quantity of a condition report: the channel height, with no unit stated by the standard, recorded in hasQuantification2. Recorded for the code DCI."@en .
+:ChannelWidth skos:definition "Quantity of a condition report: the channel width, with no unit stated by the standard, recorded in hasQuantification1. Recorded for the code DCI."@en .
 :CircularConnectingPipeline skos:definition "Observation recorded by the code DCG1_A."@en .
 :CircularCrossSection skos:definition "Observation recorded by the code DCO_A."@en .
 :Circumferential skos:definition "Observation recorded by the codes BAB2_B, BAK2_B, BAL2_B and BAM_B."@en .
@@ -13772,6 +14063,8 @@ An example:
 :ConnectionClosed skos:definition "Observation recorded by the code DCG2_C."@en .
 :ConnectionDischargeFromNode skos:definition "Observation recorded by the code DCG2_B."@en .
 :ConnectionDischargeIntoNode skos:definition "Observation recorded by the code DCG2_A."@en .
+:ConnectionHeight skos:definition "Quantity of a condition report: the connection height, unit millimetre, recorded in hasQuantification1. Recorded for the codes BCA and DCG."@en .
+:ConnectionWidth skos:definition "Quantity of a condition report: the connection width, unit millimetre, recorded in hasQuantification2. Recorded for the codes BCA and DCG."@en .
 :CorrodedLadderHandrail skos:definition "Observation recorded by the code DAQ_F."@en .
 :CorrodedLadderRunner skos:definition "Observation recorded by the code DAQ_J."@en .
 :CorrodedLadderSupport skos:definition "Observation recorded by the code DAQ_I."@en .
@@ -13780,11 +14073,14 @@ An example:
 :CorrosionProductsOnSurface skos:definition "Observation recorded by the codes BAF1_J and DAF1_J."@en .
 :CoverAboveSurfaceLevel skos:definition "Observation recorded by the code DAR_H."@en .
 :CoverBelowSurfaceLevel skos:definition "Observation recorded by the code DAR_G."@en .
+:CoverLevelDifference skos:definition "Quantity of a condition report: the cover level difference, unit millimetre, recorded in hasQuantification1. Recorded for the codes DAR_G and DAR_H."@en .
 :CrackInRepairMaterial skos:definition "Observation recorded by the codes BAL1_G and DAL_G."@en .
-:DAA skos:definition "Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage."@en .
+:CrackWidth skos:definition "Quantity of a condition report: the crack width, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAB, BAK1_I, BAL1_G, DAB, DAK1_I and DAL_G."@en .
+:CrossSectionReduction skos:definition "Quantity of a condition report: the cross section reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAI1_Z, BAK1_A, BAK1_D, BAK1_E, BAK1_Z, BAL1_C and 14 more."@en .
+:DAA skos:definition "Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification."@en .
 :DAA_A skos:definition "Condition report with the main code DAA whose first characterization is A. It is linked to the class GeneralDeformation (general deformation) through the property hasNodeFabricDamage."@en .
 :DAA_B skos:definition "Condition report with the main code DAA whose first characterization is B. It is linked to the class LocalisedDeformation (localised deformation) through the property hasNodeFabricDamage."@en .
-:DAB skos:definition "Condition report recorded with the main code DAB of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Fissure (fissure) through the property hasNodeFabricDamage."@en .
+:DAB skos:definition "Condition report recorded with the main code DAB of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class CrackWidth (crack width) through the property hasQuantification and the class Fissure (fissure) through the property hasNodeFabricDamage."@en .
 :DAB1_A skos:definition "Condition report with the main code DAB whose first characterization is A. It is linked to the class SurfaceCrackFissure (surface crack fissure) through the property hasNodeFabricDamage."@en .
 :DAB1_B skos:definition "Condition report with the main code DAB whose first characterization is B. It is linked to the class CrackFissure (crack fissure) through the property hasNodeFabricDamage."@en .
 :DAB1_C skos:definition "Condition report with the main code DAB whose first characterization is C. It is linked to the class FractureFissure (fracture fissure) through the property hasNodeFabricDamage."@en .
@@ -13793,7 +14089,7 @@ An example:
 :DAB2_C skos:definition "Condition report with the main code DAB whose second characterization is C. It is linked to the class Complex (complex) through the property hasDamageOrientation."@en .
 :DAB2_D skos:definition "Condition report with the main code DAB whose second characterization is D. It is linked to the class Inclined (inclined) through the property hasDamageOrientation."@en .
 :DAB2_E skos:definition "Condition report with the main code DAB whose second characterization is E. It is linked to the class StarFissure (star fissure) through the property hasDamageOrientation."@en .
-:DAC skos:definition "Condition report recorded with the main code DAC of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasNodeFabricDamage."@en .
+:DAC skos:definition "Condition report recorded with the main code DAC of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class BreakLength (break length) through the property hasQuantification and the class BreakOrCollapse (break or collapse) through the property hasNodeFabricDamage."@en .
 :DAC_A skos:definition "Condition report with the main code DAC whose first characterization is A. It is linked to the class Break (break) through the property hasNodeFabricDamage."@en .
 :DAC_B skos:definition "Condition report with the main code DAC whose first characterization is B. It is linked to the class MissingWallBreakOrCollapse (missing wall break or collapse) through the property hasNodeFabricDamage."@en .
 :DAC_C skos:definition "Condition report with the main code DAC whose first characterization is C. It is linked to the class CollapsedBreakOrCollapse (collapsed break or collapse) through the property hasNodeFabricDamage."@en .
@@ -13801,7 +14097,7 @@ An example:
 :DAD1_A skos:definition "Condition report with the main code DAD whose first characterization is A. It is linked to the class DisplacedBrickworkOrMasonry (displaced brickwork or masonry) through the property hasNodeFabricDamage."@en .
 :DAD1_B skos:definition "Condition report with the main code DAD whose first characterization is B. It is linked to the class MissingBrickworkOrMasonry (missing brickwork or masonry) through the property hasNodeFabricDamage."@en .
 :DAD1_C skos:definition "Condition report with the main code DAD whose first characterization is C. It is linked to the class CollapsedBrickworkOrMasonry (collapsed brickwork or masonry) through the property hasNodeFabricDamage."@en .
-:DAE skos:definition "Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage."@en .
+:DAE skos:definition "Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage and the class MissingMortarDepth (missing mortar depth) through the property hasQuantification."@en .
 :DAF skos:definition "Condition report recorded with the main code DAF of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Surface (surface) through the property hasNodeFabricDamage."@en .
 :DAF1_A skos:definition "Condition report with the main code DAF whose first characterization is A. It is linked to the class IncreasedRoughness (increased roughness) through the property hasNodeFabricDamage."@en .
 :DAF1_B skos:definition "Condition report with the main code DAF whose first characterization is B. It is linked to the class Spalling (spalling) through the property hasNodeFabricDamage."@en .
@@ -13821,7 +14117,7 @@ An example:
 :DAF2_D skos:definition "Condition report with the main code DAF whose second characterization is D. It is linked to the class ChemicalLowerPart (chemical lower part) through the property hasDamageCause."@en .
 :DAF2_E skos:definition "Condition report with the main code DAF whose second characterization is E. It is linked to the class NotEvident (not evident) through the property hasDamageCause."@en .
 :DAF2_Z skos:definition "Condition report with the main code DAF whose second characterization is Z. It is linked to the class OtherCause (other cause) through the property hasDamageCause."@en .
-:DAG skos:definition "Condition report recorded with the main code DAG of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasNodeFabricDamage."@en .
+:DAG skos:definition "Condition report recorded with the main code DAG of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasNodeFabricDamage and the class IntrusionLength (intrusion length) through the property hasQuantification."@en .
 :DAH skos:definition "Condition report recorded with the main code DAH of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveConnection (defective connection) through the property hasNodeFabricDamage."@en .
 :DAH_A skos:definition "Condition report with the main code DAH whose first characterization is A. It is linked to the class IncorrectPositionConnection (incorrect position connection) through the property hasNodeFabricDamage."@en .
 :DAH_B skos:definition "Condition report with the main code DAH whose first characterization is B. It is linked to the class GapConnection (gap connection) through the property hasNodeFabricDamage."@en .
@@ -13831,40 +14127,40 @@ An example:
 :DAH_Z skos:definition "Condition report with the main code DAH whose first characterization is Z. It is linked to the class OtherDefectiveConnection (other defective connection) through the property hasNodeFabricDamage."@en .
 :DAI skos:definition "Condition report recorded with the main code DAI of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingSealingMaterial (intruding sealing material) through the property hasNodeFabricDamage."@en .
 :DAI1_A skos:definition "Condition report with the main code DAI whose first characterization is A. It is linked to the class IntrudingSealingRing (intruding sealing ring) through the property hasNodeFabricDamage."@en .
-:DAI1_Z skos:definition "Condition report with the main code DAI whose first characterization is Z. It is linked to the class IntrudingOtherSealant (intruding other sealant) through the property hasNodeFabricDamage."@en .
+:DAI1_Z skos:definition "Condition report with the main code DAI whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IntrudingOtherSealant (intruding other sealant) through the property hasNodeFabricDamage."@en .
 :DAJ skos:definition "Condition report recorded with the main code DAJ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasNodeFabricDamage."@en .
-:DAJ_A skos:definition "Condition report with the main code DAJ whose first characterization is A. It is linked to the class Vertical (vertical) through the property hasDamageOrientation."@en .
-:DAJ_B skos:definition "Condition report with the main code DAJ whose first characterization is B. It is linked to the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
-:DAJ_C skos:definition "Condition report with the main code DAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation."@en .
+:DAJ_A skos:definition "Condition report with the main code DAJ whose first characterization is A. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Vertical (vertical) through the property hasDamageOrientation."@en .
+:DAJ_B skos:definition "Condition report with the main code DAJ whose first characterization is B. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
+:DAJ_C skos:definition "Condition report with the main code DAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation and the class DisplacementLength (displacement length) through the property hasQuantification."@en .
 :DAK skos:definition "Condition report recorded with the main code DAK of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Lining (lining) through the property hasNodeFabricDamage."@en .
-:DAK1_A skos:definition "Condition report with the main code DAK whose first characterization is A. It is linked to the class DetachedLining (detached lining) through the property hasNodeFabricDamage."@en .
+:DAK1_A skos:definition "Condition report with the main code DAK whose first characterization is A. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class DetachedLining (detached lining) through the property hasNodeFabricDamage."@en .
 :DAK1_B skos:definition "Condition report with the main code DAK whose first characterization is B. It is linked to the class DiscoloredLining (discolored lining) through the property hasNodeFabricDamage."@en .
 :DAK1_C skos:definition "Condition report with the main code DAK whose first characterization is C. It is linked to the class DefectiveEndOfLining (defective end of lining) through the property hasNodeFabricDamage."@en .
-:DAK1_D skos:definition "Condition report with the main code DAK whose first characterization is D. It is linked to the class WrinkledLining (wrinkled lining) through the property hasNodeFabricDamage."@en .
-:DAK1_E skos:definition "Condition report with the main code DAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasNodeFabricDamage."@en .
-:DAK1_F skos:definition "Condition report with the main code DAK whose first characterization is F. It is linked to the class ExternalBulgeLining (external bulge lining) through the property hasNodeFabricDamage."@en .
+:DAK1_D skos:definition "Condition report with the main code DAK whose first characterization is D. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class WrinkledLining (wrinkled lining) through the property hasNodeFabricDamage."@en .
+:DAK1_E skos:definition "Condition report with the main code DAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasNodeFabricDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification."@en .
+:DAK1_F skos:definition "Condition report with the main code DAK whose first characterization is F. It is linked to the class BulgeDepth (bulge depth) through the property hasQuantification and the class ExternalBulgeLining (external bulge lining) through the property hasNodeFabricDamage."@en .
 :DAK1_G skos:definition "Condition report with the main code DAK whose first characterization is G. It is linked to the class InternalFilmOrCoatingSeparation (internal film or coating separation) through the property hasNodeFabricDamage."@en .
 :DAK1_H skos:definition "Condition report with the main code DAK whose first characterization is H. It is linked to the class SeamCoveringSeparation (seam covering separation) through the property hasNodeFabricDamage."@en .
-:DAK1_I skos:definition "Condition report with the main code DAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasNodeFabricDamage."@en .
-:DAK1_J skos:definition "Condition report with the main code DAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasNodeFabricDamage."@en .
+:DAK1_I skos:definition "Condition report with the main code DAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasNodeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
+:DAK1_J skos:definition "Condition report with the main code DAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasNodeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
 :DAK1_K skos:definition "Condition report with the main code DAK whose first characterization is K. It is linked to the class LiningConnectionDefect (lining connection defect) through the property hasNodeFabricDamage."@en .
 :DAK1_L skos:definition "Condition report with the main code DAK whose first characterization is L. It is linked to the class SoftLiningMaterial (soft lining material) through the property hasNodeFabricDamage."@en .
 :DAK1_M skos:definition "Condition report with the main code DAK whose first characterization is M. It is linked to the class ResinMissingFromLaminate (resin missing from laminate) through the property hasNodeFabricDamage."@en .
 :DAK1_N skos:definition "Condition report with the main code DAK whose first characterization is N. It is linked to the class EndOfLiningNotSealed (end of lining not sealed) through the property hasNodeFabricDamage."@en .
-:DAK1_Z skos:definition "Condition report with the main code DAK whose first characterization is Z. It is linked to the class OtherLiningDefect (other lining defect) through the property hasNodeFabricDamage."@en .
+:DAK1_Z skos:definition "Condition report with the main code DAK whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherLiningDefect (other lining defect) through the property hasNodeFabricDamage."@en .
 :DAK2_A skos:definition "Condition report with the main code DAK whose second characterization is A. It is linked to the class Vertical (vertical) through the property hasDamageOrientation."@en .
 :DAK2_B skos:definition "Condition report with the main code DAK whose second characterization is B. It is linked to the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
 :DAK2_C skos:definition "Condition report with the main code DAK whose second characterization is C. It is linked to the class Complex (complex) through the property hasDamageOrientation."@en .
 :DAK2_D skos:definition "Condition report with the main code DAK whose second characterization is D. It is linked to the class Helical (helical) through the property hasDamageOrientation."@en .
 :DAL skos:definition "Condition report recorded with the main code DAL of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveRepair (defective repair) through the property hasNodeFabricDamage."@en .
-:DAL_A skos:definition "Condition report with the main code DAL whose first characterization is A. It is linked to the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasNodeFabricDamage."@en .
-:DAL_B skos:definition "Condition report with the main code DAL whose first characterization is B. It is linked to the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasNodeFabricDamage."@en .
-:DAL_C skos:definition "Condition report with the main code DAL whose first characterization is C. It is linked to the class RepairMaterialSeparated (repair material separated) through the property hasNodeFabricDamage."@en .
-:DAL_D skos:definition "Condition report with the main code DAL whose first characterization is D. It is linked to the class MissingRepairMaterial (missing repair material) through the property hasNodeFabricDamage."@en .
-:DAL_E skos:definition "Condition report with the main code DAL whose first characterization is E. It is linked to the class ExcessRepairMaterial (excess repair material) through the property hasNodeFabricDamage."@en .
-:DAL_F skos:definition "Condition report with the main code DAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasNodeFabricDamage."@en .
-:DAL_G skos:definition "Condition report with the main code DAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasNodeFabricDamage."@en .
-:DAL_Z skos:definition "Condition report with the main code DAL whose first characterization is Z. It is linked to the class OtherDefectiveRepair (other defective repair) through the property hasNodeFabricDamage."@en .
+:DAL_A skos:definition "Condition report with the main code DAL whose first characterization is A. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasNodeFabricDamage."@en .
+:DAL_B skos:definition "Condition report with the main code DAL whose first characterization is B. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasNodeFabricDamage."@en .
+:DAL_C skos:definition "Condition report with the main code DAL whose first characterization is C. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class RepairMaterialSeparated (repair material separated) through the property hasNodeFabricDamage."@en .
+:DAL_D skos:definition "Condition report with the main code DAL whose first characterization is D. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingRepairMaterial (missing repair material) through the property hasNodeFabricDamage."@en .
+:DAL_E skos:definition "Condition report with the main code DAL whose first characterization is E. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class ExcessRepairMaterial (excess repair material) through the property hasNodeFabricDamage."@en .
+:DAL_F skos:definition "Condition report with the main code DAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasNodeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
+:DAL_G skos:definition "Condition report with the main code DAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasNodeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
+:DAL_Z skos:definition "Condition report with the main code DAL whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherDefectiveRepair (other defective repair) through the property hasNodeFabricDamage."@en .
 :DAM skos:definition "Condition report recorded with the main code DAM of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class WeldFailure (weld failure) through the property hasNodeFabricDamage."@en .
 :DAM_A skos:definition "Condition report with the main code DAM whose first characterization is A. It is linked to the class Vertical (vertical) through the property hasDamageOrientation."@en .
 :DAM_B skos:definition "Condition report with the main code DAM whose first characterization is B. It is linked to the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
@@ -13872,7 +14168,7 @@ An example:
 :DAN skos:definition "Condition report recorded with the main code DAN of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class PorousWall (porous wall) through the property hasNodeFabricDamage."@en .
 :DAO skos:definition "Condition report recorded with the main code DAO of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class SoilVisibleThroughDefect (soil visible through defect) through the property hasNodeFabricDamage."@en .
 :DAP skos:definition "Condition report recorded with the main code DAP of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class VoidVisibleThroughDefect (void visible through defect) through the property hasNodeFabricDamage."@en .
-:DAQ skos:definition "Condition report recorded with the main code DAQ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveStepOrLadder (defective step or ladder) through the property hasNodeFabricDamage."@en .
+:DAQ skos:definition "Condition report recorded with the main code DAQ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveStepCount (defective step count) through the property hasQuantification and the class DefectiveStepOrLadder (defective step or ladder) through the property hasNodeFabricDamage."@en .
 :DAQ_A skos:definition "Condition report with the main code DAQ whose first characterization is A. It is linked to the class LooseStep (loose step) through the property hasNodeFabricDamage."@en .
 :DAQ_B skos:definition "Condition report with the main code DAQ whose first characterization is B. It is linked to the class MissingStep (missing step) through the property hasNodeFabricDamage."@en .
 :DAQ_C skos:definition "Condition report with the main code DAQ whose first characterization is C. It is linked to the class CorrodedStep (corroded step) through the property hasNodeFabricDamage."@en .
@@ -13892,25 +14188,25 @@ An example:
 :DAR_D skos:definition "Condition report with the main code DAR whose first characterization is D. It is linked to the class BrokenFrame (broken frame) through the property hasNodeFabricDamage."@en .
 :DAR_E skos:definition "Condition report with the main code DAR whose first characterization is E. It is linked to the class LooseFrame (loose frame) through the property hasNodeFabricDamage."@en .
 :DAR_F skos:definition "Condition report with the main code DAR whose first characterization is F. It is linked to the class MissingFrame (missing frame) through the property hasNodeFabricDamage."@en .
-:DAR_G skos:definition "Condition report with the main code DAR whose first characterization is G. It is linked to the class CoverBelowSurfaceLevel (cover below surface level) through the property hasNodeFabricDamage."@en .
-:DAR_H skos:definition "Condition report with the main code DAR whose first characterization is H. It is linked to the class CoverAboveSurfaceLevel (cover above surface level) through the property hasNodeFabricDamage."@en .
+:DAR_G skos:definition "Condition report with the main code DAR whose first characterization is G. It is linked to the class CoverBelowSurfaceLevel (cover below surface level) through the property hasNodeFabricDamage and the class CoverLevelDifference (cover level difference) through the property hasQuantification."@en .
+:DAR_H skos:definition "Condition report with the main code DAR whose first characterization is H. It is linked to the class CoverAboveSurfaceLevel (cover above surface level) through the property hasNodeFabricDamage and the class CoverLevelDifference (cover level difference) through the property hasQuantification."@en .
 :DAR_Z skos:definition "Condition report with the main code DAR whose first characterization is Z. It is linked to the class OtherDefectiveCoverOrFrame (other defective cover or frame) through the property hasNodeFabricDamage."@en .
 :DBA skos:definition "Condition report recorded with the main code DBA of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Roots (roots) through the property hasNodeOperationDamage."@en .
 :DBA_A skos:definition "Condition report with the main code DBA whose first characterization is A. It is linked to the class TapRoot (tap root) through the property hasNodeOperationDamage."@en .
 :DBA_B skos:definition "Condition report with the main code DBA whose first characterization is B. It is linked to the class IndependentFineRoots (independent fine roots) through the property hasNodeOperationDamage."@en .
 :DBA_C skos:definition "Condition report with the main code DBA whose first characterization is C. It is linked to the class ComplexMassRoots (complex mass roots) through the property hasNodeOperationDamage."@en .
-:DBB skos:definition "Condition report recorded with the main code DBB of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AttachedDeposits (attached deposits) through the property hasNodeOperationDamage."@en .
+:DBB skos:definition "Condition report recorded with the main code DBB of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AttachedDeposits (attached deposits) through the property hasNodeOperationDamage and the class DepositThickness (deposit thickness) through the property hasQuantification."@en .
 :DBB_A skos:definition "Condition report with the main code DBB whose first characterization is A. It is linked to the class EncrustationAttachedDeposit (encrustation attached deposit) through the property hasNodeOperationDamage."@en .
 :DBB_B skos:definition "Condition report with the main code DBB whose first characterization is B. It is linked to the class GreaseAttachedDeposit (grease attached deposit) through the property hasNodeOperationDamage."@en .
 :DBB_C skos:definition "Condition report with the main code DBB whose first characterization is C. It is linked to the class FoulingAttachedDeposit (fouling attached deposit) through the property hasNodeOperationDamage."@en .
 :DBB_Z skos:definition "Condition report with the main code DBB whose first characterization is Z. It is linked to the class OtherAttachedDeposit (other attached deposit) through the property hasNodeOperationDamage."@en .
-:DBC skos:definition "Condition report recorded with the main code DBC of DIN EN 13508-2. It belongs to the category node operation and is linked to the class SettledDeposit (settled deposit) through the property hasNodeOperationDamage."@en .
+:DBC skos:definition "Condition report recorded with the main code DBC of DIN EN 13508-2. It belongs to the category node operation and is linked to the class DepositDepth (deposit depth) through the property hasQuantification and the class SettledDeposit (settled deposit) through the property hasNodeOperationDamage."@en .
 :DBC_A skos:definition "Condition report with the main code DBC whose first characterization is A. It is linked to the class FineSettledDeposit (fine settled deposit) through the property hasNodeOperationDamage."@en .
 :DBC_B skos:definition "Condition report with the main code DBC whose first characterization is B. It is linked to the class CoarseSettledDeposit (coarse settled deposit) through the property hasNodeOperationDamage."@en .
 :DBC_C skos:definition "Condition report with the main code DBC whose first characterization is C. It is linked to the class HardOrCompactedSettledDeposit (hard or compacted settled deposit) through the property hasNodeOperationDamage."@en .
 :DBC_Z skos:definition "Condition report with the main code DBC whose first characterization is Z. It is linked to the class OtherSettledDeposit (other settled deposit) through the property hasNodeOperationDamage."@en .
 :DBD skos:definition "Condition report recorded with the main code DBD of DIN EN 13508-2. It belongs to the category node operation and is linked to the class IngressOfSoil (ingress of soil) through the property hasNodeOperationDamage."@en .
-:DBE skos:definition "Condition report recorded with the main code DBE of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Obstacle (obstacle) through the property hasNodeOperationDamage."@en .
+:DBE skos:definition "Condition report recorded with the main code DBE of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Obstacle (obstacle) through the property hasNodeOperationDamage and the class ObstacleDimension (obstacle dimension) through the property hasQuantification."@en .
 :DBE_A skos:definition "Condition report with the main code DBE whose first characterization is A. It is linked to the class BrickOrMasonryObstacle (brick or masonry obstacle) through the property hasNodeOperationDamage."@en .
 :DBE_B skos:definition "Condition report with the main code DBE whose first characterization is B. It is linked to the class PiecesOfPipeObstacle (pieces of pipe obstacle) through the property hasNodeOperationDamage."@en .
 :DBE_C skos:definition "Condition report with the main code DBE whose first characterization is C. It is linked to the class AnotherObjectObstacle (another object obstacle) through the property hasNodeOperationDamage."@en .
@@ -13929,7 +14225,7 @@ An example:
 :DBF2_B skos:definition "Condition report with the main code DBF whose second characterization is B. It is linked to the class InvertConnectionInfiltration (invert connection infiltration) through the property hasNodeOperationDamage."@en .
 :DBF2_C skos:definition "Condition report with the main code DBF whose second characterization is C. It is linked to the class BenchingConnectionInfiltration (benching connection infiltration) through the property hasNodeOperationDamage."@en .
 :DBG skos:definition "Condition report recorded with the main code DBG of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Exfiltration (exfiltration) through the property hasNodeOperationDamage."@en .
-:DBH skos:definition "Condition report recorded with the main code DBH of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Vermin (vermin) through the property hasNodeOperationDamage."@en .
+:DBH skos:definition "Condition report recorded with the main code DBH of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AnimalCount (animal count) through the property hasQuantification and the class Vermin (vermin) through the property hasNodeOperationDamage."@en .
 :DBH1_A skos:definition "Condition report with the main code DBH whose first characterization is A. It is linked to the class RatVermin (rat vermin) through the property hasNodeOperationDamage."@en .
 :DBH1_B skos:definition "Condition report with the main code DBH whose first characterization is B. It is linked to the class CockroachVermin (cockroach vermin) through the property hasNodeOperationDamage."@en .
 :DBH1_Z skos:definition "Condition report with the main code DBH whose first characterization is Z. It is linked to the class OtherVermin (other vermin) through the property hasNodeOperationDamage."@en .
@@ -13958,7 +14254,7 @@ An example:
 :DCB_E skos:definition "Condition report with the main code DCB whose first characterization is E. It is linked to the class LocalisedLiningOfConnectionRepair (localised lining of connection repair) through the property hasLocalizedRepair."@en .
 :DCB_F skos:definition "Condition report with the main code DCB whose first characterization is F. It is linked to the class OtherConnectionRepair (other connection repair) through the property hasLocalizedRepair."@en .
 :DCB_Z skos:definition "Condition report with the main code DCB whose first characterization is Z. It is linked to the class OtherPointRepair (other point repair) through the property hasLocalizedRepair."@en .
-:DCG skos:definition "Condition report recorded with the main code DCG of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class ConnectingPipeline (connecting pipeline) through the property hasNodeInventoryFeature."@en .
+:DCG skos:definition "Condition report recorded with the main code DCG of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class ConnectingPipeline (connecting pipeline) through the property hasNodeInventoryFeature, the class ConnectionHeight (connection height) through the property hasQuantification and the class ConnectionWidth (connection width) through the property hasQuantification."@en .
 :DCG1_A skos:definition "Condition report with the main code DCG whose first characterization is A. It is linked to the class CircularConnectingPipeline (circular connecting pipeline) through the property hasNodeInventoryFeature."@en .
 :DCG1_B skos:definition "Condition report with the main code DCG whose first characterization is B. It is linked to the class RectangularConnectingPipeline (rectangular connecting pipeline) through the property hasNodeInventoryFeature."@en .
 :DCG1_C skos:definition "Condition report with the main code DCG whose first characterization is C. It is linked to the class EggShapedConnectingPipeline (egg shaped connecting pipeline) through the property hasNodeInventoryFeature."@en .
@@ -13973,7 +14269,7 @@ An example:
 :DCH_A skos:definition "Condition report with the main code DCH whose first characterization is A. It is linked to the class DefectiveBenching (defective benching) through the property hasNodeInventoryFeature."@en .
 :DCH_B skos:definition "Condition report with the main code DCH whose first characterization is B. It is linked to the class WorkingBenching (working benching) through the property hasNodeInventoryFeature."@en .
 :DCH_C skos:definition "Condition report with the main code DCH whose first characterization is C. It is linked to the class NoBenching (no benching) through the property hasNodeInventoryFeature."@en .
-:DCI skos:definition "Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature."@en .
+:DCI skos:definition "Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature, the class ChannelHeight (channel height) through the property hasQuantification and the class ChannelWidth (channel width) through the property hasQuantification."@en .
 :DCI1_A skos:definition "Condition report with the main code DCI whose first characterization is A. It is linked to the class DefectiveChannel (defective channel) through the property hasNodeInventoryFeature."@en .
 :DCI1_B skos:definition "Condition report with the main code DCI whose first characterization is B. It is linked to the class WorkingChannel (working channel) through the property hasNodeInventoryFeature."@en .
 :DCI1_C skos:definition "Condition report with the main code DCI whose first characterization is C. It is linked to the class NoChannel (no channel) through the property hasNodeInventoryFeature."@en .
@@ -14016,7 +14312,7 @@ An example:
 :DCN skos:definition "Condition report recorded with the main code DCN of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class SiltPit (silt pit) through the property hasNodeInventoryFeature."@en .
 :DCN_A skos:definition "Condition report with the main code DCN whose first characterization is A. It is linked to the class WorkingSiltPit (working silt pit) through the property hasNodeInventoryFeature."@en .
 :DCN_B skos:definition "Condition report with the main code DCN whose first characterization is B. It is linked to the class DefectiveSiltPit (defective silt pit) through the property hasNodeInventoryFeature."@en .
-:DCO skos:definition "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature."@en .
+:DCO skos:definition "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature, the class SectionLength (section length) through the property hasQuantification and the class SectionWidth (section width) through the property hasQuantification."@en .
 :DCO_A skos:definition "Condition report with the main code DCO whose first characterization is A. It is linked to the class CircularCrossSection (circular cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_B skos:definition "Condition report with the main code DCO whose first characterization is B. It is linked to the class RectangularCrossSection (rectangular cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_X skos:definition "Condition report with the main code DCO whose first characterization starts with X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en .
@@ -14033,7 +14329,7 @@ An example:
 :DDC2_B skos:definition "Condition report with the main code DDC whose second characterization is B. It is linked to the class AuthorityInstruction (authority instruction) through the property hasTerminationReason."@en .
 :DDC2_Z skos:definition "Condition report with the main code DDC whose second characterization is Z. It is linked to the class OtherCause (other cause) through the property hasTerminationReason."@en .
 :DDD skos:definition "Condition report recorded with the main code DDD of DIN EN 13508-2. It belongs to the category node other and is linked to the class WaterLevel (water level) through the property hasNodeFeature."@en .
-:DDE skos:definition "Condition report recorded with the main code DDE of DIN EN 13508-2. It belongs to the category node other and is linked to the class FlowFromIncomingPipe (flow from incoming pipe) through the property hasNodeFeature."@en .
+:DDE skos:definition "Condition report recorded with the main code DDE of DIN EN 13508-2. It belongs to the category node other and is linked to the class FlowFromIncomingPipe (flow from incoming pipe) through the property hasNodeFeature and the class RelativeWaterLevel (relative water level) through the property hasQuantification."@en .
 :DDE1_A skos:definition "Condition report with the main code DDE whose first characterization is A. It is linked to the class ClearEffluentWastewater (clear effluent wastewater) through the property hasWater."@en .
 :DDE1_B skos:definition "Condition report with the main code DDE whose first characterization is B. It is linked to the class DiscountinuedWastewaterCode (discountinued wastewater code) through the property hasWater."@en .
 :DDE1_C skos:definition "Condition report with the main code DDE whose first characterization is C. It is linked to the class TurbidWastewater (turbid wastewater) through the property hasWater."@en .
@@ -14042,7 +14338,7 @@ An example:
 :DDE2_A skos:definition "Condition report with the main code DDE whose second characterization is A. It is linked to the class WronglyConnectedIncomingWastewaterPipe (wrongly connected incoming wastewater pipe) through the property hasNodeFeature."@en .
 :DDE2_B skos:definition "Condition report with the main code DDE whose second characterization is B. It is linked to the class WronglyConnectedIncomingSurfaceWaterPipe (wrongly connected incoming surface water pipe) through the property hasNodeFeature."@en .
 :DDE2_C skos:definition "Condition report with the main code DDE whose second characterization is C. It is linked to the class CorrectConnection (correct connection) through the property hasNodeFeature."@en .
-:DDF skos:definition "Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature."@en .
+:DDF skos:definition "Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature, the class GasConcentration (gas concentration) through the property hasQuantification and the class GasPercentage (gas percentage) through the property hasQuantification."@en .
 :DDF_A skos:definition "Condition report with the main code DDF whose first characterization is A. It is linked to the class OxygenDeficiency (oxygen deficiency) through the property hasNodeFeature."@en .
 :DDF_B skos:definition "Condition report with the main code DDF whose first characterization is B. It is linked to the class HydrogenSulfide (hydrogen sulfide) through the property hasNodeFeature."@en .
 :DDF_C skos:definition "Condition report with the main code DDF whose first characterization is C. It is linked to the class Methane (methane) through the property hasNodeFeature."@en .
@@ -14059,10 +14355,17 @@ An example:
 :DefectiveSafetyBar skos:definition "Observation recorded by the code DCJ_G."@en .
 :DefectiveSafetyChain skos:definition "Observation recorded by the code DCJ_C."@en .
 :DefectiveSiltPit skos:definition "Observation recorded by the code DCN_B."@en .
+:DefectiveStepCount skos:definition "Quantity of a condition report: the defective step count, unit number (count), recorded in hasQuantification1. Recorded for the code DAQ."@en .
 :DefectiveToeHole skos:definition "Observation recorded by the code DAQ_K."@en .
+:DepositDepth skos:definition "Quantity of a condition report: the deposit depth, unit millimetre, recorded in hasQuantification1. Recorded for the code DBC."@en .
+:DepositThickness skos:definition "Quantity of a condition report: the deposit thickness, unit millimetre, recorded in hasQuantification1. Recorded for the code DBB."@en .
 :DetachedLining skos:definition "Observation recorded by the codes BAK1_A and DAK1_A."@en .
+:DeviationAngle skos:definition "Quantity of a condition report: the deviation angle, unit degree, recorded in hasQuantification1. Recorded for the code BCC."@en .
+:DimensionReduction skos:definition "Quantity of a condition report: the dimension reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAA and DAA."@en .
 :DiscoloredLining skos:definition "Observation recorded by the codes BAK1_B and DAK1_B."@en .
 :DisplacedBrickworkOrMasonry skos:definition "Observation recorded by the codes BAD1_A and DAD1_A."@en .
+:DisplacementAngle skos:definition "Quantity of a condition report: the displacement angle, unit degree, recorded in hasQuantification1. Recorded for the code BAJ_C."@en .
+:DisplacementLength skos:definition "Quantity of a condition report: the displacement length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAJ_A, BAJ_B, DAJ_A, DAJ_B and DAJ_C."@en .
 :Down skos:definition "Observation recorded by the code BCC2_B."@en .
 :EncrustationAttachedDeposit skos:definition "Observation recorded by the codes BBB_A and DBB_A."@en .
 :EndOfLiningNotSealed skos:definition "Observation recorded by the codes BAK1_N and DAK1_N."@en .
@@ -14072,12 +14375,15 @@ An example:
 :ExternalPipesOrCablesBuiltThroughStructureObstacle skos:definition "Observation recorded by the codes BBE_G and DBE_G."@en .
 :FlapValveFlowControl skos:definition "Observation recorded by the code DCK1_H."@en .
 :FloatOperatedGateValveFlowControl skos:definition "Observation recorded by the code DCK1_F."@en .
+:GasConcentration skos:definition "Quantity of a condition report: the gas concentration, unit parts per million, recorded in hasQuantification2. Recorded for the codes BDF and DDF."@en .
+:GasPercentage skos:definition "Quantity of a condition report: the gas percentage, unit percent, recorded in hasQuantification1. Recorded for the codes BDF and DDF."@en .
 :GateValveFlowControl skos:definition "Observation recorded by the code DCK1_E."@en .
 :GeneralDeformation skos:definition "Observation recorded by the code DAA_A."@en .
 :GreaseAttachedDeposit skos:definition "Observation recorded by the codes BBB_B and DBB_B."@en .
 :Helical skos:definition "Observation recorded by the codes BAB2_D, BAK2_D, BAL2_D, BAM_C and DAK2_D."@en .
 :HoleInLining skos:definition "Observation recorded by the codes BAK1_J and DAK1_J."@en .
 :HoleInRepairMaterial skos:definition "Observation recorded by the codes BAL1_F and DAL_F."@en .
+:HoleLength skos:definition "Quantity of a condition report: the hole length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAK1_J, BAL1_A, BAL1_B, BAL1_D, BAL1_F, DAK1_J and 4 more."@en .
 :Horizontal skos:definition "Observation recorded by the codes BAA_B, DAB2_B, DAJ_B, DAK2_B and DAM_B."@en .
 :InConnection skos:definition "Observation recorded by the codes BBH2_B and DBH2_B."@en .
 :InOpenJoint skos:definition "Observation recorded by the codes BBH2_C and DBH2_C."@en .
@@ -14092,6 +14398,8 @@ An example:
 :IngressOfSand skos:definition "Observation recorded by the code BBD_A."@en .
 :InspectionChamber skos:definition "Observation recorded by the codes BCD_B and BCE_B."@en .
 :IntrudingOtherSealant skos:definition "Observation recorded by the codes BAI1_Z and DAI1_Z."@en .
+:IntrusionLength skos:definition "Quantity of a condition report: the intrusion length, unit millimetre, recorded in hasQuantification1. Recorded for the code DAG."@en .
+:InvertDropDepth skos:definition "Quantity of a condition report: the invert drop depth, unit millimetre, recorded in hasQuantification1. Recorded for the code BAD1_C."@en .
 :Left skos:definition "Observation recorded by the code BCC1_A."@en .
 :LocalisedDeformation skos:definition "Observation recorded by the code DAA_B."@en .
 :LocallyDefinedConnectingPipeline skos:definition "Observation recorded by the code DCG1_X."@en .
@@ -14106,6 +14414,7 @@ An example:
 :MissingFrame skos:definition "Observation recorded by the code DAR_F."@en .
 :MissingGritTrap skos:definition "Observation recorded by the code DCM_B."@en .
 :MissingLadderSupport skos:definition "Observation recorded by the code DAQ_H."@en .
+:MissingMortarDepth skos:definition "Quantity of a condition report: the missing mortar depth, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAE and DAE."@en .
 :MissingRepairMaterial skos:definition "Observation recorded by the codes BAL1_D and DAL_D."@en .
 :MissingSafetyBar skos:definition "Observation recorded by the code DCJ_F."@en .
 :MissingSafetyChain skos:definition "Observation recorded by the code DCJ_B."@en .
@@ -14119,6 +14428,7 @@ An example:
 :NodeInventory skos:definition "Category of SDCO grouping the main codes DCA, DCB, DCG, DCH, DCI, DCJ and 5 more, e.g. DCA for a node connection."@en .
 :NodeOperation skos:definition "Category of SDCO grouping the main codes DBA, DBB, DBC, DBD, DBE, DBF and 2 more, e.g. DBA for roots."@en .
 :NodeOther skos:definition "Category of SDCO grouping the main codes DDA, DDB, DDC, DDD, DDE, DDF and 1 more, e.g. DDA for a general photograph."@en .
+:ObstacleDimension skos:definition "Quantity of a condition report: the obstacle dimension, unit millimetre, recorded in hasQuantification1. Recorded for the code DBE."@en .
 :OtherAtmosphereWithin skos:definition "Observation recorded by the codes BDF_Z and DDF_Z."@en .
 :OtherAttachedDeposit skos:definition "Observation recorded by the codes BBB_Z and DBB_Z."@en .
 :OtherBenching skos:definition "Observation recorded by the code DCA2_Z."@en .
@@ -14147,9 +14457,14 @@ An example:
 :RectangularConnectingPipeline skos:definition "Observation recorded by the code DCG1_B."@en .
 :RectangularCrossSection skos:definition "Observation recorded by the code DCO_B."@en .
 :ReinforcementProjectingFromSurface skos:definition "Observation recorded by the codes BAF1_G and DAF1_G."@en .
+:RelativeDepositDepth skos:definition "Quantity of a condition report: the relative deposit depth, unit percent, recorded in hasQuantification1. Recorded for the code BBC."@en .
+:RelativeIntrusionLength skos:definition "Quantity of a condition report: the relative intrusion length, unit percent, recorded in hasQuantification1. Recorded for the code BAG."@en .
+:RelativeWaterLevel skos:definition "Quantity of a condition report: the relative water level, unit percent, recorded in hasQuantification1. Recorded for the codes BDD, BDE and DDE."@en .
 :Right skos:definition "Observation recorded by the code BCC1_B."@en .
 :RockingCover skos:definition "Observation recorded by the code DAR_B."@en .
 :ScreensFlowControl skos:definition "Observation recorded by the code DCK1_I."@en .
+:SectionLength skos:definition "Quantity of a condition report: the section length, unit millimetre, recorded in hasQuantification1. Recorded for the code DCO."@en .
+:SectionWidth skos:definition "Quantity of a condition report: the section width, unit millimetre, recorded in hasQuantification2. Recorded for the code DCO."@en .
 :SoftLiningMaterial skos:definition "Observation recorded by the codes BAK1_L and DAK1_L."@en .
 :StarFissure skos:definition "Observation recorded by the codes BAB2_E and DAB2_E."@en .
 :SyphonFlowControl skos:definition "Observation recorded by the code DCK1_B."@en .
@@ -14170,6 +14485,7 @@ An example:
 :hasFeature skos:definition "Property linking a condition report to an other observation."@en .
 :hasHorizontalCurvatureDirection skos:definition "Property linking a condition report to observation classes such as left and right. Subproperty of has curvature direction."@en .
 :hasLocalizedRepair skos:definition "Property linking a node inventory to an inventory."@en .
+:hasLowerValue skos:definition "Property linking a quantification to a decimal."@en .
 :hasNodeDamage skos:definition "Property linking a condition report to a related individual. Subproperty of has damage."@en .
 :hasNodeFabricDamage skos:definition "Property linking a node fabric to a structural defect. Subproperty of has node damage."@en .
 :hasNodeFeature skos:definition "Property linking a node other to observation classes such as atmosphere within, correct connection and flow from incoming pipe. Subproperty of has feature."@en .
@@ -14182,7 +14498,9 @@ An example:
 :hasPipeFeature skos:definition "Property linking a pipe other to observation classes such as atmosphere within, correct connection and flow from incoming pipe. Subproperty of has feature."@en .
 :hasPipeInventoryFeature skos:definition "Property linking a pipe inventory to an inventory. Subproperty of has inventory feature."@en .
 :hasPipeOperationDamage skos:definition "Property linking a pipe operation to an operational defect. Subproperty of has pipe damage."@en .
+:hasQuantification skos:definition "Property linking a condition report to a quantification."@en .
 :hasTerminationReason skos:definition "Property linking a condition report to a cause."@en .
+:hasUpperValue skos:definition "Property linking a quantification to a decimal."@en .
 :hasVerticalCurvatureDirection skos:definition "Property linking a condition report to observation classes such as down and up. Subproperty of has curvature direction."@en .
 :hasWater skos:definition "Property linking a condition report to an other observation."@en .
 ###  ---- END GENERATED DEFINITIONS ----
@@ -14193,6 +14511,7 @@ An example:
 :AccessablePipeCoverInPlace rdfs:label "Öffnungsmöglichkeit mit Abdeckung am Platz"@de .
 :AggregateProjectingFromSurface rdfs:label "Einragende Zuschlagstoffe"@de .
 :Angular rdfs:label "Verlauf im Winkel"@de .
+:AnimalCount rdfs:label "Anzahl der Tiere"@de .
 :AnotherObjectObstacle rdfs:label "Hindernis durch anderen Gegenstand"@de .
 :ArchShapedConnectingPipeline rdfs:label "Bogenförmige Anschlussleitung"@de .
 :AtmosphereWithin rdfs:label "Atmosphäre in der Leitung"@de .
@@ -14434,16 +14753,20 @@ An example:
 :Blistering rdfs:label "Blasenbildung"@de .
 :BlockedConnection rdfs:label "Verstopfter Anschluss"@de .
 :Break rdfs:label "Bruch"@de .
+:BreakLength rdfs:label "Länge des Bruchs oder Einsturzes"@de .
 :BreakOrCollapse rdfs:label "Bruch/Einsturz"@de .
 :BrickOrMasonryObstacle rdfs:label "Hindernis aus Ziegeln oder Mauerwerk"@de .
 :BrokenCover rdfs:label "Gebrochene Abdeckung"@de .
 :BrokenFrame rdfs:label "Gebrochener Rahmen"@de .
 :BrokenPlasticEncapsulationOfStep rdfs:label "Gebrochene Kunststoffverkleidung des Steigeisens"@de .
 :BuiltIntoStructureObstacle rdfs:label "Hindernis durch in das Bauwerk eingebauten Gegenstand"@de .
+:BulgeDepth rdfs:label "Beulentiefe"@de .
 :CameraUnderwater rdfs:label "Kamera unter Wasser"@de .
 :Cause rdfs:label "Ursache"@de .
 :Channel rdfs:label "Gerinne"@de .
+:ChannelHeight rdfs:label "Gerinnehöhe"@de .
 :ChannelInBenching rdfs:label "Gerinne im Auftritt"@de .
+:ChannelWidth rdfs:label "Gerinnebreite"@de .
 :Chemical rdfs:label "Chemische Ursache, allgemein"@de .
 :ChemicalLowerPart rdfs:label "Chemische Ursache im unteren Teil"@de .
 :ChemicalUpperPart rdfs:label "Chemische Ursache im oberen Teil"@de .
@@ -14470,7 +14793,9 @@ An example:
 :ConnectionDischargeBenching rdfs:label "Anschluss mit Ableitung über den Auftritt"@de .
 :ConnectionDischargeFromNode rdfs:label "Anschluss mit Ableitung aus dem Schacht"@de .
 :ConnectionDischargeIntoNode rdfs:label "Anschluss mit Ableitung in den Schacht"@de .
+:ConnectionHeight rdfs:label "Höhe des Anschlussrohrs"@de .
 :ConnectionNotEvident rdfs:label "Unbekannter Anschluss"@de .
+:ConnectionWidth rdfs:label "Breite des Anschlussrohrs"@de .
 :ContinuationFlowControl rdfs:label "Durchflussregulierung"@de .
 :CorrectConnection rdfs:label "Kein erkennbarer Fehlanschluss"@de .
 :CorrodedLadderHandrail rdfs:label "Korrodierter Handlauf der Steigleiter"@de .
@@ -14481,10 +14806,13 @@ An example:
 :CorrosionProductsOnSurface rdfs:label "Korrosionserscheinungen an der Oberfläche"@de .
 :CoverAboveSurfaceLevel rdfs:label "Abdeckung oberhalb der Geländeoberfläche"@de .
 :CoverBelowSurfaceLevel rdfs:label "Abdeckung unterhalb der Geländeoberfläche"@de .
+:CoverLevelDifference rdfs:label "Höhenunterschied der Abdeckung zur Geländeoberfläche"@de .
 :CrackFissure rdfs:label "Riss"@de .
 :CrackInRepairMaterial rdfs:label "Riss im Reparaturwerkstoff"@de .
 :CrackOrSplitOrWeldFailure rdfs:label "Riss, Spalt oder Schweißnahtschaden"@de .
+:CrackWidth rdfs:label "Rissbreite"@de .
 :CrossSection rdfs:label "Querschnitt"@de .
+:CrossSectionReduction rdfs:label "Querschnittsminderung"@de .
 :DAA rdfs:label "DAA (Verformung)"@de .
 :DAA_A rdfs:label "DAA Charakterisierung 1=A (Allgemeine Verformung)"@de .
 :DAA_B rdfs:label "DAA Charakterisierung 1=B (Punktuelle Verformung)"@de .
@@ -14776,15 +15104,22 @@ An example:
 :DefectiveSafetyBar rdfs:label "Schadhafter Sicherheitsbalken"@de .
 :DefectiveSafetyChain rdfs:label "Schadhafte Sicherheitskette"@de .
 :DefectiveSiltPit rdfs:label "Schadhafter Schlammfang"@de .
+:DefectiveStepCount rdfs:label "Anzahl schadhafter Steighilfen"@de .
 :DefectiveStepOrLadder rdfs:label "Schadhafte Steighilfen"@de .
 :DefectiveToeHole rdfs:label "Schadhafter Steigkasten"@de .
 :Deformation rdfs:label "Verformung"@de .
+:DepositDepth rdfs:label "Ablagerungshöhe"@de .
+:DepositThickness rdfs:label "Stärke der anhaftenden Stoffe"@de .
 :DetachedLining rdfs:label "Abgelöste Innenauskleidung"@de .
+:DeviationAngle rdfs:label "Winkel der Richtungsänderung"@de .
+:DimensionReduction rdfs:label "Abmessungsminderung"@de .
 :DiscoloredLining rdfs:label "Verfärbte Innenauskleidung"@de .
 :DiscountinuedWastewaterCode rdfs:label "Abwasserkode nicht fortgeführt"@de .
 :DisplacedBrickworkOrMasonry rdfs:label "Verschobenes Mauerwerk"@de .
 :DisplacedJoint rdfs:label "Verschobene Verbindung"@de .
 :DisplacedSealingRing rdfs:label "Verschobener Dichtring"@de .
+:DisplacementAngle rdfs:label "Winkel der Verschiebung"@de .
+:DisplacementLength rdfs:label "Länge der Verschiebung"@de .
 :Down rdfs:label "Krümmung nach unten"@de .
 :DrilledPlainConnection rdfs:label "Gebohrter einfacher Anschluss"@de .
 :DrilledSaddleConnection rdfs:label "Gebohrter Sattelanschluss"@de .
@@ -14810,6 +15145,8 @@ An example:
 :FractureFissure rdfs:label "Klaffender Riss"@de .
 :FreeDropConnection rdfs:label "Anschluss mit freiem Zulauf ins Gerinne"@de .
 :GapConnection rdfs:label "Anschluss mit Spalt zum Rohr"@de .
+:GasConcentration rdfs:label "Gaskonzentration"@de .
+:GasPercentage rdfs:label "Prozentanteil des Gases"@de .
 :GateValveFlowControl rdfs:label "Abflussregulierung durch Absperrschieber"@de .
 :GeneralDeformation rdfs:label "Allgemeine Verformung"@de .
 :GeneralPhotograph rdfs:label "Allgemeines Foto"@de .
@@ -14823,6 +15160,7 @@ An example:
 :HighWaterLevel rdfs:label "Hoher Wasserstand"@de .
 :HoleInLining rdfs:label "Loch in der Auskleidung"@de .
 :HoleInRepairMaterial rdfs:label "Loch im Reparaturwerkstoff"@de .
+:HoleLength rdfs:label "Lochlänge"@de .
 :HoleRepair rdfs:label "Lochreparatur"@de .
 :Horizontal rdfs:label "Horizontaler Verlauf"@de .
 :HydrogenSulfide rdfs:label "Schwefelwasserstoff"@de .
@@ -14860,8 +15198,10 @@ An example:
 :IntrudingSealingRing rdfs:label "Einragender Dichtring"@de .
 :IntrudingSealingRingAboveCentreline rdfs:label "Einragender Dichtring oberhalb der Mittellinie"@de .
 :IntrudingSealingRingBelowCentreline rdfs:label "Einragender Dichtring unterhalb der Mittellinie"@de .
+:IntrusionLength rdfs:label "Länge des einragenden Anschlusses"@de .
 :Inventory rdfs:label "Bestandsaufnahme"@de .
 :InvertConnectionInfiltration rdfs:label "Infiltration am Anschluss im Sohlbereich"@de .
+:InvertDropDepth rdfs:label "Maß der Sohlabsackung"@de .
 :Junction rdfs:label "Abzweig"@de .
 :LampHole rdfs:label "Lampenschacht"@de .
 :LayerBrickworkOrMasonryVisible rdfs:label "Weitere Mauerwerksschicht sichtbar"@de .
@@ -14892,6 +15232,7 @@ An example:
 :MissingGritTrap rdfs:label "Fehlender Schmutzfänger"@de .
 :MissingLadderSupport rdfs:label "Fehlende Absturzsicherung der Leiter"@de .
 :MissingMortar rdfs:label "Fehlender Mörtel"@de .
+:MissingMortarDepth rdfs:label "Tiefe des fehlenden Mörtels"@de .
 :MissingRepairMaterial rdfs:label "Fehlender Reparaturwerkstoff"@de .
 :MissingSafetyBar rdfs:label "Fehlender Sicherheitsbalken"@de .
 :MissingSafetyChain rdfs:label "Fehlende Sicherheitskette"@de .
@@ -14915,6 +15256,7 @@ An example:
 :NothingVisible rdfs:label "Nichts sichtbar"@de .
 :Observation rdfs:label "Zustandsmerkmal"@de .
 :Obstacle rdfs:label "Andere Hindernisse"@de .
+:ObstacleDimension rdfs:label "Abmessung des Hindernisses"@de .
 :Obstruction rdfs:label "Hindernis"@de .
 :OpenConnection rdfs:label "Offener Anschluss"@de .
 :OperationalDefect rdfs:label "Betrieblicher Schaden"@de .
@@ -14964,6 +15306,7 @@ An example:
 :PorousWall rdfs:label "Poröse Wand"@de .
 :PreviousPartialInspection rdfs:label "Frühere Teilinspektion"@de .
 :ProtrudingThroughWallObstacle rdfs:label "Hindernis durch einragenden Gegenstand"@de .
+:Quantification rdfs:label "Quantifizierung"@de .
 :Radial rdfs:label "Radialer Verlauf"@de .
 :RampChannelBenching rdfs:label "Absturz mit Schussgerinne im Auftritt"@de .
 :RampConnection rdfs:label "Anschluss mit Absturz und Schussgerinne"@de .
@@ -14972,6 +15315,9 @@ An example:
 :RectangularCrossSection rdfs:label "Rechteckiger Querschnitt"@de .
 :Reference rdfs:label "Bezug"@de .
 :ReinforcementProjectingFromSurface rdfs:label "Einragende Bewehrung"@de .
+:RelativeDepositDepth rdfs:label "Relative Ablagerungshöhe"@de .
+:RelativeIntrusionLength rdfs:label "Relative Länge des einragenden Anschlusses"@de .
+:RelativeWaterLevel rdfs:label "Relativer Wasserstand"@de .
 :RepairMaterialSeparated rdfs:label "Abgelöster Reparaturwerkstoff"@de .
 :ResinMissingFromLaminate rdfs:label "Fehlendes Harz im Laminat"@de .
 :Right rdfs:label "Krümmung nach rechts"@de .
@@ -14981,6 +15327,8 @@ An example:
 :SafetyChainBar rdfs:label "Sicherheitsketten/-balken"@de .
 :ScreensFlowControl rdfs:label "Abflussregulierung durch Rechen/Sieb"@de .
 :SeamCoveringSeparation rdfs:label "Ablösung der Abdeckung der Verbindungsnaht"@de .
+:SectionLength rdfs:label "Länge des Querschnitts"@de .
+:SectionWidth rdfs:label "Breite des Querschnitts"@de .
 :SettledDeposit rdfs:label "Ablagerungen"@de .
 :SewerCurvature rdfs:label "Krümmung der Leitung"@de .
 :Silt rdfs:label "Verschlammung"@de .
@@ -15037,6 +15385,7 @@ An example:
 :hasInventoryFeature rdfs:label "hat Bestandsmerkmal"@de .
 :hasLocalizedRepair rdfs:label "hat punktuelle Reparatur"@de .
 :hasLocation rdfs:label "hat Lage"@de .
+:hasLowerValue rdfs:label "hat unteren Wert"@de .
 :hasNodeDamage rdfs:label "hat Knotenschaden"@de .
 :hasNodeFabricDamage rdfs:label "hat baulichen Schaden am Knoten"@de .
 :hasNodeFeature rdfs:label "hat Knotenmerkmal"@de .
@@ -15049,10 +15398,13 @@ An example:
 :hasPipeFeature rdfs:label "hat Rohrmerkmal"@de .
 :hasPipeInventoryFeature rdfs:label "hat Rohrbestandsmerkmal"@de .
 :hasPipeOperationDamage rdfs:label "hat betrieblichen Schaden am Rohr"@de .
+:hasQuantification rdfs:label "hat Quantifizierung"@de .
 :hasStartNodeType rdfs:label "hat Anfangsknotentyp"@de .
 :hasTerminationReason rdfs:label "hat Abbruchgrund"@de .
+:hasUpperValue rdfs:label "hat oberen Wert"@de .
 :hasVerticalCurvatureDirection rdfs:label "hat vertikale Krümmungsrichtung"@de .
 :hasWater rdfs:label "hat Wasser"@de .
+:recordedInField rdfs:label "erfasst im Feld"@de .
 ###  ---- END GENERATED LABELS DE ----
 
 

@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 from build_explainer import local_name  # noqa: E402
 from generate_labels import SDCO_NS, _char_restriction, _esc  # noqa: E402
+from generate_quantifications import read_clauses as read_quantification_clauses  # noqa: E402
 from generate_node_codes import insert_before_footer  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -139,12 +140,14 @@ def read_clauses(csv_path: Path) -> dict[str, str]:
         return {r["class_name"]: r["din_clause"].strip() for r in csv.DictReader(f) if r["din_clause"].strip()}
 
 
-def build_block(g: Graph, clauses: dict[str, str] | None = None) -> tuple[str, int, int]:
+def build_block(g: Graph, clauses: dict[str, str] | None = None, extra: dict[str, str] | None = None) -> tuple[str, int, int]:
+    """extra: further class -> din_clause (the quantity classes of quantifications.csv); not used to learn table numbers."""
     clauses = clauses or {}
-    unknown = sorted(set(clauses) - {local_name(s) for s in g.subjects(RDF.type, OWL.Class)})
+    unknown = sorted((set(clauses) | set(extra or {})) - {local_name(s) for s in g.subjects(RDF.type, OWL.Class)})
     if unknown:
         raise ValueError(f"din_clause rows name classes not in the ontology: {unknown}")
     table_of = table_lookup(clauses)
+    clauses = {**clauses, **(extra or {})}
     classes = sorted(
         (s for s in g.subjects(RDF.type, OWL.Class)
          if isinstance(s, URIRef) and str(s).startswith(SDCO_NS)),
@@ -177,7 +180,7 @@ def main() -> int:
     g = Graph()
     g.parse(data=base_text, format="turtle")
 
-    block, n_added, n_skipped = build_block(g, read_clauses(Path(args.csv)))
+    block, n_added, n_skipped = build_block(g, read_clauses(Path(args.csv)), read_quantification_clauses())
 
     if args.dry_run:
         print(block)

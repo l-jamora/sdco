@@ -181,6 +181,7 @@ def test_sibling_characterizations_share_one_property(sdco_graph, defined_classe
                 sdco_graph.value(sup, OWL.onProperty)
                 for sup in sdco_graph.objects(rec["cls"], RDFS.subClassOf)
                 if sdco_graph.value(sup, OWL.someValuesFrom) is not None
+                and sdco_graph.value(sup, OWL.onProperty) != SDCO.hasQuantification  # a quantity, not damage (#16)
             }
             families.setdefault((rec["base"], rec["prop"]), {})[rec["cls"]] = restriction_props
 
@@ -439,6 +440,7 @@ def test_code_letters_match_din(sdco_graph):
             str(sdco_graph.value(r, OWL.someValuesFrom)).rsplit("#", 1)[1]
             for r in sdco_graph.objects(SDCO[cls], RDFS.subClassOf)
             if sdco_graph.value(r, OWL.someValuesFrom) is not None
+            and sdco_graph.value(r, OWL.onProperty) != SDCO.hasQuantification  # quantities are tested in test_quantifications.py
         }
         expected = expected if isinstance(expected, set) else {expected}
         assert fillers == expected, f"{cls}: {fillers}, DIN says {expected}"
