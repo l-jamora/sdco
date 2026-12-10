@@ -15,7 +15,7 @@
      xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/sdco">
-        <owl:versionIRI rdf:resource="https://w3id.org/sdco/0.10.0"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/sdco/0.10.1"/>
         <owl:imports rdf:resource="https://w3id.org/m150-onto"/>
         <terms:bibliographicCitation>Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833</terms:bibliographicCitation>
         <terms:contributor>Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)</terms:contributor>
@@ -34,8 +34,8 @@
         <vann:preferredNamespaceUri>https://w3id.org/sdco#</vann:preferredNamespaceUri>
         <rdfs:comment xml:lang="en">An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning.</rdfs:comment>
         <rdfs:label>Sewer Damage Classification Ontology</rdfs:label>
-        <owl:priorVersion rdf:resource="https://w3id.org/sdco/0.9.3"/>
-        <owl:versionInfo>0.10.0</owl:versionInfo>
+        <owl:priorVersion rdf:resource="https://w3id.org/sdco/0.10.0"/>
+        <owl:versionInfo>0.10.1</owl:versionInfo>
         <foaf:logo rdf:resource="https://l-jamora.github.io/sdco/logo.png"/>
     </owl:Ontology>
     
@@ -20908,7 +20908,7 @@ An example:
             <rdf:Description rdf:about="https://w3id.org/sdco#CorrosionProductsOnSurface"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#IncreasedRoughness"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#MissingAggregate"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#MissingWallBreakOrCollapse"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#MissingWallSurface"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#OtherSurfaceDamage"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#ReinforcementProjectingFromSurface"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#Spalling"/>
@@ -21003,6 +21003,28 @@ An example:
             <rdf:Description rdf:about="https://w3id.org/sdco#PreviousPartialInspection"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#Silt"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#Steam"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#UnableToLiftCover"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAA"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAB"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAC"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAD"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAE"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAF"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAG"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAH"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAI"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAJ"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAK"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAL"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAM"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAN"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAO"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#BAP"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -21029,24 +21051,6 @@ An example:
             <rdf:Description rdf:about="https://w3id.org/sdco#BAC_A"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#BAC_B"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#BAC_C"/>
-        </owl:members>
-    </rdf:Description>
-    <rdf:Description>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-        <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAD"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAE"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAF"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAG"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAH"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAI"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAJ"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAK"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAL"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAM"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAN"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAO"/>
-            <rdf:Description rdf:about="https://w3id.org/sdco#BAP"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -21509,6 +21513,7 @@ An example:
         <owl:members rdf:parseType="Collection">
             <rdf:Description rdf:about="https://w3id.org/sdco#ChannelInBenching"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#ConnectionDischargeBenching"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#OtherBenching"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeUnderBenching"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#RampChannelBenching"/>
         </owl:members>
@@ -22192,6 +22197,7 @@ An example:
             <rdf:Description rdf:about="https://w3id.org/sdco#NodeOperation"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#NodeOther"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeFabric"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#PipeInventory"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeOperation"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeOther"/>
         </owl:members>
@@ -22203,6 +22209,14 @@ An example:
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeFabric"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeOperation"/>
             <rdf:Description rdf:about="https://w3id.org/sdco#PipeOther"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/sdco#Observation"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#Quantification"/>
+            <rdf:Description rdf:about="https://w3id.org/sdco#Reference"/>
         </owl:members>
     </rdf:Description>
 </rdf:RDF>

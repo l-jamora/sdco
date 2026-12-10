@@ -7,7 +7,7 @@
 @base <https://w3id.org/sdco#> .
 
 <https://w3id.org/sdco> rdf:type owl:Ontology ;
-                         owl:versionIRI <https://w3id.org/sdco/0.10.0> ;
+                         owl:versionIRI <https://w3id.org/sdco/0.10.1> ;
                          owl:imports <https://w3id.org/m150-onto> ;
                          <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" ;
                          <http://purl.org/dc/terms/contributor> "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)" ;
@@ -26,8 +26,8 @@
                          <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" ;
                          rdfs:comment "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          rdfs:label "Sewer Damage Classification Ontology" ;
-                         owl:priorVersion <https://w3id.org/sdco/0.9.3> ;
-                         owl:versionInfo "0.10.0" ;
+                         owl:priorVersion <https://w3id.org/sdco/0.10.0> ;
+                         owl:versionInfo "0.10.1" ;
                          <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 
 #################################################################
@@ -14543,7 +14543,7 @@ An example:
                 :CorrosionProductsOnSurface
                 :IncreasedRoughness
                 :MissingAggregate
-                :MissingWallBreakOrCollapse
+                :MissingWallSurface
                 :OtherSurfaceDamage
                 :ReinforcementProjectingFromSurface
                 :Spalling
@@ -14638,6 +14638,28 @@ An example:
                 :PreviousPartialInspection
                 :Silt
                 :Steam
+                :UnableToLiftCover
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :BAA
+                :BAB
+                :BAC
+                :BAD
+                :BAE
+                :BAF
+                :BAG
+                :BAH
+                :BAI
+                :BAJ
+                :BAK
+                :BAL
+                :BAM
+                :BAN
+                :BAO
+                :BAP
               )
 ] .
 
@@ -14664,24 +14686,6 @@ An example:
   owl:members ( :BAC_A
                 :BAC_B
                 :BAC_C
-              )
-] .
-
-
-[ rdf:type owl:AllDisjointClasses ;
-  owl:members ( :BAD
-                :BAE
-                :BAF
-                :BAG
-                :BAH
-                :BAI
-                :BAJ
-                :BAK
-                :BAL
-                :BAM
-                :BAN
-                :BAO
-                :BAP
               )
 ] .
 
@@ -15144,6 +15148,7 @@ An example:
 [ rdf:type owl:AllDisjointClasses ;
   owl:members ( :ChannelInBenching
                 :ConnectionDischargeBenching
+                :OtherBenching
                 :PipeUnderBenching
                 :RampChannelBenching
               )
@@ -15827,6 +15832,7 @@ An example:
                 :NodeOperation
                 :NodeOther
                 :PipeFabric
+                :PipeInventory
                 :PipeOperation
                 :PipeOther
               )
@@ -15838,6 +15844,14 @@ An example:
                 :PipeFabric
                 :PipeOperation
                 :PipeOther
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Observation
+                :Quantification
+                :Reference
               )
 ] .
 

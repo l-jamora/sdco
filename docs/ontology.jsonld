@@ -9379,7 +9379,7 @@
     }, {
       "@id" : "https://w3id.org/sdco#MissingAggregate"
     }, {
-      "@id" : "https://w3id.org/sdco#MissingWallBreakOrCollapse"
+      "@id" : "https://w3id.org/sdco#MissingWallSurface"
     }, {
       "@id" : "https://w3id.org/sdco#OtherSurfaceDamage"
     }, {
@@ -9582,6 +9582,8 @@
       "@id" : "https://w3id.org/sdco#Silt"
     }, {
       "@id" : "https://w3id.org/sdco#Steam"
+    }, {
+      "@id" : "https://w3id.org/sdco#UnableToLiftCover"
     } ]
   } ]
 }, {
@@ -9594,68 +9596,16 @@
     "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
   } ]
 }, {
-  "@id" : "_:genid2486",
+  "@id" : "_:genid2487",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAB1_A"
+      "@id" : "https://w3id.org/sdco#BAA"
     }, {
-      "@id" : "https://w3id.org/sdco#BAB1_B"
+      "@id" : "https://w3id.org/sdco#BAB"
     }, {
-      "@id" : "https://w3id.org/sdco#BAB1_C"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2490",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAB2_A"
+      "@id" : "https://w3id.org/sdco#BAC"
     }, {
-      "@id" : "https://w3id.org/sdco#BAB2_B"
-    }, {
-      "@id" : "https://w3id.org/sdco#BAB2_C"
-    }, {
-      "@id" : "https://w3id.org/sdco#BAB2_D"
-    }, {
-      "@id" : "https://w3id.org/sdco#BAB2_E"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2496",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAC_A"
-    }, {
-      "@id" : "https://w3id.org/sdco#BAC_B"
-    }, {
-      "@id" : "https://w3id.org/sdco#BAC_C"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid25",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "B"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid250",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#IntrudingOtherSealant"
-  } ]
-}, {
-  "@id" : "_:genid2500",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
       "@id" : "https://w3id.org/sdco#BAD"
     }, {
       "@id" : "https://w3id.org/sdco#BAE"
@@ -9684,6 +9634,52 @@
     } ]
   } ]
 }, {
+  "@id" : "_:genid25",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "B"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid250",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#IntrudingOtherSealant"
+  } ]
+}, {
+  "@id" : "_:genid2504",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAB1_A"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAB1_B"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAB1_C"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2508",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAB2_A"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAB2_B"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAB2_C"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAB2_D"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAB2_E"
+    } ]
+  } ]
+}, {
   "@id" : "_:genid251",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
@@ -9697,6 +9693,18 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAC_A"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAC_B"
+    }, {
+      "@id" : "https://w3id.org/sdco#BAC_C"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2518",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
       "@id" : "https://w3id.org/sdco#BAD1_A"
     }, {
       "@id" : "https://w3id.org/sdco#BAD1_B"
@@ -9707,7 +9715,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2519",
+  "@id" : "_:genid252",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAI"
+    }, {
+      "@id" : "_:genid254"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2523",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9737,17 +9755,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid252",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAI"
-    }, {
-      "@id" : "_:genid254"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2532",
+  "@id" : "_:genid2536",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9765,7 +9773,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2539",
+  "@id" : "_:genid254",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "A"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization2"
+  } ]
+}, {
+  "@id" : "_:genid2543",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9783,16 +9800,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid254",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "A"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization2"
-  } ]
-}, {
-  "@id" : "_:genid2546",
+  "@id" : "_:genid2550",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9806,7 +9814,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2551",
+  "@id" : "_:genid2555",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9818,7 +9826,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2555",
+  "@id" : "_:genid2559",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9873,7 +9881,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2571",
+  "@id" : "_:genid2575",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9887,7 +9895,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2576",
+  "@id" : "_:genid2580",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9909,7 +9917,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2585",
+  "@id" : "_:genid2589",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9932,7 +9940,7 @@
     "@id" : "https://w3id.org/m150-onto#hasCharacterization2"
   } ]
 }, {
-  "@id" : "_:genid2590",
+  "@id" : "_:genid2594",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9944,7 +9952,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2594",
+  "@id" : "_:genid2598",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9966,7 +9974,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2603",
+  "@id" : "_:genid2607",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9978,7 +9986,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2607",
+  "@id" : "_:genid261",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#IntrudingSealingRingAboveCentreline"
+  } ]
+}, {
+  "@id" : "_:genid2611",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -9992,16 +10009,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid261",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#IntrudingSealingRingAboveCentreline"
-  } ]
-}, {
-  "@id" : "_:genid2612",
+  "@id" : "_:genid2616",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10015,7 +10023,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2617",
+  "@id" : "_:genid262",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAI"
+    }, {
+      "@id" : "_:genid264"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2621",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10031,17 +10049,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid262",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAI"
-    }, {
-      "@id" : "_:genid264"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2623",
+  "@id" : "_:genid2627",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10065,7 +10073,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2633",
+  "@id" : "_:genid2637",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10076,18 +10084,6 @@
       "@id" : "https://w3id.org/sdco#BBF_C"
     }, {
       "@id" : "https://w3id.org/sdco#BBF_D"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2638",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BBH1_A"
-    }, {
-      "@id" : "https://w3id.org/sdco#BBH1_B"
-    }, {
-      "@id" : "https://w3id.org/sdco#BBH1_Z"
     } ]
   } ]
 }, {
@@ -10104,6 +10100,18 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BBH1_A"
+    }, {
+      "@id" : "https://w3id.org/sdco#BBH1_B"
+    }, {
+      "@id" : "https://w3id.org/sdco#BBH1_Z"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2646",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
       "@id" : "https://w3id.org/sdco#BBH2_A"
     }, {
       "@id" : "https://w3id.org/sdco#BBH2_B"
@@ -10114,7 +10122,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2647",
+  "@id" : "_:genid2651",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10130,7 +10138,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2653",
+  "@id" : "_:genid2657",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10159,7 +10167,7 @@
     "@id" : "https://w3id.org/sdco#IntrudingSealingRingBelowCentreline"
   } ]
 }, {
-  "@id" : "_:genid2661",
+  "@id" : "_:genid2665",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10191,7 +10199,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2670",
+  "@id" : "_:genid2674",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10213,7 +10221,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2679",
+  "@id" : "_:genid2683",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10235,7 +10243,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2688",
+  "@id" : "_:genid269",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "D"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization2"
+  } ]
+}, {
+  "@id" : "_:genid2692",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10255,16 +10272,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid269",
+  "@id" : "_:genid27",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "D"
-  } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization2"
+    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#CrackFissure"
   } ]
 }, {
-  "@id" : "_:genid2696",
+  "@id" : "_:genid2700",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10278,16 +10295,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid27",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#CrackFissure"
-  } ]
-}, {
-  "@id" : "_:genid2701",
+  "@id" : "_:genid2705",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10305,7 +10313,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2708",
+  "@id" : "_:genid271",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#IntrudingBrokenSealingRing"
+  } ]
+}, {
+  "@id" : "_:genid2712",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10321,16 +10338,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid271",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#IntrudingBrokenSealingRing"
-  } ]
-}, {
-  "@id" : "_:genid2714",
+  "@id" : "_:genid2718",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10357,7 +10365,7 @@
     "@id" : "https://w3id.org/m150-onto#hasConditionCode"
   } ]
 }, {
-  "@id" : "_:genid2721",
+  "@id" : "_:genid2725",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10369,7 +10377,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2725",
+  "@id" : "_:genid2729",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10392,7 +10400,7 @@
     "@id" : "https://w3id.org/sdco#DisplacedJoint"
   } ]
 }, {
-  "@id" : "_:genid2730",
+  "@id" : "_:genid2734",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10406,7 +10414,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2735",
+  "@id" : "_:genid2739",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10434,7 +10442,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2742",
+  "@id" : "_:genid2746",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10466,7 +10474,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2756",
+  "@id" : "_:genid276",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "A"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid2760",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10486,16 +10503,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid276",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "A"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid2764",
+  "@id" : "_:genid2768",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10525,7 +10533,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2777",
+  "@id" : "_:genid278",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasDamageOrientation"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#Longitudinal"
+  } ]
+}, {
+  "@id" : "_:genid2781",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10543,16 +10560,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid278",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasDamageOrientation"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#Longitudinal"
-  } ]
-}, {
-  "@id" : "_:genid2784",
+  "@id" : "_:genid2788",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10564,7 +10572,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2788",
+  "@id" : "_:genid279",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasQuantification"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#DisplacementLength"
+  } ]
+}, {
+  "@id" : "_:genid2792",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10588,33 +10605,6 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid279",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasQuantification"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#DisplacementLength"
-  } ]
-}, {
-  "@id" : "_:genid2798",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#Cause"
-    }, {
-      "@id" : "https://w3id.org/sdco#Defect"
-    }, {
-      "@id" : "https://w3id.org/sdco#Inventory"
-    }, {
-      "@id" : "https://w3id.org/sdco#Location"
-    }, {
-      "@id" : "https://w3id.org/sdco#Orientation"
-    }, {
-      "@id" : "https://w3id.org/sdco#OtherObservation"
-    } ]
-  } ]
-}, {
   "@id" : "_:genid28",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
@@ -10635,7 +10625,25 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2805",
+  "@id" : "_:genid2802",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#Cause"
+    }, {
+      "@id" : "https://w3id.org/sdco#Defect"
+    }, {
+      "@id" : "https://w3id.org/sdco#Inventory"
+    }, {
+      "@id" : "https://w3id.org/sdco#Location"
+    }, {
+      "@id" : "https://w3id.org/sdco#Orientation"
+    }, {
+      "@id" : "https://w3id.org/sdco#OtherObservation"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2809",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10643,13 +10651,15 @@
     }, {
       "@id" : "https://w3id.org/sdco#ConnectionDischargeBenching"
     }, {
+      "@id" : "https://w3id.org/sdco#OtherBenching"
+    }, {
       "@id" : "https://w3id.org/sdco#PipeUnderBenching"
     }, {
       "@id" : "https://w3id.org/sdco#RampChannelBenching"
     } ]
   } ]
 }, {
-  "@id" : "_:genid2810",
+  "@id" : "_:genid2815",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10663,7 +10673,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2815",
+  "@id" : "_:genid282",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "B"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid2820",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10677,16 +10696,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid282",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "B"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid2820",
+  "@id" : "_:genid2825",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10708,7 +10718,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2829",
+  "@id" : "_:genid2834",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10730,7 +10740,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2838",
+  "@id" : "_:genid284",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasDamageOrientation"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#Radial"
+  } ]
+}, {
+  "@id" : "_:genid2843",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10742,16 +10761,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid284",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasDamageOrientation"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#Radial"
-  } ]
-}, {
-  "@id" : "_:genid2842",
+  "@id" : "_:genid2847",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10760,18 +10770,6 @@
       "@id" : "https://w3id.org/sdco#WronglyConnectedIncomingSurfaceWaterPipe"
     }, {
       "@id" : "https://w3id.org/sdco#WronglyConnectedIncomingWastewaterPipe"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2846",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#CrackFissure"
-    }, {
-      "@id" : "https://w3id.org/sdco#FractureFissure"
-    }, {
-      "@id" : "https://w3id.org/sdco#SurfaceCrackFissure"
     } ]
   } ]
 }, {
@@ -10784,7 +10782,19 @@
     "@id" : "https://w3id.org/sdco#DisplacementLength"
   } ]
 }, {
-  "@id" : "_:genid2850",
+  "@id" : "_:genid2851",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#CrackFissure"
+    }, {
+      "@id" : "https://w3id.org/sdco#FractureFissure"
+    }, {
+      "@id" : "https://w3id.org/sdco#SurfaceCrackFissure"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2855",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10836,7 +10846,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2869",
+  "@id" : "_:genid2874",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10848,7 +10858,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2873",
+  "@id" : "_:genid2878",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10864,7 +10874,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2879",
+  "@id" : "_:genid288",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "C"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid2884",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10876,16 +10895,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid288",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "C"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid2883",
+  "@id" : "_:genid2888",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10921,7 +10931,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2899",
+  "@id" : "_:genid290",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasDamageOrientation"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#Angular"
+  } ]
+}, {
+  "@id" : "_:genid2904",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10933,16 +10952,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid290",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasDamageOrientation"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#Angular"
-  } ]
-}, {
-  "@id" : "_:genid2903",
+  "@id" : "_:genid2908",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10981,7 +10991,16 @@
     "@id" : "https://w3id.org/sdco#DisplacementAngle"
   } ]
 }, {
-  "@id" : "_:genid2916",
+  "@id" : "_:genid292",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "BAK"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasConditionCode"
+  } ]
+}, {
+  "@id" : "_:genid2921",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -10999,16 +11018,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid292",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "BAK"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasConditionCode"
-  } ]
-}, {
-  "@id" : "_:genid2923",
+  "@id" : "_:genid2928",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11035,7 +11045,7 @@
     "@id" : "https://w3id.org/sdco#Lining"
   } ]
 }, {
-  "@id" : "_:genid2930",
+  "@id" : "_:genid2935",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11047,7 +11057,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2934",
+  "@id" : "_:genid2939",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11059,7 +11069,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2938",
+  "@id" : "_:genid294",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAK"
+    }, {
+      "@id" : "_:genid296"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2943",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11095,17 +11115,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid294",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAK"
-    }, {
-      "@id" : "_:genid296"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid2954",
+  "@id" : "_:genid2959",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11119,7 +11129,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2959",
+  "@id" : "_:genid296",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "A"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid2964",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11141,16 +11160,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid296",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "A"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid2968",
+  "@id" : "_:genid2973",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11162,7 +11172,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid2972",
+  "@id" : "_:genid2977",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11201,7 +11211,16 @@
     "@id" : "https://w3id.org/sdco#DetachedLining"
   } ]
 }, {
-  "@id" : "_:genid2985",
+  "@id" : "_:genid299",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasQuantification"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#CrossSectionReduction"
+  } ]
+}, {
+  "@id" : "_:genid2990",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11222,37 +11241,6 @@
       "@id" : "https://w3id.org/sdco#DAR_H"
     }, {
       "@id" : "https://w3id.org/sdco#DAR_Z"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid299",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasQuantification"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#CrossSectionReduction"
-  } ]
-}, {
-  "@id" : "_:genid2995",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#DBA"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBB"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBC"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBD"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBE"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBF"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBG"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBH"
     } ]
   } ]
 }, {
@@ -11284,7 +11272,29 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3004",
+  "@id" : "_:genid3000",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#DBA"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBB"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBC"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBD"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBE"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBF"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBG"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBH"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3009",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11296,7 +11306,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3008",
+  "@id" : "_:genid3013",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11310,7 +11320,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3013",
+  "@id" : "_:genid3018",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11324,7 +11334,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3018",
+  "@id" : "_:genid302",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "B"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid3023",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11348,16 +11367,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid302",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "B"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid3028",
+  "@id" : "_:genid3033",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11371,7 +11381,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3033",
+  "@id" : "_:genid3038",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11380,18 +11390,6 @@
       "@id" : "https://w3id.org/sdco#DBF2_B"
     }, {
       "@id" : "https://w3id.org/sdco#DBF2_C"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid3037",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#DBH1_A"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBH1_B"
-    }, {
-      "@id" : "https://w3id.org/sdco#DBH1_Z"
     } ]
   } ]
 }, {
@@ -11404,7 +11402,19 @@
     "@id" : "https://w3id.org/sdco#DiscoloredLining"
   } ]
 }, {
-  "@id" : "_:genid3041",
+  "@id" : "_:genid3042",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#DBH1_A"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBH1_B"
+    }, {
+      "@id" : "https://w3id.org/sdco#DBH1_Z"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3046",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11418,7 +11428,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3046",
+  "@id" : "_:genid305",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAK"
+    }, {
+      "@id" : "_:genid307"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3051",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11446,17 +11466,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid305",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAK"
-    }, {
-      "@id" : "_:genid307"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid3058",
+  "@id" : "_:genid3063",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11476,7 +11486,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3066",
+  "@id" : "_:genid307",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "C"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid3071",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11492,16 +11511,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid307",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "C"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid3072",
+  "@id" : "_:genid3077",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11521,7 +11531,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3080",
+  "@id" : "_:genid3085",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11543,7 +11553,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3089",
+  "@id" : "_:genid309",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#DefectiveEndOfLining"
+  } ]
+}, {
+  "@id" : "_:genid3094",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11555,16 +11574,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid309",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#DefectiveEndOfLining"
-  } ]
-}, {
-  "@id" : "_:genid3093",
+  "@id" : "_:genid3098",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11573,18 +11583,6 @@
       "@id" : "https://w3id.org/sdco#DCH_B"
     }, {
       "@id" : "https://w3id.org/sdco#DCH_C"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid3097",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#DCI1_A"
-    }, {
-      "@id" : "https://w3id.org/sdco#DCI1_B"
-    }, {
-      "@id" : "https://w3id.org/sdco#DCI1_C"
     } ]
   } ]
 }, {
@@ -11598,7 +11596,19 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3101",
+  "@id" : "_:genid3102",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#DCI1_A"
+    }, {
+      "@id" : "https://w3id.org/sdco#DCI1_B"
+    }, {
+      "@id" : "https://w3id.org/sdco#DCI1_C"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3106",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11612,7 +11622,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3106",
+  "@id" : "_:genid3111",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11634,7 +11644,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3115",
+  "@id" : "_:genid312",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "D"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid3120",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11660,16 +11679,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid312",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "D"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid3126",
+  "@id" : "_:genid3131",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11681,7 +11691,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3130",
+  "@id" : "_:genid3135",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11693,7 +11703,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3134",
+  "@id" : "_:genid3139",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11707,7 +11717,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3139",
+  "@id" : "_:genid314",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "https://w3id.org/sdco#WrinkledLining"
+  } ]
+}, {
+  "@id" : "_:genid3144",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11727,16 +11746,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid314",
+  "@id" : "_:genid315",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasPipeFabricDamage"
+    "@id" : "https://w3id.org/sdco#hasQuantification"
   } ],
   "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#WrinkledLining"
+    "@id" : "https://w3id.org/sdco#CrossSectionReduction"
   } ]
 }, {
-  "@id" : "_:genid3147",
+  "@id" : "_:genid3152",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11752,16 +11771,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid315",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/sdco#hasQuantification"
-  } ],
-  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
-    "@id" : "https://w3id.org/sdco#CrossSectionReduction"
-  } ]
-}, {
-  "@id" : "_:genid3153",
+  "@id" : "_:genid3158",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11773,7 +11783,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3157",
+  "@id" : "_:genid316",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAK"
+    }, {
+      "@id" : "_:genid318"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3162",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11789,17 +11809,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid316",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAK"
-    }, {
-      "@id" : "_:genid318"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid3163",
+  "@id" : "_:genid3168",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11811,7 +11821,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3167",
+  "@id" : "_:genid3172",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11825,7 +11835,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3172",
+  "@id" : "_:genid3177",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11839,7 +11849,16 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3177",
+  "@id" : "_:genid318",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#hasValue" : [ {
+    "@value" : "E"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid3182",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11851,16 +11870,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid318",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
-  "http://www.w3.org/2002/07/owl#hasValue" : [ {
-    "@value" : "E"
-  } ],
-  "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
-  } ]
-}, {
-  "@id" : "_:genid3181",
+  "@id" : "_:genid3186",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11872,7 +11882,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3185",
+  "@id" : "_:genid3190",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11898,20 +11908,6 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3196",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#HighPointChannel"
-    }, {
-      "@id" : "https://w3id.org/sdco#LowPointChannel"
-    }, {
-      "@id" : "https://w3id.org/sdco#NarrowsChannel"
-    }, {
-      "@id" : "https://w3id.org/sdco#WidensChannel"
-    } ]
-  } ]
-}, {
   "@id" : "_:genid32",
   "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
@@ -11931,6 +11927,20 @@
   } ]
 }, {
   "@id" : "_:genid3201",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#HighPointChannel"
+    }, {
+      "@id" : "https://w3id.org/sdco#LowPointChannel"
+    }, {
+      "@id" : "https://w3id.org/sdco#NarrowsChannel"
+    }, {
+      "@id" : "https://w3id.org/sdco#WidensChannel"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3206",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11961,7 +11971,7 @@
     "@id" : "https://w3id.org/sdco#CrossSectionReduction"
   } ]
 }, {
-  "@id" : "_:genid3210",
+  "@id" : "_:genid3215",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11975,7 +11985,17 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3215",
+  "@id" : "_:genid322",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#BAK"
+    }, {
+      "@id" : "_:genid324"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3220",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -11991,17 +12011,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid322",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2002/07/owl#intersectionOf" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#BAK"
-    }, {
-      "@id" : "_:genid324"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid3221",
+  "@id" : "_:genid3226",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -12013,7 +12023,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3225",
+  "@id" : "_:genid3230",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -12025,7 +12035,7 @@
     } ]
   } ]
 }, {
-  "@id" : "_:genid3229",
+  "@id" : "_:genid3234",
   "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
   "http://www.w3.org/2002/07/owl#members" : [ {
     "@list" : [ {
@@ -12039,19 +12049,7 @@
     }, {
       "@id" : "https://w3id.org/sdco#PipeFabric"
     }, {
-      "@id" : "https://w3id.org/sdco#PipeOperation"
-    }, {
-      "@id" : "https://w3id.org/sdco#PipeOther"
-    } ]
-  } ]
-}, {
-  "@id" : "_:genid3237",
-  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
-  "http://www.w3.org/2002/07/owl#members" : [ {
-    "@list" : [ {
-      "@id" : "https://w3id.org/sdco#NodeFabric"
-    }, {
-      "@id" : "https://w3id.org/sdco#PipeFabric"
+      "@id" : "https://w3id.org/sdco#PipeInventory"
     }, {
       "@id" : "https://w3id.org/sdco#PipeOperation"
     }, {
@@ -12066,6 +12064,32 @@
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
     "@id" : "https://w3id.org/m150-onto#hasCharacterization1"
+  } ]
+}, {
+  "@id" : "_:genid3243",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#NodeFabric"
+    }, {
+      "@id" : "https://w3id.org/sdco#PipeFabric"
+    }, {
+      "@id" : "https://w3id.org/sdco#PipeOperation"
+    }, {
+      "@id" : "https://w3id.org/sdco#PipeOther"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid3248",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "https://w3id.org/sdco#Observation"
+    }, {
+      "@id" : "https://w3id.org/sdco#Quantification"
+    }, {
+      "@id" : "https://w3id.org/sdco#Reference"
+    } ]
   } ]
 }, {
   "@id" : "_:genid326",
@@ -16648,13 +16672,13 @@
     "@id" : "https://w3id.org/m150-onto"
   } ],
   "http://www.w3.org/2002/07/owl#priorVersion" : [ {
-    "@id" : "https://w3id.org/sdco/0.9.3"
-  } ],
-  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
     "@id" : "https://w3id.org/sdco/0.10.0"
   } ],
+  "http://www.w3.org/2002/07/owl#versionIRI" : [ {
+    "@id" : "https://w3id.org/sdco/0.10.1"
+  } ],
   "http://www.w3.org/2002/07/owl#versionInfo" : [ {
-    "@value" : "0.10.0"
+    "@value" : "0.10.1"
   } ],
   "http://xmlns.com/foaf/0.1/logo" : [ {
     "@id" : "https://l-jamora.github.io/sdco/logo.png"
