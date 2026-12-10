@@ -28,10 +28,6 @@ def _val_restriction(g, cls):
         "?r owl:hasValue ?v }" % cls, initNs={"owl": OWL, "rdf": RDF}))
 
 
-def _first_intersection(g):
-    return next(r["cls"] for r in get_defined_classes(g) if r["kind"] == "intersection")
-
-
 def _drop_disjointness(g, classes):
     for a in classes:
         for s, o in list(g.subject_objects(OWL.disjointWith)):
@@ -47,13 +43,11 @@ def m_bbc_points_to_bbb(g):
 
 
 def m_char_value_vs_name(g):
-    r = _val_restriction(g, _first_intersection(g))
-    g.set((r, OWL.hasValue, Literal("ZZZ")))
+    g.set((_val_restriction(g, SDCO.BAI1_Z), OWL.hasValue, Literal("B")))
 
 
 def m_sibling_disjointness_removed(g):
-    fam = next(r for r in get_defined_classes(g) if r["kind"] == "intersection")
-    _drop_disjointness(g, [fam["cls"]])
+    _drop_disjointness(g, [SDCO.BCA1_A])
 
 
 def m_class_without_label(g):

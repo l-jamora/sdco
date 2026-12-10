@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Tests: `test_mutation_is_detected` failed at random when it picked one of the pattern-defined classes (`BCD_X`, `BCE_X`, `DCG1_X`, `DCO_X`); the two mutations now use the classes of the original defects (`BAI1_Z`, `BCA1_A`).
+- Tests: the trace check also covers the 29 `Quantification` subclasses, and the label checks require an English label (a German one alone no longer passes). The ontology already met both.
+
 ## [0.10.0] - 2026-12-10
 
 Minor release: SDCO states what quantifications measure and in which unit (#16), and authority-defined codes are classified and accepted by the shapes (#17). The findings on the synthetic example are unchanged; the materialized files additionally contain the quantifications.

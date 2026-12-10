@@ -263,9 +263,9 @@ def test_every_sdco_class_has_a_label(sdco_graph):
         str(s) for s in sdco_graph.subjects(RDF.type, OWL.Class)
         if isinstance(s, URIRef)
         and str(s).startswith(str(SDCO))
-        and sdco_graph.value(s, RDFS.label) is None
+        and all(l.language == "de" for l in sdco_graph.objects(s, RDFS.label))  # a German label does not count
     )
-    assert not missing, f"SDCO classes with no rdfs:label ({len(missing)}): {missing[:10]}"
+    assert not missing, f"SDCO classes with no English rdfs:label ({len(missing)}): {missing[:10]}"
 
 
 def test_every_sdco_term_has_a_description(sdco_graph):
@@ -285,9 +285,10 @@ def test_every_property_has_a_label(sdco_graph):
     missing = sorted(
         str(s) for t in (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
         for s in sdco_graph.subjects(RDF.type, t)
-        if isinstance(s, URIRef) and sdco_graph.value(s, RDFS.label) is None
+        if isinstance(s, URIRef)
+        and all(l.language == "de" for l in sdco_graph.objects(s, RDFS.label))  # a German label does not count
     )
-    assert not missing, f"properties with no rdfs:label ({len(missing)}): {missing[:10]}"
+    assert not missing, f"properties with no English rdfs:label ({len(missing)}): {missing[:10]}"
 
 
 def test_ontology_has_fair_metadata(sdco_graph):
@@ -318,7 +319,7 @@ UNTRACED_OBSERVATION_CLASSES = {
 
 
 def test_every_observation_class_is_traced_to_the_standard(sdco_graph):
-    seen, todo = set(), [SDCO.Observation]
+    seen, todo = set(), [SDCO.Observation, SDCO.Quantification]  # quantity classes are traced too (#16)
     while todo:
         for s in sdco_graph.subjects(RDFS.subClassOf, todo.pop()):
             if isinstance(s, URIRef) and s not in seen:
