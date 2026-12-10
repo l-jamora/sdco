@@ -2,11 +2,19 @@
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-10
+
+Patch release: fixes in the test suite. No change to classes, properties or axioms; the derived output is unchanged.
+
 ### Fixed
 
 - Tests (count unchanged, 54 + 6): the HermiT comparison covers all 504 defined code classes instead of only those in the fixture; the name check also covers the 80 main codes; the `AllDisjointClasses` test reads the members of one group instead of all groups; the `apply_comments` test no longer contains an assertion that cannot fail.
 - `apply_comments.py` escapes quotes and newlines in comments; a comment ending in a quote was written as invalid Turtle. `SDCO.rdf` is not affected.
 - `tests/fixtures/test_individuals_materialized.rdf` regenerated in the Skolemized form used since 0.8.0.
+
+### Changed
+
+- WIDOCO documentation in `docs/` rebuilt for 0.9.3.
 
 ## [0.9.2] - 2026-12-09
 
