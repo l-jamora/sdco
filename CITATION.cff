@@ -62,3 +62,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25032246
     description: Version 0.9.3
+  - type: doi
+    value: 10.5281/zenodo.25035384
+    description: Version 0.10.0
