@@ -1,4 +1,4 @@
-"""Competency questions of the paper: CQ1-CQ4 over SDCO.rdf alone, CQ5-CQ9 over a parsed M150 file twice.
+"""Competency questions of the paper: CQ1-CQ4 and CQ10 over SDCO.rdf alone, CQ5-CQ9 and CQ11 over a parsed M150 file twice.
 
 Each data CQ runs once over SDCO (taxonomy + materialized triples) and once as a baseline over the raw M150-Onto
 literals only, as an application without SDCO would have to query them. The two answers must be identical (exit 1
@@ -15,11 +15,12 @@ from pathlib import Path
 from rdflib import XSD, Graph, Literal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from materialize_object_properties import CONSTRUCT_QUERY, REPO_ROOT, classify_individuals, parse_any  # noqa: E402
+from materialize_object_properties import CONSTRUCT_QUERY, QUANTIFICATION_QUERY, REPO_ROOT, classify_individuals, parse_any  # noqa: E402
 
 PFX = """PREFIX : <https://w3id.org/sdco#>
 PREFIX m150: <https://w3id.org/m150-onto#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 """
@@ -37,6 +38,12 @@ TBOX_CQS = {
   FILTER NOT EXISTS { ?code owl:equivalentClass/owl:intersectionOf ?x } } GROUP BY ?category""",
     "CQ4": """SELECT ?code ?cause WHERE {
   ?code rdfs:subClassOf [ owl:onProperty :hasDamageCause ; owl:someValuesFrom ?cause ] }""",
+    # codes where characterization 1 decides whether the quantification applies (e.g. BAD) or what it measures (e.g. BAK)
+    "CQ10": """SELECT ?code ?char1 ?quantity ?unit WHERE {
+  { SELECT ?cls ?quantity WHERE { ?cls rdfs:subClassOf [ owl:onProperty :hasQuantification ; owl:someValuesFrom ?quantity ] } }
+  ?cls owl:equivalentClass/owl:intersectionOf ?parts . ?parts rdf:first ?code ; rdf:rest/rdf:first ?restr .
+  ?restr owl:onProperty m150:hasCharacterization1 ; owl:hasValue ?char1 .
+  ?quantity rdfs:subClassOf [ owl:onProperty qudt:hasUnit ; owl:hasValue ?unit ] . }""",
 }
 
 MAIN_CODES = """SELECT DISTINCT ?code WHERE { ?code rdfs:subClassOf [ owl:someValuesFrom ?d ] . ?d rdfs:subClassOf* :%s .
@@ -53,7 +60,8 @@ def run(g, q):
 
 
 def data_cqs(tbox):
-    """CQ id -> (question, SDCO query, baseline query). The baseline code lists are those of CQ3."""
+    """CQ id -> (question, SDCO query, baseline query). The baseline code lists are those of CQ3; CQ11's is written by
+    hand from the quantification rows of DIN EN 13508-2 Tables 4, 5 and 10."""
     def codes(cat):
         return ", ".join(f'"{c}"' for c in sorted(local(r[0]) for r in tbox.query(PFX + MAIN_CODES % cat)))
     struct, oper = codes("StructuralDefect"), codes("OperationalDefect")
@@ -78,6 +86,12 @@ def data_cqs(tbox):
                 f"""SELECT DISTINCT ?i WHERE {{ ?i a m150:InspectionReport .
   FILTER EXISTS {{ ?a m150:isChildOf ?i ; m150:hasConditionCode ?c . FILTER(?c IN ({struct})) }}
   FILTER EXISTS {{ ?b m150:isChildOf ?i ; m150:hasConditionCode ?c . FILTER(?c IN ({oper})) }} }}"""),
+        "CQ11": ("Condition reports with a cross-section reduction of at least 10%",
+                 "SELECT DISTINCT ?cr WHERE { ?cr :hasQuantification ?q . ?q a :CrossSectionReduction ; :hasLowerValue ?v . FILTER(?v >= 10) }",
+                 """SELECT DISTINCT ?cr WHERE { ?cr m150:hasConditionCode ?c ; m150:hasQuantification1 ?v . FILTER(?v >= 10)
+  OPTIONAL { ?cr m150:hasCharacterization1 ?c1 }
+  FILTER(?c IN ("BBA", "BBB", "BBD", "BBE") || (?c IN ("BAI", "DAI") && ?c1 = "Z")
+         || (?c IN ("BAK", "DAK") && ?c1 IN ("A", "D", "E", "Z")) || (?c IN ("BAL", "DAL") && ?c1 IN ("C", "E", "Z"))) }"""),
     }
 
 
@@ -94,7 +108,7 @@ def answer_data_cqs(data_path, tbox=None):
     data = parse_any(Path(data_path))
     g = tbox + data
     classify_individuals(g)
-    sdco = tbox + data + g.query(CONSTRUCT_QUERY).graph  # taxonomy + materialized triples
+    sdco = tbox + data + g.query(CONSTRUCT_QUERY).graph + g.query(QUANTIFICATION_QUERY).graph  # taxonomy + materialized triples
     raw = Graph()  # baseline: only what M150-Onto stores; xsd:string -> plain literal (same in RDF 1.1, not in rdflib)
     for s, p, o in data:
         raw.add((s, p, Literal(str(o)) if isinstance(o, Literal) and o.datatype == XSD.string else o))

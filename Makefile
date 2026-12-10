@@ -16,7 +16,7 @@ PORT ?= 8000
 
 help:
 	@echo "make materialize [DATA=file.rdf]  materialize object-property triples into derived/"
-	@echo "make cq [DATA=file.rdf]           competency questions CQ1-CQ9; CQ5-CQ9 over SDCO and a literal baseline, must agree"
+	@echo "make cq [DATA=file.rdf]           competency questions CQ1-CQ11; CQ5-CQ9 and CQ11 over SDCO and a literal baseline, must agree"
 	@echo "make shapes                       generate SHACL shapes into derived/sdco_shapes.ttl"
 	@echo "make validate [DATA=file.rdf]     check characterization values of DATA against the shapes"
 	@echo "make explainer                    rebuild docs/explainer/sdco_data.json and docs/explainer/index.html"

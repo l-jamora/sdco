@@ -166,7 +166,7 @@ INPUT_GAPS = {"BAB with characterization 1 B/C needs the width/quantification (w
 # map: hand-computed point for pipe reports, linear along top->bottom (SYN-H02: N02 (460120, 5400500) -> N03 (460120, 5400475), 25 m)
 MAP_POINTS = {"H02_12_0_BAB": (460120.0, 5400488.0), "H01_6_0_BAB": (460106.0, 5400500.0),
               "H03_9_0_BAK": (460129.0, 5400475.0)}  # H03: N03 (460120, 5400475) -> N04 (460138, 5400475), 18 m
-# competency questions CQ5-CQ9 (paper, Table "baseline"), derived by hand from the per-report table in EXPECTED.md
+# competency questions CQ5-CQ9 and CQ11 (paper, Table "baseline"), derived by hand from the per-report table in EXPECTED.md
 _INSP = {"H01": "12_03_2024_09_00_00", "H03": "13_03_2024_08_15_00", "H04": "14_03_2024_11_00_00"}
 CQ_ANSWERS = {
     "CQ5": {f"PARSED_PipeSection_SYN_{h}" for h in ("H01", "H02", "H03", "H04")},  # any BAB
@@ -175,6 +175,7 @@ CQ_ANSWERS = {
     "CQ8": {P + k for k in ("H01_15_0_BBA", "H01_18_0_BBC", "H03_12_0_BBH", "H03_13_0_BBG", "H03_14_0_BBF",
                             "H04_4_0_BBG", "N04_0_0_DBA", "N04_0_4_DBC", "N04_0_8_DBF")},
     "CQ9": {f"PARSED_Inspection_SYN_{h}_{t}" for h, t in _INSP.items()},  # BA* and BB* on one inspection; N04 has no DA*
+    "CQ11": set(),  # every quantification in the file is a crack width in mm; non-empty case: tests/test_competency_questions.py
 }
 
 
@@ -266,7 +267,7 @@ def main():
 
     print(f"OK: {len(EXPECTED)} reports, {n_triples} materialized triples, {len(VIOLATIONS)} validate violations, "
           f"{len(SEVERITY)} reports with severity ({sum(len(v) for v in SEVERITY.values())} assessments), map payload, "
-          f"CQ5-CQ9 {'/'.join(str(len(v)) for v in CQ_ANSWERS.values())}")
+          f"CQ5-CQ9 and CQ11 {'/'.join(str(len(v)) for v in CQ_ANSWERS.values())}")
 
 
 if __name__ == "__main__":
