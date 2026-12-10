@@ -110,6 +110,57 @@
 
 
 
+    <!-- https://w3id.org/sdco/test_individuals#0_ConditionReport1_5 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/sdco/test_individuals#0_ConditionReport1_5">
+        <rdf:type rdf:resource="https://w3id.org/m150-onto#ConditionReport"/>
+        <!-- Expected damage-code classification, verified against HermiT (scripts/materialize_object_properties.py, reason flag), not against classify_individuals(). -->
+        <rdf:type rdf:resource="https://w3id.org/sdco#BCD"/>
+        <rdf:type rdf:resource="https://w3id.org/sdco#BCD_X"/>
+        <m150-onto:isChildOf rdf:resource="https://w3id.org/sdco/test_individuals#0_InspectionReport1"/>
+        <m150-onto:hasCharacterization1>XP</m150-onto:hasCharacterization1>
+        <m150-onto:hasConditionCode>BCD</m150-onto:hasConditionCode>
+        <m150-onto:hasLongText>Rohranfang</m150-onto:hasLongText>
+        <m150-onto:hasPipeSectionConditionStation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</m150-onto:hasPipeSectionConditionStation>
+        <m150-onto:hasVideoCounterReading>0:05:00</m150-onto:hasVideoCounterReading>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/sdco/test_individuals#0_ConditionReport1_6 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/sdco/test_individuals#0_ConditionReport1_6">
+        <rdf:type rdf:resource="https://w3id.org/m150-onto#ConditionReport"/>
+        <!-- Expected damage-code classification, verified against HermiT (scripts/materialize_object_properties.py, reason flag), not against classify_individuals(). -->
+        <rdf:type rdf:resource="https://w3id.org/sdco#DCG"/>
+        <rdf:type rdf:resource="https://w3id.org/sdco#DCG1_X"/>
+        <m150-onto:isChildOf rdf:resource="https://w3id.org/sdco/test_individuals#0_InspectionReport1"/>
+        <m150-onto:hasCharacterization1>XA</m150-onto:hasCharacterization1>
+        <m150-onto:hasConditionCode>DCG</m150-onto:hasConditionCode>
+        <m150-onto:hasLongText>Anschlussleitung der Behoerde</m150-onto:hasLongText>
+        <m150-onto:hasPipeSectionConditionStation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</m150-onto:hasPipeSectionConditionStation>
+        <m150-onto:hasVideoCounterReading>0:06:00</m150-onto:hasVideoCounterReading>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/sdco/test_individuals#0_ConditionReport1_7 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/sdco/test_individuals#0_ConditionReport1_7">
+        <rdf:type rdf:resource="https://w3id.org/m150-onto#ConditionReport"/>
+        <!-- Expected damage-code classification, verified against HermiT (scripts/materialize_object_properties.py, reason flag), not against classify_individuals(). -->
+        <rdf:type rdf:resource="https://w3id.org/sdco#DCO"/>
+        <rdf:type rdf:resource="https://w3id.org/sdco#DCO_X"/>
+        <m150-onto:isChildOf rdf:resource="https://w3id.org/sdco/test_individuals#0_InspectionReport1"/>
+        <m150-onto:hasCharacterization1>XA</m150-onto:hasCharacterization1>
+        <m150-onto:hasConditionCode>DCO</m150-onto:hasConditionCode>
+        <m150-onto:hasLongText>Querschnitt der Behoerde</m150-onto:hasLongText>
+        <m150-onto:hasPipeSectionConditionStation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.0</m150-onto:hasPipeSectionConditionStation>
+        <m150-onto:hasVideoCounterReading>0:07:00</m150-onto:hasVideoCounterReading>
+    </owl:NamedIndividual>
+
+
+
     <!-- https://w3id.org/sdco/test_individuals#0_InspectionReport1 -->
 
     <owl:NamedIndividual rdf:about="https://w3id.org/sdco/test_individuals#0_InspectionReport1">

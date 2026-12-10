@@ -142,8 +142,9 @@ def compose_class(g: Graph, cls: URIRef) -> str:
         char = next((c for c in (_char_restriction(g, m) for m in members) if c), None)
         if base is not None and char is not None:
             n, v = char
+            is_open = any((m, OWL.someValuesFrom, None) in g for m in members)  # pattern slot: any value starting with v
             text = (f"Condition report with the main code {code_of(g, base) or local_name(base)} "
-                    f"whose {ORDINAL.get(n, n + 'th')} characterization is {v}.")
+                    f"whose {ORDINAL.get(n, n + 'th')} characterization {'starts with' if is_open else 'is'} {v}.")
             rec = _records(g, cls)
             return text + (f" It is linked to {rec}." if rec else "")
 

@@ -2,7 +2,7 @@
 
 Guards the two defects in docs/handover/plans/SDCO_Testing_Suite.md:
 (1) classify_individuals()'s hardcoded 2-pass assumption that every
-    owl:equivalentClass is plain-hasValue or one-level intersection.
+    owl:equivalentClass is plain-hasValue or one-level intersection (hasValue or xsd:pattern).
 (2) owl:AllDisjointClasses / owl:disjointWith groups mixing characterization
     dimensions (a report can legitimately be both char1 "A" and char2 "A").
 """
@@ -50,6 +50,21 @@ SELECT ?cls ?def WHERE {
 }
 """
 
+PATTERN_DEF_QUERY = """
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?cls ?def WHERE {
+  ?cls owl:equivalentClass ?def .
+  ?def owl:intersectionOf ?list .
+  ?list rdf:rest*/rdf:first ?base .
+  ?list rdf:rest*/rdf:first ?restr .
+  ?restr a owl:Restriction ; owl:onProperty ?p ;
+         owl:someValuesFrom/owl:withRestrictions/rdf:rest*/rdf:first/xsd:pattern ?pat .
+  FILTER (?base != ?restr)
+}
+"""
+
 ALL_DISJOINT_GROUPS_QUERY = """
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -68,6 +83,7 @@ SOME_VALUES_FROM_QUERY = """
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT ?prop ?filler WHERE {
   ?restr owl:onProperty ?prop ; owl:someValuesFrom ?filler .
+  FILTER isIRI(?filler)  # a datatype filler (xsd:pattern slot) is a blank node
 }
 """
 
@@ -98,11 +114,13 @@ def test_equivalentclass_shape_is_exhaustive(sdco_graph):
     all_defs = set(sdco_graph.query(ALL_EQUIVALENT_CLASS_QUERY))
     plain_defs = set(sdco_graph.query(PLAIN_DEF_QUERY))
     intersection_defs = set(sdco_graph.query(INTERSECTION_DEF_QUERY))
+    pattern_defs = set(sdco_graph.query(PATTERN_DEF_QUERY))
 
-    assert plain_defs & intersection_defs == set(), "a definition matched both shapes"
-    assert all_defs == plain_defs | intersection_defs, (
-        f"equivalentClass definitions outside plain/one-level-intersection shape: "
-        f"{all_defs - (plain_defs | intersection_defs)}"
+    assert not (plain_defs & intersection_defs or plain_defs & pattern_defs or intersection_defs & pattern_defs), \
+        "a definition matched two shapes"
+    assert all_defs == plain_defs | intersection_defs | pattern_defs, (
+        f"equivalentClass definitions outside plain/intersection/pattern shape: "
+        f"{all_defs - (plain_defs | intersection_defs | pattern_defs)}"
     )
 
 

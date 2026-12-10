@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-from rdflib import OWL, RDF, RDFS, Graph
+from rdflib import OWL, RDF, RDFS, XSD, Graph
 from rdflib.collection import Collection
 from rdflib.term import URIRef
 
@@ -56,11 +56,17 @@ def strip_block(text: str) -> str:
 
 def _char_restriction(g: Graph, node):
     """(N, V) if node is a Restriction on m150#hasCharacterizationN with a
-    hasValue filler, else None."""
+    hasValue filler, else None. An xsd:pattern "X.*" filler (authority-defined
+    codes) counts as V = "X", its literal prefix."""
     if (node, RDF.type, OWL.Restriction) not in g:
         return None
     prop = g.value(node, OWL.onProperty)
     val = g.value(node, OWL.hasValue)
+    dt = g.value(node, OWL.someValuesFrom)
+    facets = g.value(dt, OWL.withRestrictions) if dt is not None else None
+    if val is None and facets is not None:
+        pat = str(g.value(next(iter(Collection(g, facets))), XSD.pattern))
+        val = pat[:-2] if pat.endswith(".*") else None
     if prop is None or val is None:
         return None
     m = _CHAR_PROP_RE.search(str(prop))

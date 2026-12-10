@@ -42,12 +42,17 @@ SELECT ?cls ?prop ?val WHERE {
 INTERSECTION_QUERY = """
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?cls ?base ?prop ?val WHERE {
   ?cls owl:equivalentClass ?inter .
   ?inter owl:intersectionOf ?list .
   ?list rdf:rest*/rdf:first ?base .
   ?list rdf:rest*/rdf:first ?restr .
-  ?restr a owl:Restriction ; owl:onProperty ?prop ; owl:hasValue ?val .
+  ?restr a owl:Restriction ; owl:onProperty ?prop .
+  { ?restr owl:hasValue ?val }
+  UNION  # open slot ("X.*", authority-defined codes): val is the literal prefix, so BCD_X reads like BCD_A
+  { ?restr owl:someValuesFrom/owl:withRestrictions/rdf:rest*/rdf:first/xsd:pattern ?pat .
+    BIND (STRBEFORE(?pat, ".*") AS ?val) }
   FILTER (?base != ?restr)
 }
 """
@@ -55,7 +60,7 @@ SELECT ?cls ?base ?prop ?val WHERE {
 
 def get_defined_classes(graph: Graph) -> list[dict]:
     """One record per owl:equivalentClass definition: {cls, kind, base, prop, val}.
-    kind is 'plain' (base=None) or 'intersection'. Single SPARQL pass -- callers
+    kind is 'plain' (base=None) or 'intersection' (base code plus one hasValue or xsd:pattern restriction). Single SPARQL pass -- callers
     should cache the result (see defined_classes fixture) rather than re-querying."""
     records = []
     for cls, prop, val in graph.query(PLAIN_QUERY):

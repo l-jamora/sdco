@@ -583,11 +583,15 @@ def fmt_object(o) -> dict:
 
 
 def restriction_text(g: Graph, node) -> str:
-    """Compact Manchester-style text of an owl:Restriction (hasValue / someValuesFrom)."""
+    """Compact Manchester-style text of an owl:Restriction (hasValue / someValuesFrom, incl. an xsd:pattern datatype)."""
     prop = local_name(g.value(node, OWL.onProperty))
     if (node, OWL.hasValue, None) in g:
         return f'{prop} value "{g.value(node, OWL.hasValue)}"'
-    return f"{prop} some {local_name(g.value(node, OWL.someValuesFrom))}"
+    filler = g.value(node, OWL.someValuesFrom)
+    facets = g.value(filler, OWL.withRestrictions)
+    if facets is not None:
+        return f'{prop} some string[pattern "{g.value(next(iter(g.items(facets))), URIRef(XSD + "pattern"))}"]'
+    return f"{prop} some {local_name(filler)}"
 
 
 def class_axioms(g: Graph, cls: URIRef) -> dict:
@@ -771,10 +775,15 @@ CHAR_PROPS = {"char1": M.hasCharacterization1, "char2": M.hasCharacterization2}
 Q_CHAR_SUBCLASSES = """
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?cls ?base ?prop ?val WHERE {
   ?cls owl:equivalentClass ?inter . ?inter owl:intersectionOf ?list .
   ?list rdf:rest*/rdf:first ?base . ?list rdf:rest*/rdf:first ?restr .
-  ?restr a owl:Restriction ; owl:onProperty ?prop ; owl:hasValue ?val .
+  ?restr a owl:Restriction ; owl:onProperty ?prop .
+  { ?restr owl:hasValue ?val }
+  UNION  # authority-defined slot: pattern "X.*" is offered as the value X
+  { ?restr owl:someValuesFrom/owl:withRestrictions/rdf:rest*/rdf:first/xsd:pattern ?pat .
+    BIND (STRBEFORE(?pat, ".*") AS ?val) }
   FILTER (isIRI(?base))
 }
 """
@@ -938,7 +947,7 @@ EXPLORER_DEMO = Path(__file__).resolve().parent / "explorer_demo.json"
 
 def classify_mirror(codes: dict, code: str, c1: str = "", c2: str = "") -> list:
     """The two documented pattern shapes of classify_individuals() on the exported table: the plain code class,
-    plus its characterisation subclass for each dimension whose letter matches exactly (hasValue)."""
+    plus its characterisation subclass for each dimension whose letter matches exactly (hasValue; the X option is the pattern "X.*" and is offered as the value X)."""
     if code not in codes:
         return []
     out = [codes[code]["cls"]]
@@ -1002,7 +1011,8 @@ def build_explorer(sdco_graph: Graph, m150_tbox: Graph, codes: list, edges: dict
         assert d["equivalentTo"] == f'hasConditionCode value "{code}"', f"{code}: unexpected equivalentClass {d['equivalentTo']}"
         for dim, dd in d["dims"].items():
             for o in dd["options"]:
-                assert o["equivalentTo"] == f'{d["cls"]} and hasCharacterization{dim[-1]} value "{o["value"]}"', f"{o['cls']}: unexpected pattern {o['equivalentTo']}"
+                slot = f'value "{o["value"]}"' if " some string[" not in o["equivalentTo"] else f'some string[pattern "{o["value"]}.*"]'
+                assert o["equivalentTo"] == f'{d["cls"]} and hasCharacterization{dim[-1]} {slot}', f"{o['cls']}: unexpected pattern {o['equivalentTo']}"
 
     def name_of(code, c1="", c2=""):
         d = out[code]

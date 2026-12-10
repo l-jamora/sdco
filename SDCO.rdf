@@ -3313,7 +3313,6 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BCD
 :BCD rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BCD"
@@ -3439,7 +3438,10 @@ Circumferntial Location: Should be recorded""" ;
        owl:equivalentClass [ owl:intersectionOf ( :BCD
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "X"
+                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                           owl:onDatatype xsd:string ;
+                                                                           owl:withRestrictions ( [ xsd:pattern "X.*" ] )
+                                                                         ]
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -3449,7 +3451,8 @@ Circumferntial Location: Should be recorded""" ;
                          owl:onProperty :hasStartNodeType ;
                          owl:someValuesFrom :SpecialNodeType
                        ] ;
-       rdfs:label "BCD char1=X (Special Node Type)"@en .
+       rdfs:label "BCD char1=X (Special Node Type)"@en ;
+       skos:scopeNote "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#BCD_Z
@@ -3472,7 +3475,6 @@ Circumferntial Location: Should be recorded""" ;
 
 ###  https://w3id.org/sdco#BCE
 :BCE rdf:type owl:Class ;
-     skos:editorialNote "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en ;
      owl:equivalentClass [ rdf:type owl:Restriction ;
                            owl:onProperty <https://w3id.org/m150-onto#hasConditionCode> ;
                            owl:hasValue "BCE"
@@ -3598,7 +3600,10 @@ Circumferntial Location: Should be recorded""" ;
        owl:equivalentClass [ owl:intersectionOf ( :BCE
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "X"
+                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                           owl:onDatatype xsd:string ;
+                                                                           owl:withRestrictions ( [ xsd:pattern "X.*" ] )
+                                                                         ]
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -3608,7 +3613,8 @@ Circumferntial Location: Should be recorded""" ;
                          owl:onProperty :hasFinishNodeType ;
                          owl:someValuesFrom :SpecialNodeType
                        ] ;
-       rdfs:label "BCE char1=X (Special Node Type)"@en .
+       rdfs:label "BCE char1=X (Special Node Type)"@en ;
+       skos:scopeNote "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#BCE_Z
@@ -8050,7 +8056,10 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
         owl:equivalentClass [ owl:intersectionOf ( :DCG
                                                    [ rdf:type owl:Restriction ;
                                                      owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                     owl:hasValue "X"
+                                                     owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                            owl:onDatatype xsd:string ;
+                                                                            owl:withRestrictions ( [ xsd:pattern "X.*" ] )
+                                                                          ]
                                                    ]
                                                  ) ;
                               rdf:type owl:Class
@@ -8061,7 +8070,8 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                           owl:someValuesFrom :LocallyDefinedConnectingPipeline
                         ] ;
         rdfs:comment "If prefixed with X, then local section defined by the employing authority." ;
-        rdfs:label "DCG char1=X (Locally Defined Connecting Pipeline)"@en .
+        rdfs:label "DCG char1=X (Locally Defined Connecting Pipeline)"@en ;
+        skos:scopeNote "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#DCG1_Z
@@ -9012,7 +9022,10 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        owl:equivalentClass [ owl:intersectionOf ( :DCO
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "X"
+                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                           owl:onDatatype xsd:string ;
+                                                                           owl:withRestrictions ( [ xsd:pattern "X.*" ] )
+                                                                         ]
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -9022,7 +9035,8 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                          owl:onProperty :hasNodeInventoryFeature ;
                          owl:someValuesFrom :LocallyDefinedCrossSection
                        ] ;
-       rdfs:label "DCO char1=X (Locally Defined Cross Section)"@en .
+       rdfs:label "DCO char1=X (Locally Defined Cross Section)"@en ;
+       skos:scopeNote "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#DCO_Z
@@ -13701,7 +13715,7 @@ An example:
 :BCD_D skos:definition "Condition report with the main code BCD whose first characterization is D. It is linked to the class LampHole (lamp hole) through the property hasStartNodeType."@en .
 :BCD_E skos:definition "Condition report with the main code BCD whose first characterization is E. It is linked to the class Outfall (outfall) through the property hasStartNodeType."@en .
 :BCD_F skos:definition "Condition report with the main code BCD whose first characterization is F. It is linked to the class MajorConnectionWithoutManholeOrInspectionChamber (major connection without manhole or inspection chamber) through the property hasStartNodeType."@en .
-:BCD_X skos:definition "Condition report with the main code BCD whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType."@en .
+:BCD_X skos:definition "Condition report with the main code BCD whose first characterization starts with X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType."@en .
 :BCD_Z skos:definition "Condition report with the main code BCD whose first characterization is Z. It is linked to the class OtherSpecialChamber (other special chamber) through the property hasStartNodeType."@en .
 :BCE skos:definition "Condition report recorded with the main code BCE of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en .
 :BCE_A skos:definition "Condition report with the main code BCE whose first characterization is A. It is linked to the class Manhole (manhole) through the property hasFinishNodeType."@en .
@@ -13710,7 +13724,7 @@ An example:
 :BCE_D skos:definition "Condition report with the main code BCE whose first characterization is D. It is linked to the class LampHole (lamp hole) through the property hasFinishNodeType."@en .
 :BCE_E skos:definition "Condition report with the main code BCE whose first characterization is E. It is linked to the class Outfall (outfall) through the property hasFinishNodeType."@en .
 :BCE_F skos:definition "Condition report with the main code BCE whose first characterization is F. It is linked to the class MajorConnectionWithoutManholeOrInspectionChamber (major connection without manhole or inspection chamber) through the property hasFinishNodeType."@en .
-:BCE_X skos:definition "Condition report with the main code BCE whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType."@en .
+:BCE_X skos:definition "Condition report with the main code BCE whose first characterization starts with X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType."@en .
 :BCE_Z skos:definition "Condition report with the main code BCE whose first characterization is Z. It is linked to the class OtherSpecialChamber (other special chamber) through the property hasFinishNodeType."@en .
 :BDC1_C skos:definition "Condition report with the main code BDC whose first characterization is C. It is linked to the class EquipmentFailure (equipment failure) through the property hasTerminationReason."@en .
 :BDC1_Z skos:definition "Condition report with the main code BDC whose first characterization is Z. It is linked to the class OtherCause (other cause) through the property hasTerminationReason."@en .
@@ -14005,7 +14019,7 @@ An example:
 :DCO skos:definition "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_A skos:definition "Condition report with the main code DCO whose first characterization is A. It is linked to the class CircularCrossSection (circular cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_B skos:definition "Condition report with the main code DCO whose first characterization is B. It is linked to the class RectangularCrossSection (rectangular cross section) through the property hasNodeInventoryFeature."@en .
-:DCO_X skos:definition "Condition report with the main code DCO whose first characterization is X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en .
+:DCO_X skos:definition "Condition report with the main code DCO whose first characterization starts with X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en .
 :DCO_Z skos:definition "Condition report with the main code DCO whose first characterization is Z. It is linked to the class OtherCrossSection (other cross section) through the property hasNodeInventoryFeature."@en .
 :DDA skos:definition "Condition report recorded with the main code DDA of DIN EN 13508-2. It belongs to the category node other and is linked to the class GeneralPhotograph (general photograph) through the property hasNodeFeature."@en .
 :DDB skos:definition "Condition report recorded with the main code DDB of DIN EN 13508-2. It belongs to the category node other and is linked to the class GeneralRemark (general remark) through the property hasNodeFeature."@en .

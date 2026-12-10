@@ -98,7 +98,7 @@ The parsed file comes from the sibling [m150-onto](https://github.com/l-jamora/m
 make materialize DATA=path/to/parsed.rdf
 ```
 
-By default it forward-chains the `equivalentClass` patterns directly (seconds). Pass `--reason` to the script to run full DL realization via `owlready2` as a correctness oracle (`--reasoner pellet`, the default, takes minutes on the M150 example and gives identical output; HermiT is only practical on the small test fixtures).
+By default it forward-chains the `equivalentClass` patterns directly (seconds). Pass `--reason` to the script to run full DL realization via `owlready2` as a correctness oracle (`--reasoner pellet`, the default, takes minutes on the M150 example and gives identical output; HermiT is only practical on the small test fixtures; Pellet cannot read the `xsd:pattern` in the authority-defined X codes, so the script rewrites it before reasoning, and running Pellet directly on `SDCO.rdf` fails).
 
 ## Explainer (temporarily retired)
 

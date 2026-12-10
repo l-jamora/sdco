@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Issue #17: authority-defined characterization 1 values (X-prefixed, e.g. `XP` on BCD/BCE, `XA` on DCG/DCO) are now classified and accepted by the generated SHACL shapes. `BCD_X`, `BCE_X`, `DCG1_X` and `DCO_X` were defined by `hasCharacterization1 value "X"`; they now use `someValuesFrom` over an `xsd:string` pattern `X.*` (matches every X-prefixed value), each with a scope note that the meaning is defined by the employing authority. The "open issue" editorial notes on `BCD` and `BCE` are removed. On the M150 example the SHACL result goes from 9 violations to 1 (a real error, BDC with `Y`) plus 8 infos; the materialization gains 8 `SpecialNodeType` findings (334 instead of 318 triples).
+
+### Changed
+
+- SHACL shapes: characterization 1 also accepts `YY` (cannot be observed) on every code that has characterization 1, and X-prefixed values on the four open codes (read from the axioms, not listed in the script). Both are reported as `sh:Info` (authority-defined value, meaning not defined in SDCO; recorded as not observable), so they do not break conformance; BDE has its own `YY` class and gets no Info for it. `XA` on BAB or `X` in characterization 2 stay violations.
+- `classify_individuals()` has a third SPARQL rule for the pattern shape; the explainer and the label, definition and `isDefinedBy` generators read it (labels and traces unchanged; the definitions of `BCD_X`, `BCE_X`, `DCO_X` now say "starts with X").
+- Pellet 2.3.1 does not support `xsd:pattern`: running Pellet directly on `SDCO.rdf` throws an exception (HermiT works). `materialize_object_properties.py --reason --reasoner pellet` therefore replaces each pattern datatype by an enumeration of the matching values in the data before reasoning (`pattern_datatypes_to_enumerations`).
+- Tests: three fixture condition reports (BCD `XP`, DCG `XA`, DCO `XA`, expected types from HermiT), a shapes test for X and YY, pattern cases in the classify and conftest/structure queries (56 + 6 instead of 54 + 6).
+
 ## [0.9.3] - 2026-12-10
 
 Patch release: fixes in the test suite. No change to classes, properties or axioms; the derived output is unchanged.

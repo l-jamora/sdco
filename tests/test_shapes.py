@@ -132,3 +132,43 @@ def test_code_requirements_csv_is_well_formed(sdco_graph):
         assert r["field"] in ("quantification", "clock", "clock_start_finish") and r["level"] in ("required", "recommended"), r
         assert r["din_clause"].startswith(("Table 4,", "Table 5,", "Table 6,", "Table 7,", "Table 1")), r
     assert len({(r["code"], r["field"], r["char1"]) for r in rows}) == len(rows), "duplicate row"
+
+
+# Expected by hand from DIN EN 13508-2: only BCD, BCE, DCG, DCO let the employing authority define X-prefixed values
+# in characterization 1; YY (cannot be observed) is allowed wherever characterization 1 exists (BDE already has a YY
+# class of its own, BDB has no characterization 1). Authority values and YY are Infos, anything else a Violation.
+OPEN_DATA = """
+@prefix m150: <https://w3id.org/m150-onto#> .
+@prefix ex: <http://example.org/> .
+ex:xp_bcd a m150:ConditionReport ; m150:hasConditionCode "BCD" ; m150:hasCharacterization1 "XP" .
+ex:xp_bce a m150:ConditionReport ; m150:hasConditionCode "BCE" ; m150:hasCharacterization1 "XP" .
+ex:xa_dcg a m150:ConditionReport ; m150:hasConditionCode "DCG" ; m150:hasCharacterization1 "XA" .
+ex:xa_dco a m150:ConditionReport ; m150:hasConditionCode "DCO" ; m150:hasCharacterization1 "XA" .
+ex:xa_bab a m150:ConditionReport ; m150:hasConditionCode "BAB" ; m150:hasCharacterization1 "XA" .
+ex:y_bdc a m150:ConditionReport ; m150:hasConditionCode "BDC" ; m150:hasCharacterization1 "Y" .
+ex:yy_bab a m150:ConditionReport ; m150:hasConditionCode "BAB" ; m150:hasCharacterization1 "YY" .
+ex:yy_bde a m150:ConditionReport ; m150:hasConditionCode "BDE" ; m150:hasCharacterization1 "YY" .
+ex:yy_bdb a m150:ConditionReport ; m150:hasConditionCode "BDB" ; m150:hasCharacterization1 "YY" .
+ex:ax_bcd a m150:ConditionReport ; m150:hasConditionCode "BCD" ; m150:hasCharacterization1 "AX" .
+ex:x_char2_dcg a m150:ConditionReport ; m150:hasConditionCode "DCG" ; m150:hasCharacterization1 "A" ; m150:hasCharacterization2 "X" .
+"""
+
+
+def test_authority_defined_values_and_yy_in_characterization_1(sdco_graph):
+    data = Graph().parse(data=OPEN_DATA, format="turtle")
+    conforms, results, _ = validate(sdco_graph, build_shapes(sdco_graph), data)
+    got = {(str(results.value(r, SH.focusNode)).removeprefix(EX), str(results.value(r, SH.resultPath)).rsplit("#", 1)[-1],
+            str(results.value(r, SH.resultSeverity)).rsplit("#", 1)[-1])
+           for r in results.subjects(RDF.type, SH.ValidationResult)
+           if str(results.value(r, SH.resultPath)).rsplit("#", 1)[-1].startswith("hasCharacterization")}  # not the quantification/clock hints
+    assert got == {
+        ("xp_bcd", "hasCharacterization1", "Info"), ("xp_bce", "hasCharacterization1", "Info"),
+        ("xa_dcg", "hasCharacterization1", "Info"), ("xa_dco", "hasCharacterization1", "Info"),
+        ("xa_bab", "hasCharacterization1", "Violation"),
+        ("y_bdc", "hasCharacterization1", "Violation"),
+        ("yy_bab", "hasCharacterization1", "Info"),
+        ("ax_bcd", "hasCharacterization1", "Violation"),  # the pattern is anchored: X must come first
+        ("yy_bdb", "hasCharacterization1", "Violation"),
+        ("x_char2_dcg", "hasCharacterization2", "Violation"),
+    }, got
+    assert not conforms

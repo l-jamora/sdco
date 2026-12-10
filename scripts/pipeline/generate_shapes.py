@@ -4,7 +4,14 @@ For every main code class (plain hasValue equivalentClass on m150-onto:hasCondit
 the allowed hasCharacterization1/2 values are collected from its characterization
 subclasses (intersection axioms `( :CODE [hasCharacterizationN hasValue "V"] )`).
 Each main code gets a NodeShape (sh:targetClass :CODE) with `sh:in` over those values,
-or `sh:maxCount 0` if the code has no characterization N. A code with characterization 1
+or `sh:maxCount 0` if the code has no characterization N. Characterization 1 additionally
+allows "YY" (DIN: cannot be observed) on every code that has characterization 1 values, and
+on codes whose axioms have an open slot (`( :CODE [hasCharacterization1 someValuesFrom
+string[pattern P]] )`, the authority-defined X codes of DIN) any value matching P (sh:or of
+sh:in and sh:pattern); the open slots are read from SDCO.rdf, not listed here. Both get an
+extra sh:Info property shape (authority-defined value, meaning not defined in SDCO; recorded
+as not observable), so they are reported but never break conformance. YY gets no Info where the
+axioms already have a YY class of their own. A code with characterization 1
 values also gets an `sh:minCount 1` with severity sh:Warning: DIN EN 13508-2 (8.1.3, 11.1.3)
 expects the characterizations to be recorded (YY if not observable), but a missing one is
 incomplete data, not invalid data. One more shape on
@@ -67,6 +74,21 @@ SELECT ?base ?prop ?val WHERE {
   FILTER (?base != ?restr)
 }
 """
+
+OPEN_SLOTS = """
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?base ?prop ?pat WHERE {
+  ?cls owl:equivalentClass/owl:intersectionOf ?list .
+  ?list rdf:rest*/rdf:first ?base .
+  ?list rdf:rest*/rdf:first ?restr .
+  ?restr a owl:Restriction ; owl:onProperty ?prop ;
+         owl:someValuesFrom/owl:withRestrictions/rdf:rest*/rdf:first/xsd:pattern ?pat .
+  FILTER (isIRI(?base))
+}
+"""
+NOT_OBSERVABLE = Literal("YY")
 
 
 # {char1}/{rule} placeholders; STR() makes xsd:string and plain literals compare equal.
@@ -149,6 +171,12 @@ def build_shapes(sdco: Graph) -> Graph:
         if base in allowed and str(prop).startswith(str(M150) + "hasCharacterization"):
             allowed[base][int(str(prop)[-1])].add(val)
 
+    open_slots = {}  # main code -> XSD pattern of its characterization 1 slot
+    for base, prop, pat in sdco.query(OPEN_SLOTS):
+        assert base in allowed and str(prop) == str(M150.hasCharacterization1), f"unexpected open slot {base} {prop}"
+        open_slots[base] = str(pat)
+
+    own_values = {cls: set(v[1]) for cls, v in allowed.items()}  # before YY is added
     sh = Graph()
     for p, ns in (("sh", SH), ("sdco", SDCO), ("m150", M150)):
         sh.bind(p, ns)
@@ -161,10 +189,19 @@ def build_shapes(sdco: Graph) -> Graph:
             ps = BNode()
             sh.add((shape, SH.property, ps))
             sh.add((ps, SH.path, M150[f"hasCharacterization{n}"]))
+            if n == 1 and allowed[cls][1]:
+                allowed[cls][1].add(NOT_OBSERVABLE)
             if allowed[cls][n]:
                 head = BNode()
                 Collection(sh, head, sorted(allowed[cls][n], key=str))
-                sh.add((ps, SH["in"], head))
+                if cls in open_slots and n == 1:  # letters or an authority-defined value
+                    inner, alt, orhead = BNode(), BNode(), BNode()
+                    sh.add((inner, SH["in"], head))
+                    sh.add((alt, SH.pattern, Literal(f"^(?:{open_slots[cls]})$")))
+                    Collection(sh, orhead, [inner, alt])
+                    sh.add((ps, SH["or"], orhead))
+                else:
+                    sh.add((ps, SH["in"], head))
             else:
                 sh.add((ps, SH.maxCount, Literal(0)))
         if allowed[cls][1]:
@@ -174,6 +211,23 @@ def build_shapes(sdco: Graph) -> Graph:
             sh.add((ps, SH.minCount, Literal(1)))
             sh.add((ps, SH.severity, SH.Warning))
             sh.add((ps, SH.message, Literal(f"{codes[cls]} without characterization 1 (incomplete record)")))
+            infos = [(NOT_OBSERVABLE, "recorded as not observable")] if NOT_OBSERVABLE not in own_values[cls] else []
+            if cls in open_slots:
+                infos.append((None, "authority-defined value, its meaning is not defined in SDCO"))
+            for yy, text in infos:  # sh:not fires when the value matches: an Info, never a Violation
+                ps = BNode()
+                inner = BNode()
+                sh.add((shape, SH.property, ps))
+                sh.add((ps, SH.path, M150.hasCharacterization1))
+                sh.add((ps, SH["not"], inner))
+                if yy is None:
+                    sh.add((inner, SH.pattern, Literal(f"^(?:{open_slots[cls]})$")))
+                else:
+                    head = BNode()
+                    Collection(sh, head, [yy])
+                    sh.add((inner, SH["in"], head))
+                sh.add((ps, SH.severity, SH.Info))
+                sh.add((ps, SH.message, Literal(f"{codes[cls]} characterization 1: {text}")))
 
     add_dependency_constraints(sh, codes)
     add_requirement_constraints(sh, codes, allowed)

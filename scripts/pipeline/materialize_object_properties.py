@@ -9,8 +9,9 @@ concrete filler individual, so no queryable triple for the filler is ever produc
 
 By default this script realizes each individual's named damage-code classes via a bounded
 SPARQL forward-chaining pass (classify_individuals: every damage code's owl:equivalentClass
-axiom is a plain hasValue restriction or a one-level intersection of one, so no DL reasoner
-is actually needed to classify them). It then runs a SPARQL CONSTRUCT query that walks from
+axiom is a plain hasValue restriction or a one-level intersection of a base code and one more
+restriction -- hasValue, or for the authority-defined X codes an xsd:pattern datatype -- so no DL
+reasoner is actually needed to classify them). It then runs a SPARQL CONSTRUCT query that walks from
 those named classes through the (already-asserted, untouched) someValuesFrom restrictions to
 emit Skolemized triples -- per finding `:ind :hasPipeFabricDamage :ind_hasPipeFabricDamage_CrackFissure`
 plus `:ind_hasPipeFabricDamage_CrackFissure a :CrackFissure` (the existential's unnamed individual, given a
@@ -21,7 +22,8 @@ via hash before/after).
 
 Pass --reason to use full DL realization (via owlready2) instead, kept only as a correctness
 oracle to validate the fast path against. --reasoner picks the reasoner: pellet (default) or
-hermit. Pellet is the oracle for full datasets: on the m150-onto example (108 condition reports,
+hermit. Pellet 2.3.1 cannot read xsd:pattern, so for it the pattern datatypes are first swapped
+for enumerations of the values present in the data (pattern_datatypes_to_enumerations). Pellet is the oracle for full datasets: on the m150-onto example (108 condition reports,
 parsed file of 2026-12-03, re-timed 2026-12-05) it realized in 82 s (105 s total) with output
 identical to the fast path (0.2 s classification, 23 s total, 159 findings = 318 triples). HermiT is for the small test
 fixtures only (tests/test_reasoning.py).
@@ -36,6 +38,7 @@ never modified.
 
 import argparse
 import hashlib
+import re
 import shutil
 import sys
 import tempfile
@@ -43,7 +46,8 @@ import time
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
+from rdflib import OWL, RDF, RDFS, XSD, BNode, Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DATA = REPO_ROOT.parent / "m150-onto" / "m150-onto-parsed.rdf"
@@ -87,10 +91,11 @@ WHERE {
 # Forward-chaining classification: replaces HermiT for the common case where
 # every damage-code class is defined by owl:equivalentClass as either a plain
 # hasValue restriction, or an intersection of a base code class with one more
-# hasValue restriction. Both patterns are simple pattern matches -- no DL
-# realization needed. Two passes: first *_SIMPLE (data property -> value),
-# then *_INTERSECTION (relies on rdf:type from pass 1 already being in the
-# graph).
+# hasValue restriction, or (authority-defined X codes) with one someValuesFrom
+# restriction on an xsd:pattern datatype. All three are simple pattern matches --
+# no DL realization needed. Two passes: first *_SIMPLE (data property -> value),
+# then *_INTERSECTION and *_PATTERN (rely on rdf:type from pass 1 already being
+# in the graph).
 CLASSIFY_SIMPLE_UPDATE = """
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
@@ -121,13 +126,66 @@ WHERE {
 """
 
 
+# XSD patterns are implicitly anchored, so the value must match the whole pattern.
+CLASSIFY_PATTERN_UPDATE = """
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+INSERT { ?ind rdf:type ?cls . }
+WHERE {
+  ?cls owl:equivalentClass ?inter .
+  ?inter owl:intersectionOf ?list .
+  ?list rdf:rest*/rdf:first ?base .
+  ?list rdf:rest*/rdf:first ?restr .
+  ?restr a owl:Restriction ; owl:onProperty ?prop ;
+         owl:someValuesFrom/owl:withRestrictions/rdf:rest*/rdf:first/xsd:pattern ?pat .
+  FILTER (?base != ?restr)
+  ?ind rdf:type ?base .
+  ?ind ?prop ?val .
+  FILTER REGEX(STR(?val), CONCAT("^(?:", ?pat, ")$"))
+}
+"""
+
+PATTERN_DATATYPES = """
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?dt ?prop ?pat WHERE {
+  ?restr a owl:Restriction ; owl:onProperty ?prop ; owl:someValuesFrom ?dt .
+  ?dt owl:withRestrictions/rdf:rest*/rdf:first/xsd:pattern ?pat .
+}
+"""
+
+
 def classify_individuals(g: Graph) -> None:
     """Forward-chaining replacement for HermiT realization: adds rdf:type
-    triples for every equivalentClass hasValue / intersection pattern,
-    in-place. Bounded fixpoint (2 passes: simple then intersection, since
-    intersection rules read the base type a simple rule just added)."""
+    triples for every equivalentClass hasValue / intersection / pattern
+    shape, in-place. Bounded fixpoint (2 passes: simple, then the intersection
+    and pattern rules, since those read the base type a simple rule just added)."""
     g.update(CLASSIFY_SIMPLE_UPDATE)
     g.update(CLASSIFY_INTERSECTION_UPDATE)
+    g.update(CLASSIFY_PATTERN_UPDATE)
+
+
+def pattern_datatypes_to_enumerations(g: Graph) -> None:
+    """In place: replace each xsd:pattern datatype in a someValuesFrom restriction by an
+    owl:oneOf datatype of the values of that property in g matching the pattern, plus "X" so
+    the list is never empty. Pellet 2.3.1 throws on xsd:pattern; the enumeration classifies
+    the individuals at hand identically."""
+    for dt, prop, pat in list(g.query(PATTERN_DATATYPES)):
+        vals = {str(v) for v in g.objects(None, prop) if re.fullmatch(str(pat), str(v))} | {"X"}
+        node = g.value(dt, OWL.withRestrictions)
+        while node != RDF.nil:  # drop the facet list and its facet nodes
+            g.remove((g.value(node, RDF.first), None, None))
+            nxt = g.value(node, RDF.rest)
+            g.remove((node, None, None))
+            node = nxt
+        g.remove((dt, OWL.onDatatype, None))
+        g.remove((dt, OWL.withRestrictions, None))
+        head = BNode()
+        Collection(g, head, [Literal(v) for v in sorted(vals)])
+        g.add((dt, OWL.oneOf, head))
 
 
 def sha256_of(path: Path) -> str:
@@ -389,6 +447,8 @@ def main() -> int:
         if args.reason:
             # One self-contained file for the reasoner: imports are already merged in.
             merged.remove((None, OWL.imports, None))
+            if args.reasoner == "pellet":
+                pattern_datatypes_to_enumerations(merged)
             t0 = time.perf_counter()
             merged_src = tmp_dir / "merged.ttl"
             merged.serialize(destination=str(merged_src), format="turtle")
