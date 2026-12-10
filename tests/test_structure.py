@@ -397,9 +397,19 @@ def test_observation_subclasses_are_pairwise_disjoint(sdco_graph):
     ordered = sorted(subs)
     bad = [(a, b) for i, a in enumerate(ordered) for b in ordered[i + 1:] if not disjoint(a, b)]
     assert not bad, f"Observation subclasses not disjoint: {bad}"
-    # The eight reference categories: PipeInventory was missing from its group until 2026-12-10.
-    cats = sorted(CATEGORY_ROOTS)
-    assert not [(a, b) for i, a in enumerate(cats) for b in cats[i + 1:] if not disjoint(a, b)]
+    # Families that must be fully disjoint. Until 2026-12-10 single members were missing from their group
+    # (PipeInventory; BAA, BAB, BAC; MissingWallSurface; UnableToLiftCover; OtherBenching).
+    pairs = {frozenset((a, b)) for group in disjoint_groups(sdco_graph) for a in group for b in group if a != b}
+    families = [set(CATEGORY_ROOTS)] + [
+        {s for s in sdco_graph.subjects(RDFS.subClassOf, p) if isinstance(s, URIRef)}
+        for p in [*CATEGORY_ROOTS, SDCO.Surface, SDCO.Cause]
+    ]
+    # DIN EN 13508-2 Table 12, DCA characterization 2 = A, B, C, D, Z (by hand from the standard)
+    families.append({SDCO[n] for n in ("ChannelInBenching", "ConnectionDischargeBenching", "RampChannelBenching",
+                                       "PipeUnderBenching", "OtherBenching")})
+    assert sum(map(len, families[1:9])) == 80, "expected the 80 main codes under the eight categories"
+    open_pairs = [(a, b) for f in families for a in f for b in f if a < b and frozenset((a, b)) not in pairs]
+    assert not open_pairs, f"not disjoint: {open_pairs}"
     # The three roots too, so that a quantity on a damage property (or damage on hasQuantification) is unsatisfiable.
     assert disjoint(SDCO.Observation, SDCO.Quantification)
     assert disjoint(SDCO.Observation, SDCO.Reference)

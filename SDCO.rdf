@@ -11354,7 +11354,7 @@ An example:
                 :CorrosionProductsOnSurface
                 :IncreasedRoughness
                 :MissingAggregate
-                :MissingWallBreakOrCollapse
+                :MissingWallSurface
                 :OtherSurfaceDamage
                 :ReinforcementProjectingFromSurface
                 :Spalling
@@ -11449,6 +11449,7 @@ An example:
                 :PreviousPartialInspection
                 :Silt
                 :Steam
+                :UnableToLiftCover
               )
 ] .
 
@@ -11480,7 +11481,10 @@ An example:
 
 
 [ rdf:type owl:AllDisjointClasses ;
-  owl:members ( :BAD
+  owl:members ( :BAA
+                :BAB
+                :BAC
+                :BAD
                 :BAE
                 :BAF
                 :BAG
@@ -11955,6 +11959,7 @@ An example:
 [ rdf:type owl:AllDisjointClasses ;
   owl:members ( :ChannelInBenching
                 :ConnectionDischargeBenching
+                :OtherBenching
                 :PipeUnderBenching
                 :RampChannelBenching
               )

@@ -9,6 +9,7 @@
 ### Fixed
 
 - `PipeInventory` was missing from the disjointness axiom of the reference categories; all eight are now pairwise disjoint.
+- Audit of all classes for the same kind of omission: `BAA`, `BAB` and `BAC` were missing from the disjointness axiom of the pipe fabric codes, `UnableToLiftCover` (DDC characterization 1 = A) from that of the causes, `OtherBenching` (DCA characterization 2 = Z) from that of the benching designs, and the axiom of the surface damage named `MissingWallBreakOrCollapse` (BAC) instead of `MissingWallSurface` (BAF, DAF). Each case was checked against the code tables of the standard, and a structural test now checks these families completely.
 - Tests: `test_mutation_is_detected` failed at random when it picked one of the pattern-defined classes (`BCD_X`, `BCE_X`, `DCG1_X`, `DCO_X`); the two mutations now use the classes of the original defects (`BAI1_Z`, `BCA1_A`).
 - Tests: the trace check also covers the 29 `Quantification` subclasses, and the label checks require an English label (a German one alone no longer passes). The ontology already met both.
 
