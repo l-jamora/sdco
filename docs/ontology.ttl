@@ -7,7 +7,7 @@
 @base <https://w3id.org/sdco#> .
 
 <https://w3id.org/sdco> rdf:type owl:Ontology ;
-                         owl:versionIRI <https://w3id.org/sdco/0.9.3> ;
+                         owl:versionIRI <https://w3id.org/sdco/0.10.0> ;
                          owl:imports <https://w3id.org/m150-onto> ;
                          <http://purl.org/dc/terms/bibliographicCitation> "Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833" ;
                          <http://purl.org/dc/terms/contributor> "Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)" ;
@@ -26,8 +26,8 @@
                          <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/sdco#" ;
                          rdfs:comment "An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning."@en ;
                          rdfs:label "Sewer Damage Classification Ontology" ;
-                         owl:priorVersion <https://w3id.org/sdco/0.9.2> ;
-                         owl:versionInfo "0.9.3" ;
+                         owl:priorVersion <https://w3id.org/sdco/0.9.3> ;
+                         owl:versionInfo "0.10.0" ;
                          <http://xmlns.com/foaf/0.1/logo> <https://l-jamora.github.io/sdco/logo.png> .
 
 #################################################################
@@ -51,9 +51,21 @@
 <http://www.w3.org/2004/02/skos/core#scopeNote> rdf:type owl:AnnotationProperty .
 
 
+###  https://w3id.org/sdco#recordedInField
+:recordedInField rdf:type owl:AnnotationProperty ;
+                 rdfs:comment "On a quantity class: the M150-Onto property (hasQuantification1 or hasQuantification2) that holds its value."@en ;
+                 rdfs:label "erfasst im Feld"@de ,
+                            "recorded in field"@en .
+
+
 #################################################################
 #    Object Properties
 #################################################################
+
+###  http://qudt.org/schema/qudt/hasUnit
+<http://qudt.org/schema/qudt/hasUnit> rdf:type owl:ObjectProperty ;
+                                      rdfs:label "has unit"@en .
+
 
 ###  https://w3id.org/sdco#hasConnectionDischargeDirection
 :hasConnectionDischargeDirection rdf:type owl:ObjectProperty ;
@@ -322,6 +334,16 @@
                         <http://www.w3.org/2004/02/skos/core#definition> "Property linking a pipe operation to an operational defect. Subproperty of has pipe damage."@en .
 
 
+###  https://w3id.org/sdco#hasQuantification
+:hasQuantification rdf:type owl:ObjectProperty ;
+                   rdfs:domain <https://w3id.org/m150-onto#ConditionReport> ;
+                   rdfs:range :Quantification ;
+                   rdfs:label "has quantification"@en ,
+                              "hat Quantifizierung"@de ;
+                   <http://www.w3.org/2004/02/skos/core#definition> "Property linking a condition report to a quantification."@en ;
+                   <http://www.w3.org/2004/02/skos/core#scopeNote> "Not the bare decimal of M150-Onto: m150-onto:hasQuantification1 and hasQuantification2 only hold the recorded number. This property states what that number measures and, where the standard gives one, its unit."@en .
+
+
 ###  https://w3id.org/sdco#hasStartNodeType
 :hasStartNodeType rdf:type owl:ObjectProperty ;
                   rdfs:subPropertyOf :hasNodeType ;
@@ -368,6 +390,29 @@
 
 
 #################################################################
+#    Data properties
+#################################################################
+
+###  https://w3id.org/sdco#hasLowerValue
+:hasLowerValue rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Quantification ;
+               rdfs:range xsd:decimal ;
+               rdfs:label "has lower value"@en ,
+                          "hat unteren Wert"@de ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Property linking a quantification to a decimal."@en .
+
+
+###  https://w3id.org/sdco#hasUpperValue
+:hasUpperValue rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Quantification ;
+               rdfs:range xsd:decimal ;
+               rdfs:label "has upper value"@en ,
+                          "hat oberen Wert"@de ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Property linking a quantification to a decimal."@en ;
+               <http://www.w3.org/2004/02/skos/core#scopeNote> "Equal to the lower value for a single value."@en .
+
+
+#################################################################
 #    Classes
 #################################################################
 
@@ -405,6 +450,20 @@
          rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ char1 (C); Table 10, DAJ char1 (C)" ;
          rdfs:label "Angular"@en ,
                     "Verlauf im Winkel"@de .
+
+
+###  https://w3id.org/sdco#AnimalCount
+:AnimalCount rdf:type owl:Class ;
+             rdfs:subClassOf :Quantification ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                               owl:hasValue <http://qudt.org/vocab/unit/NUM>
+                             ] ;
+             rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBH quantification; Table 11, DBH quantification" ;
+             rdfs:label "Animal Count"@en ,
+                        "Anzahl der Tiere"@de ;
+             <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the animal count, unit number (count), recorded in hasQuantification1. Recorded for the codes BBH and DBH."@en ;
+             :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#AnotherObjectObstacle
@@ -462,11 +521,15 @@
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFabricDamage ;
                        owl:someValuesFrom :Deformation
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :DimensionReduction
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAA" ;
      rdfs:label "BAA (Deformation)"@en ,
                 "BAA (Verformung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAA of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Deformation (deformation) through the property hasPipeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAA of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Deformation (deformation) through the property hasPipeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAA_A
@@ -522,6 +585,10 @@
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFabricDamage ;
                        owl:someValuesFrom :Fissure
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrackWidth
                      ] ;
      rdfs:comment """BAB = Pipe Fissure Damage
 Char1: Nature of the Fissure
@@ -711,11 +778,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFabricDamage ;
                        owl:someValuesFrom :BreakOrCollapse
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :BreakLength
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAC" ;
      rdfs:label "BAC (Break Or Collapse)"@en ,
                 "BAC (Bruch/Einsturz)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakLength (break length) through the property hasQuantification and the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAC_A
@@ -795,8 +866,7 @@ Circumferntial Location: Should be recorded""" ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAD" ;
      rdfs:label "BAD (Defective Brickwork Or Masonry)"@en ,
                 "BAD (Defektes Mauerwerk)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAD of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveBrickworkOrMasonry (defective brickwork or masonry) through the property hasPipeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAD of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveBrickworkOrMasonry (defective brickwork or masonry) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAD1_A
@@ -855,11 +925,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :DroppedInvertBrickworkOrMasonry
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :InvertDropDepth
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAD, characterization 1 = C" ;
         rdfs:label "BAD Charakterisierung 1=C (Mauerwerk mit abgesackter Sohle)"@de ,
                    "BAD char1=C (Dropped Invert Brickwork Or Masonry)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAD whose first characterization is C. It is linked to the class DroppedInvertBrickworkOrMasonry (dropped invert brickwork or masonry) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAD whose first characterization is C. It is linked to the class DroppedInvertBrickworkOrMasonry (dropped invert brickwork or masonry) through the property hasPipeFabricDamage and the class InvertDropDepth (invert drop depth) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAD1_D
@@ -938,11 +1012,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFabricDamage ;
                        owl:someValuesFrom :MissingMortar
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :MissingMortarDepth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAE" ;
      rdfs:label "BAE (Fehlender Mörtel)"@de ,
                 "BAE (Missing Mortar)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAE of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class MissingMortar (missing mortar) through the property hasPipeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAE of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class MissingMortar (missing mortar) through the property hasPipeFabricDamage and the class MissingMortarDepth (missing mortar depth) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAF
@@ -1350,11 +1428,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFabricDamage ;
                        owl:someValuesFrom :IntrudingConnection
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :RelativeIntrusionLength
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAG" ;
      rdfs:label "BAG (Einragender Anschluss)"@de ,
                 "BAG (Intruding Connection)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAG of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasPipeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAG of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasPipeFabricDamage and the class RelativeIntrusionLength (relative intrusion length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAH
@@ -1553,11 +1635,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :IntrudingOtherSealant
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAI, characterization 1 = Z" ;
         rdfs:label "BAI Charakterisierung 1=Z (Andere einragende Dichtungsart)"@de ,
                    "BAI char1=Z (Intruding Other Sealant)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAI whose first characterization is Z. It is linked to the class IntrudingOtherSealant (intruding other sealant) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAI whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IntrudingOtherSealant (intruding other sealant) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAI2_A
@@ -1662,8 +1748,7 @@ Circumferntial Location: Should be recorded""" ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAJ" ;
      rdfs:label "BAJ (Displaced Joint)"@en ,
                 "BAJ (Verschobene Verbindung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAJ of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasPipeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAJ of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAJ_A
@@ -1680,11 +1765,15 @@ Circumferntial Location: Should be recorded""" ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasDamageOrientation ;
                          owl:someValuesFrom :Longitudinal
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :DisplacementLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code BAJ, characterization 1 = A" ;
        rdfs:label "BAJ Charakterisierung 1=A (Verlauf in Längsrichtung)"@de ,
                   "BAJ char1=A (Longitudinal)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAJ whose first characterization is A. It is linked to the class Longitudinal (longitudinal) through the property hasDamageOrientation."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAJ whose first characterization is A. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Longitudinal (longitudinal) through the property hasDamageOrientation."@en .
 
 
 ###  https://w3id.org/sdco#BAJ_B
@@ -1701,11 +1790,15 @@ Circumferntial Location: Should be recorded""" ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasDamageOrientation ;
                          owl:someValuesFrom :Radial
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :DisplacementLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code BAJ, characterization 1 = B" ;
        rdfs:label "BAJ Charakterisierung 1=B (Radialer Verlauf)"@de ,
                   "BAJ char1=B (Radial)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAJ whose first characterization is B. It is linked to the class Radial (radial) through the property hasDamageOrientation."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAJ whose first characterization is B. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Radial (radial) through the property hasDamageOrientation."@en .
 
 
 ###  https://w3id.org/sdco#BAJ_C
@@ -1722,11 +1815,15 @@ Circumferntial Location: Should be recorded""" ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasDamageOrientation ;
                          owl:someValuesFrom :Angular
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :DisplacementAngle
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code BAJ, characterization 1 = C" ;
        rdfs:label "BAJ Charakterisierung 1=C (Verlauf im Winkel)"@de ,
                   "BAJ char1=C (Angular)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation and the class DisplacementAngle (displacement angle) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAK
@@ -1743,8 +1840,7 @@ Circumferntial Location: Should be recorded""" ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAK" ;
      rdfs:label "BAK (Feststellung der Innenauskleidung)"@de ,
                 "BAK (Lining)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAK of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Lining (lining) through the property hasPipeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAK of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Lining (lining) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_A
@@ -1761,11 +1857,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :DetachedLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = A" ;
         rdfs:label "BAK Charakterisierung 1=A (Abgelöste Innenauskleidung)"@de ,
                    "BAK char1=A (Detached Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is A. It is linked to the class DetachedLining (detached lining) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is A. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class DetachedLining (detached lining) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_B
@@ -1824,11 +1924,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :WrinkledLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = D" ;
         rdfs:label "BAK Charakterisierung 1=D (Auskleidung mit Falten)"@de ,
                    "BAK char1=D (Wrinkled Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is D. It is linked to the class WrinkledLining (wrinkled lining) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is D. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class WrinkledLining (wrinkled lining) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_E
@@ -1845,11 +1949,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :BlisteredOrInternalBulgeLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = E" ;
         rdfs:label "BAK Charakterisierung 1=E (Auskleidung mit Blasen oder Beulen nach innen)"@de ,
                    "BAK char1=E (Blistered Or Internal Bulge Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasPipeFabricDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_F
@@ -1866,11 +1974,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :ExternalBulgeLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :BulgeDepth
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = F" ;
         rdfs:label "BAK Charakterisierung 1=F (Auskleidung mit Beulen außen)"@de ,
                    "BAK char1=F (External Bulge Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is F. It is linked to the class ExternalBulgeLining (external bulge lining) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is F. It is linked to the class BulgeDepth (bulge depth) through the property hasQuantification and the class ExternalBulgeLining (external bulge lining) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_G
@@ -1929,11 +2041,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :CrackOrSplitOrWeldFailure
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrackWidth
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = I" ;
         rdfs:label "BAK Charakterisierung 1=I (Riss, Spalt oder Schweißnahtschaden)"@de ,
                    "BAK char1=I (Crack Or Split Or Weld Failure)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasPipeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_J
@@ -1950,11 +2066,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :HoleInLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :HoleLength
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = J" ;
         rdfs:label "BAK Charakterisierung 1=J (Loch in der Auskleidung)"@de ,
                    "BAK char1=J (Hole In Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasPipeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAK1_K
@@ -2055,11 +2175,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :OtherLiningDefect
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAK, characterization 1 = Z" ;
         rdfs:label "BAK Charakterisierung 1=Z (Anderer Auskleidungsschaden)"@de ,
                    "BAK char1=Z (Other Lining Defect)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is Z. It is linked to the class OtherLiningDefect (other lining defect) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAK whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherLiningDefect (other lining defect) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAK2_A
@@ -2160,8 +2284,7 @@ Circumferntial Location: Should be recorded""" ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BAL" ;
      rdfs:label "BAL (Defective Repair)"@en ,
                 "BAL (Schadhafte Reparatur)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAL of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveRepair (defective repair) through the property hasPipeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BAL of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveRepair (defective repair) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_A
@@ -2178,11 +2301,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :MissingWallDefectiveRepair
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :HoleLength
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = A" ;
         rdfs:label "BAL Charakterisierung 1=A (Schadhafte Reparatur mit fehlender Wand)"@de ,
                    "BAL char1=A (Missing Wall Defective Repair)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is A. It is linked to the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is A. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_B
@@ -2199,11 +2326,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :PatchSealingDefectiveRepair
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :HoleLength
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = B" ;
         rdfs:label "BAL Charakterisierung 1=B (Schadhafte Abdichtung eines Loches)"@de ,
                    "BAL char1=B (Patch Sealing Defective Repair)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is B. It is linked to the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is B. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_C
@@ -2220,11 +2351,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :RepairMaterialSeparated
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = C" ;
         rdfs:label "BAL Charakterisierung 1=C (Abgelöster Reparaturwerkstoff)"@de ,
                    "BAL char1=C (Repair Material Separated)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is C. It is linked to the class RepairMaterialSeparated (repair material separated) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is C. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class RepairMaterialSeparated (repair material separated) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_D
@@ -2241,11 +2376,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :MissingRepairMaterial
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :HoleLength
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = D" ;
         rdfs:label "BAL Charakterisierung 1=D (Fehlender Reparaturwerkstoff)"@de ,
                    "BAL char1=D (Missing Repair Material)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is D. It is linked to the class MissingRepairMaterial (missing repair material) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is D. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingRepairMaterial (missing repair material) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_E
@@ -2262,11 +2401,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :ExcessRepairMaterial
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = E" ;
         rdfs:label "BAL Charakterisierung 1=E (Überschüssiger Reparaturwerkstoff)"@de ,
                    "BAL char1=E (Excess Repair Material)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is E. It is linked to the class ExcessRepairMaterial (excess repair material) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is E. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class ExcessRepairMaterial (excess repair material) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_F
@@ -2283,11 +2426,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :HoleInRepairMaterial
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :HoleLength
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = F" ;
         rdfs:label "BAL Charakterisierung 1=F (Loch im Reparaturwerkstoff)"@de ,
                    "BAL char1=F (Hole In Repair Material)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasPipeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_G
@@ -2304,11 +2451,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :CrackInRepairMaterial
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrackWidth
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = G" ;
         rdfs:label "BAL Charakterisierung 1=G (Riss im Reparaturwerkstoff)"@de ,
                    "BAL char1=G (Crack In Repair Material)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasPipeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BAL1_Z
@@ -2325,11 +2476,15 @@ Circumferntial Location: Should be recorded""" ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasPipeFabricDamage ;
                           owl:someValuesFrom :OtherDefectiveRepair
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code BAL, characterization 1 = Z" ;
         rdfs:label "BAL Charakterisierung 1=Z (Andere schadhafte Reparatur)"@de ,
                    "BAL char1=Z (Other Defective Repair)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is Z. It is linked to the class OtherDefectiveRepair (other defective repair) through the property hasPipeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BAL whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherDefectiveRepair (other defective repair) through the property hasPipeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#BAL2_A
@@ -2557,11 +2712,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeOperationDamage ;
                        owl:someValuesFrom :Roots
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrossSectionReduction
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BBA" ;
      rdfs:label "BBA (Roots)"@en ,
                 "BBA (Wurzeln)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBA of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Roots (roots) through the property hasPipeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBA of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class Roots (roots) through the property hasPipeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#BBA_A
@@ -2637,11 +2796,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeOperationDamage ;
                        owl:someValuesFrom :AttachedDeposits
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrossSectionReduction
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BBB" ;
      rdfs:label "BBB (Anhaftende Stoffe)"@de ,
                 "BBB (Attached Deposits)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBB of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AttachedDeposits (attached deposits) through the property hasPipeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBB of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AttachedDeposits (attached deposits) through the property hasPipeOperationDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BBB_A
@@ -2738,11 +2901,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeOperationDamage ;
                        owl:someValuesFrom :SettledDeposit
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :RelativeDepositDepth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BBC" ;
      rdfs:label "BBC (Ablagerungen)"@de ,
                 "BBC (Settled Deposit)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBC of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class SettledDeposit (settled deposit) through the property hasPipeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBC of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class RelativeDepositDepth (relative deposit depth) through the property hasQuantification and the class SettledDeposit (settled deposit) through the property hasPipeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#BBC_A
@@ -2839,11 +3006,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeOperationDamage ;
                        owl:someValuesFrom :IngressOfSoil
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrossSectionReduction
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BBD" ;
      rdfs:label "BBD (Eindringen von Bodenmaterial)"@de ,
                 "BBD (Ingress Of Soil)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBD of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class IngressOfSoil (ingress of soil) through the property hasPipeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBD of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IngressOfSoil (ingress of soil) through the property hasPipeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#BBD_A
@@ -2961,11 +3132,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeOperationDamage ;
                        owl:someValuesFrom :Obstacle
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrossSectionReduction
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BBE" ;
      rdfs:label "BBE (Andere Hindernisse)"@de ,
                 "BBE (Obstacle)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBE of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Obstacle (obstacle) through the property hasPipeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBE of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class Obstacle (obstacle) through the property hasPipeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#BBE_A
@@ -3285,11 +3460,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeOperationDamage ;
                        owl:someValuesFrom :Vermin
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :AnimalCount
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BBH" ;
      rdfs:label "BBH (Ungeziefer)"@de ,
                 "BBH (Vermin)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBH of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Vermin (vermin) through the property hasPipeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BBH of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AnimalCount (animal count) through the property hasQuantification and the class Vermin (vermin) through the property hasPipeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#BBH1_A
@@ -3449,11 +3628,19 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeInventoryFeature ;
                        owl:someValuesFrom :Connection
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ConnectionHeight
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ConnectionWidth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BCA" ;
      rdfs:label "BCA (Anschluss)"@de ,
                 "BCA (Connection)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCA of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class Connection (connection) through the property hasPipeInventoryFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCA of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class Connection (connection) through the property hasPipeInventoryFeature, the class ConnectionHeight (connection height) through the property hasQuantification and the class ConnectionWidth (connection width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BCA1_A
@@ -3841,11 +4028,15 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeInventoryFeature ;
                        owl:someValuesFrom :SewerCurvature
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :DeviationAngle
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BCC" ;
      rdfs:label "BCC (Krümmung der Leitung)"@de ,
                 "BCC (Sewer Curvature)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class DeviationAngle (deviation angle) through the property hasQuantification and the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature."@en .
 
 
 ###  https://w3id.org/sdco#BCC1_A
@@ -3948,8 +4139,7 @@ Circumferntial Location: Should be recorded""" ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BCD" ;
      rdfs:label "BCD (Art des Knotens)"@de ,
                 "BCD (Node Type)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCD of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCD of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en .
 
 
 ###  https://w3id.org/sdco#BCD_A
@@ -4083,7 +4273,12 @@ Circumferntial Location: Should be recorded""" ;
        owl:equivalentClass [ owl:intersectionOf ( :BCD
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "X"
+                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                         owl:onDatatype xsd:string ;
+                                                                         owl:withRestrictions ( [ xsd:pattern "X.*"
+                                                                                                ]
+                                                                                              )
+                                                                       ]
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -4096,7 +4291,8 @@ Circumferntial Location: Should be recorded""" ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code BCD, characterization 1 = X" ;
        rdfs:label "BCD Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"@de ,
                   "BCD char1=X (Special Node Type)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCD whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCD whose first characterization starts with X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType."@en ;
+       <http://www.w3.org/2004/02/skos/core#scopeNote> "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#BCD_Z
@@ -4134,8 +4330,7 @@ Circumferntial Location: Should be recorded""" ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BCE" ;
      rdfs:label "BCE (Art des Knotens)"@de ,
                 "BCE (Node Type)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCE of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BCE of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature."@en .
 
 
 ###  https://w3id.org/sdco#BCE_A
@@ -4269,7 +4464,12 @@ Circumferntial Location: Should be recorded""" ;
        owl:equivalentClass [ owl:intersectionOf ( :BCE
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "X"
+                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                         owl:onDatatype xsd:string ;
+                                                                         owl:withRestrictions ( [ xsd:pattern "X.*"
+                                                                                                ]
+                                                                                              )
+                                                                       ]
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -4282,7 +4482,8 @@ Circumferntial Location: Should be recorded""" ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code BCE, characterization 1 = X" ;
        rdfs:label "BCE Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)"@de ,
                   "BCE char1=X (Special Node Type)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCE whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code BCE whose first characterization starts with X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType."@en ;
+       <http://www.w3.org/2004/02/skos/core#scopeNote> "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#BCE_Z
@@ -4591,6 +4792,10 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :WaterLevel
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :RelativeWaterLevel
                      ] ;
      rdfs:comment "Records how high the water stands above the pipe invert. The characterization describes the water: clear with the invert visible (A), code B no longer in use, cloudy (C), discoloured (D), or both cloudy and discoloured (E)." ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BDD" ;
@@ -4717,6 +4922,10 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :FlowFromIncomingPipe
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :RelativeWaterLevel
                      ] ;
      rdfs:comment "Flow from incoming pipe. Describes the water arriving through a connection; a connection code (BCA) must be recorded as well. Characterization: clear with the connection invert visible (A), code B no longer in use, cloudy (C), discoloured (D), cloudy and discoloured (E). If the incoming flow cannot be seen because the main pipe is running too full, the code YY applies." ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BDE" ;
@@ -4927,11 +5136,19 @@ Circumferntial Location: Should be recorded""" ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasPipeFeature ;
                        owl:someValuesFrom :AtmosphereWithin
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :GasConcentration
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :GasPercentage
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code BDF" ;
      rdfs:label "BDF (Atmosphere Within)"@en ,
                 "BDF (Atmosphäre in der Leitung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BDF of DIN EN 13508-2. It belongs to the category pipe other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasPipeFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code BDF of DIN EN 13508-2. It belongs to the category pipe other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasPipeFeature, the class GasConcentration (gas concentration) through the property hasQuantification and the class GasPercentage (gas percentage) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#BDF_A
@@ -5202,6 +5419,20 @@ Created for code DCA (Connection Type, Node Inventory Code), char2."""@en ;
                   "Bruch"@de .
 
 
+###  https://w3id.org/sdco#BreakLength
+:BreakLength rdf:type owl:Class ;
+             rdfs:subClassOf :Quantification ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                               owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                             ] ;
+             rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAC quantification; Table 10, DAC quantification" ;
+             rdfs:label "Break Length"@en ,
+                        "Länge des Bruchs oder Einsturzes"@de ;
+             <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the break length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAC and DAC."@en ;
+             :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#BreakOrCollapse
 :BreakOrCollapse rdf:type owl:Class ;
                  rdfs:subClassOf :StructuralDefect ;
@@ -5256,6 +5487,20 @@ Created for code DCA (Connection Type, Node Inventory Code), char2."""@en ;
                             <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the codes BBE_H and DBE_H."@en .
 
 
+###  https://w3id.org/sdco#BulgeDepth
+:BulgeDepth rdf:type owl:Class ;
+            rdfs:subClassOf :Quantification ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                              owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                            ] ;
+            rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK quantification; Table 10, DAK quantification" ;
+            rdfs:label "Beulentiefe"@de ,
+                       "Bulge Depth"@en ;
+            <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the bulge depth, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAK1_F and DAK1_F."@en ;
+            :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#CameraUnderwater
 :CameraUnderwater rdf:type owl:Class ;
                   rdfs:subClassOf :Cause ;
@@ -5295,6 +5540,17 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                     "Gerinne"@de .
 
 
+###  https://w3id.org/sdco#ChannelHeight
+:ChannelHeight rdf:type owl:Class ;
+               rdfs:subClassOf :Quantification ;
+               rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI quantification" ;
+               rdfs:label "Channel Height"@en ,
+                          "Gerinnehöhe"@de ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the channel height, with no unit stated by the standard, recorded in hasQuantification2. Recorded for the code DCI."@en ;
+               <http://www.w3.org/2004/02/skos/core#scopeNote> "The standard states no unit for this value, so SDCO assigns none."@en ;
+               :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
+
+
 ###  https://w3id.org/sdco#ChannelInBenching
 :ChannelInBenching rdf:type owl:Class ;
                    rdfs:subClassOf :Benching ;
@@ -5302,6 +5558,17 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                    rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCA char2 (A); Figure 6" ;
                    rdfs:label "Channel In Benching"@en ,
                               "Gerinne im Auftritt"@de .
+
+
+###  https://w3id.org/sdco#ChannelWidth
+:ChannelWidth rdf:type owl:Class ;
+              rdfs:subClassOf :Quantification ;
+              rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCI quantification" ;
+              rdfs:label "Channel Width"@en ,
+                         "Gerinnebreite"@de ;
+              <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the channel width, with no unit stated by the standard, recorded in hasQuantification1. Recorded for the code DCI."@en ;
+              <http://www.w3.org/2004/02/skos/core#scopeNote> "The standard states no unit for this value, so SDCO assigns none."@en ;
+              :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#Chemical
@@ -5539,6 +5806,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                              <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCG2_A."@en .
 
 
+###  https://w3id.org/sdco#ConnectionHeight
+:ConnectionHeight rdf:type owl:Class ;
+                  rdfs:subClassOf :Quantification ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                    owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                  ] ;
+                  rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCA quantification; Table 12, DCG quantification" ;
+                  rdfs:label "Connection Height"@en ,
+                             "Höhe des Anschlussrohrs"@de ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the connection height, unit millimetre, recorded in hasQuantification1. Recorded for the codes BCA and DCG."@en ;
+                  :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#ConnectionNotEvident
 :ConnectionNotEvident rdf:type owl:Class ;
                       rdfs:subClassOf :PipeConnection ;
@@ -5546,6 +5827,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                       rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BCA char1 (G)" ;
                       rdfs:label "Connection Not Evident"@en ,
                                  "Unbekannter Anschluss"@de .
+
+
+###  https://w3id.org/sdco#ConnectionWidth
+:ConnectionWidth rdf:type owl:Class ;
+                 rdfs:subClassOf :Quantification ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                   owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                 ] ;
+                 rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCA quantification; Table 12, DCG quantification" ;
+                 rdfs:label "Breite des Anschlussrohrs"@de ,
+                            "Connection Width"@en ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the connection width, unit millimetre, recorded in hasQuantification2. Recorded for the codes BCA and DCG."@en ;
+                 :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
 
 
 ###  https://w3id.org/sdco#ContinuationFlowControl
@@ -5639,6 +5934,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DAR_G."@en .
 
 
+###  https://w3id.org/sdco#CoverLevelDifference
+:CoverLevelDifference rdf:type owl:Class ;
+                      rdfs:subClassOf :Quantification ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                        owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                      ] ;
+                      rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAR quantification" ;
+                      rdfs:label "Cover Level Difference"@en ,
+                                 "Höhenunterschied der Abdeckung zur Geländeoberfläche"@de ;
+                      <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the cover level difference, unit millimetre, recorded in hasQuantification1. Recorded for the codes DAR_G and DAR_H."@en ;
+                      :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#CrackFissure
 :CrackFissure rdf:type owl:Class ;
               rdfs:subClassOf :Fissure ;
@@ -5666,6 +5975,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                                       "Riss, Spalt oder Schweißnahtschaden"@de .
 
 
+###  https://w3id.org/sdco#CrackWidth
+:CrackWidth rdf:type owl:Class ;
+            rdfs:subClassOf :Quantification ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                              owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                            ] ;
+            rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAB quantification; Table 10, DAB quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification" ;
+            rdfs:label "Crack Width"@en ,
+                       "Rissbreite"@de ;
+            <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the crack width, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAB, BAK1_I, BAL1_G, DAB, DAK1_I and DAL_G."@en ;
+            :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#CrossSection
 :CrossSection rdf:type owl:Class ;
               rdfs:subClassOf :Inventory ;
@@ -5673,6 +5996,48 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
               rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO" ;
               rdfs:label "Cross Section"@en ,
                          "Querschnitt"@de .
+
+
+###  https://w3id.org/sdco#CrossSectionLength
+:CrossSectionLength rdf:type owl:Class ;
+                    rdfs:subClassOf :Quantification ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                      owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                    ] ;
+                    rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" ;
+                    rdfs:label "Cross Section Length"@en ,
+                               "Länge des Querschnitts"@de ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the cross section length, unit millimetre, recorded in hasQuantification1. Recorded for the code DCO."@en ;
+                    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#CrossSectionReduction
+:CrossSectionReduction rdf:type owl:Class ;
+                       rdfs:subClassOf :Quantification ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                         owl:hasValue <http://qudt.org/vocab/unit/PERCENT>
+                                       ] ;
+                       rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI quantification; Table 10, DAI quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification; Table 5, BBA quantification; Table 5, BBB quantification; Table 5, BBD quantification; Table 5, BBE quantification" ;
+                       rdfs:label "Cross Section Reduction"@en ,
+                                  "Querschnittsminderung"@de ;
+                       <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the cross section reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAI1_Z, BAK1_A, BAK1_D, BAK1_E, BAK1_Z, BAL1_C and 14 more."@en ;
+                       :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#CrossSectionWidth
+:CrossSectionWidth rdf:type owl:Class ;
+                   rdfs:subClassOf :Quantification ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                     owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                   ] ;
+                   rdfs:isDefinedBy "DIN EN 13508-2, Table 12, DCO quantification" ;
+                   rdfs:label "Breite des Querschnitts"@de ,
+                              "Cross Section Width"@en ;
+                   <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the cross section width, unit millimetre, recorded in hasQuantification2. Recorded for the code DCO."@en ;
+                   :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
 
 
 ###  https://w3id.org/sdco#DAA
@@ -5685,11 +6050,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
                        owl:someValuesFrom :Deformation
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :DimensionReduction
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAA" ;
      rdfs:label "DAA (Deformation)"@en ,
                 "DAA (Verformung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAA_A
@@ -5745,11 +6114,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
                        owl:someValuesFrom :Fissure
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrackWidth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAB" ;
      rdfs:label "DAB (Fissure)"@en ,
                 "DAB (Rissbildung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAB of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Fissure (fissure) through the property hasNodeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAB of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class CrackWidth (crack width) through the property hasQuantification and the class Fissure (fissure) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAB1_A
@@ -5930,11 +6303,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
                        owl:someValuesFrom :BreakOrCollapse
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :BreakLength
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAC" ;
      rdfs:label "DAC (Break Or Collapse)"@en ,
                 "DAC (Bruch/Einsturz)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAC of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasNodeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAC of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class BreakLength (break length) through the property hasQuantification and the class BreakOrCollapse (break or collapse) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAC_A
@@ -6135,11 +6512,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
                        owl:someValuesFrom :MissingMortar
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :MissingMortarDepth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAE" ;
      rdfs:label "DAE (Fehlender Mörtel)"@de ,
                 "DAE (Missing Mortar)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage and the class MissingMortarDepth (missing mortar depth) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAF
@@ -6547,11 +6928,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
                        owl:someValuesFrom :IntrudingConnection
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :IntrusionLength
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAG" ;
      rdfs:label "DAG (Einragender Anschluss)"@de ,
                 "DAG (Intruding Connection)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAG of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasNodeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAG of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasNodeFabricDamage and the class IntrusionLength (intrusion length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAH
@@ -6750,11 +7135,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :IntrudingOtherSealant
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAI, characterization 1 = Z" ;
         rdfs:label "DAI Charakterisierung 1=Z (Andere einragende Dichtungsart)"@de ,
                    "DAI char1=Z (Intruding Other Sealant)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAI whose first characterization is Z. It is linked to the class IntrudingOtherSealant (intruding other sealant) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAI whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IntrudingOtherSealant (intruding other sealant) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAI2_A
@@ -6837,8 +7226,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAJ" ;
      rdfs:label "DAJ (Displaced Joint)"@en ,
                 "DAJ (Verschobene Verbindung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAJ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasNodeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAJ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAJ_A
@@ -6855,11 +7243,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasDamageOrientation ;
                          owl:someValuesFrom :Vertical
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :DisplacementLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAJ, characterization 1 = A" ;
        rdfs:label "DAJ Charakterisierung 1=A (Vertikaler Verlauf)"@de ,
                   "DAJ char1=A (Vertical)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAJ whose first characterization is A. It is linked to the class Vertical (vertical) through the property hasDamageOrientation."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAJ whose first characterization is A. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Vertical (vertical) through the property hasDamageOrientation."@en .
 
 
 ###  https://w3id.org/sdco#DAJ_B
@@ -6876,11 +7268,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasDamageOrientation ;
                          owl:someValuesFrom :Horizontal
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :DisplacementLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAJ, characterization 1 = B" ;
        rdfs:label "DAJ Charakterisierung 1=B (Horizontaler Verlauf)"@de ,
                   "DAJ char1=B (Horizontal)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAJ whose first characterization is B. It is linked to the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAJ whose first characterization is B. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Horizontal (horizontal) through the property hasDamageOrientation."@en .
 
 
 ###  https://w3id.org/sdco#DAJ_C
@@ -6897,11 +7293,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasDamageOrientation ;
                          owl:someValuesFrom :Angular
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :DisplacementLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAJ, characterization 1 = C" ;
        rdfs:label "DAJ Charakterisierung 1=C (Verlauf im Winkel)"@de ,
                   "DAJ char1=C (Angular)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation and the class DisplacementLength (displacement length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAK
@@ -6918,8 +7318,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAK" ;
      rdfs:label "DAK (Feststellung der Innenauskleidung)"@de ,
                 "DAK (Lining)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAK of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Lining (lining) through the property hasNodeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAK of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Lining (lining) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_A
@@ -6936,11 +7335,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :DetachedLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = A" ;
         rdfs:label "DAK Charakterisierung 1=A (Abgelöste Innenauskleidung)"@de ,
                    "DAK char1=A (Detached Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is A. It is linked to the class DetachedLining (detached lining) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is A. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class DetachedLining (detached lining) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_B
@@ -6999,11 +7402,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :WrinkledLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = D" ;
         rdfs:label "DAK Charakterisierung 1=D (Auskleidung mit Falten)"@de ,
                    "DAK char1=D (Wrinkled Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is D. It is linked to the class WrinkledLining (wrinkled lining) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is D. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class WrinkledLining (wrinkled lining) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_E
@@ -7020,11 +7427,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :BlisteredOrInternalBulgeLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = E" ;
         rdfs:label "DAK Charakterisierung 1=E (Auskleidung mit Blasen oder Beulen nach innen)"@de ,
                    "DAK char1=E (Blistered Or Internal Bulge Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasNodeFabricDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_F
@@ -7041,11 +7452,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :ExternalBulgeLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :BulgeDepth
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = F" ;
         rdfs:label "DAK Charakterisierung 1=F (Auskleidung mit Beulen außen)"@de ,
                    "DAK char1=F (External Bulge Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is F. It is linked to the class ExternalBulgeLining (external bulge lining) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is F. It is linked to the class BulgeDepth (bulge depth) through the property hasQuantification and the class ExternalBulgeLining (external bulge lining) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_G
@@ -7104,11 +7519,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :CrackOrSplitOrWeldFailure
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrackWidth
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = I" ;
         rdfs:label "DAK Charakterisierung 1=I (Riss, Spalt oder Schweißnahtschaden)"@de ,
                    "DAK char1=I (Crack Or Split Or Weld Failure)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasNodeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_J
@@ -7125,11 +7544,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :HoleInLining
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :HoleLength
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = J" ;
         rdfs:label "DAK Charakterisierung 1=J (Loch in der Auskleidung)"@de ,
                    "DAK char1=J (Hole In Lining)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasNodeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAK1_K
@@ -7230,11 +7653,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :hasNodeFabricDamage ;
                           owl:someValuesFrom :OtherLiningDefect
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasQuantification ;
+                          owl:someValuesFrom :CrossSectionReduction
                         ] ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DAK, characterization 1 = Z" ;
         rdfs:label "DAK Charakterisierung 1=Z (Anderer Auskleidungsschaden)"@de ,
                    "DAK char1=Z (Other Lining Defect)"@en ;
-        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is Z. It is linked to the class OtherLiningDefect (other lining defect) through the property hasNodeFabricDamage."@en .
+        <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAK whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherLiningDefect (other lining defect) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAK2_A
@@ -7335,8 +7762,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAL" ;
      rdfs:label "DAL (Defective Repair)"@en ,
                 "DAL (Schadhafte Reparatur)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAL of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveRepair (defective repair) through the property hasNodeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAL of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveRepair (defective repair) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAL_A
@@ -7353,11 +7779,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :MissingWallDefectiveRepair
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :HoleLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = A" ;
        rdfs:label "DAL Charakterisierung 1=A (Schadhafte Reparatur mit fehlender Wand)"@de ,
                   "DAL char1=A (Missing Wall Defective Repair)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is A. It is linked to the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is A. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAL_B
@@ -7374,11 +7804,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :PatchSealingDefectiveRepair
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :HoleLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = B" ;
        rdfs:label "DAL Charakterisierung 1=B (Schadhafte Abdichtung eines Loches)"@de ,
                   "DAL char1=B (Patch Sealing Defective Repair)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is B. It is linked to the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is B. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAL_C
@@ -7395,11 +7829,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :RepairMaterialSeparated
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :CrossSectionReduction
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = C" ;
        rdfs:label "DAL Charakterisierung 1=C (Abgelöster Reparaturwerkstoff)"@de ,
                   "DAL char1=C (Repair Material Separated)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is C. It is linked to the class RepairMaterialSeparated (repair material separated) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is C. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class RepairMaterialSeparated (repair material separated) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAL_D
@@ -7416,11 +7854,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :MissingRepairMaterial
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :HoleLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = D" ;
        rdfs:label "DAL Charakterisierung 1=D (Fehlender Reparaturwerkstoff)"@de ,
                   "DAL char1=D (Missing Repair Material)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is D. It is linked to the class MissingRepairMaterial (missing repair material) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is D. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingRepairMaterial (missing repair material) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAL_E
@@ -7437,11 +7879,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :ExcessRepairMaterial
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :CrossSectionReduction
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = E" ;
        rdfs:label "DAL Charakterisierung 1=E (Überschüssiger Reparaturwerkstoff)"@de ,
                   "DAL char1=E (Excess Repair Material)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is E. It is linked to the class ExcessRepairMaterial (excess repair material) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is E. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class ExcessRepairMaterial (excess repair material) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAL_F
@@ -7458,11 +7904,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :HoleInRepairMaterial
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :HoleLength
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = F" ;
        rdfs:label "DAL Charakterisierung 1=F (Loch im Reparaturwerkstoff)"@de ,
                   "DAL char1=F (Hole In Repair Material)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasNodeFabricDamage and the class HoleLength (hole length) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAL_G
@@ -7479,11 +7929,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :CrackInRepairMaterial
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :CrackWidth
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = G" ;
        rdfs:label "DAL Charakterisierung 1=G (Riss im Reparaturwerkstoff)"@de ,
                   "DAL char1=G (Crack In Repair Material)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasNodeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAL_Z
@@ -7500,11 +7954,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :OtherDefectiveRepair
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :CrossSectionReduction
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAL, characterization 1 = Z" ;
        rdfs:label "DAL Charakterisierung 1=Z (Andere schadhafte Reparatur)"@de ,
                   "DAL char1=Z (Other Defective Repair)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is Z. It is linked to the class OtherDefectiveRepair (other defective repair) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAL whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherDefectiveRepair (other defective repair) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAM
@@ -7648,11 +8106,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFabricDamage ;
                        owl:someValuesFrom :DefectiveStepOrLadder
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :DefectiveStepCount
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAQ" ;
      rdfs:label "DAQ (Defective Step Or Ladder)"@en ,
                 "DAQ (Schadhafte Steighilfen)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAQ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveStepOrLadder (defective step or ladder) through the property hasNodeFabricDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAQ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveStepCount (defective step count) through the property hasQuantification and the class DefectiveStepOrLadder (defective step or ladder) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAQ_A
@@ -7921,8 +8383,7 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DAR" ;
      rdfs:label "DAR (Defective Cover Or Frame)"@en ,
                 "DAR (Schäden an Abdeckung oder Rahmen)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAR of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveCoverOrFrame (defective cover or frame) through the property hasNodeFabricDamage."@en ;
-     <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DAR of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveCoverOrFrame (defective cover or frame) through the property hasNodeFabricDamage."@en .
 
 
 ###  https://w3id.org/sdco#DAR_A
@@ -8065,11 +8526,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :CoverBelowSurfaceLevel
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :CoverLevelDifference
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAR, characterization 1 = G" ;
        rdfs:label "DAR Charakterisierung 1=G (Abdeckung unterhalb der Geländeoberfläche)"@de ,
                   "DAR char1=G (Cover Below Surface Level)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAR whose first characterization is G. It is linked to the class CoverBelowSurfaceLevel (cover below surface level) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAR whose first characterization is G. It is linked to the class CoverBelowSurfaceLevel (cover below surface level) through the property hasNodeFabricDamage and the class CoverLevelDifference (cover level difference) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAR_H
@@ -8086,11 +8551,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                        [ rdf:type owl:Restriction ;
                          owl:onProperty :hasNodeFabricDamage ;
                          owl:someValuesFrom :CoverAboveSurfaceLevel
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasQuantification ;
+                         owl:someValuesFrom :CoverLevelDifference
                        ] ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DAR, characterization 1 = H" ;
        rdfs:label "DAR Charakterisierung 1=H (Abdeckung oberhalb der Geländeoberfläche)"@de ,
                   "DAR char1=H (Cover Above Surface Level)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAR whose first characterization is H. It is linked to the class CoverAboveSurfaceLevel (cover above surface level) through the property hasNodeFabricDamage."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DAR whose first characterization is H. It is linked to the class CoverAboveSurfaceLevel (cover above surface level) through the property hasNodeFabricDamage and the class CoverLevelDifference (cover level difference) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DAR_Z
@@ -8204,11 +8673,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeOperationDamage ;
                        owl:someValuesFrom :AttachedDeposits
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :DepositThickness
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DBB" ;
      rdfs:label "DBB (Anhaftende Stoffe)"@de ,
                 "DBB (Attached Deposits)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBB of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AttachedDeposits (attached deposits) through the property hasNodeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBB of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AttachedDeposits (attached deposits) through the property hasNodeOperationDamage and the class DepositThickness (deposit thickness) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DBB_A
@@ -8305,11 +8778,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeOperationDamage ;
                        owl:someValuesFrom :SettledDeposit
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :DepositDepth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DBC" ;
      rdfs:label "DBC (Ablagerungen)"@de ,
                 "DBC (Settled Deposit)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBC of DIN EN 13508-2. It belongs to the category node operation and is linked to the class SettledDeposit (settled deposit) through the property hasNodeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBC of DIN EN 13508-2. It belongs to the category node operation and is linked to the class DepositDepth (deposit depth) through the property hasQuantification and the class SettledDeposit (settled deposit) through the property hasNodeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#DBC_A
@@ -8423,11 +8900,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeOperationDamage ;
                        owl:someValuesFrom :Obstacle
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ObstacleDimension
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DBE" ;
      rdfs:label "DBE (Andere Hindernisse)"@de ,
                 "DBE (Obstacle)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBE of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Obstacle (obstacle) through the property hasNodeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBE of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Obstacle (obstacle) through the property hasNodeOperationDamage and the class ObstacleDimension (obstacle dimension) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DBE_A
@@ -8810,11 +9291,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeOperationDamage ;
                        owl:someValuesFrom :Vermin
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :AnimalCount
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DBH" ;
      rdfs:label "DBH (Ungeziefer)"@de ,
                 "DBH (Vermin)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBH of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Vermin (vermin) through the property hasNodeOperationDamage."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DBH of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AnimalCount (animal count) through the property hasQuantification and the class Vermin (vermin) through the property hasNodeOperationDamage."@en .
 
 
 ###  https://w3id.org/sdco#DBH1_A
@@ -9407,11 +9892,19 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeInventoryFeature ;
                        owl:someValuesFrom :ConnectingPipeline
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ConnectionHeight
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ConnectionWidth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DCG" ;
      rdfs:label "DCG (Anschlussleitung)"@de ,
                 "DCG (Connecting Pipeline)"@en ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCG of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class ConnectingPipeline (connecting pipeline) through the property hasNodeInventoryFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCG of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class ConnectingPipeline (connecting pipeline) through the property hasNodeInventoryFeature, the class ConnectionHeight (connection height) through the property hasQuantification and the class ConnectionWidth (connection width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DCG1_A
@@ -9545,7 +10038,12 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
         owl:equivalentClass [ owl:intersectionOf ( :DCG
                                                    [ rdf:type owl:Restriction ;
                                                      owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                     owl:hasValue "X"
+                                                     owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                          owl:onDatatype xsd:string ;
+                                                                          owl:withRestrictions ( [ xsd:pattern "X.*"
+                                                                                                 ]
+                                                                                               )
+                                                                        ]
                                                    ]
                                                  ) ;
                               rdf:type owl:Class
@@ -9558,7 +10056,8 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
         rdfs:comment "If prefixed with X, then local section defined by the employing authority." ;
         rdfs:isDefinedBy "DIN EN 13508-2, main code DCG, characterization 1 = X" ;
         rdfs:label "DCG Charakterisierung 1=X (Vom Auftraggeber definierte Anschlussleitung)"@de ,
-                   "DCG char1=X (Locally Defined Connecting Pipeline)"@en .
+                   "DCG char1=X (Locally Defined Connecting Pipeline)"@en ;
+        <http://www.w3.org/2004/02/skos/core#scopeNote> "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#DCG1_Z
@@ -9735,11 +10234,19 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeInventoryFeature ;
                        owl:someValuesFrom :Channel
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ChannelHeight
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :ChannelWidth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DCI" ;
      rdfs:label "DCI (Channel)"@en ,
                 "DCI (Gerinne)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature, the class ChannelHeight (channel height) through the property hasQuantification and the class ChannelWidth (channel width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DCI1_A
@@ -10617,11 +11124,19 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeInventoryFeature ;
                        owl:someValuesFrom :CrossSection
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrossSectionLength
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :CrossSectionWidth
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DCO" ;
      rdfs:label "DCO (Cross Section)"@en ,
                 "DCO (Querschnitt)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature, the class CrossSectionLength (cross section length) through the property hasQuantification and the class CrossSectionWidth (cross section width) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DCO_A
@@ -10671,7 +11186,12 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        owl:equivalentClass [ owl:intersectionOf ( :DCO
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty <https://w3id.org/m150-onto#hasCharacterization1> ;
-                                                    owl:hasValue "X"
+                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                         owl:onDatatype xsd:string ;
+                                                                         owl:withRestrictions ( [ xsd:pattern "X.*"
+                                                                                                ]
+                                                                                              )
+                                                                       ]
                                                   ]
                                                 ) ;
                              rdf:type owl:Class
@@ -10684,7 +11204,8 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
        rdfs:isDefinedBy "DIN EN 13508-2, main code DCO, characterization 1 = X" ;
        rdfs:label "DCO Charakterisierung 1=X (Vom Auftraggeber definierter Querschnitt)"@de ,
                   "DCO char1=X (Locally Defined Cross Section)"@en ;
-       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCO whose first characterization is X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en .
+       <http://www.w3.org/2004/02/skos/core#definition> "Condition report with the main code DCO whose first characterization starts with X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature."@en ;
+       <http://www.w3.org/2004/02/skos/core#scopeNote> "Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO."@en .
 
 
 ###  https://w3id.org/sdco#DCO_Z
@@ -10954,11 +11475,15 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFeature ;
                        owl:someValuesFrom :FlowFromIncomingPipe
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :RelativeWaterLevel
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DDE" ;
      rdfs:label "DDE (Flow From Incoming Pipe)"@en ,
                 "DDE (Zufluss aus einem Anschluss)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DDE of DIN EN 13508-2. It belongs to the category node other and is linked to the class FlowFromIncomingPipe (flow from incoming pipe) through the property hasNodeFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DDE of DIN EN 13508-2. It belongs to the category node other and is linked to the class FlowFromIncomingPipe (flow from incoming pipe) through the property hasNodeFeature and the class RelativeWaterLevel (relative water level) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DDE1_A
@@ -11143,11 +11668,19 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                      [ rdf:type owl:Restriction ;
                        owl:onProperty :hasNodeFeature ;
                        owl:someValuesFrom :AtmosphereWithin
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :GasConcentration
+                     ] ,
+                     [ rdf:type owl:Restriction ;
+                       owl:onProperty :hasQuantification ;
+                       owl:someValuesFrom :GasPercentage
                      ] ;
      rdfs:isDefinedBy "DIN EN 13508-2, main code DDF" ;
      rdfs:label "DDF (Atmosphere Within)"@en ,
                 "DDF (Atmosphäre in der Leitung)"@de ;
-     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature."@en .
+     <http://www.w3.org/2004/02/skos/core#definition> "Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature, the class GasConcentration (gas concentration) through the property hasQuantification and the class GasPercentage (gas percentage) through the property hasQuantification."@en .
 
 
 ###  https://w3id.org/sdco#DDF_A
@@ -11463,6 +11996,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                   <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code DCN_B."@en .
 
 
+###  https://w3id.org/sdco#DefectiveStepCount
+:DefectiveStepCount rdf:type owl:Class ;
+                    rdfs:subClassOf :Quantification ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                      owl:hasValue <http://qudt.org/vocab/unit/NUM>
+                                    ] ;
+                    rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAQ quantification" ;
+                    rdfs:label "Anzahl schadhafter Steighilfen"@de ,
+                               "Defective Step Count"@en ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the defective step count, unit number (count), recorded in hasQuantification1. Recorded for the code DAQ."@en ;
+                    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#DefectiveStepOrLadder
 :DefectiveStepOrLadder rdf:type owl:Class ;
                        rdfs:subClassOf :StructuralDefect ;
@@ -11490,6 +12037,34 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                         "Verformung"@de .
 
 
+###  https://w3id.org/sdco#DepositDepth
+:DepositDepth rdf:type owl:Class ;
+              rdfs:subClassOf :Quantification ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                              ] ;
+              rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBC quantification" ;
+              rdfs:label "Ablagerungshöhe"@de ,
+                         "Deposit Depth"@en ;
+              <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the deposit depth, unit millimetre, recorded in hasQuantification1. Recorded for the code DBC."@en ;
+              :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#DepositThickness
+:DepositThickness rdf:type owl:Class ;
+                  rdfs:subClassOf :Quantification ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                    owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                  ] ;
+                  rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBB quantification" ;
+                  rdfs:label "Deposit Thickness"@en ,
+                             "Stärke der anhaftenden Stoffe"@de ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the deposit thickness, unit millimetre, recorded in hasQuantification1. Recorded for the code DBB."@en ;
+                  :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#DetachedLining
 :DetachedLining rdf:type owl:Class ;
                 rdfs:subClassOf :Lining ;
@@ -11497,6 +12072,34 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                 rdfs:label "Abgelöste Innenauskleidung"@de ,
                            "Detached Lining"@en ;
                 <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the codes BAK1_A and DAK1_A."@en .
+
+
+###  https://w3id.org/sdco#DeviationAngle
+:DeviationAngle rdf:type owl:Class ;
+                rdfs:subClassOf :Quantification ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                  owl:hasValue <http://qudt.org/vocab/unit/DEG>
+                                ] ;
+                rdfs:isDefinedBy "DIN EN 13508-2, Table 6, BCC quantification" ;
+                rdfs:label "Deviation Angle"@en ,
+                           "Winkel der Richtungsänderung"@de ;
+                <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the deviation angle, unit degree, recorded in hasQuantification1. Recorded for the code BCC."@en ;
+                :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#DimensionReduction
+:DimensionReduction rdf:type owl:Class ;
+                    rdfs:subClassOf :Quantification ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                      owl:hasValue <http://qudt.org/vocab/unit/PERCENT>
+                                    ] ;
+                    rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAA quantification; Table 10, DAA quantification" ;
+                    rdfs:label "Abmessungsminderung"@de ,
+                               "Dimension Reduction"@en ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the dimension reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAA and DAA."@en ;
+                    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#DiscoloredLining
@@ -11542,6 +12145,34 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                       rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAI char2 (A); Table 10, DAI char2 (A)" ;
                       rdfs:label "Displaced Sealing Ring"@en ,
                                  "Verschobener Dichtring"@de .
+
+
+###  https://w3id.org/sdco#DisplacementAngle
+:DisplacementAngle rdf:type owl:Class ;
+                   rdfs:subClassOf :Quantification ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                     owl:hasValue <http://qudt.org/vocab/unit/DEG>
+                                   ] ;
+                   rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ quantification" ;
+                   rdfs:label "Displacement Angle"@en ,
+                              "Winkel der Verschiebung"@de ;
+                   <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the displacement angle, unit degree, recorded in hasQuantification1. Recorded for the code BAJ_C."@en ;
+                   :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#DisplacementLength
+:DisplacementLength rdf:type owl:Class ;
+                    rdfs:subClassOf :Quantification ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                      owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                    ] ;
+                    rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAJ quantification; Table 10, DAJ quantification" ;
+                    rdfs:label "Displacement Length"@en ,
+                               "Länge der Verschiebung"@de ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the displacement length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAJ_A, BAJ_B, DAJ_A, DAJ_B and DAJ_C."@en ;
+                    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#Down
@@ -11769,6 +12400,34 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                           "Gap Connection"@en .
 
 
+###  https://w3id.org/sdco#GasConcentration
+:GasConcentration rdf:type owl:Class ;
+                  rdfs:subClassOf :Quantification ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                    owl:hasValue <http://qudt.org/vocab/unit/PPM>
+                                  ] ;
+                  rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF quantification; Table 13, DDF quantification" ;
+                  rdfs:label "Gas Concentration"@en ,
+                             "Gaskonzentration"@de ;
+                  <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the gas concentration, unit parts per million, recorded in hasQuantification2. Recorded for the codes BDF and DDF."@en ;
+                  :recordedInField <https://w3id.org/m150-onto#hasQuantification2> .
+
+
+###  https://w3id.org/sdco#GasPercentage
+:GasPercentage rdf:type owl:Class ;
+               rdfs:subClassOf :Quantification ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                 owl:hasValue <http://qudt.org/vocab/unit/PERCENT>
+                               ] ;
+               rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDF quantification; Table 13, DDF quantification" ;
+               rdfs:label "Gas Percentage"@en ,
+                          "Prozentanteil des Gases"@de ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the gas percentage, unit percent, recorded in hasQuantification1. Recorded for the codes BDF and DDF."@en ;
+               :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#GateValveFlowControl
 :GateValveFlowControl rdf:type owl:Class ;
                       rdfs:subClassOf :FlowControl ;
@@ -11885,6 +12544,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                       rdfs:label "Hole In Repair Material"@en ,
                                  "Loch im Reparaturwerkstoff"@de ;
                       <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the codes BAL1_F and DAL_F."@en .
+
+
+###  https://w3id.org/sdco#HoleLength
+:HoleLength rdf:type owl:Class ;
+            rdfs:subClassOf :Quantification ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                              owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                            ] ;
+            rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification" ;
+            rdfs:label "Hole Length"@en ,
+                       "Lochlänge"@de ;
+            <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the hole length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAK1_J, BAL1_A, BAL1_B, BAL1_D, BAL1_F, DAK1_J and 4 more."@en ;
+            :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#HoleRepair
@@ -12220,6 +12893,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                                                 "Intruding Sealing Ring Below Centreline"@en .
 
 
+###  https://w3id.org/sdco#IntrusionLength
+:IntrusionLength rdf:type owl:Class ;
+                 rdfs:subClassOf :Quantification ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                   owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                 ] ;
+                 rdfs:isDefinedBy "DIN EN 13508-2, Table 10, DAG quantification" ;
+                 rdfs:label "Intrusion Length"@en ,
+                            "Länge des einragenden Anschlusses"@de ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the intrusion length, unit millimetre, recorded in hasQuantification1. Recorded for the code DAG."@en ;
+                 :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#Inventory
 :Inventory rdf:type owl:Class ;
            rdfs:subClassOf :Observation ;
@@ -12236,6 +12923,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                               rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBF char2 (B)" ;
                               rdfs:label "Infiltration am Anschluss im Sohlbereich"@de ,
                                          "Invert Connection Infiltration"@en .
+
+
+###  https://w3id.org/sdco#InvertDropDepth
+:InvertDropDepth rdf:type owl:Class ;
+                 rdfs:subClassOf :Quantification ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                   owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                 ] ;
+                 rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAD quantification" ;
+                 rdfs:label "Invert Drop Depth"@en ,
+                            "Maß der Sohlabsackung"@de ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the invert drop depth, unit millimetre, recorded in hasQuantification1. Recorded for the code BAD1_C."@en ;
+                 :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#Junction
@@ -12507,6 +13208,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                           "Missing Mortar"@en .
 
 
+###  https://w3id.org/sdco#MissingMortarDepth
+:MissingMortarDepth rdf:type owl:Class ;
+                    rdfs:subClassOf :Quantification ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                      owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                    ] ;
+                    rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAE quantification; Table 10, DAE quantification" ;
+                    rdfs:label "Missing Mortar Depth"@en ,
+                               "Tiefe des fehlenden Mörtels"@de ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the missing mortar depth, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAE and DAE."@en ;
+                    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
 ###  https://w3id.org/sdco#MissingRepairMaterial
 :MissingRepairMaterial rdf:type owl:Class ;
                        rdfs:subClassOf :DefectiveRepair ;
@@ -12711,6 +13426,20 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
           rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBE" ;
           rdfs:label "Andere Hindernisse"@de ,
                      "Obstacle"@en .
+
+
+###  https://w3id.org/sdco#ObstacleDimension
+:ObstacleDimension rdf:type owl:Class ;
+                   rdfs:subClassOf :Quantification ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                     owl:hasValue <http://qudt.org/vocab/unit/MilliM>
+                                   ] ;
+                   rdfs:isDefinedBy "DIN EN 13508-2, Table 11, DBE quantification" ;
+                   rdfs:label "Abmessung des Hindernisses"@de ,
+                              "Obstacle Dimension"@en ;
+                   <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the obstacle dimension, unit millimetre, recorded in hasQuantification1. Recorded for the code DBE."@en ;
+                   :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#Obstruction
@@ -13154,6 +13883,14 @@ Also to describe DDC InspectionTermination Reasons"""@en ;
                                <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the codes BBE_D and DBE_D."@en .
 
 
+###  https://w3id.org/sdco#Quantification
+:Quantification rdf:type owl:Class ;
+                rdfs:comment "A quantity of a condition report, such as a crack width: what is measured, in which unit, with a lower and an upper value."@en ;
+                rdfs:label "Quantification"@en ,
+                           "Quantifizierung"@de ;
+                <http://www.w3.org/2004/02/skos/core#scopeNote> "Not the bare decimal of M150-Onto: m150-onto:hasQuantification1 and hasQuantification2 only hold the recorded number. This class states what that number measures and, where the standard gives one, its unit."@en .
+
+
 ###  https://w3id.org/sdco#Radial
 :Radial rdf:type owl:Class ;
         rdfs:subClassOf :Orientation ;
@@ -13228,6 +13965,48 @@ An example:
                                     rdfs:label "Einragende Bewehrung"@de ,
                                                "Reinforcement Projecting From Surface"@en ;
                                     <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the codes BAF1_G and DAF1_G."@en .
+
+
+###  https://w3id.org/sdco#RelativeDepositDepth
+:RelativeDepositDepth rdf:type owl:Class ;
+                      rdfs:subClassOf :Quantification ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                        owl:hasValue <http://qudt.org/vocab/unit/PERCENT>
+                                      ] ;
+                      rdfs:isDefinedBy "DIN EN 13508-2, Table 5, BBC quantification" ;
+                      rdfs:label "Relative Ablagerungshöhe"@de ,
+                                 "Relative Deposit Depth"@en ;
+                      <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the relative deposit depth, unit percent, recorded in hasQuantification1. Recorded for the code BBC."@en ;
+                      :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#RelativeIntrusionLength
+:RelativeIntrusionLength rdf:type owl:Class ;
+                         rdfs:subClassOf :Quantification ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                           owl:hasValue <http://qudt.org/vocab/unit/PERCENT>
+                                         ] ;
+                         rdfs:isDefinedBy "DIN EN 13508-2, Table 4, BAG quantification" ;
+                         rdfs:label "Relative Intrusion Length"@en ,
+                                    "Relative Länge des einragenden Anschlusses"@de ;
+                         <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the relative intrusion length, unit percent, recorded in hasQuantification1. Recorded for the code BAG."@en ;
+                         :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
+
+
+###  https://w3id.org/sdco#RelativeWaterLevel
+:RelativeWaterLevel rdf:type owl:Class ;
+                    rdfs:subClassOf :Quantification ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty <http://qudt.org/schema/qudt/hasUnit> ;
+                                      owl:hasValue <http://qudt.org/vocab/unit/PERCENT>
+                                    ] ;
+                    rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDD quantification; Table 7, BDE quantification; Table 13, DDE quantification" ;
+                    rdfs:label "Relative Water Level"@en ,
+                               "Relativer Wasserstand"@de ;
+                    <http://www.w3.org/2004/02/skos/core#definition> "Quantity of a condition report: the relative water level, unit percent, recorded in hasQuantification1. Recorded for the codes BDD, BDE and DDE."@en ;
+                    :recordedInField <https://w3id.org/m150-onto#hasQuantification1> .
 
 
 ###  https://w3id.org/sdco#RepairMaterialSeparated
@@ -13714,6 +14493,35 @@ An example:
                                         rdfs:isDefinedBy "DIN EN 13508-2, Table 7, BDE char2 (A); Table 13, DDE char2 (A)" ;
                                         rdfs:label "Fehlanschluss: Schmutzwasser in Regenwasserleitung"@de ,
                                                    "Wrongly Connected Incoming Wastewater Pipe"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://qudt.org/vocab/unit/DEG
+<http://qudt.org/vocab/unit/DEG> rdf:type owl:NamedIndividual ;
+                                 rdfs:label "degree"@en .
+
+
+###  http://qudt.org/vocab/unit/MilliM
+<http://qudt.org/vocab/unit/MilliM> rdf:type owl:NamedIndividual ;
+                                    rdfs:label "millimetre"@en .
+
+
+###  http://qudt.org/vocab/unit/NUM
+<http://qudt.org/vocab/unit/NUM> rdf:type owl:NamedIndividual ;
+                                 rdfs:label "number (count)"@en .
+
+
+###  http://qudt.org/vocab/unit/PERCENT
+<http://qudt.org/vocab/unit/PERCENT> rdf:type owl:NamedIndividual ;
+                                     rdfs:label "percent"@en .
+
+
+###  http://qudt.org/vocab/unit/PPM
+<http://qudt.org/vocab/unit/PPM> rdf:type owl:NamedIndividual ;
+                                 rdfs:label "parts per million"@en .
 
 
 #################################################################

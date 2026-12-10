@@ -9,12 +9,13 @@
      xmlns:bibo="http://purl.org/ontology/bibo/"
      xmlns:foaf="http://xmlns.com/foaf/0.1/"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:sdco="https://w3id.org/sdco#"
      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
      xmlns:vann="http://purl.org/vocab/vann/"
      xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/sdco">
-        <owl:versionIRI rdf:resource="https://w3id.org/sdco/0.9.3"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/sdco/0.10.0"/>
         <owl:imports rdf:resource="https://w3id.org/m150-onto"/>
         <terms:bibliographicCitation>Jamora, L. (2026). Sewer Damage Classification Ontology (SDCO). Zenodo. https://doi.org/10.5281/zenodo.24705833</terms:bibliographicCitation>
         <terms:contributor>Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)</terms:contributor>
@@ -33,8 +34,8 @@
         <vann:preferredNamespaceUri>https://w3id.org/sdco#</vann:preferredNamespaceUri>
         <rdfs:comment xml:lang="en">An OWL ontology that formalizes the visual-inspection codes of DIN EN 13508-2 for drains and sewers as a damage-code class taxonomy. It complements M150-Onto, whose condition-report codes it gives semantic meaning.</rdfs:comment>
         <rdfs:label>Sewer Damage Classification Ontology</rdfs:label>
-        <owl:priorVersion rdf:resource="https://w3id.org/sdco/0.9.2"/>
-        <owl:versionInfo>0.9.3</owl:versionInfo>
+        <owl:priorVersion rdf:resource="https://w3id.org/sdco/0.9.3"/>
+        <owl:versionInfo>0.10.0</owl:versionInfo>
         <foaf:logo rdf:resource="https://l-jamora.github.io/sdco/logo.png"/>
     </owl:Ontology>
     
@@ -82,6 +83,17 @@
     
 
 
+    <!-- https://w3id.org/sdco#recordedInField -->
+
+
+    <owl:AnnotationProperty rdf:about="https://w3id.org/sdco#recordedInField">
+        <rdfs:comment xml:lang="en">On a quantity class: the M150-Onto property (hasQuantification1 or hasQuantification2) that holds its value.</rdfs:comment>
+        <rdfs:label xml:lang="de">erfasst im Feld</rdfs:label>
+        <rdfs:label xml:lang="en">recorded in field</rdfs:label>
+    </owl:AnnotationProperty>
+    
+
+
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
@@ -91,6 +103,15 @@
      -->
 
 
+    
+
+
+    <!-- http://qudt.org/schema/qudt/hasUnit -->
+
+
+    <owl:ObjectProperty rdf:about="http://qudt.org/schema/qudt/hasUnit">
+        <rdfs:label xml:lang="en">has unit</rdfs:label>
+    </owl:ObjectProperty>
     
 
 
@@ -453,6 +474,20 @@
     
 
 
+    <!-- https://w3id.org/sdco#hasQuantification -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/sdco#hasQuantification">
+        <rdfs:domain rdf:resource="https://w3id.org/m150-onto#ConditionReport"/>
+        <rdfs:range rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:label xml:lang="en">has quantification</rdfs:label>
+        <rdfs:label xml:lang="de">hat Quantifizierung</rdfs:label>
+        <skos:definition xml:lang="en">Property linking a condition report to a quantification.</skos:definition>
+        <skos:scopeNote xml:lang="en">Not the bare decimal of M150-Onto: m150-onto:hasQuantification1 and hasQuantification2 only hold the recorded number. This property states what that number measures and, where the standard gives one, its unit.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/sdco#hasStartNodeType -->
 
 
@@ -517,6 +552,45 @@
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- https://w3id.org/sdco#hasLowerValue -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/sdco#hasLowerValue">
+        <rdfs:domain rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">has lower value</rdfs:label>
+        <rdfs:label xml:lang="de">hat unteren Wert</rdfs:label>
+        <skos:definition xml:lang="en">Property linking a quantification to a decimal.</skos:definition>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/sdco#hasUpperValue -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/sdco#hasUpperValue">
+        <rdfs:domain rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">has upper value</rdfs:label>
+        <rdfs:label xml:lang="de">hat oberen Wert</rdfs:label>
+        <skos:definition xml:lang="en">Property linking a quantification to a decimal.</skos:definition>
+        <skos:scopeNote xml:lang="en">Equal to the lower value for a single value.</skos:scopeNote>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
     // Classes
     //
     ///////////////////////////////////////////////////////////////////////////////////////
@@ -574,6 +648,26 @@
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAJ char1 (C); Table 10, DAJ char1 (C)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Angular</rdfs:label>
         <rdfs:label xml:lang="de">Verlauf im Winkel</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#AnimalCount -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#AnimalCount">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/NUM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 5, BBH quantification; Table 11, DBH quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Animal Count</rdfs:label>
+        <rdfs:label xml:lang="de">Anzahl der Tiere</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the animal count, unit number (count), recorded in hasQuantification1. Recorded for the codes BBH and DBH.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -660,10 +754,16 @@
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Deformation"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DimensionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAA</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">BAA (Deformation)</rdfs:label>
         <rdfs:label xml:lang="de">BAA (Verformung)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BAA of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Deformation (deformation) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BAA of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Deformation (deformation) through the property hasPipeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -744,6 +844,12 @@
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/sdco#hasPipeFabricDamage"/>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Fissure"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackWidth"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment>BAB = Pipe Fissure Damage
@@ -1015,10 +1121,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BreakOrCollapse"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BreakLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAC</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">BAC (Break Or Collapse)</rdfs:label>
         <rdfs:label xml:lang="de">BAC (Bruch/Einsturz)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BAC of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class BreakLength (break length) through the property hasQuantification and the class BreakOrCollapse (break or collapse) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -1134,7 +1246,6 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:label xml:lang="en">BAD (Defective Brickwork Or Masonry)</rdfs:label>
         <rdfs:label xml:lang="de">BAD (Defektes Mauerwerk)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code BAD of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveBrickworkOrMasonry (defective brickwork or masonry) through the property hasPipeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -1221,10 +1332,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DroppedInvertBrickworkOrMasonry"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#InvertDropDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAD, characterization 1 = C</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAD Charakterisierung 1=C (Mauerwerk mit abgesackter Sohle)</rdfs:label>
         <rdfs:label xml:lang="en">BAD char1=C (Dropped Invert Brickwork Or Masonry)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAD whose first characterization is C. It is linked to the class DroppedInvertBrickworkOrMasonry (dropped invert brickwork or masonry) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAD whose first characterization is C. It is linked to the class DroppedInvertBrickworkOrMasonry (dropped invert brickwork or masonry) through the property hasPipeFabricDamage and the class InvertDropDepth (invert drop depth) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -1339,10 +1456,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingMortar"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingMortarDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAE</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAE (Fehlender Mörtel)</rdfs:label>
         <rdfs:label xml:lang="en">BAE (Missing Mortar)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BAE of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class MissingMortar (missing mortar) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BAE of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class MissingMortar (missing mortar) through the property hasPipeFabricDamage and the class MissingMortarDepth (missing mortar depth) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -1929,10 +2052,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#IntrudingConnection"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RelativeIntrusionLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAG</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAG (Einragender Anschluss)</rdfs:label>
         <rdfs:label xml:lang="en">BAG (Intruding Connection)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BAG of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BAG of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasPipeFabricDamage and the class RelativeIntrusionLength (relative intrusion length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -2220,10 +2349,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#IntrudingOtherSealant"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAI, characterization 1 = Z</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAI Charakterisierung 1=Z (Andere einragende Dichtungsart)</rdfs:label>
         <rdfs:label xml:lang="en">BAI char1=Z (Intruding Other Sealant)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAI whose first characterization is Z. It is linked to the class IntrudingOtherSealant (intruding other sealant) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAI whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IntrudingOtherSealant (intruding other sealant) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -2373,7 +2508,6 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:label xml:lang="en">BAJ (Displaced Joint)</rdfs:label>
         <rdfs:label xml:lang="de">BAJ (Verschobene Verbindung)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code BAJ of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasPipeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -2400,10 +2534,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Longitudinal"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DisplacementLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAJ, characterization 1 = A</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAJ Charakterisierung 1=A (Verlauf in Längsrichtung)</rdfs:label>
         <rdfs:label xml:lang="en">BAJ char1=A (Longitudinal)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAJ whose first characterization is A. It is linked to the class Longitudinal (longitudinal) through the property hasDamageOrientation.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAJ whose first characterization is A. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Longitudinal (longitudinal) through the property hasDamageOrientation.</skos:definition>
     </owl:Class>
     
 
@@ -2430,10 +2570,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Radial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DisplacementLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAJ, characterization 1 = B</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAJ Charakterisierung 1=B (Radialer Verlauf)</rdfs:label>
         <rdfs:label xml:lang="en">BAJ char1=B (Radial)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAJ whose first characterization is B. It is linked to the class Radial (radial) through the property hasDamageOrientation.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAJ whose first characterization is B. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Radial (radial) through the property hasDamageOrientation.</skos:definition>
     </owl:Class>
     
 
@@ -2460,10 +2606,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Angular"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DisplacementAngle"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAJ, characterization 1 = C</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAJ Charakterisierung 1=C (Verlauf im Winkel)</rdfs:label>
         <rdfs:label xml:lang="en">BAJ char1=C (Angular)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation and the class DisplacementAngle (displacement angle) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -2489,7 +2641,6 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:label xml:lang="de">BAK (Feststellung der Innenauskleidung)</rdfs:label>
         <rdfs:label xml:lang="en">BAK (Lining)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code BAK of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class Lining (lining) through the property hasPipeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -2516,10 +2667,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DetachedLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = A</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=A (Abgelöste Innenauskleidung)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=A (Detached Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is A. It is linked to the class DetachedLining (detached lining) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is A. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class DetachedLining (detached lining) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -2606,10 +2763,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#WrinkledLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = D</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=D (Auskleidung mit Falten)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=D (Wrinkled Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is D. It is linked to the class WrinkledLining (wrinkled lining) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is D. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class WrinkledLining (wrinkled lining) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -2636,10 +2799,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BlisteredOrInternalBulgeLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = E</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=E (Auskleidung mit Blasen oder Beulen nach innen)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=E (Blistered Or Internal Bulge Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasPipeFabricDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -2666,10 +2835,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ExternalBulgeLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BulgeDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = F</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=F (Auskleidung mit Beulen außen)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=F (External Bulge Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is F. It is linked to the class ExternalBulgeLining (external bulge lining) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is F. It is linked to the class BulgeDepth (bulge depth) through the property hasQuantification and the class ExternalBulgeLining (external bulge lining) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -2756,10 +2931,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackOrSplitOrWeldFailure"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = I</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=I (Riss, Spalt oder Schweißnahtschaden)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=I (Crack Or Split Or Weld Failure)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasPipeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -2786,10 +2967,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleInLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = J</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=J (Loch in der Auskleidung)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=J (Hole In Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasPipeFabricDamage and the class HoleLength (hole length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -2936,10 +3123,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#OtherLiningDefect"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAK, characterization 1 = Z</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAK Charakterisierung 1=Z (Anderer Auskleidungsschaden)</rdfs:label>
         <rdfs:label xml:lang="en">BAK char1=Z (Other Lining Defect)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is Z. It is linked to the class OtherLiningDefect (other lining defect) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAK whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherLiningDefect (other lining defect) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3085,7 +3278,6 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:label xml:lang="en">BAL (Defective Repair)</rdfs:label>
         <rdfs:label xml:lang="de">BAL (Schadhafte Reparatur)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code BAL of DIN EN 13508-2. It belongs to the category pipe fabric and is linked to the class DefectiveRepair (defective repair) through the property hasPipeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -3112,10 +3304,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingWallDefectiveRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = A</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=A (Schadhafte Reparatur mit fehlender Wand)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=A (Missing Wall Defective Repair)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is A. It is linked to the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is A. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3142,10 +3340,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#PatchSealingDefectiveRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = B</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=B (Schadhafte Abdichtung eines Loches)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=B (Patch Sealing Defective Repair)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is B. It is linked to the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is B. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3172,10 +3376,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RepairMaterialSeparated"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = C</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=C (Abgelöster Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=C (Repair Material Separated)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is C. It is linked to the class RepairMaterialSeparated (repair material separated) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is C. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class RepairMaterialSeparated (repair material separated) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3202,10 +3412,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = D</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=D (Fehlender Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=D (Missing Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is D. It is linked to the class MissingRepairMaterial (missing repair material) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is D. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingRepairMaterial (missing repair material) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3232,10 +3448,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ExcessRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = E</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=E (Überschüssiger Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=E (Excess Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is E. It is linked to the class ExcessRepairMaterial (excess repair material) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is E. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class ExcessRepairMaterial (excess repair material) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3262,10 +3484,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleInRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = F</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=F (Loch im Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=F (Hole In Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasPipeFabricDamage and the class HoleLength (hole length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -3292,10 +3520,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackInRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = G</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=G (Riss im Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=G (Crack In Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasPipeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -3322,10 +3556,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#OtherDefectiveRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BAL, characterization 1 = Z</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BAL Charakterisierung 1=Z (Andere schadhafte Reparatur)</rdfs:label>
         <rdfs:label xml:lang="en">BAL char1=Z (Other Defective Repair)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is Z. It is linked to the class OtherDefectiveRepair (other defective repair) through the property hasPipeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BAL whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherDefectiveRepair (other defective repair) through the property hasPipeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3657,10 +3897,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Roots"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BBA</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">BBA (Roots)</rdfs:label>
         <rdfs:label xml:lang="de">BBA (Wurzeln)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BBA of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Roots (roots) through the property hasPipeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BBA of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class Roots (roots) through the property hasPipeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -3772,10 +4018,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#AttachedDeposits"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BBB</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BBB (Anhaftende Stoffe)</rdfs:label>
         <rdfs:label xml:lang="en">BBB (Attached Deposits)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BBB of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AttachedDeposits (attached deposits) through the property hasPipeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BBB of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AttachedDeposits (attached deposits) through the property hasPipeOperationDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -3917,10 +4169,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#SettledDeposit"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RelativeDepositDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BBC</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BBC (Ablagerungen)</rdfs:label>
         <rdfs:label xml:lang="en">BBC (Settled Deposit)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BBC of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class SettledDeposit (settled deposit) through the property hasPipeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BBC of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class RelativeDepositDepth (relative deposit depth) through the property hasQuantification and the class SettledDeposit (settled deposit) through the property hasPipeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -4062,10 +4320,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#IngressOfSoil"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BBD</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BBD (Eindringen von Bodenmaterial)</rdfs:label>
         <rdfs:label xml:lang="en">BBD (Ingress Of Soil)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BBD of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class IngressOfSoil (ingress of soil) through the property hasPipeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BBD of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IngressOfSoil (ingress of soil) through the property hasPipeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -4237,10 +4501,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Obstacle"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BBE</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BBE (Andere Hindernisse)</rdfs:label>
         <rdfs:label xml:lang="en">BBE (Obstacle)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BBE of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Obstacle (obstacle) through the property hasPipeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BBE of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class Obstacle (obstacle) through the property hasPipeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -4702,10 +4972,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Vermin"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#AnimalCount"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BBH</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BBH (Ungeziefer)</rdfs:label>
         <rdfs:label xml:lang="en">BBH (Vermin)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BBH of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class Vermin (vermin) through the property hasPipeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BBH of DIN EN 13508-2. It belongs to the category pipe operation and is linked to the class AnimalCount (animal count) through the property hasQuantification and the class Vermin (vermin) through the property hasPipeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -4937,10 +5213,22 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Connection"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ConnectionHeight"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ConnectionWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BCA</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BCA (Anschluss)</rdfs:label>
         <rdfs:label xml:lang="en">BCA (Connection)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BCA of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class Connection (connection) through the property hasPipeInventoryFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BCA of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class Connection (connection) through the property hasPipeInventoryFeature, the class ConnectionHeight (connection height) through the property hasQuantification and the class ConnectionWidth (connection width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -5498,10 +5786,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#SewerCurvature"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DeviationAngle"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BCC</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BCC (Krümmung der Leitung)</rdfs:label>
         <rdfs:label xml:lang="en">BCC (Sewer Curvature)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BCC of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class DeviationAngle (deviation angle) through the property hasQuantification and the class SewerCurvature (sewer curvature) through the property hasPipeInventoryFeature.</skos:definition>
     </owl:Class>
     
 
@@ -5649,7 +5943,6 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:label xml:lang="de">BCD (Art des Knotens)</rdfs:label>
         <rdfs:label xml:lang="en">BCD (Node Type)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code BCD of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes.</skos:editorialNote>
     </owl:Class>
     
 
@@ -5844,7 +6137,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                     <rdf:Description rdf:about="https://w3id.org/sdco#BCD"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/m150-onto#hasCharacterization1"/>
-                        <owl:hasValue>X</owl:hasValue>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:pattern>X.*</xsd:pattern>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -5859,7 +6161,8 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BCD, characterization 1 = X</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BCD Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)</rdfs:label>
         <rdfs:label xml:lang="en">BCD char1=X (Special Node Type)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BCD whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BCD whose first characterization starts with X. It is linked to the class SpecialNodeType (special node type) through the property hasStartNodeType.</skos:definition>
+        <skos:scopeNote xml:lang="en">Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO.</skos:scopeNote>
     </owl:Class>
     
 
@@ -5915,7 +6218,6 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:label xml:lang="de">BCE (Art des Knotens)</rdfs:label>
         <rdfs:label xml:lang="en">BCE (Node Type)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code BCE of DIN EN 13508-2. It belongs to the category pipe inventory and is linked to the class NodeType (node type) through the property hasPipeInventoryFeature.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #17): authority-defined node types (X-prefixed values of characterization 1) are not part of the enumerated classes and are rejected by the generated SHACL shapes.</skos:editorialNote>
     </owl:Class>
     
 
@@ -6110,7 +6412,16 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                     <rdf:Description rdf:about="https://w3id.org/sdco#BCE"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/m150-onto#hasCharacterization1"/>
-                        <owl:hasValue>X</owl:hasValue>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:pattern>X.*</xsd:pattern>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -6125,7 +6436,8 @@ Circumferntial Location: Should be recorded</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BCE, characterization 1 = X</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BCE Charakterisierung 1=X (Vom Auftraggeber definierter Knotentyp)</rdfs:label>
         <rdfs:label xml:lang="en">BCE char1=X (Special Node Type)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code BCE whose first characterization is X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code BCE whose first characterization starts with X. It is linked to the class SpecialNodeType (special node type) through the property hasFinishNodeType.</skos:definition>
+        <skos:scopeNote xml:lang="en">Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO.</skos:scopeNote>
     </owl:Class>
     
 
@@ -6572,6 +6884,12 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#WaterLevel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RelativeWaterLevel"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment>Records how high the water stands above the pipe invert. The characterization describes the water: clear with the invert visible (A), code B no longer in use, cloudy (C), discoloured (D), or both cloudy and discoloured (E).</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BDD</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">BDD (Wasserspiegel)</rdfs:label>
@@ -6751,6 +7069,12 @@ Circumferntial Location: Should be recorded</rdfs:comment>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/sdco#hasPipeFeature"/>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#FlowFromIncomingPipe"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RelativeWaterLevel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment>Flow from incoming pipe. Describes the water arriving through a connection; a connection code (BCA) must be recorded as well. Characterization: clear with the connection invert visible (A), code B no longer in use, cloudy (C), discoloured (D), cloudy and discoloured (E). If the incoming flow cannot be seen because the main pipe is running too full, the code YY applies.</rdfs:comment>
@@ -7054,10 +7378,22 @@ Circumferntial Location: Should be recorded</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#AtmosphereWithin"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#GasConcentration"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#GasPercentage"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code BDF</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">BDF (Atmosphere Within)</rdfs:label>
         <rdfs:label xml:lang="de">BDF (Atmosphäre in der Leitung)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code BDF of DIN EN 13508-2. It belongs to the category pipe other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasPipeFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code BDF of DIN EN 13508-2. It belongs to the category pipe other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasPipeFeature, the class GasConcentration (gas concentration) through the property hasQuantification and the class GasPercentage (gas percentage) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -7446,6 +7782,26 @@ Created for code DCA (Connection Type, Node Inventory Code), char2.</rdfs:commen
     
 
 
+    <!-- https://w3id.org/sdco#BreakLength -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#BreakLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAC quantification; Table 10, DAC quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Break Length</rdfs:label>
+        <rdfs:label xml:lang="de">Länge des Bruchs oder Einsturzes</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the break length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAC and DAC.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#BreakOrCollapse -->
 
 
@@ -7524,6 +7880,26 @@ Created for code DCA (Connection Type, Node Inventory Code), char2.</rdfs:commen
     
 
 
+    <!-- https://w3id.org/sdco#BulgeDepth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#BulgeDepth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAK quantification; Table 10, DAK quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Beulentiefe</rdfs:label>
+        <rdfs:label xml:lang="en">Bulge Depth</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the bulge depth, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAK1_F and DAK1_F.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#CameraUnderwater -->
 
 
@@ -7575,6 +7951,21 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#ChannelHeight -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#ChannelHeight">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCI quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Channel Height</rdfs:label>
+        <rdfs:label xml:lang="de">Gerinnehöhe</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the channel height, with no unit stated by the standard, recorded in hasQuantification2. Recorded for the code DCI.</skos:definition>
+        <skos:scopeNote xml:lang="en">The standard states no unit for this value, so SDCO assigns none.</skos:scopeNote>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification2"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#ChannelInBenching -->
 
 
@@ -7584,6 +7975,21 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCA char2 (A); Figure 6</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Channel In Benching</rdfs:label>
         <rdfs:label xml:lang="de">Gerinne im Auftritt</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#ChannelWidth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#ChannelWidth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCI quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Channel Width</rdfs:label>
+        <rdfs:label xml:lang="de">Gerinnebreite</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the channel width, with no unit stated by the standard, recorded in hasQuantification1. Recorded for the code DCI.</skos:definition>
+        <skos:scopeNote xml:lang="en">The standard states no unit for this value, so SDCO assigns none.</skos:scopeNote>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -7927,6 +8333,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#ConnectionHeight -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#ConnectionHeight">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCA quantification; Table 12, DCG quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Connection Height</rdfs:label>
+        <rdfs:label xml:lang="de">Höhe des Anschlussrohrs</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the connection height, unit millimetre, recorded in hasQuantification1. Recorded for the codes BCA and DCG.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#ConnectionNotEvident -->
 
 
@@ -7936,6 +8362,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BCA char1 (G)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Connection Not Evident</rdfs:label>
         <rdfs:label xml:lang="de">Unbekannter Anschluss</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#ConnectionWidth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#ConnectionWidth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCA quantification; Table 12, DCG quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Breite des Anschlussrohrs</rdfs:label>
+        <rdfs:label xml:lang="en">Connection Width</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the connection width, unit millimetre, recorded in hasQuantification2. Recorded for the codes BCA and DCG.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification2"/>
     </owl:Class>
     
 
@@ -8071,6 +8517,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#CoverLevelDifference -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#CoverLevelDifference">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 10, DAR quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Cover Level Difference</rdfs:label>
+        <rdfs:label xml:lang="de">Höhenunterschied der Abdeckung zur Geländeoberfläche</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the cover level difference, unit millimetre, recorded in hasQuantification1. Recorded for the codes DAR_G and DAR_H.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#CrackFissure -->
 
 
@@ -8110,6 +8576,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#CrackWidth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#CrackWidth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAB quantification; Table 10, DAB quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Crack Width</rdfs:label>
+        <rdfs:label xml:lang="de">Rissbreite</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the crack width, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAB, BAK1_I, BAL1_G, DAB, DAK1_I and DAL_G.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#CrossSection -->
 
 
@@ -8119,6 +8605,66 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCO</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Cross Section</rdfs:label>
         <rdfs:label xml:lang="de">Querschnitt</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#CrossSectionLength -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#CrossSectionLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCO quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Cross Section Length</rdfs:label>
+        <rdfs:label xml:lang="de">Länge des Querschnitts</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the cross section length, unit millimetre, recorded in hasQuantification1. Recorded for the code DCO.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#CrossSectionReduction -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#CrossSectionReduction">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAI quantification; Table 10, DAI quantification; Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification; Table 5, BBA quantification; Table 5, BBB quantification; Table 5, BBD quantification; Table 5, BBE quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Cross Section Reduction</rdfs:label>
+        <rdfs:label xml:lang="de">Querschnittsminderung</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the cross section reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAI1_Z, BAK1_A, BAK1_D, BAK1_E, BAK1_Z, BAL1_C and 14 more.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#CrossSectionWidth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#CrossSectionWidth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 12, DCO quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Breite des Querschnitts</rdfs:label>
+        <rdfs:label xml:lang="en">Cross Section Width</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the cross section width, unit millimetre, recorded in hasQuantification2. Recorded for the code DCO.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification2"/>
     </owl:Class>
     
 
@@ -8140,10 +8686,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Deformation"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DimensionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAA</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DAA (Deformation)</rdfs:label>
         <rdfs:label xml:lang="de">DAA (Verformung)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DAA of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Deformation (deformation) through the property hasNodeFabricDamage and the class DimensionReduction (dimension reduction) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -8226,10 +8778,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Fissure"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAB</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DAB (Fissure)</rdfs:label>
         <rdfs:label xml:lang="de">DAB (Rissbildung)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DAB of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Fissure (fissure) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DAB of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class CrackWidth (crack width) through the property hasQuantification and the class Fissure (fissure) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -8491,10 +9049,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BreakOrCollapse"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BreakLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAC</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DAC (Break Or Collapse)</rdfs:label>
         <rdfs:label xml:lang="de">DAC (Bruch/Einsturz)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DAC of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class BreakOrCollapse (break or collapse) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DAC of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class BreakLength (break length) through the property hasQuantification and the class BreakOrCollapse (break or collapse) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -8784,10 +9348,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingMortar"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingMortarDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAE</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAE (Fehlender Mörtel)</rdfs:label>
         <rdfs:label xml:lang="en">DAE (Missing Mortar)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DAE of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class MissingMortar (missing mortar) through the property hasNodeFabricDamage and the class MissingMortarDepth (missing mortar depth) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -9374,10 +9944,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#IntrudingConnection"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#IntrusionLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAG</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAG (Einragender Anschluss)</rdfs:label>
         <rdfs:label xml:lang="en">DAG (Intruding Connection)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DAG of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DAG of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class IntrudingConnection (intruding connection) through the property hasNodeFabricDamage and the class IntrusionLength (intrusion length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -9665,10 +10241,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#IntrudingOtherSealant"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAI, characterization 1 = Z</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAI Charakterisierung 1=Z (Andere einragende Dichtungsart)</rdfs:label>
         <rdfs:label xml:lang="en">DAI char1=Z (Intruding Other Sealant)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAI whose first characterization is Z. It is linked to the class IntrudingOtherSealant (intruding other sealant) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAI whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class IntrudingOtherSealant (intruding other sealant) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -9787,7 +10369,6 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:label xml:lang="en">DAJ (Displaced Joint)</rdfs:label>
         <rdfs:label xml:lang="de">DAJ (Verschobene Verbindung)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code DAJ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DisplacedJoint (displaced joint) through the property hasNodeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -9814,10 +10395,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Vertical"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DisplacementLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAJ, characterization 1 = A</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAJ Charakterisierung 1=A (Vertikaler Verlauf)</rdfs:label>
         <rdfs:label xml:lang="en">DAJ char1=A (Vertical)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAJ whose first characterization is A. It is linked to the class Vertical (vertical) through the property hasDamageOrientation.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAJ whose first characterization is A. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Vertical (vertical) through the property hasDamageOrientation.</skos:definition>
     </owl:Class>
     
 
@@ -9844,10 +10431,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Horizontal"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DisplacementLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAJ, characterization 1 = B</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAJ Charakterisierung 1=B (Horizontaler Verlauf)</rdfs:label>
         <rdfs:label xml:lang="en">DAJ char1=B (Horizontal)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAJ whose first characterization is B. It is linked to the class Horizontal (horizontal) through the property hasDamageOrientation.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAJ whose first characterization is B. It is linked to the class DisplacementLength (displacement length) through the property hasQuantification and the class Horizontal (horizontal) through the property hasDamageOrientation.</skos:definition>
     </owl:Class>
     
 
@@ -9874,10 +10467,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Angular"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DisplacementLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAJ, characterization 1 = C</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAJ Charakterisierung 1=C (Verlauf im Winkel)</rdfs:label>
         <rdfs:label xml:lang="en">DAJ char1=C (Angular)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAJ whose first characterization is C. It is linked to the class Angular (angular) through the property hasDamageOrientation and the class DisplacementLength (displacement length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -9903,7 +10502,6 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:label xml:lang="de">DAK (Feststellung der Innenauskleidung)</rdfs:label>
         <rdfs:label xml:lang="en">DAK (Lining)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code DAK of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class Lining (lining) through the property hasNodeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -9930,10 +10528,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DetachedLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = A</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=A (Abgelöste Innenauskleidung)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=A (Detached Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is A. It is linked to the class DetachedLining (detached lining) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is A. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class DetachedLining (detached lining) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10020,10 +10624,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#WrinkledLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = D</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=D (Auskleidung mit Falten)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=D (Wrinkled Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is D. It is linked to the class WrinkledLining (wrinkled lining) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is D. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class WrinkledLining (wrinkled lining) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10050,10 +10660,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BlisteredOrInternalBulgeLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = E</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=E (Auskleidung mit Blasen oder Beulen nach innen)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=E (Blistered Or Internal Bulge Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is E. It is linked to the class BlisteredOrInternalBulgeLining (blistered or internal bulge lining) through the property hasNodeFabricDamage and the class CrossSectionReduction (cross section reduction) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -10080,10 +10696,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ExternalBulgeLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#BulgeDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = F</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=F (Auskleidung mit Beulen außen)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=F (External Bulge Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is F. It is linked to the class ExternalBulgeLining (external bulge lining) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is F. It is linked to the class BulgeDepth (bulge depth) through the property hasQuantification and the class ExternalBulgeLining (external bulge lining) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10170,10 +10792,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackOrSplitOrWeldFailure"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = I</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=I (Riss, Spalt oder Schweißnahtschaden)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=I (Crack Or Split Or Weld Failure)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is I. It is linked to the class CrackOrSplitOrWeldFailure (crack or split or weld failure) through the property hasNodeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -10200,10 +10828,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleInLining"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = J</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=J (Loch in der Auskleidung)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=J (Hole In Lining)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is J. It is linked to the class HoleInLining (hole in lining) through the property hasNodeFabricDamage and the class HoleLength (hole length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -10350,10 +10984,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#OtherLiningDefect"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAK, characterization 1 = Z</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAK Charakterisierung 1=Z (Anderer Auskleidungsschaden)</rdfs:label>
         <rdfs:label xml:lang="en">DAK char1=Z (Other Lining Defect)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is Z. It is linked to the class OtherLiningDefect (other lining defect) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAK whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherLiningDefect (other lining defect) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10499,7 +11139,6 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:label xml:lang="en">DAL (Defective Repair)</rdfs:label>
         <rdfs:label xml:lang="de">DAL (Schadhafte Reparatur)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code DAL of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveRepair (defective repair) through the property hasNodeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -10526,10 +11165,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingWallDefectiveRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = A</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=A (Schadhafte Reparatur mit fehlender Wand)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=A (Missing Wall Defective Repair)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is A. It is linked to the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is A. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingWallDefectiveRepair (missing wall defective repair) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10556,10 +11201,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#PatchSealingDefectiveRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = B</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=B (Schadhafte Abdichtung eines Loches)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=B (Patch Sealing Defective Repair)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is B. It is linked to the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is B. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class PatchSealingDefectiveRepair (patch sealing defective repair) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10586,10 +11237,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RepairMaterialSeparated"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = C</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=C (Abgelöster Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=C (Repair Material Separated)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is C. It is linked to the class RepairMaterialSeparated (repair material separated) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is C. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class RepairMaterialSeparated (repair material separated) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10616,10 +11273,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#MissingRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = D</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=D (Fehlender Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=D (Missing Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is D. It is linked to the class MissingRepairMaterial (missing repair material) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is D. It is linked to the class HoleLength (hole length) through the property hasQuantification and the class MissingRepairMaterial (missing repair material) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10646,10 +11309,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ExcessRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = E</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=E (Überschüssiger Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=E (Excess Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is E. It is linked to the class ExcessRepairMaterial (excess repair material) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is E. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class ExcessRepairMaterial (excess repair material) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10676,10 +11345,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleInRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#HoleLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = F</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=F (Loch im Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=F (Hole In Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is F. It is linked to the class HoleInRepairMaterial (hole in repair material) through the property hasNodeFabricDamage and the class HoleLength (hole length) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -10706,10 +11381,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackInRepairMaterial"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrackWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = G</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=G (Riss im Reparaturwerkstoff)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=G (Crack In Repair Material)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is G. It is linked to the class CrackInRepairMaterial (crack in repair material) through the property hasNodeFabricDamage and the class CrackWidth (crack width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -10736,10 +11417,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#OtherDefectiveRepair"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionReduction"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAL, characterization 1 = Z</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAL Charakterisierung 1=Z (Andere schadhafte Reparatur)</rdfs:label>
         <rdfs:label xml:lang="en">DAL char1=Z (Other Defective Repair)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is Z. It is linked to the class OtherDefectiveRepair (other defective repair) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAL whose first characterization is Z. It is linked to the class CrossSectionReduction (cross section reduction) through the property hasQuantification and the class OtherDefectiveRepair (other defective repair) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -10951,10 +11638,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DefectiveStepOrLadder"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DefectiveStepCount"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAQ</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DAQ (Defective Step Or Ladder)</rdfs:label>
         <rdfs:label xml:lang="de">DAQ (Schadhafte Steighilfen)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DAQ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveStepOrLadder (defective step or ladder) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DAQ of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveStepCount (defective step count) through the property hasQuantification and the class DefectiveStepOrLadder (defective step or ladder) through the property hasNodeFabricDamage.</skos:definition>
     </owl:Class>
     
 
@@ -11340,7 +12033,6 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:label xml:lang="en">DAR (Defective Cover Or Frame)</rdfs:label>
         <rdfs:label xml:lang="de">DAR (Schäden an Abdeckung oder Rahmen)</rdfs:label>
         <skos:definition xml:lang="en">Condition report recorded with the main code DAR of DIN EN 13508-2. It belongs to the category node fabric and is linked to the class DefectiveCoverOrFrame (defective cover or frame) through the property hasNodeFabricDamage.</skos:definition>
-        <skos:editorialNote xml:lang="en">Open issue (GitHub #16): the meaning and unit of quantification 1 depend on the value of characterization 1 for this code, which SDCO does not model.</skos:editorialNote>
     </owl:Class>
     
 
@@ -11547,10 +12239,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CoverBelowSurfaceLevel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CoverLevelDifference"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAR, characterization 1 = G</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAR Charakterisierung 1=G (Abdeckung unterhalb der Geländeoberfläche)</rdfs:label>
         <rdfs:label xml:lang="en">DAR char1=G (Cover Below Surface Level)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAR whose first characterization is G. It is linked to the class CoverBelowSurfaceLevel (cover below surface level) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAR whose first characterization is G. It is linked to the class CoverBelowSurfaceLevel (cover below surface level) through the property hasNodeFabricDamage and the class CoverLevelDifference (cover level difference) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -11577,10 +12275,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CoverAboveSurfaceLevel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CoverLevelDifference"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DAR, characterization 1 = H</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DAR Charakterisierung 1=H (Abdeckung oberhalb der Geländeoberfläche)</rdfs:label>
         <rdfs:label xml:lang="en">DAR char1=H (Cover Above Surface Level)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DAR whose first characterization is H. It is linked to the class CoverAboveSurfaceLevel (cover above surface level) through the property hasNodeFabricDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DAR whose first characterization is H. It is linked to the class CoverAboveSurfaceLevel (cover above surface level) through the property hasNodeFabricDamage and the class CoverLevelDifference (cover level difference) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -11747,10 +12451,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#AttachedDeposits"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DepositThickness"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DBB</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DBB (Anhaftende Stoffe)</rdfs:label>
         <rdfs:label xml:lang="en">DBB (Attached Deposits)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DBB of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AttachedDeposits (attached deposits) through the property hasNodeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DBB of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AttachedDeposits (attached deposits) through the property hasNodeOperationDamage and the class DepositThickness (deposit thickness) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -11892,10 +12602,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#SettledDeposit"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#DepositDepth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DBC</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DBC (Ablagerungen)</rdfs:label>
         <rdfs:label xml:lang="en">DBC (Settled Deposit)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DBC of DIN EN 13508-2. It belongs to the category node operation and is linked to the class SettledDeposit (settled deposit) through the property hasNodeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DBC of DIN EN 13508-2. It belongs to the category node operation and is linked to the class DepositDepth (deposit depth) through the property hasQuantification and the class SettledDeposit (settled deposit) through the property hasNodeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -12062,10 +12778,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Obstacle"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ObstacleDimension"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DBE</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DBE (Andere Hindernisse)</rdfs:label>
         <rdfs:label xml:lang="en">DBE (Obstacle)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DBE of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Obstacle (obstacle) through the property hasNodeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DBE of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Obstacle (obstacle) through the property hasNodeOperationDamage and the class ObstacleDimension (obstacle dimension) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -12617,10 +13339,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Vermin"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#AnimalCount"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DBH</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DBH (Ungeziefer)</rdfs:label>
         <rdfs:label xml:lang="en">DBH (Vermin)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DBH of DIN EN 13508-2. It belongs to the category node operation and is linked to the class Vermin (vermin) through the property hasNodeOperationDamage.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DBH of DIN EN 13508-2. It belongs to the category node operation and is linked to the class AnimalCount (animal count) through the property hasQuantification and the class Vermin (vermin) through the property hasNodeOperationDamage.</skos:definition>
     </owl:Class>
     
 
@@ -13472,10 +14200,22 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ConnectingPipeline"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ConnectionHeight"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ConnectionWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DCG</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DCG (Anschlussleitung)</rdfs:label>
         <rdfs:label xml:lang="en">DCG (Connecting Pipeline)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DCG of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class ConnectingPipeline (connecting pipeline) through the property hasNodeInventoryFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DCG of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class ConnectingPipeline (connecting pipeline) through the property hasNodeInventoryFeature, the class ConnectionHeight (connection height) through the property hasQuantification and the class ConnectionWidth (connection width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -13670,7 +14410,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                     <rdf:Description rdf:about="https://w3id.org/sdco#DCG"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/m150-onto#hasCharacterization1"/>
-                        <owl:hasValue>X</owl:hasValue>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:pattern>X.*</xsd:pattern>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -13686,6 +14435,7 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DCG, characterization 1 = X</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DCG Charakterisierung 1=X (Vom Auftraggeber definierte Anschlussleitung)</rdfs:label>
         <rdfs:label xml:lang="en">DCG char1=X (Locally Defined Connecting Pipeline)</rdfs:label>
+        <skos:scopeNote xml:lang="en">Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO.</skos:scopeNote>
     </owl:Class>
     
 
@@ -13942,10 +14692,22 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#Channel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ChannelHeight"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#ChannelWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DCI</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DCI (Channel)</rdfs:label>
         <rdfs:label xml:lang="de">DCI (Gerinne)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DCI of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class Channel (channel) through the property hasNodeInventoryFeature, the class ChannelHeight (channel height) through the property hasQuantification and the class ChannelWidth (channel width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -15205,10 +15967,22 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSection"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#CrossSectionWidth"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DCO</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DCO (Cross Section)</rdfs:label>
         <rdfs:label xml:lang="de">DCO (Querschnitt)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DCO of DIN EN 13508-2. It belongs to the category node inventory and is linked to the class CrossSection (cross section) through the property hasNodeInventoryFeature, the class CrossSectionLength (cross section length) through the property hasQuantification and the class CrossSectionWidth (cross section width) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -15283,7 +16057,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                     <rdf:Description rdf:about="https://w3id.org/sdco#DCO"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/m150-onto#hasCharacterization1"/>
-                        <owl:hasValue>X</owl:hasValue>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:pattern>X.*</xsd:pattern>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -15298,7 +16081,8 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DCO, characterization 1 = X</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">DCO Charakterisierung 1=X (Vom Auftraggeber definierter Querschnitt)</rdfs:label>
         <rdfs:label xml:lang="en">DCO char1=X (Locally Defined Cross Section)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report with the main code DCO whose first characterization is X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report with the main code DCO whose first characterization starts with X. It is linked to the class LocallyDefinedCrossSection (locally defined cross section) through the property hasNodeInventoryFeature.</skos:definition>
+        <skos:scopeNote xml:lang="en">Matches every X-prefixed value of characterization 1 (for example XA or XP). What such a code means is defined by the employing authority and is not part of SDCO.</skos:scopeNote>
     </owl:Class>
     
 
@@ -15690,10 +16474,16 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#FlowFromIncomingPipe"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#RelativeWaterLevel"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DDE</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DDE (Flow From Incoming Pipe)</rdfs:label>
         <rdfs:label xml:lang="de">DDE (Zufluss aus einem Anschluss)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DDE of DIN EN 13508-2. It belongs to the category node other and is linked to the class FlowFromIncomingPipe (flow from incoming pipe) through the property hasNodeFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DDE of DIN EN 13508-2. It belongs to the category node other and is linked to the class FlowFromIncomingPipe (flow from incoming pipe) through the property hasNodeFeature and the class RelativeWaterLevel (relative water level) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -15961,10 +16751,22 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#AtmosphereWithin"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#GasConcentration"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/sdco#hasQuantification"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/sdco#GasPercentage"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:isDefinedBy>DIN EN 13508-2, main code DDF</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">DDF (Atmosphere Within)</rdfs:label>
         <rdfs:label xml:lang="de">DDF (Atmosphäre in der Leitung)</rdfs:label>
-        <skos:definition xml:lang="en">Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature.</skos:definition>
+        <skos:definition xml:lang="en">Condition report recorded with the main code DDF of DIN EN 13508-2. It belongs to the category node other and is linked to the class AtmosphereWithin (atmosphere within) through the property hasNodeFeature, the class GasConcentration (gas concentration) through the property hasQuantification and the class GasPercentage (gas percentage) through the property hasQuantification.</skos:definition>
     </owl:Class>
     
 
@@ -16418,6 +17220,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#DefectiveStepCount -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DefectiveStepCount">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/NUM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 10, DAQ quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Anzahl schadhafter Steighilfen</rdfs:label>
+        <rdfs:label xml:lang="en">Defective Step Count</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the defective step count, unit number (count), recorded in hasQuantification1. Recorded for the code DAQ.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#DefectiveStepOrLadder -->
 
 
@@ -16457,6 +17279,46 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#DepositDepth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DepositDepth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 11, DBC quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Ablagerungshöhe</rdfs:label>
+        <rdfs:label xml:lang="en">Deposit Depth</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the deposit depth, unit millimetre, recorded in hasQuantification1. Recorded for the code DBC.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#DepositThickness -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DepositThickness">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 11, DBB quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Deposit Thickness</rdfs:label>
+        <rdfs:label xml:lang="de">Stärke der anhaftenden Stoffe</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the deposit thickness, unit millimetre, recorded in hasQuantification1. Recorded for the code DBB.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#DetachedLining -->
 
 
@@ -16466,6 +17328,46 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:label xml:lang="de">Abgelöste Innenauskleidung</rdfs:label>
         <rdfs:label xml:lang="en">Detached Lining</rdfs:label>
         <skos:definition xml:lang="en">Observation recorded by the codes BAK1_A and DAK1_A.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#DeviationAngle -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DeviationAngle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/DEG"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 6, BCC quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Deviation Angle</rdfs:label>
+        <rdfs:label xml:lang="de">Winkel der Richtungsänderung</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the deviation angle, unit degree, recorded in hasQuantification1. Recorded for the code BCC.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#DimensionReduction -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DimensionReduction">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAA quantification; Table 10, DAA quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Abmessungsminderung</rdfs:label>
+        <rdfs:label xml:lang="en">Dimension Reduction</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the dimension reduction, unit percent, recorded in hasQuantification1. Recorded for the codes BAA and DAA.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -16531,6 +17433,46 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAI char2 (A); Table 10, DAI char2 (A)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="en">Displaced Sealing Ring</rdfs:label>
         <rdfs:label xml:lang="de">Verschobener Dichtring</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#DisplacementAngle -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DisplacementAngle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/DEG"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAJ quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Displacement Angle</rdfs:label>
+        <rdfs:label xml:lang="de">Winkel der Verschiebung</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the displacement angle, unit degree, recorded in hasQuantification1. Recorded for the code BAJ_C.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#DisplacementLength -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#DisplacementLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAJ quantification; Table 10, DAJ quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Displacement Length</rdfs:label>
+        <rdfs:label xml:lang="de">Länge der Verschiebung</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the displacement length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAJ_A, BAJ_B, DAJ_A, DAJ_B and DAJ_C.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -16860,6 +17802,46 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#GasConcentration -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#GasConcentration">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PPM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 7, BDF quantification; Table 13, DDF quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Gas Concentration</rdfs:label>
+        <rdfs:label xml:lang="de">Gaskonzentration</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the gas concentration, unit parts per million, recorded in hasQuantification2. Recorded for the codes BDF and DDF.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification2"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#GasPercentage -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#GasPercentage">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 7, BDF quantification; Table 13, DDF quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Gas Percentage</rdfs:label>
+        <rdfs:label xml:lang="de">Prozentanteil des Gases</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the gas percentage, unit percent, recorded in hasQuantification1. Recorded for the codes BDF and DDF.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#GateValveFlowControl -->
 
 
@@ -17026,6 +18008,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:label xml:lang="en">Hole In Repair Material</rdfs:label>
         <rdfs:label xml:lang="de">Loch im Reparaturwerkstoff</rdfs:label>
         <skos:definition xml:lang="en">Observation recorded by the codes BAL1_F and DAL_F.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#HoleLength -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#HoleLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAK quantification; Table 10, DAK quantification; Table 4, BAL quantification; Table 10, DAL quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Hole Length</rdfs:label>
+        <rdfs:label xml:lang="de">Lochlänge</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the hole length, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAK1_J, BAL1_A, BAL1_B, BAL1_D, BAL1_F, DAK1_J and 4 more.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -17511,6 +18513,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#IntrusionLength -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#IntrusionLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 10, DAG quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Intrusion Length</rdfs:label>
+        <rdfs:label xml:lang="de">Länge des einragenden Anschlusses</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the intrusion length, unit millimetre, recorded in hasQuantification1. Recorded for the code DAG.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#Inventory -->
 
 
@@ -17533,6 +18555,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 11, DBF char2 (B)</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">Infiltration am Anschluss im Sohlbereich</rdfs:label>
         <rdfs:label xml:lang="en">Invert Connection Infiltration</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#InvertDropDepth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#InvertDropDepth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAD quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Invert Drop Depth</rdfs:label>
+        <rdfs:label xml:lang="de">Maß der Sohlabsackung</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the invert drop depth, unit millimetre, recorded in hasQuantification1. Recorded for the code BAD1_C.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -17926,6 +18968,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#MissingMortarDepth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#MissingMortarDepth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAE quantification; Table 10, DAE quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Missing Mortar Depth</rdfs:label>
+        <rdfs:label xml:lang="de">Tiefe des fehlenden Mörtels</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the missing mortar depth, unit millimetre, recorded in hasQuantification1. Recorded for the codes BAE and DAE.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#MissingRepairMaterial -->
 
 
@@ -18220,6 +19282,26 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
         <rdfs:isDefinedBy>DIN EN 13508-2, Table 11, DBE</rdfs:isDefinedBy>
         <rdfs:label xml:lang="de">Andere Hindernisse</rdfs:label>
         <rdfs:label xml:lang="en">Obstacle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#ObstacleDimension -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#ObstacleDimension">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/MilliM"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 11, DBE quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Abmessung des Hindernisses</rdfs:label>
+        <rdfs:label xml:lang="en">Obstacle Dimension</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the obstacle dimension, unit millimetre, recorded in hasQuantification1. Recorded for the code DBE.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -18861,6 +19943,18 @@ Also to describe DDC InspectionTermination Reasons</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/sdco#Quantification -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#Quantification">
+        <rdfs:comment xml:lang="en">A quantity of a condition report, such as a crack width: what is measured, in which unit, with a lower and an upper value.</rdfs:comment>
+        <rdfs:label xml:lang="en">Quantification</rdfs:label>
+        <rdfs:label xml:lang="de">Quantifizierung</rdfs:label>
+        <skos:scopeNote xml:lang="en">Not the bare decimal of M150-Onto: m150-onto:hasQuantification1 and hasQuantification2 only hold the recorded number. This class states what that number measures and, where the standard gives one, its unit.</skos:scopeNote>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/sdco#Radial -->
 
 
@@ -18965,6 +20059,66 @@ An example:
         <rdfs:label xml:lang="de">Einragende Bewehrung</rdfs:label>
         <rdfs:label xml:lang="en">Reinforcement Projecting From Surface</rdfs:label>
         <skos:definition xml:lang="en">Observation recorded by the codes BAF1_G and DAF1_G.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#RelativeDepositDepth -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#RelativeDepositDepth">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 5, BBC quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="de">Relative Ablagerungshöhe</rdfs:label>
+        <rdfs:label xml:lang="en">Relative Deposit Depth</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the relative deposit depth, unit percent, recorded in hasQuantification1. Recorded for the code BBC.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#RelativeIntrusionLength -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#RelativeIntrusionLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 4, BAG quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Relative Intrusion Length</rdfs:label>
+        <rdfs:label xml:lang="de">Relative Länge des einragenden Anschlusses</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the relative intrusion length, unit percent, recorded in hasQuantification1. Recorded for the code BAG.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/sdco#RelativeWaterLevel -->
+
+
+    <owl:Class rdf:about="https://w3id.org/sdco#RelativeWaterLevel">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sdco#Quantification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://qudt.org/schema/qudt/hasUnit"/>
+                <owl:hasValue rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy>DIN EN 13508-2, Table 7, BDD quantification; Table 7, BDE quantification; Table 13, DDE quantification</rdfs:isDefinedBy>
+        <rdfs:label xml:lang="en">Relative Water Level</rdfs:label>
+        <rdfs:label xml:lang="de">Relativer Wasserstand</rdfs:label>
+        <skos:definition xml:lang="en">Quantity of a condition report: the relative water level, unit percent, recorded in hasQuantification1. Recorded for the codes BDD, BDE and DDE.</skos:definition>
+        <recordedInField rdf:resource="https://w3id.org/m150-onto#hasQuantification1"/>
     </owl:Class>
     
 
@@ -19668,6 +20822,63 @@ An example:
         <rdfs:label xml:lang="de">Fehlanschluss: Schmutzwasser in Regenwasserleitung</rdfs:label>
         <rdfs:label xml:lang="en">Wrongly Connected Incoming Wastewater Pipe</rdfs:label>
     </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://qudt.org/vocab/unit/DEG -->
+
+
+    <owl:NamedIndividual rdf:about="http://qudt.org/vocab/unit/DEG">
+        <rdfs:label xml:lang="en">degree</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://qudt.org/vocab/unit/MilliM -->
+
+
+    <owl:NamedIndividual rdf:about="http://qudt.org/vocab/unit/MilliM">
+        <rdfs:label xml:lang="en">millimetre</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://qudt.org/vocab/unit/NUM -->
+
+
+    <owl:NamedIndividual rdf:about="http://qudt.org/vocab/unit/NUM">
+        <rdfs:label xml:lang="en">number (count)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://qudt.org/vocab/unit/PERCENT -->
+
+
+    <owl:NamedIndividual rdf:about="http://qudt.org/vocab/unit/PERCENT">
+        <rdfs:label xml:lang="en">percent</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://qudt.org/vocab/unit/PPM -->
+
+
+    <owl:NamedIndividual rdf:about="http://qudt.org/vocab/unit/PPM">
+        <rdfs:label xml:lang="en">parts per million</rdfs:label>
+    </owl:NamedIndividual>
     
 
 
