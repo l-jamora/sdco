@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- `PipeInventory` was missing from the disjointness axiom of the reference categories; all eight are now pairwise disjoint.
 - Tests: `test_mutation_is_detected` failed at random when it picked one of the pattern-defined classes (`BCD_X`, `BCE_X`, `DCG1_X`, `DCO_X`); the two mutations now use the classes of the original defects (`BAI1_Z`, `BCA1_A`).
 - Tests: the trace check also covers the 29 `Quantification` subclasses, and the label checks require an English label (a German one alone no longer passes). The ontology already met both.
 

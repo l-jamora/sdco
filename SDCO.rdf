@@ -12638,6 +12638,7 @@ An example:
                 :NodeOperation
                 :NodeOther
                 :PipeFabric
+                :PipeInventory
                 :PipeOperation
                 :PipeOther
               )

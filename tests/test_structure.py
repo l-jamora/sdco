@@ -397,6 +397,9 @@ def test_observation_subclasses_are_pairwise_disjoint(sdco_graph):
     ordered = sorted(subs)
     bad = [(a, b) for i, a in enumerate(ordered) for b in ordered[i + 1:] if not disjoint(a, b)]
     assert not bad, f"Observation subclasses not disjoint: {bad}"
+    # The eight reference categories: PipeInventory was missing from its group until 2026-12-10.
+    cats = sorted(CATEGORY_ROOTS)
+    assert not [(a, b) for i, a in enumerate(cats) for b in cats[i + 1:] if not disjoint(a, b)]
     # The three roots too, so that a quantity on a damage property (or damage on hasQuantification) is unsatisfiable.
     assert disjoint(SDCO.Observation, SDCO.Quantification)
     assert disjoint(SDCO.Observation, SDCO.Reference)
