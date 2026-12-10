@@ -2,13 +2,17 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-10
+
+Minor release: SDCO states what quantifications measure and in which unit (#16), and authority-defined codes are classified and accepted by the shapes (#17). The findings on the synthetic example are unchanged; the materialized files additionally contain the quantifications.
+
 ### Added
 
 - Two competency questions on quantifications in `make cq`: CQ10 (for which codes characterization 1 decides whether the quantification applies or what it measures, and in which unit: 10 main codes) and CQ11 (condition reports with a cross-section reduction of at least 10%: 9 on the DWA example, 0 on the synthetic example, same answer from the literal baseline). `tests/test_competency_questions.py` checks both.
 - Issue #16: SDCO states what a condition report's quantification measures and in which unit. New class `Quantification` with 29 subclasses (`CrackWidth`, `CrossSectionReduction`, ..., `GasConcentration`), each with its unit (`qudt:hasUnit value unit:MilliM`, `PERCENT`, `DEG`, `NUM` or `PPM`; none for `ChannelWidth` and `ChannelHeight`, the standard states none) and the M150-Onto field it is recorded in (`recordedInField`). New properties `hasQuantification` (report to quantity), `hasLowerValue` and `hasUpperValue`; QUDT terms are referenced, not imported. The code classes carry `hasQuantification some <quantity>`, on the main code or on each characterization 1 class where the meaning depends on it (78 code-quantity pairs on 72 classes). Source: `scripts/authoring/quantifications.csv` and `generate_quantifications.py` (a block in `SDCO.rdf`, run by `make regen`). Labels, definitions, `isDefinedBy` and German labels (terms checked against the German edition of the standard) for the new terms come from the existing generators. The eight open-issue editorial notes (BAD, BAJ, BAK, BAL, DAJ, DAK, DAL, DAR) are removed.
 - Materialization: a second query creates one node per quantity where the report has a value (`<report>_hasQuantification_<class>`, with type, unit, lower and upper value). Quantification 2 is the upper limit of a range unless the code has a quantity of its own in field 2 (BCA, DCG, DCI, DCO, BDF, DDF). The finding query skips `hasQuantification`: the finding counts are unchanged (DWA example 167 findings = 334 triples, plus 61 quantifications = 305 triples; synthetic example 106 findings = 212 triples, plus 11 quantifications = 55 triples). Works with `--reason`.
 - SHACL shapes: plausibility checks for quantification values, derived from the axioms: warnings for a negative value, a percentage outside 0-100, a count that is not a whole number and a lower limit above the upper (also on the upper limit of a range and on field-2 quantities); info for a value where SDCO defines no quantity for the code and characterization 1 (not for BCD, BCE, DCA, whose values are references, and not for a missing or `YY` characterization 1). 208 shapes instead of 94. The DWA example still gives 1 violation, 0 warnings, 8 infos.
-- Tests: `tests/test_quantifications.py` (5 Tier 1 and 1 reasoner test; 61 + 7 in total), with the code table written by hand from the design.
+- Tests: `tests/test_quantifications.py` (5 Tier 1 and 1 reasoner test; 61 + 7 in total, 63 + 7 with the competency question tests), with the code table written by hand from the design.
 
 ### Fixed
 
@@ -21,6 +25,7 @@
 - `classify_individuals()` has a third SPARQL rule for the pattern shape; the explainer and the label, definition and `isDefinedBy` generators read it (labels and traces unchanged; the definitions of `BCD_X`, `BCE_X`, `DCO_X` now say "starts with X").
 - Pellet 2.3.1 does not support `xsd:pattern`: running Pellet directly on `SDCO.rdf` throws an exception (HermiT works). `materialize_object_properties.py --reason --reasoner pellet` therefore replaces each pattern datatype by an enumeration of the matching values in the data before reasoning (`pattern_datatypes_to_enumerations`).
 - Tests: three fixture condition reports (BCD `XP`, DCG `XA`, DCO `XA`, expected types from HermiT), a shapes test for X and YY, pattern cases in the classify and conftest/structure queries (56 + 6 instead of 54 + 6).
+- WIDOCO documentation in `docs/` rebuilt for 0.10.0.
 
 ## [0.9.3] - 2026-12-10
 
