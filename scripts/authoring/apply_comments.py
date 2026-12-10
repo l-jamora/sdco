@@ -18,8 +18,7 @@ statement, found by tracking bracket depth and string-literal state so nested
 predicate immediately before that terminating period, indented to match the
 block's existing sibling predicate lines. See :BAB and :Angular in SDCO.rdf
 for the target shape -- a plain string literal, no @en tag (unlike
-rdfs:label), using a triple-quoted literal only when the comment contains a
-quote or a newline.
+rdfs:label), with quotes and newlines escaped.
 
 Write policy: FILL GAPS, NEVER OVERWRITE. A class that already carries an
 rdfs:comment anywhere in its block is left untouched and reported as skipped.
@@ -83,13 +82,10 @@ def validate(rows: list[dict], graph: Graph) -> list[str]:
 
 def render_comment_literal(comment: str) -> str:
     """Plain-string literal (no @en), matching the 47 rdfs:comment values
-    already in SDCO.rdf. Triple-quoted when the comment contains a quote or a
-    newline; backslashes are always escaped."""
-    escaped = comment.replace("\\", "\\\\")
-    if '"' in comment or "\n" in comment:
-        escaped = escaped.replace('"""', '\\"\\"\\"')
-        return f'"""{escaped}"""'
-    return f'"{escaped}"'
+    already in SDCO.rdf. Backslashes, quotes and newlines are escaped."""
+    for char, esc in (("\\", "\\\\"), ('"', '\\"'), ("\n", "\\n"), ("\r", "\\r")):
+        comment = comment.replace(char, esc)
+    return f'"{comment}"'
 
 
 def _find_block_end(text: str, start: int) -> int:

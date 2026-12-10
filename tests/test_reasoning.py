@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
-from rdflib import RDF, Namespace, URIRef
+from rdflib import OWL, RDF, Namespace, URIRef
 
 from materialize_object_properties import (
     convert_to_owlxml,
@@ -62,9 +62,9 @@ def test_ontology_is_coherent(reasoner_world):
     assert inconsistent == [], f"unsatisfiable classes: {inconsistent}"
 
 
-def test_hermit_agrees_with_fast_path(reasoner_world):
+def test_hermit_agrees_with_fast_path(reasoner_world, defined_classes):
     onto, expected = reasoner_world
-    defined_universe = set().union(*expected.values())
+    defined_universe = {rec["cls"] for rec in defined_classes}
 
     mismatches = []
     for ind_uri, expected_types in expected.items():
@@ -116,13 +116,8 @@ def test_all_disjoint_classes_group_member_is_inconsistent(sdco_graph):
         "PREFIX owl: <http://www.w3.org/2002/07/owl#> "
         "SELECT ?grp WHERE { ?grp a owl:AllDisjointClasses . } LIMIT 1"
     )))[0]
-    members = [
-        row[0] for row in sdco_graph.query(
-            "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> "
-            "PREFIX owl: <http://www.w3.org/2002/07/owl#> "
-            f"SELECT ?m WHERE {{ {group.n3()} owl:members/rdf:rest*/rdf:first ?m . }}"
-        )
-    ]
+    # Not via SPARQL: a blank node in a query is a variable and would match every group.
+    members = list(sdco_graph.items(sdco_graph.value(group, OWL.members)))
     _assert_poisoned_pair_is_inconsistent(members[0], members[1], "neg2")
 
 

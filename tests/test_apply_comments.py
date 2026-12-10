@@ -6,7 +6,7 @@ snippet, no fixture files.
 Run: python tests/test_apply_comments.py
 """
 
-from rdflib import OWL, RDF, Graph
+from rdflib import OWL, RDF, RDFS, Graph, Literal
 
 from apply_comments import (
     apply_comment,
@@ -56,15 +56,17 @@ def test_demo() -> None:
     # Sanity: the fixture itself is valid turtle and gap-fill target (BAA1_A)
     # is genuinely uncommented, BAB genuinely already has one.
     g0 = _parses(SNIPPET)
-    assert (None, RDF.type, OWL.Class) in g0 or True  # smoke
+    assert len(set(g0.subjects(RDF.type, OWL.Class))) == 3
 
     # --- literal rendering ---
     assert render_comment_literal("plain") == '"plain"'
-    assert render_comment_literal('has "quotes"') == '"""has "quotes""""'
-    assert render_comment_literal("line1\nline2") == '"""line1\nline2"""'
+    assert render_comment_literal('has "quotes"') == r'"has \"quotes\""'
+    assert render_comment_literal("line1\nline2") == r'"line1\nline2"'
     assert render_comment_literal("back\\slash") == '"back\\\\slash"'
-    lit = render_comment_literal('triple""" quote')
-    assert '\\"\\"\\"' in lit, lit
+    for tricky in ('has "quotes"', 'triple""" quote', "line1\nline2", 'ends with backslash\\', 'a . "b" ; c'):
+        new_text, _ = apply_comment(SNIPPET, "Angular", tricky)
+        assert Literal(tricky) in set(_parses(new_text).objects(None, RDFS.comment)), tricky
+        assert apply_comment(new_text, "Angular", "again") is None, tricky  # block end still found
 
     # --- normal insert + indentation match ---
     result = apply_comment(SNIPPET, "Angular", "Used by BAJ Displaced Joint")

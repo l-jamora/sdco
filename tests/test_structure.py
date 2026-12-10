@@ -324,17 +324,20 @@ def test_din_clause_rows_are_traced_to_the_standard(sdco_graph):
 
 
 def test_characterization_class_name_matches_its_value(defined_classes):
-    # Naming: CODE[N]_V (digit optional, e.g. BDD_A). V and N must match the axiom.
+    # Naming: main codes are named after their code (BAB); characterizations CODE[N]_V
+    # (digit optional, e.g. BDD_A), where V and N must match the axiom.
     bad = []
     for r in defined_classes:
-        if r["kind"] != "intersection":
-            continue
         name = str(r["cls"]).rsplit("#", 1)[-1]
+        if r["kind"] == "plain":
+            if name != str(r["val"]):
+                bad.append(f"{name}: code={r['val']}")
+            continue
         digit, _, suffix = name.partition("_")
         n = str(r["prop"])[-1]
         if suffix != str(r["val"]) or (digit[3:] and digit[3:] != n):
             bad.append(f"{name}: char{n}={r['val']}")
-    assert not bad, f"class name disagrees with its characterization axiom: {bad}"
+    assert not bad, f"class name disagrees with its defining axiom: {bad}"
 
 
 def test_every_object_property_has_domain_and_range(sdco_graph):
