@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/sdco#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/sdco#","name":"Sewer Damage Classification Ontology (SDCO)", "headline":"Document describing the ontology https://w3id.org/sdco#", "datePublished":"2026-09-16", "dateModified":"2026-12-09", "version":"0.9.2", "license":"https://opensource.org/licenses/MIT", "author":[{"@type":"Person","name":"Luis Jamora (https://orcid.org/0009-0007-7722-7798)"}], "contributor":[{"@type":"Person","name":"Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/sdco#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/sdco#","name":"Sewer Damage Classification Ontology (SDCO)", "headline":"Document describing the ontology https://w3id.org/sdco#", "datePublished":"2026-09-16", "dateModified":"2026-12-10", "version":"0.9.3", "license":"https://opensource.org/licenses/MIT", "author":[{"@type":"Person","name":"Luis Jamora (https://orcid.org/0009-0007-7722-7798)"}], "contributor":[{"@type":"Person","name":"Raquel Valles Gómez (https://orcid.org/0009-0009-1744-1658)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
@@ -76,19 +76,19 @@ $(function(){
 
 <h1>Sewer Damage Classification Ontology (SDCO)</h1>
 <img src="https://l-jamora.github.io/sdco/logo.png" height="160" alt="SDCO logo">
-<h2>Release: 2026-12-09</h2>
+<h2>Release: 2026-12-10</h2>
 
 
 <dl>
-<dt>Modified on: 2026-12-09</dt>
+<dt>Modified on: 2026-12-10</dt>
 <dt>This version:</dt>
-<dd><a href="https://w3id.org/sdco/0.9.2">https://w3id.org/sdco/0.9.2</a></dd>
+<dd><a href="https://w3id.org/sdco/0.9.3">https://w3id.org/sdco/0.9.3</a></dd>
 <dt>Latest version:</dt>
 <dd><a href="https://w3id.org/sdco">https://w3id.org/sdco</a></dd>
 <dt>Previous version:</dt>
-<dd><a href="https://w3id.org/sdco/0.9.1">https://w3id.org/sdco/0.9.1</a></dd>
+<dd><a href="https://w3id.org/sdco/0.9.2">https://w3id.org/sdco/0.9.2</a></dd>
 <dt>Revision:</dt>
-<dd>0.9.2</dd>
+<dd>0.9.3</dd>
 <dt>Issued on:</dt>
 <dd>2026-09-16</dd>
 <dt>Authors:</dt>
@@ -24058,49 +24058,7 @@ This section provides details for each class and property defined by Sewer Damag
 <!--CHANGELOG SECTION-->
    <div id="changelog"><div id="changelog">
 <h2 id="changes" class="list">Changes from last version</h2>
-<h3 id="changeClass" class="list">Classes</h3>
-<details><summary><u>Modified classes</u></summary>
-<ul><li><a href="#InjectedMortarRepair">https://w3id.org/sdco#InjectedMortarRepair</a>
-<ul>
-<li>Added: SubClass of https://w3id.org/sdco#InjectedSealingMaterialRepair</li>
-<li>Added: rdfs:comment "Mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (C). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar."^^xsd:string</li>
-</ul>
-<ul>
-<li>Deleted: rdfs:comment "Mortar was injected to repair the defect, a pipe-only repair method. Corresponds to BCB char1 (C); DCB does not distinguish mortar, so node injections (DCB C) are mapped to InjectedSealingMaterialRepair."^^xsd:string</li>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en</li>
-<li>Deleted: SubClass of https://w3id.org/sdco#PointRepair</li>
-</ul>
-</li>
-<li><a href="#InjectedSealingMaterialRepair">https://w3id.org/sdco#InjectedSealingMaterialRepair</a>
-<ul>
-<li>Added: rdfs:comment "A sealing material was injected to repair the defect. General class for the node injection DCB char (C), which does not distinguish mortar from other sealing materials. Its pipe-specific subclasses are InjectedMortarRepair (BCB char1 C) and OtherInjectedSealingMaterialRepair (BCB char1 D)."^^xsd:string</li>
-</ul>
-<ul>
-<li>Deleted: rdfs:comment "A sealing material was injected to repair the defect of a manhole or inspection chamber. Used for DCB char (C), which unlike BCB does not distinguish mortar (BCB char1 C) from other sealing materials (BCB char1 D, OtherInjectedSealingMaterialRepair)."^^xsd:string</li>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en</li>
-</ul>
-</li>
-<li><a href="#OtherInjectedSealingMaterialRepair">https://w3id.org/sdco#OtherInjectedSealingMaterialRepair</a>
-<ul>
-<li>Added: rdfs:comment "Another sealing material than mortar was injected to repair the defect of a pipe. Corresponds to BCB char1 (D). Pipe-specific subclass of InjectedSealingMaterialRepair, the general class for the node injection DCB char (C), which does not distinguish mortar."^^xsd:string</li>
-<li>Added: SubClass of https://w3id.org/sdco#InjectedSealingMaterialRepair</li>
-</ul>
-<ul>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#definition> "Observation recorded by the code BCB_D."@en</li>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #26): the node injection repair (DCB C) covers both pipe injection repairs (BCB C and BCB D), but the hierarchy does not yet state this."@en</li>
-<li>Deleted: SubClass of https://w3id.org/sdco#PointRepair</li>
-</ul>
-</li>
-<li><a href="#Reference">https://w3id.org/sdco#Reference</a>
-<ul>
-<li>Added: <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their code. Unrelated to m150-onto:Reference, which represents the DWA-M 150 code lists whose codes are individuals; given the disjointness axioms of M150-Onto, the two classes are disjoint and must not be linked."@en</li>
-</ul>
-<ul>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#scopeNote> "Naming convention: root of the code taxonomy. Its instances are condition reports, classified by their main code, not references or code lists. Unrelated to m150-onto:Reference, which classifies the code-list entries of DWA-M 150."@en</li>
-<li>Deleted: <http://www.w3.org/2004/02/skos/core#editorialNote> "Open issue (GitHub #25): sdco:Reference has no axiom to m150-onto:Reference despite the shared name; renaming or an explicit relation is undecided."@en</li>
-</ul>
-</li>
-</ul></details></div>
+</div>
 </div>
 <div id="acknowledgments">
 <h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
