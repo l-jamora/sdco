@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-10
+
+Patch release: disjointness axioms completed after an audit of all classes against the code tables of DIN EN 13508-2. Classification, materialization and validation results are unchanged.
+
 ### Added
 
 - `Observation`, `Quantification` and `Reference` are declared disjoint (`owl:AllDisjointClasses`), so that a class with a quantity on a damage property, or with damage on `hasQuantification`, is unsatisfiable.
