@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-15
+
+Patch release: the competency questions are numbered as in the paper. The ontology's classes and axioms and all query results are unchanged.
+
+### Changed
+
+- Competency questions renumbered in `make cq`, the tests and the synthetic example: the former CQ10 (quantifications that depend on characterization 1) is now CQ5, and the former CQ5-CQ9 are now CQ6-CQ10. CQ1-CQ4 and CQ11 keep their numbers. CQ1-CQ5 run over `SDCO.rdf` alone, CQ6-CQ11 over inspection data. Entries below use the old numbers.
+
 ## [0.10.1] - 2026-12-10
 
 Patch release: disjointness axioms completed after an audit of all classes against the code tables of DIN EN 13508-2. Classification, materialization and validation results are unchanged.
