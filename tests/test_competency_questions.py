@@ -1,4 +1,4 @@
-"""CQ11 on reports that do record cross-section reductions (the synthetic example has none), and CQ10.
+"""CQ11 on reports that do record cross-section reductions (the synthetic example has none), and CQ5.
 
 Expected values are written by hand from the quantification rows of DIN EN 13508-2 Tables 4, 5 and 10.
 """
@@ -22,8 +22,8 @@ def test_cq11_returns_reductions_but_no_lengths(sdco_graph, tmp_path):
     assert answer_data_cqs(data, sdco_graph)["CQ11"] == [("bak_a_10",), ("bba_15",)]  # also asserts SDCO == baseline
 
 
-def test_cq10_codes_whose_quantity_depends_on_characterization_1(sdco_graph):
-    rows = run(sdco_graph, TBOX_CQS["CQ10"])
+def test_cq5_codes_whose_quantity_depends_on_characterization_1(sdco_graph):
+    rows = run(sdco_graph, TBOX_CQS["CQ5"])
     assert {r[0] for r in rows} == {"BAD", "BAI", "BAJ", "BAK", "BAL", "DAI", "DAJ", "DAK", "DAL", "DAR"}
     assert {r[1:] for r in rows if r[0] == "BAJ"} == {
         ("A", "DisplacementLength", "MilliM"), ("B", "DisplacementLength", "MilliM"), ("C", "DisplacementAngle", "DEG")}

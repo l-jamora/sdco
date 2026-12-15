@@ -1,4 +1,4 @@
-"""Competency questions of the paper: CQ1-CQ4 and CQ10 over SDCO.rdf alone, CQ5-CQ9 and CQ11 over a parsed M150 file twice.
+"""Competency questions of the paper: CQ1-CQ5 over SDCO.rdf alone, CQ6-CQ11 over a parsed M150 file twice.
 
 Each data CQ runs once over SDCO (taxonomy + materialized triples) and once as a baseline over the raw M150-Onto
 literals only, as an application without SDCO would have to query them. The two answers must be identical (exit 1
@@ -39,7 +39,7 @@ TBOX_CQS = {
     "CQ4": """SELECT ?code ?cause WHERE {
   ?code rdfs:subClassOf [ owl:onProperty :hasDamageCause ; owl:someValuesFrom ?cause ] }""",
     # codes where characterization 1 decides whether the quantification applies (e.g. BAD) or what it measures (e.g. BAK)
-    "CQ10": """SELECT ?code ?char1 ?quantity ?unit WHERE {
+    "CQ5": """SELECT ?code ?char1 ?quantity ?unit WHERE {
   { SELECT ?cls ?quantity WHERE { ?cls rdfs:subClassOf [ owl:onProperty :hasQuantification ; owl:someValuesFrom ?quantity ] } }
   ?cls owl:equivalentClass/owl:intersectionOf ?parts . ?parts rdf:first ?code ; rdf:rest/rdf:first ?restr .
   ?restr owl:onProperty m150:hasCharacterization1 ; owl:hasValue ?char1 .
@@ -67,19 +67,19 @@ def data_cqs(tbox):
     struct, oper = codes("StructuralDefect"), codes("OperationalDefect")
     via = "?cr m150:isChildOf ?i . ?i m150:inspects"
     return {
-        "CQ5": ("Pipe sections with any fissure",
+        "CQ6": ("Pipe sections with any fissure",
                 f"SELECT DISTINCT ?ps WHERE {{ ?cr ?p ?d . ?d rdf:type/rdfs:subClassOf* :Fissure . {DMG}\n  {via} ?ps . ?ps a m150:PipeSection . }}",
                 f'SELECT DISTINCT ?ps WHERE {{ ?cr m150:hasConditionCode "BAB" .\n  {via} ?ps . ?ps a m150:PipeSection . }}'),
-        "CQ6": ("Pipe sections with a crack fissure",
+        "CQ7": ("Pipe sections with a crack fissure",
                 f"SELECT DISTINCT ?ps WHERE {{ ?cr ?p ?d . ?d a :CrackFissure . ?p rdfs:subPropertyOf* :hasPipeDamage .\n  {via} ?ps . ?ps a m150:PipeSection . }}",
                 f'SELECT DISTINCT ?ps WHERE {{ ?cr m150:hasConditionCode "BAB" ; m150:hasCharacterization1 "B" .\n  {via} ?ps . ?ps a m150:PipeSection . }}'),
-        "CQ7": ("Nodes with a vertical crack fissure",
+        "CQ8": ("Nodes with a vertical crack fissure",
                 f"SELECT DISTINCT ?n WHERE {{ ?cr :hasNodeFabricDamage/a :CrackFissure ; :hasDamageOrientation/a :Vertical .\n  {via} ?n . ?n a m150:Node . }}",
                 f'SELECT DISTINCT ?n WHERE {{ ?cr m150:hasConditionCode "DAB" ; m150:hasCharacterization1 "B" ; m150:hasCharacterization2 "A" .\n  {via} ?n . ?n a m150:Node . }}'),
-        "CQ8": ("Condition reports with an operational defect",
+        "CQ9": ("Condition reports with an operational defect",
                 f"SELECT DISTINCT ?cr WHERE {{ ?cr ?p ?d . ?d rdf:type/rdfs:subClassOf* :OperationalDefect . {DMG} }}",
                 f"SELECT DISTINCT ?cr WHERE {{ ?cr m150:hasConditionCode ?c . FILTER(?c IN ({oper})) }}"),
-        "CQ9": ("Inspections with structural and operational defects",
+        "CQ10": ("Inspections with structural and operational defects",
                 f"""SELECT DISTINCT ?i WHERE {{ ?i a m150:InspectionReport .
   FILTER EXISTS {{ ?a ?p ?d ; m150:isChildOf ?i . ?d rdf:type/rdfs:subClassOf* :StructuralDefect . {DMG} }}
   FILTER EXISTS {{ ?b ?p ?d ; m150:isChildOf ?i . ?d rdf:type/rdfs:subClassOf* :OperationalDefect . {DMG} }} }}""",
